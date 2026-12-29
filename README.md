@@ -37,4 +37,4 @@ Search engines are asked not to list these pages for now (`noindex`). Take that 
 
 ## Licence
 
-CC BY-NC-SA 4.0, except the fonts, which keep their own licence. See `LICENSE`.
+CC BY-NC-SA 4.0 for words and pictures, and MIT for code. The fonts keep their own licence. See `LICENSE.md`.
