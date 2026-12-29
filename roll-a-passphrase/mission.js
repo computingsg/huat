@@ -45,8 +45,10 @@
   const rnd = Lib.fairMany();
   const times = (n) => (n === 1 ? '1 time' : `${n} times`);
   const num = (v) => (text(v) !== '' && Number.isFinite(Number(v)) && Number(v) >= 0 ? Number(v) : null);
-  // What the best simple guesser scores on twenty fair rolls, by luck. Worked out once, when the page opens.
-  const LUCK = Math.round(Lib.luck(20, D6, 400));
+  // What the best of the three simple guessers scores on twenty fair rolls, by luck: 4.6 on average, so the page says “4 or 5”.
+  // It is written here and not worked out when the page opens, so that the page and the books always say the same.
+  // tests/roll-a-passphrase.logic.test.js checks it against Lib.luck.
+  const LUCK = '4 or 5';
 
   const started = {
     meet: () => text(S.meet.who) || text(S.meet.hard),
@@ -181,7 +183,7 @@
         h('h3', {}, 'Three checks'),
         p('The page counts three things in each list.'),
         checks,
-        p(`A fair die gives the same number twice in a row about 3 times in twenty rolls, and each number about 3 times. The guesser gets about ${LUCK} right by luck.`),
+        p(`A fair die gives the same number twice in a row about 3 times in twenty rolls, and each number about 3 times. The guesser gets ${LUCK} right by luck.`),
         h('details', {}, h('summary', {}, 'How the guesser works'),
           p('Before it looks at each number, the page guesses it. It tries three simple rules, and keeps the score of the best one.'),
           h('ul', { class: 'plain' }, Lib.GUESSERS.map((g) => h('li', {}, g[1])))),

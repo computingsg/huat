@@ -27,7 +27,7 @@ const tap = async (p, box, digits) => { for (const d of digits) await box.locato
   assert.equal(cards.length, 2);
   assert.match(cards[0], /^My numbersThe same number twice in a row: 0 timesHow often 1, 2, 3, 4, 5 and 6 came up: 4, 4, 3, 3, 3, 3The guesser got 19 of 19 right$/);
   assert.match(cards[1], /^The real dieThe same number twice in a row: 4 timesHow often 1, 2, 3, 4, 5 and 6 came up: 3, 4, 4, 2, 3, 4The guesser got \d+ of 19 right$/);
-  assert.match(await p.locator('main').textContent(), /The guesser gets about [45] right by luck\./);
+  assert.match(await p.locator('main').textContent(), /The guesser gets 4 or 5 right by luck\./);
   // the blind test: the page does not say which list is which until a classmate picks
   await p.getByRole('button', { name: 'Show the two lists' }).click();
   const a1 = (await p.locator('.card.tool ol.seq').nth(0).locator('li').allTextContents()).join('');

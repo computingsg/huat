@@ -52,4 +52,7 @@ assert.equal(Lib.span(Pass.seconds(6, 216, 1e12)), 'about 2 minutes');
 assert.equal(Lib.span(Pass.seconds(6, 7776, 1e12)), 'about 7,005 years');
 assert.equal(Lib.span(Pass.seconds(6, 7776, 1)), 'more than a thousand trillion years');
 assert.equal(Lib.span(Pass.seconds(4, 216, 1)), 'about 69 years');
+// The page says “The guesser gets 4 or 5 right by luck”: the best of the three guessers scores between 4 and 5 on twenty fair rolls, on average.
+const luck = Lib.luck(20, [1, 2, 3, 4, 5, 6], 20000);
+assert.ok(luck > 4.45 && luck < 4.8, 'the guesser’s score by luck is ' + luck);
 console.log('passphrase logic checks passed');
