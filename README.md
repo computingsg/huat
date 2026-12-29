@@ -34,3 +34,7 @@ A learner's work stays in their own browser, and the site collects nothing. A le
 Each mission's mentor notes say when its facts and links were checked, and when to check them again.
 
 Search engines are asked not to list these pages for now (`noindex`). Take that line out of `tools/pages.py` and `index.html` when the site should be listed.
+
+## Licence
+
+CC BY-NC-SA 4.0, except the fonts, which keep their own licence. See `LICENSE`.
