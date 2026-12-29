@@ -33,7 +33,7 @@ MISSIONS = [
     ('second-hand-sale', 5, 11, 10, 'The second-hand sale', 'Financial literacy · Web3 · Informatics',
      'Run a sale of outgrown books, toys and uniforms, with fair prices and a record that every seller can check.'),
     ('study-helper', 8, 14, 15, 'The study helper', 'AI · Informatics · Cybersecurity',
-     'Build a helper that quizzes a classmate on their own notes. Measure how often it is wrong, try to hijack it, and decide what it can be trusted with.'),
+     'Build a helper that quizzes you on your own notes. Measure how often it is wrong, try to hijack it, and decide what it can be trusted with.'),
     ('a-draw-anyone-can-check', 9, 15, 20, 'A draw anyone can check', 'Cybersecurity · Web3 · Quantum · Informatics',
      'Work out a family’s chances in a school ballot from the published numbers. Then build a small draw that nobody has to take on trust.'),
     ('harvest-now-decrypt-later', 11, 17, 20, 'Harvest now, decrypt later', 'Quantum · Cybersecurity · Web3',
