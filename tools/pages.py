@@ -69,7 +69,7 @@ def mission_page(folder, stage, age, hours, title, areas, line):
 <main id="main" class="wrap" tabindex="-1"><noscript><p>This page needs JavaScript to show the mission.</p></noscript></main>
 <footer class="foot"><div class="wrap">
 <p id="save-note"></p>
-<p><a href="#evidence" id="foot-evidence">My evidence</a> · <a href="#mentor">Mentor notes</a> · <a href="../">All missions</a></p>
+<p><a href="#evidence" id="foot-evidence">Evidence</a> · <a href="#mentor">Mentor notes</a> · <a href="../">All missions</a></p>
 </div></footer>
 <script src="../shared/kit.js"></script>
 <script src="../shared/lib.js"></script>
