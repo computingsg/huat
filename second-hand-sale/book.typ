@@ -127,7 +127,7 @@
 // Pictures of the story that are still to be drawn. Each says what it will show.
 #let SCENES = (
   class: ("stage-5/shs-class.png", [A Primary 5 classroom in Singapore. Mrs Nair, the teacher, stands beside a low shelf of worn books. Wen, Adi and Fenna look at the shelf. Mebi sits on top of it.]),
-  table: ("stage-5/shs-table.png", [A school canteen after school. A table holds books, toys, games and a folded uniform, each with a price sticker. Wen writes in a record book, Adi hands a comic to a pupil, and Fenna holds up a soft toy. Adi's mother sits at the end of the table with a cash box and a phone. Mebi looks out of a bag under the table.]),
+  table: ("stage-5/shs-table.png", [A school canteen after school. A table holds books, toys, games and a folded uniform, each with a price sticker. Wen writes in a record book, Adi hands a comic to a pupil, and Fenna holds up a soft toy. Adi's mother sits at the end of the table with a cash box and a phone. Mebi looks out of a bag beside Wen.]),
   kings: ("stage-5/shs-kings.png", [A park in the Netherlands on King's Day. Fenna, in an orange T-shirt, sits on a blanket with her old toys and a box of small things. Other children sit on blankets behind her, and many people wear orange.]),
 )
 #let scene(key, height: 66mm) = picture(SCENES.at(key).at(0), height: height, shows: SCENES.at(key).at(1))
@@ -485,7 +485,7 @@
   ref-mark("shs-day")
   page-title(above: [Part 4 of 4])[#plain(nth(view(m, "build-and-break", part: "Sale day"), "h", 1).x)]
   spread(
-    scene("table", height: 62mm),
+    scene("table", height: 66mm),
     par[It is Friday, after school. Adi's mother sits at the end of the table with the cash box and her phone. #told("build-and-break", "This is the real record", part: "Sale day")],
     card(title: [#day("Before you open").title], { set list(spacing: 0.75em); list(..bullets(day("Before you open"))) }),
     foot: your-turn("shs-day"))
@@ -639,7 +639,7 @@
   page-title(above: [Fenna's photos])[A market on a blanket]
   spread(
     par[In an open session, Fenna shows the class her photos of King's Day. It is on 27 April, the birthday of the king of the Netherlands.],
-    scene("kings", height: 64mm),
+    scene("kings", height: 68mm),
     par[On that one day, people in many towns sell their second-hand things in the streets and parks. In Amsterdam one park is kept for children, who lay out their old toys and clothes on blankets.],
     fenna(size: FACE)[I had a box that said “Everything for 1 euro”. My father made a QR code at home, so that buyers could pay him.],
     says("wen", side: "right", size: FACE)[Like PayNow at Ah Ma's noodle stall!])
