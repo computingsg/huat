@@ -1,0 +1,3344 @@
+{
+ "mission": "scissors-paper-stone",
+ "circle": 1,
+ "address": "https://computing.sg/huat/scissors-paper-stone/",
+ "facts": {
+  "names": {
+   "s": "scissors",
+   "p": "paper",
+   "t": "stone"
+  },
+  "example": {
+   "throws": [
+    "t",
+    "t",
+    "s",
+    "p",
+    "t",
+    "t",
+    "s",
+    "p",
+    "t",
+    "t",
+    "s"
+   ],
+   "counts": {
+    "s": 3,
+    "p": 2,
+    "t": 6
+   },
+   "favourite": "t",
+   "last": "s",
+   "chart": {
+    "s": {
+     "s": 0,
+     "p": 2,
+     "t": 0
+    },
+    "p": {
+     "s": 0,
+     "p": 0,
+     "t": 2
+    },
+    "t": {
+     "s": 3,
+     "p": 0,
+     "t": 3
+    }
+   },
+   "after": {
+    "move": "p",
+    "most": 2,
+    "of": 2
+   }
+  },
+  "wen": {
+   "throws": [
+    "p",
+    "t",
+    "p",
+    "s",
+    "p",
+    "s",
+    "t",
+    "t",
+    "p",
+    "s",
+    "s",
+    "p",
+    "s",
+    "t",
+    "p",
+    "t",
+    "p",
+    "s",
+    "t",
+    "p"
+   ],
+   "counts": {
+    "s": 6,
+    "p": 8,
+    "t": 6
+   },
+   "favourite": "p",
+   "chart": {
+    "s": {
+     "s": 1,
+     "p": 2,
+     "t": 3
+    },
+    "p": {
+     "s": 5,
+     "p": 0,
+     "t": 2
+    },
+    "t": {
+     "s": 0,
+     "p": 5,
+     "t": 1
+    }
+   },
+   "lines": {
+    "s": "t",
+    "p": "s",
+    "t": "p"
+   },
+   "rows": {
+    "s": {
+     "most": 3,
+     "of": 6
+    },
+    "p": {
+     "most": 5,
+     "of": 7
+    },
+    "t": {
+     "most": 5,
+     "of": 6
+    }
+   },
+   "marks": 19,
+   "sums": {
+    "rows": {
+     "s": 6,
+     "p": 7,
+     "t": 6
+    },
+    "cols": {
+     "s": 6,
+     "p": 7,
+     "t": 6
+    }
+   },
+   "first": {
+    "throws": [
+     "p",
+     "s",
+     "t",
+     "p",
+     "p",
+     "s",
+     "t",
+     "t",
+     "p",
+     "s"
+    ],
+    "guesses": [
+     "t",
+     "s",
+     "s",
+     "p",
+     "s",
+     "t",
+     "p",
+     "t",
+     "s",
+     "p"
+    ],
+    "right": 3
+   },
+   "test": {
+    "throws": [
+     "s",
+     "p",
+     "s",
+     "p",
+     "s",
+     "t",
+     "p",
+     "p",
+     "s",
+     "t"
+    ],
+    "guesses": [
+     "p",
+     "t",
+     "s",
+     "t",
+     "s",
+     "t",
+     "p",
+     "s",
+     "s",
+     "t"
+    ],
+    "chart": 6,
+    "favourite": 4,
+    "same": 1
+   },
+   "seen": {
+    "throws": [
+     "t",
+     "s",
+     "p",
+     "t",
+     "p",
+     "t",
+     "t",
+     "t",
+     "t",
+     "t"
+    ],
+    "guesses": [
+     "p",
+     "p",
+     "t",
+     "s",
+     "p",
+     "s",
+     "p",
+     "p",
+     "p",
+     "p"
+    ],
+    "chart": 1
+   },
+   "other": {
+    "throws": [
+     "s",
+     "s",
+     "s",
+     "t",
+     "t",
+     "p",
+     "p",
+     "s",
+     "s",
+     "s"
+    ],
+    "guesses": [
+     "p",
+     "t",
+     "t",
+     "t",
+     "p",
+     "p",
+     "s",
+     "s",
+     "t",
+     "t"
+    ],
+    "chart": 3
+   }
+  },
+  "luck": {
+   "inTen": 3,
+   "fiveOrMore": 5,
+   "atLeast": [
+    {
+     "k": 4,
+     "percent": 44.1
+    },
+    {
+     "k": 5,
+     "percent": 21.3
+    },
+    {
+     "k": 6,
+     "percent": 7.7
+    },
+    {
+     "k": 7,
+     "percent": 2
+    },
+    {
+     "k": 8,
+     "percent": 0.3
+    }
+   ],
+   "table": [
+    {
+     "k": 0,
+     "exactly": 1.7,
+     "atLeast": 100
+    },
+    {
+     "k": 1,
+     "exactly": 8.7,
+     "atLeast": 98.3
+    },
+    {
+     "k": 2,
+     "exactly": 19.5,
+     "atLeast": 89.6
+    },
+    {
+     "k": 3,
+     "exactly": 26,
+     "atLeast": 70.1
+    },
+    {
+     "k": 4,
+     "exactly": 22.8,
+     "atLeast": 44.1
+    },
+    {
+     "k": 5,
+     "exactly": 13.7,
+     "atLeast": 21.3
+    },
+    {
+     "k": 6,
+     "exactly": 5.7,
+     "atLeast": 7.7
+    },
+    {
+     "k": 7,
+     "exactly": 1.6,
+     "atLeast": 2
+    },
+    {
+     "k": 8,
+     "exactly": 0.3,
+     "atLeast": 0.3
+    },
+    {
+     "k": 9,
+     "exactly": 0,
+     "atLeast": 0
+    },
+    {
+     "k": 10,
+     "exactly": 0,
+     "atLeast": 0
+    }
+   ],
+   "oneToFive": 90.6,
+   "five": [
+    2,
+    5,
+    3,
+    1,
+    2
+   ],
+   "fiveSeed": 1002
+  },
+  "die": {
+   "seed": 1,
+   "faces": [
+    [
+     "1 or 2",
+     "s"
+    ],
+    [
+     "3 or 4",
+     "p"
+    ],
+    [
+     "5 or 6",
+     "t"
+    ]
+   ],
+   "first": {
+    "rolls": [
+     4,
+     1,
+     4,
+     6,
+     6,
+     2,
+     4,
+     5,
+     3,
+     6,
+     3,
+     3,
+     1,
+     3,
+     2,
+     1,
+     3,
+     1,
+     3,
+     5
+    ],
+    "moves": [
+     "p",
+     "s",
+     "p",
+     "t",
+     "t",
+     "s",
+     "p",
+     "t",
+     "p",
+     "t",
+     "p",
+     "p",
+     "s",
+     "p",
+     "s",
+     "s",
+     "p",
+     "s",
+     "p",
+     "t"
+    ],
+    "counts": {
+     "s": 6,
+     "p": 9,
+     "t": 5
+    },
+    "favourites": [
+     "p"
+    ]
+   },
+   "second": {
+    "rolls": [
+     2,
+     2,
+     1,
+     3,
+     4,
+     5,
+     2,
+     2,
+     4,
+     4,
+     5,
+     2,
+     5,
+     3,
+     5,
+     6,
+     2,
+     5,
+     1,
+     2
+    ],
+    "moves": [
+     "s",
+     "s",
+     "s",
+     "p",
+     "p",
+     "t",
+     "s",
+     "s",
+     "p",
+     "p",
+     "t",
+     "s",
+     "t",
+     "p",
+     "t",
+     "t",
+     "s",
+     "t",
+     "s",
+     "s"
+    ],
+    "counts": {
+     "s": 9,
+     "p": 5,
+     "t": 6
+    },
+    "favourites": [
+     "s"
+    ]
+   },
+   "many": [
+    {
+     "n": 300,
+     "counts": {
+      "s": 114,
+      "p": 88,
+      "t": 98
+     }
+    },
+    {
+     "n": 3000,
+     "counts": {
+      "s": 1000,
+      "p": 1024,
+      "t": 976
+     }
+    }
+   ],
+   "chances": {
+    "tieInOneTally": 17.6,
+    "sameInBoth": 22.6,
+    "moved": 45.2,
+    "tieInEither": 32.1
+   }
+  }
+ },
+ "views": {
+  "start": [
+   {
+    "t": "hero",
+    "eyebrow": "Stage 1 mission",
+    "where": "Me",
+    "title": "Scissors paper stone",
+    "lede": "Can you guess a friend’s next move? The child tallies a partner’s 20 throws, looks for a pattern, and makes a paper chart that guesses. Then the chart meets a die.",
+    "meta": [
+     {
+      "s": "About 8 hours"
+     },
+     {
+      "s": "Half-hour sessions"
+     },
+     {
+      "s": "A child and a partner"
+     },
+     {
+      "s": "Quantum",
+      "area": 1
+     },
+     {
+      "s": "AI",
+      "area": 1
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "What the child will have at the end",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What the child will have at the end"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "A tally of a partner’s 20 throws."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "A paper chart that guesses the next throw."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "What happened when the chart met a die."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "This page is for the adult who leads: a teacher, a parent or a volunteer. The child needs no screen."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "You need",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "You need"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Paper and a pencil."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Three small cards for each child."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "One die, for the last sessions."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "stack",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Six steps"
+       }
+      ]
+     },
+     {
+      "t": "path",
+      "items": [
+       {
+        "n": "1",
+        "name": "Meet",
+        "line": "Play for fun. Then the child asks the partner: may I write down your moves?"
+       },
+       {
+        "n": "2",
+        "name": "Think first",
+        "line": "The child guesses ten throws with no help, and counts the right guesses."
+       },
+       {
+        "n": "3",
+        "name": "Three ways",
+        "line": "Look at three ways to guess. The child chooses one to try."
+       },
+       {
+        "n": "4",
+        "name": "Build and break",
+        "line": "Tally 20 throws. Make a guessing chart. Test it. Then try to break it."
+       },
+       {
+        "n": "5",
+        "name": "The twist",
+        "line": "A new partner arrives. It is not a person."
+       },
+       {
+        "n": "6",
+        "name": "Explain and pass on",
+        "line": "The child says how they know, and when they were guessing."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "k": "hint",
+    "x": [
+     {
+      "s": "Choose the kind of partner, not a name. This page keeps no names."
+     }
+    ]
+   }
+  ],
+  "meet": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 1 of 6",
+    "title": "Meet the partner"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Play scissors paper stone for fun first, for a few minutes."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "The game",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "The game"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Two players say “scissors, paper, stone” together, and each shows a hand on “stone”."
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Scissors cut paper."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Paper covers stone."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Stone blunts scissors."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "Ask first",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Ask first"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "The child asks the partner: “May I write down your moves? I want to try to guess them.”"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "If the partner says no, the child thanks them and asks someone else. Nobody has to give a reason."
+       }
+      ]
+     },
+     {
+      "t": "pick",
+      "label": [
+       {
+        "s": "The partner is"
+       }
+      ],
+      "options": [
+       "A classmate",
+       "A brother or sister",
+       "An older buddy",
+       "A parent or another adult"
+      ],
+      "id": "f-meet-who"
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "The child asked, and the partner said yes."
+       }
+      ],
+      "id": "f-meet-asked"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "Make three guess cards",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Make three guess cards"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "The child draws one move on each card: "
+       },
+       {
+        "img": "scissors",
+        "k": "mv mv-s"
+       },
+       {
+        "s": " for scissors, "
+       },
+       {
+        "img": "paper",
+        "k": "mv mv-p"
+       },
+       {
+        "s": " for paper and "
+       },
+       {
+        "img": "stone",
+        "k": "mv mv-t"
+       },
+       {
+        "s": " for stone."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "The child uses the same three marks for the tally later."
+       }
+      ]
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "The three cards are made."
+       }
+      ],
+      "id": "f-meet-cards"
+     }
+    ]
+   }
+  ],
+  "think-first": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 2 of 6",
+    "title": "Think first"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "The child tries to guess the partner’s throws with no help."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Ten rounds",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Ten rounds"
+       }
+      ]
+     },
+     {
+      "t": "ol",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "The child chooses a guess card and puts it face down."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The partner throws."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Turn the card over. If it matches the throw, the guess was right."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "The card goes face down so that nobody can change a guess after the throw, and the partner cannot see it before."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "",
+    "b": [
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Right guesses, out of 10"
+       }
+      ],
+      "kind": "number",
+      "max": 10,
+      "id": "f-first-right"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Ask: how did you choose your guesses? Write the child’s words."
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-first-how"
+     },
+     {
+      "t": "radios",
+      "legend": [
+       {
+        "s": "Ask: if you count your partner’s moves first, will you guess better?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "s": "Yes"
+        }
+       ],
+       [
+        {
+         "s": "No"
+        }
+       ],
+       [
+        {
+         "s": "I am not sure"
+        }
+       ]
+      ],
+      "id": "f-first-hope"
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "k": "out",
+    "x": [
+     {
+      "s": "A guess with nothing behind it is right about 3 times in 10."
+     }
+    ]
+   },
+   {
+    "t": "tool",
+    "k": "said"
+   }
+  ],
+  "three-ways": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 3 of 6",
+    "title": "Three ways to guess"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Here are 11 throws from a made-up partner. Read them aloud together, from left to right."
+     }
+    ]
+   },
+   {
+    "t": "throws",
+    "label": "The made-up partner’s throws",
+    "m": [
+     "stone",
+     "stone",
+     "scissors",
+     "paper",
+     "stone",
+     "stone",
+     "scissors",
+     "paper",
+     "stone",
+     "stone",
+     "scissors"
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "",
+    "b": [
+     {
+      "t": "radios",
+      "legend": [
+       {
+        "s": "Ask: what will this partner throw next?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "s": "Scissors"
+        }
+       ],
+       [
+        {
+         "s": "Paper"
+        }
+       ],
+       [
+        {
+         "s": "Stone"
+        }
+       ]
+      ],
+      "id": "f-ways-next"
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Here are three ways to guess. For this partner, each one gives a different answer."
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "ways",
+    "b": [
+     {
+      "t": "card",
+      "title": "The favourite",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "The favourite"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "Count each move. Guess the one that came most."
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "Stone came 6 times out of 11, so guess "
+         },
+         {
+          "img": "stone",
+          "k": "mv mv-t"
+         },
+         {
+          "s": "."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "card",
+      "title": "Same again",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Same again"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "Guess the move that was just thrown."
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "The last throw was scissors, so guess "
+         },
+         {
+          "img": "scissors",
+          "k": "mv mv-s"
+         },
+         {
+          "s": "."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "card",
+      "title": "What comes next",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "What comes next"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "Look at the last throw. Ask what came after it before."
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "The last throw was scissors. Before this, paper came after scissors 2 times out of 2. So guess "
+         },
+         {
+          "img": "paper",
+          "k": "mv mv-p"
+         },
+         {
+          "s": "."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "This partner repeats stone, stone, scissors, paper. So the next throw is paper, and only the third way finds it. Real partners are less tidy."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "",
+    "b": [
+     {
+      "t": "radios",
+      "legend": [
+       {
+        "s": "Ask: which way will you try first with your partner?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "s": "The favourite"
+        }
+       ],
+       [
+        {
+         "s": "Same again"
+        }
+       ],
+       [
+        {
+         "s": "What comes next"
+        }
+       ],
+       [
+        {
+         "s": "A way of my own"
+        }
+       ]
+      ],
+      "id": "f-ways-pick"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "If the child has a way of their own, write it here."
+       }
+      ],
+      "kind": "line",
+      "id": "f-ways-own"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Ask: why that way? Write the child’s words."
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-ways-why"
+     }
+    ]
+   }
+  ],
+  "build-and-break": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 4 of 6",
+    "title": "Build and break"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "This step has four parts. Each one fills a session or two."
+     }
+    ]
+   },
+   {
+    "t": "parts",
+    "parts": [
+     {
+      "name": "Tally",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Tally 20 throws"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "title": "On paper",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "On paper"
+           }
+          ]
+         },
+         {
+          "t": "ol",
+          "k": "plain",
+          "i": [
+           {
+            "x": [
+             {
+              "s": "The child draws a row of 20 boxes."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "The partner plays 20 real rounds, against you or against the child."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "After each round, the child draws the partner’s throw in the next box: "
+             },
+             {
+              "img": "scissors",
+              "k": "mv mv-s"
+             },
+             {
+              "s": ", "
+             },
+             {
+              "img": "paper",
+              "k": "mv mv-p"
+             },
+             {
+              "s": " or "
+             },
+             {
+              "img": "stone",
+              "k": "mv mv-t"
+             },
+             {
+              "s": "."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "Then the child counts each move with tally marks, and circles the one that came most."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "Tally keeper",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Tally keeper"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "This part is for you. Tap in the 20 throws in order. It checks the child’s counting, and it helps with the chart in the next part."
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "seqbox"
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "",
+        "b": [
+         {
+          "t": "radios",
+          "legend": [
+           {
+            "s": "The child found that the partner’s favourite is"
+           }
+          ],
+          "options": [
+           [
+            {
+             "s": "Scissors"
+            }
+           ],
+           [
+            {
+             "s": "Paper"
+            }
+           ],
+           [
+            {
+             "s": "Stone"
+            }
+           ],
+           [
+            {
+             "s": "There is no clear favourite"
+            }
+           ]
+          ],
+          "id": "f-fav"
+         },
+         {
+          "t": "tick",
+          "x": [
+           {
+            "s": "The row of boxes and the tally are kept on paper."
+           }
+          ],
+          "id": "f-kept-tally"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Chart",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Make the guessing chart"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "The favourite is one way to guess. The chart is another. It looks at the last throw, and guesses what usually comes next."
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "title": "On paper",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "On paper"
+           }
+          ]
+         },
+         {
+          "t": "ol",
+          "k": "plain",
+          "i": [
+           {
+            "x": [
+             {
+              "s": "The child draws a chart with three rows and three columns, like the one below."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "Put a finger on the first box of the row of throws. Look at the box after it."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "In the chart, find the row for the first move and the column for the move after it. Make one mark there."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "Move the finger one box along and do it again, up to the last box."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "In each row of the chart, circle the biggest number. That is the guess."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "An older buddy can help here. Twenty throws give 19 marks."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "The chart from the Tally keeper",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "The chart from the Tally keeper"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "k": "hint",
+          "x": [
+           {
+            "s": "Tap in the throws in the Tally part first."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "The child’s chart",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "The child’s chart"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "The child writes three lines on paper. Choose the same guesses here."
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "After scissors, I guess"
+           }
+          ],
+          "options": [
+           "Scissors",
+           "Paper",
+           "Stone"
+          ],
+          "id": "f-chart-s"
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "After paper, I guess"
+           }
+          ],
+          "options": [
+           "Scissors",
+           "Paper",
+           "Stone"
+          ],
+          "id": "f-chart-p"
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "After stone, I guess"
+           }
+          ],
+          "options": [
+           "Scissors",
+           "Paper",
+           "Stone"
+          ],
+          "id": "f-chart-t"
+         },
+         {
+          "t": "tick",
+          "x": [
+           {
+            "s": "The chart is kept on paper."
+           }
+          ],
+          "id": "f-kept-chart"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "k": "hint",
+        "x": [
+         {
+          "s": "Twenty throws is a small number. A row with only two or three marks is a weak clue, and the child can say so."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Test",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Test the chart"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "title": "Ten new rounds",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Ten new rounds"
+           }
+          ]
+         },
+         {
+          "t": "ol",
+          "k": "plain",
+          "i": [
+           {
+            "x": [
+             {
+              "s": "For the first round, the child guesses the favourite."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "After that, the child looks at the partner’s last throw, finds its line on the chart, and puts that guess card face down."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "The partner throws. Turn the card over, and count the right guesses."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Use new rounds, not the 20 from the tally. The chart was made from those, so it already knows them."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "",
+        "b": [
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Right guesses with the chart, out of 10"
+           }
+          ],
+          "kind": "number",
+          "max": 10,
+          "id": "f-right"
+         },
+         {
+          "t": "p",
+          "k": "out",
+          "x": [
+           {
+            "s": "Fill in both scores to compare them."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Ask: did the chart help? How do you know? Write the child’s words."
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-noticed"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "Check with the Tally keeper",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Check with the Tally keeper"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Tap in the 10 new throws to see how each way of guessing would do on them."
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "seqbox"
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "k": "hint",
+        "x": [
+         {
+          "s": "Ten rounds is few. By luck alone, a guesser gets 5 or more right about one time in 5. So one good score is a clue, and the child can test again another day."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Break",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Try to break the chart"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "The partner sees the chart",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "The partner sees the chart"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Show the chart to the partner. Then play 10 more rounds with it."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Right guesses, out of 10"
+           }
+          ],
+          "kind": "number",
+          "max": 10,
+          "id": "f-brk-seen"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Ask: what did your partner do this time? Write the child’s words."
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-brk-seenSaid"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "A new partner",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "A new partner"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Use the same chart on someone else for 10 rounds. The child asks first, as before."
+           }
+          ]
+         },
+         {
+          "t": "tick",
+          "x": [
+           {
+            "s": "The child asked the new partner, and they said yes."
+           }
+          ],
+          "id": "f-brk-asked"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Right guesses, out of 10"
+           }
+          ],
+          "kind": "number",
+          "max": 10,
+          "id": "f-brk-other"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Ask: did the chart fit this person? Why, do you think?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-brk-otherSaid"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "k": "hint",
+        "x": [
+         {
+          "s": "A chart is made from one person’s throws on one day. It may not fit another person, or the same person once they have seen it."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "twist": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 5 of 6",
+    "title": "The twist"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "The next partner is a die."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "How a die throws",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "How a die throws"
+       }
+      ]
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "The die shows"
+          }
+         ]
+        },
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "The move"
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "x": [
+          {
+           "s": "1 or 2"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "img": "scissors",
+           "k": "mv mv-s sp"
+          },
+          {
+           "s": "Scissors"
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "x": [
+          {
+           "s": "3 or 4"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "img": "paper",
+           "k": "mv mv-p sp"
+          },
+          {
+           "s": "Paper"
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "x": [
+          {
+           "s": "5 or 6"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "img": "stone",
+           "k": "mv mv-t sp"
+          },
+          {
+           "s": "Stone"
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "Tally 20 rolls",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Tally 20 rolls"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Roll the die 20 times. The child draws each move in a new row of boxes, tallies them, and names the die’s favourite."
+       }
+      ]
+     },
+     {
+      "t": "tool",
+      "k": "seqbox"
+     },
+     {
+      "t": "tool",
+      "k": "live"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "Guess the die",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Guess the die"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "For 10 more rolls, the child puts the favourite’s card face down each time."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Right guesses, out of 10"
+       }
+      ],
+      "kind": "number",
+      "max": 10,
+      "id": "f-die-right"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "Tally 20 more",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Tally 20 more"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Roll 20 more and tally again. Is the favourite the same as before?"
+       }
+      ]
+     },
+     {
+      "t": "tool",
+      "k": "seqbox"
+     },
+     {
+      "t": "tool",
+      "k": "live"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Ask: what did the die do? Write the child’s words."
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-die-said"
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "The die’s tallies are kept on paper."
+       }
+      ],
+      "id": "f-kept-die"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "tool",
+    "title": "Many rolls",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Many rolls"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "The page can roll a die many times in a blink. Show the child what happens to the three bars."
+       }
+      ]
+     },
+     {
+      "t": "box",
+      "k": "row",
+      "b": [
+       {
+        "t": "tool",
+        "k": "button",
+        "s": "Roll 20"
+       },
+       {
+        "t": "tool",
+        "k": "button",
+        "s": "Roll 300"
+       },
+       {
+        "t": "tool",
+        "k": "button",
+        "s": "Roll 3,000"
+       }
+      ]
+     },
+     {
+      "t": "tool",
+      "k": "live"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "What is going on",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What is going on"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "A die has no favourite, and it does not remember its last roll. In 20 rolls one move still comes up most, by luck. In the next 20, the “favourite” often moves. With 3,000 rolls, the three bars are almost the same length."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "So no chart can guess a die better than luck, which is about 3 right in 10. The child does not need to explain this yet. It is enough to count it, and to say that a die is different from a person."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "explain": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 6 of 6",
+    "title": "Explain and pass on"
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "How I know",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "How I know"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "The child tells a buddy, the class or someone at home what they found. Two sentence starters help."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "“I know that … because I counted …”"
+       }
+      ],
+      "hint": "Write the child’s words.",
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-say-know"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "“I was only guessing when …”"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-say-guess"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "The child told"
+       }
+      ],
+      "kind": "line",
+      "id": "f-say-to"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "Pass it on",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Pass it on"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "At home, the child shows someone how to tally. This time that person tallies the child’s own 20 throws. They ask the child first."
+       }
+      ]
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "Someone at home tallied the child’s throws."
+       }
+      ],
+      "id": "f-say-home"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Ask: what did they find out about your moves?"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-say-homeSaid"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "What next?",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What next?"
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Ask: what do you want to find out or make next, and who is it for?"
+       }
+      ],
+      "hint": "Write the child’s words.",
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-say-next"
+     }
+    ]
+   }
+  ],
+  "evidence": [
+   {
+    "t": "stephead",
+    "title": "What we kept"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "The child keeps the paper: the tally, the chart and the die’s tallies. This page keeps your notes. Copy or save them, because this browser may lose them."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "",
+    "b": [
+     {
+      "t": "marks",
+      "items": [
+       "The child asked the partner first",
+       "A first score, with no chart",
+       "A tally of 20 throws",
+       "The guessing chart",
+       "The chart, tested on new rounds",
+       "The chart, shown to the partner or tried on someone new",
+       "What the die did",
+       "How I know, and when I was guessing, said aloud"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "",
+    "b": [
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "You write one sentence about what you saw, in the mentor notes. The child says one sentence back."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "The child’s sentence back"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-mentor-back"
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "row",
+    "b": [
+     {
+      "t": "tool",
+      "k": "button",
+      "s": "Copy what we kept"
+     },
+     {
+      "t": "tool",
+      "k": "button",
+      "s": "Save what we kept as a file"
+     }
+    ]
+   },
+   {
+    "t": "tool",
+    "k": "said"
+   },
+   {
+    "t": "tool",
+    "k": "record"
+   },
+   {
+    "t": "box",
+    "k": "row",
+    "b": [
+     {
+      "t": "tool",
+      "k": "button",
+      "s": "Clear our work from this browser"
+     }
+    ]
+   }
+  ],
+  "mentor": [
+   {
+    "t": "p",
+    "k": "eyebrow",
+    "x": [
+     {
+      "s": "For the mentor"
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "n": 2,
+    "x": [
+     {
+      "s": "Mentor notes"
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "A mentor can be a teacher, a parent or a volunteer in a community group."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "What this mission is for",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What this mission is for"
+       }
+      ]
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Learners"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Stage 1, usually at about age 7. Age is a guide: a learner starts at the stage that fits what they can already do. The circle is me, and its question is: how do I know?"
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Time"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "About 8 hours: 12 planned sessions of half an hour, and 3 left open for something that happened this term. The hours are a guide. Fit them to your learners and your timetable."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Where"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "At home with one child, in a class in pairs, or in a community group. No screen is needed."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Quantum"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Can I trust secrets and chance? This is the first meeting with chance: a die has no pattern to find."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "AI"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Can I trust what a machine tells me? The chart learns from examples, as a machine does, and it can be wrong."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Ideas"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Chance, learning and evidence."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Habit"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Ask first, which is respect in practice."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Aim"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "What good will I do with it? In Step 6 the child says what they want to find out or make next, and who it is for."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Returning case"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "The fair draw. This is its first visit. It returns as Roll a passphrase in Stage 4, Two qubits in Stage 8 and A draw anyone can check in Stage 9."
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "A plan for the sessions",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "A plan for the sessions"
+       }
+      ]
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Session"
+          }
+         ]
+        },
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Step"
+          }
+         ]
+        },
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "What happens"
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Meet"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Play for fun. The child asks the partner first. Make three guess cards."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "2"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Think first"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Ten rounds of guessing with no help. Count the right guesses."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "3"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Three ways"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Read the made-up partner’s throws. Three ways to guess. Choose one."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "4"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Tally"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Twenty throws in a row of boxes. Tally marks. The favourite."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "5"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Chart"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "What comes next: 19 marks in a chart, then three lines to guess with."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "6"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Test"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Ten new rounds with the chart. Compare with session 2."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "7"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Break"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "The partner sees the chart. Ten more rounds."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "8"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Break"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "A new partner, asked first. Ten rounds with the old chart."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "9"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "The twist"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "A die as the partner: 20 rolls, a favourite, 10 guesses."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "10"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "The twist"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Twenty more rolls. Has the favourite moved? Then many rolls on the page."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "11"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Explain"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "How I know, and when I was guessing, told to a real listener."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "12"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Pass on"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Someone at home tallies the child’s own throws."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "3 more"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Open"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Something from this term, such as another game that the children play."
+          }
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "With about 4 hours, do sessions 1, 2, 4, 5, 6, 9 and 11."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "In a class",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "In a class"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Children work in pairs and take turns: one throws, one guesses. Each child keeps their own paper. Use this page for one pair at the front, or for your own notes on a few children."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "The moment that tests the habit",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "The moment that tests the habit"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "A habit is real only when it costs something. Here it costs the game. A partner, or the new partner in session 8, may say “not today”."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "A child who thanks them and asks someone else has kept the habit. A child who tallies a friend in secret has not kept it yet. Habits are never scored. Write one sentence about what you saw, and the child says one sentence back."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "My one sentence"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-mentor-says"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "What to look for",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What to look for"
+       }
+      ]
+     },
+     {
+      "t": "ol",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Did the child do the thinking? The score from Step 2 and the child’s own words show it."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Can they explain it and change it? Ask: “Why did you guess paper?” A child who points to the chart, or who says “I was just guessing”, has it."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Did they keep the habit when it cost something?"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "This mission gives evidence for one thing a learner can be trusted to do by the end of Stage 2: say how they know something, and say when they are guessing. A level is a permission. You grant it on the evidence, and you can take it back."
+       }
+      ]
+     },
+     {
+      "t": "pick",
+      "label": [
+       {
+        "s": "Level for saying how they know something, and saying when they are guessing"
+       }
+      ],
+      "options": [
+       "1: watches it being done",
+       "2: does it with a mentor beside them",
+       "3: does it with a mentor nearby to ask",
+       "4: does it alone",
+       "5: guides someone else through it"
+      ],
+      "id": "f-mentor-level"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "What the chart is",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What the chart is"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "The 20 throws are the examples. The chart is a small model made from them. The 10 new rounds are its test. A new partner shows that a model made from one person may not fit another. You do not need these words with the child. They are here so that you can see where the mission leads."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "With no devices",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "With no devices"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "The whole mission runs on paper, cards and one die. The Tally keeper only checks the counting, and you can leave it out."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Safety and permission",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Safety and permission"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "The child asks before tallying anyone, every time. Anyone may say no."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Keep it a game. There are no prizes, no forfeits and no bets."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "A low score is not a failure. The task is to guess, and to say how you know."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "This page keeps no names."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Lessons to draw on",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Lessons to draw on"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Teach the robot",
+          "a": "https://computing.sg/ctsg/#learning-1"
+         },
+         {
+          "s": " (SG Computing Thinkers, Primary 1 to 2): a robot learns what a fruit is from the cards it is shown, and it can be wrong. The chart learns from 20 throws in the same way."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Follow the rule",
+          "a": "https://computing.sg/ctsg/#rules-1"
+         },
+         {
+          "s": " (Primary 1 to 2): follow a rule with “if” and “if not”. Each line of the chart is a rule of that kind."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The story machine",
+          "a": "https://computing.sg/ctsg/#learning-2"
+         },
+         {
+          "s": " (Primary 3 to 4), for later: a machine guesses the next word from the word before it, as this chart guesses the next throw."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Why it is built this way",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Why it is built this way"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "In a study at the MIT Media Lab, 80 children aged 4 to 6 played this game against a small robot that predicted their next move from their last moves ("
+         },
+         {
+          "s": "Williams, Park, Oh and Breazeal, 2019",
+          "a": "https://robots.media.mit.edu/wp-content/uploads/sites/7/2019/02/EAAI-WilliamsR.25.pdf"
+         },
+         {
+          "s": "). Those children were younger than Stage 1, and they had a robot. Here the child does the predicting, on paper."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "A review of research for the Nuffield Foundation found that young children have even more difficulty with randomness than adults do ("
+         },
+         {
+          "s": "Bryant and Nunes, 2012",
+          "a": "https://www.nuffieldfoundation.org/sites/default/files/files/NUFFIELD_FOUNDATION_CUoP_SUMMARY_REPORT.pdf"
+         },
+         {
+          "s": "). So the mission does not ask a child of 7 to explain chance. It asks them to count what a die does, and to compare it with a person."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "k": "hint",
+      "x": [
+       {
+        "s": "Facts and links were checked on 29 December 2026. Check them again by 30 June 2027."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Back to the mission"
+     }
+    ]
+   }
+  ]
+ }
+}

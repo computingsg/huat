@@ -1,0 +1,4849 @@
+{
+ "mission": "harvest-now-decrypt-later",
+ "circle": 6,
+ "address": "https://computing.sg/huat/harvest-now-decrypt-later/",
+ "facts": {},
+ "views": {
+  "start": [
+   {
+    "t": "hero",
+    "eyebrow": "Stage 11 mission",
+    "where": "The world",
+    "title": "Harvest now, decrypt later",
+    "lede": "Someone can copy encrypted data today and keep it until a computer exists that can read it. Learn the mathematics behind that threat. Find out which secrets it puts at risk, for you and for one person who keeps records that must last. Then write a dated plan.",
+    "meta": [
+     {
+      "s": "About 20 hours"
+     },
+     {
+      "s": "Quantum",
+      "area": 1
+     },
+     {
+      "s": "Cybersecurity",
+      "area": 1
+     },
+     {
+      "s": "Web3",
+      "area": 1
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "What you will have at the end",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What you will have at the end"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "An inventory of where your apps and credentials use cryptography, with what a large quantum computer would break."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "A dated plan to move, written for one keeper of records."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "A key that you broke by finding a period, by hand and with a program."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "You write the plan for one person who keeps records that must stay private for many years."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "stack",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Six steps"
+       }
+      ]
+     },
+     {
+      "t": "path",
+      "items": [
+       {
+        "n": "1",
+        "name": "Meet",
+        "line": "Find one person who keeps records that must stay private for many years. Ask and read. Never test."
+       },
+       {
+        "n": "2",
+        "name": "Think first",
+        "line": "Break two tiny keys by hand, and make one prediction."
+       },
+       {
+        "n": "3",
+        "name": "Three ways",
+        "line": "Sketch three ways to answer the threat. Then choose one."
+       },
+       {
+        "n": "4",
+        "name": "Build and break",
+        "line": "Learn the mathematics. List where cryptography is used. Write a dated plan. Then break a key, and let a classmate attack your plan."
+       },
+       {
+        "n": "5",
+        "name": "The twist",
+        "line": "Something changes. Your mentor will tell you what."
+       },
+       {
+        "n": "6",
+        "name": "Explain and pass on",
+        "line": "Write one page for the keeper. Explain it from the mathematics. Set a date to look again."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "k": "hint",
+    "x": [
+     {
+      "s": "Do not write names, account numbers, passwords or the contents of any record on this page."
+     }
+    ]
+   }
+  ],
+  "meet": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 1 of 6",
+    "title": "Meet the keeper"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Some secrets must last for decades. Someone near you keeps a few of them."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "A keeper of records",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "A keeper of records"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Find one person who keeps records that must stay private for many years. It could be the person in your family who keeps the family’s documents. It could be the person who keeps the records of a club, a charity or a small business. Ask the questions below and write what they say."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "The keeper (their role, not their name)"
+       }
+      ],
+      "kind": "line",
+      "id": "f-meet-who"
+     },
+     {
+      "t": "ol",
+      "k": "lrows",
+      "i": [
+       {
+        "b": [
+         {
+          "t": "p",
+          "k": "span",
+          "x": [
+           {
+            "s": "1"
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "A kind of record"
+           }
+          ],
+          "kind": "line",
+          "id": "f-meet-recs-0-what"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Years it must stay private"
+           }
+          ],
+          "kind": "number",
+          "max": 150,
+          "id": "f-meet-recs-0-years"
+         }
+        ]
+       },
+       {
+        "b": [
+         {
+          "t": "p",
+          "k": "span",
+          "x": [
+           {
+            "s": "2"
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "A kind of record"
+           }
+          ],
+          "kind": "line",
+          "id": "f-meet-recs-1-what"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Years it must stay private"
+           }
+          ],
+          "kind": "number",
+          "max": 150,
+          "id": "f-meet-recs-1-years"
+         }
+        ]
+       },
+       {
+        "b": [
+         {
+          "t": "p",
+          "k": "span",
+          "x": [
+           {
+            "s": "3"
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "A kind of record"
+           }
+          ],
+          "kind": "line",
+          "id": "f-meet-recs-2-what"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Years it must stay private"
+           }
+          ],
+          "kind": "number",
+          "max": 150,
+          "id": "f-meet-recs-2-years"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "k": "hint",
+      "x": [
+       {
+        "s": "Kinds of record that last: scans of identity documents, a will, the results of a DNA test, backups of family chats, a club’s list of members, a small firm’s contracts with customers."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Where the records are kept, and how they are sent"
+       }
+      ],
+      "hint": "For example: a phone, a cloud drive, email, a messaging app, a paper file.",
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-meet-where"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What the keeper worries about most"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-meet-worry"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Ask first",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Ask first"
+       }
+      ]
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "The keeper said yes to these questions, and to a one-page plan from me."
+       }
+      ],
+      "id": "f-meet-ok1"
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "I will write kinds of record only. No names, account numbers or contents."
+       }
+      ],
+      "id": "f-meet-ok2"
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "I will only ask and read. I will not log in to, scan or test anything that is theirs."
+       }
+      ],
+      "id": "f-meet-ok3"
+     }
+    ]
+   }
+  ],
+  "think-first": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 2 of 6",
+    "title": "Think first"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Do this step alone, on paper. Use no program and no AI tool. It takes about 40 minutes."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "A key, broken by finding a pattern",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "A key, broken by finding a pattern"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "An RSA public key holds a number N. It is two secret primes multiplied together. Anyone who finds the two primes can make the private key and read everything that was locked with the public one. Here is a way to find them without trying divisors."
+       }
+      ]
+     },
+     {
+      "t": "ol",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Choose a number a that shares no factor with N."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Write the powers of a: a, a × a, a × a × a and so on. Each time, keep only the remainder after dividing by N. Stop at the first 1. The number of powers you wrote is the period, r."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "If r is even, look at the power half way along. Call its remainder h."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Find the highest common factor of h − 1 and N, and of h + 1 and N. They are the two primes."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Worked example: N = 15 and a = 7. The powers leave 7, 4, 13, 1. So r = 4. Half way along is the second power, so h = 4. The highest common factor of 3 and 15 is 3. The highest common factor of 5 and 15 is 5. So 15 = 3 × 5."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "k": "hint",
+      "x": [
+       {
+        "s": "Step 2 is the slow part. Everything else is quick, even for a very large N."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "Your turn",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Your turn"
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "1. N = 21 and a = 2. Write the remainders of the powers of 2, up to the first 1."
+       }
+      ],
+      "hint": "Each one is double the one before. Take away 21 whenever you reach 21 or more.",
+      "kind": "line",
+      "id": "f-first-p21"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "2. What is the period, and what are the two primes?"
+       }
+      ],
+      "kind": "line",
+      "id": "f-first-f21"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "3. Now try N = 15 with a = 14. What goes wrong, and what would you do next?"
+       }
+      ],
+      "hint": "Show your working on paper, and keep the paper.",
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-first-bad"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "One prediction",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "One prediction"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "For N = 15 the slow part took 4 multiplications. In Step 4 you will count them for keys that are longer."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "When N is one bit longer, about how many times as many multiplications does the slow part need?"
+       }
+      ],
+      "hint": "Write one number. You will compare it with what you measure.",
+      "kind": "line",
+      "id": "f-first-guess"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Why do you think so?"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-first-why"
+     }
+    ]
+   },
+   {
+    "t": "tool",
+    "k": "said"
+   }
+  ],
+  "three-ways": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 3 of 6",
+    "title": "Three ways"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "A large quantum computer would find the period quickly. As far as is publicly known, nobody has built one that can do it for a key of real size. But a copy of encrypted data that is made today can be kept until one exists. There is more than one way to answer that. Sketch what could go wrong with each."
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "ways",
+    "b": [
+     {
+      "t": "card",
+      "title": "Wait",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Wait"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "Change nothing until a quantum computer that can do this exists. It costs nothing today."
+         }
+        ]
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "What could go wrong?"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-ways-a"
+       }
+      ]
+     },
+     {
+      "t": "card",
+      "title": "Replace",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Replace"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "Switch to new algorithms that no known quantum attack breaks. "
+         },
+         {
+          "s": "NIST published three as standards",
+          "a": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards"
+         },
+         {
+          "s": " in August 2024: ML-KEM for agreeing a key, and ML-DSA and SLH-DSA for signatures."
+         }
+        ]
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "What could go wrong?"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-ways-b"
+       }
+      ]
+     },
+     {
+      "t": "card",
+      "title": "Use both together",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Use both together"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "Agree each key twice, once with an old algorithm and once with a new one, and mix the two results. An attacker must break both. "
+         },
+         {
+          "s": "Apple’s iMessage",
+          "a": "https://security.apple.com/blog/imessage-pq3/"
+         },
+         {
+          "s": ", "
+         },
+         {
+          "s": "Signal",
+          "a": "https://signal.org/blog/spqr/"
+         },
+         {
+          "s": " and "
+         },
+         {
+          "s": "the Chrome browser",
+          "a": "https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html"
+         },
+         {
+          "s": " work this way."
+         }
+        ]
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "What could go wrong?"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-ways-c"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "field",
+    "label": [
+     {
+      "s": "A fourth way of your own, if you have one"
+     }
+    ],
+    "hint": "One answer needs no new mathematics: keep less, or keep it for a shorter time.",
+    "kind": "line",
+    "id": "f-ways-own"
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "",
+    "b": [
+     {
+      "t": "radios",
+      "legend": [
+       {
+        "s": "For records that must stay private for 30 years, I would choose"
+       }
+      ],
+      "options": [
+       [
+        {
+         "s": "Wait"
+        }
+       ],
+       [
+        {
+         "s": "Replace"
+        }
+       ],
+       [
+        {
+         "s": "Use both together"
+        }
+       ],
+       [
+        {
+         "s": "My own way"
+        }
+       ]
+      ],
+      "id": "f-ways-pick"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Why this one?"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-ways-why"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Why not the others?"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-ways-whyNot"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "A record that cannot be recalled",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "A record that cannot be recalled"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "A company can encrypt its own files again with a new algorithm. A public blockchain cannot. Every past transaction stays readable for good, and so does every public key that has been shown. Most of them sign with elliptic curves, which a quantum computer would break in a similar way. Each holder would have to move their own funds to a new kind of address, and the community would first have to agree on the new rules."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Who would have to act, and who decides?"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-ways-chain"
+     }
+    ]
+   }
+  ],
+  "build-and-break": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 4 of 6",
+    "title": "Build and break"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Learn why a key breaks. List where keys are used. Plan the move. Then break a key yourself, and let a classmate attack your plan. This step has four parts."
+     }
+    ]
+   },
+   {
+    "t": "parts",
+    "parts": [
+     {
+      "name": "Maths",
+      "b": [
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "First, record a message",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "First, record a message"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Do this in the first week, and read it weeks later in the Break part. Ask a classmate to type a short message here while you look away. Keep it harmless, such as what they ate for lunch."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "A classmate’s short message"
+           }
+          ],
+          "kind": "line",
+          "id": "harvest-message"
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Lock it and forget the message"
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         },
+         {
+          "t": "p",
+          "k": "hint",
+          "x": [
+           {
+            "s": "The page makes a small RSA key, locks the message with the public half, and throws away the private half. The key has only 25 or 26 bits. It protects nothing, as you will see."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "Check your working",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Check your working"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "This tool does the four steps from Step 2 for any small N. Check your answers for N = 21 and for N = 15 with a = 14. Then try keys of your own."
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "box",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "N"
+               }
+              ],
+              "kind": "line",
+              "id": "f-pow-n"
+             }
+            ]
+           },
+           {
+            "t": "box",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "a"
+               }
+              ],
+              "kind": "line",
+              "id": "f-pow-a"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Find the period"
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "How fast does the slow part grow?",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "How fast does the slow part grow?"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Here are six keys, from 8 bits to 26 bits. Each is two primes multiplied together."
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "b": [
+           {
+            "t": "table",
+            "rows": [
+             [
+              {
+               "h": 1,
+               "x": [
+                {
+                 "s": "Key length"
+                }
+               ]
+              },
+              {
+               "h": 1,
+               "x": [
+                {
+                 "s": "N"
+                }
+               ]
+              },
+              {
+               "h": 1,
+               "x": [
+                {
+                 "s": "Multiplications"
+                }
+               ]
+              },
+              {
+               "h": 1,
+               "x": [
+                {
+                 "s": "Time"
+                }
+               ]
+              }
+             ],
+             [
+              {
+               "x": [
+                {
+                 "s": "8 bits"
+                }
+               ]
+              },
+              {
+               "k": "num",
+               "x": [
+                {
+                 "s": "253"
+                }
+               ]
+              },
+              {
+               "k": "num",
+               "x": [
+                {
+                 "s": "Not run yet"
+                }
+               ]
+              },
+              {
+               "k": "num",
+               "x": []
+              }
+             ],
+             [
+              {
+               "x": [
+                {
+                 "s": "12 bits"
+                }
+               ]
+              },
+              {
+               "k": "num",
+               "x": [
+                {
+                 "s": "2,773"
+                }
+               ]
+              },
+              {
+               "k": "num",
+               "x": [
+                {
+                 "s": "Not run yet"
+                }
+               ]
+              },
+              {
+               "k": "num",
+               "x": []
+              }
+             ],
+             [
+              {
+               "x": [
+                {
+                 "s": "16 bits"
+                }
+               ]
+              },
+              {
+               "k": "num",
+               "x": [
+                {
+                 "s": "59,701"
+                }
+               ]
+              },
+              {
+               "k": "num",
+               "x": [
+                {
+                 "s": "Not run yet"
+                }
+               ]
+              },
+              {
+               "k": "num",
+               "x": []
+              }
+             ],
+             [
+              {
+               "x": [
+                {
+                 "s": "20 bits"
+                }
+               ]
+              },
+              {
+               "k": "num",
+               "x": [
+                {
+                 "s": "854,941"
+                }
+               ]
+              },
+              {
+               "k": "num",
+               "x": [
+                {
+                 "s": "Not run yet"
+                }
+               ]
+              },
+              {
+               "k": "num",
+               "x": []
+              }
+             ],
+             [
+              {
+               "x": [
+                {
+                 "s": "24 bits"
+                }
+               ]
+              },
+              {
+               "k": "num",
+               "x": [
+                {
+                 "s": "8,601,589"
+                }
+               ]
+              },
+              {
+               "k": "num",
+               "x": [
+                {
+                 "s": "Not run yet"
+                }
+               ]
+              },
+              {
+               "k": "num",
+               "x": []
+              }
+             ],
+             [
+              {
+               "x": [
+                {
+                 "s": "26 bits"
+                }
+               ]
+              },
+              {
+               "k": "num",
+               "x": [
+                {
+                 "s": "34,487,773"
+                }
+               ]
+              },
+              {
+               "k": "num",
+               "x": [
+                {
+                 "s": "Not run yet"
+                }
+               ]
+              },
+              {
+               "k": "num",
+               "x": []
+              }
+             ]
+            ]
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Count the multiplications for each key"
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         },
+         {
+          "t": "p",
+          "k": "note",
+          "x": [
+           {
+            "s": "This search is not the best attack with an ordinary computer. The best one known is the number field sieve. In February 2020 a team used it to factor "
+           },
+           {
+            "s": "RSA-250",
+            "a": "https://caramba.loria.fr/rsa250.txt"
+           },
+           {
+            "s": ", a number with 250 digits. It took about 2,700 core-years of computing. A 2,048-bit key has 617 digits. Find out whether a larger number has been factored since."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Why does a longer key defeat this search? What would have to change for it to fail?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 3,
+          "id": "f-ladder-note"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "What a quantum computer would measure",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "What a quantum computer would measure"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "A quantum computer does not try the powers one by one. It puts every power into one superposition, lets them interfere, and is then measured. The measurement gives one number, c. Some values of c are far more likely than others, and the likely ones are spaced evenly. The spacing depends on the period."
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "box",
+            "b": [
+             {
+              "t": "pick",
+              "label": [
+               {
+                "s": "N"
+               }
+              ],
+              "options": [
+               "15",
+               "21",
+               "33",
+               "35"
+              ],
+              "id": "f-shor-n"
+             }
+            ]
+           },
+           {
+            "t": "box",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "a"
+               }
+              ],
+              "kind": "line",
+              "id": "f-shor-a"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Measure once"
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         },
+         {
+          "t": "tool",
+          "k": "said"
+         },
+         {
+          "t": "p",
+          "k": "note",
+          "x": [
+           {
+            "s": "This page is an ordinary computer. To draw the chances it first found the period the slow way, which it can do only because N is tiny. So it shows what the measurement looks like and what is done with it. It shows nothing about speed. In May 2025, "
+           },
+           {
+            "s": "Craig Gidney estimated",
+            "a": "https://arxiv.org/abs/2505.15917"
+           },
+           {
+            "s": " that a 2,048-bit key could be broken in under a week by a quantum computer with fewer than a million noisy qubits. The estimate in 2019 was 20 million."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Why is one measurement sometimes not enough? What does the ordinary computer still have to do?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 3,
+          "id": "f-shor-note"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Inventory",
+      "b": [
+       {
+        "t": "box",
+        "k": "stack",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "List every place"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "In November 2026, "
+           },
+           {
+            "s": "MAS proposed",
+            "a": "https://www.mas.gov.sg/publications/consultations/2026/consultation-paper-on-quantum-safe-migration-guidance-and-timelines-for-the-financial-sector"
+           },
+           {
+            "s": " that financial institutions in Singapore start the same way: list each place where cryptography is used, before planning anything. Make that list for your own apps and credentials. Add the keeper’s kinds of record from Step 1."
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "On this page, classical means a public-key algorithm built on factoring or on discrete logarithms: RSA, Diffie-Hellman and elliptic curves. New means one of the post-quantum algorithms. Hybrid means both together."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "title": "The kinds",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "The kinds"
+           }
+          ]
+         },
+         {
+          "t": "table",
+          "rows": [
+           [
+            {
+             "h": 1,
+             "x": [
+              {
+               "s": "Kind"
+              }
+             ]
+            },
+            {
+             "h": 1,
+             "x": [
+              {
+               "s": "Names you may find"
+              }
+             ]
+            },
+            {
+             "h": 1,
+             "x": [
+              {
+               "s": "What a large quantum computer does"
+              }
+             ]
+            }
+           ],
+           [
+            {
+             "x": [
+              {
+               "s": "Key exchange: classical"
+              }
+             ]
+            },
+            {
+             "x": [
+              {
+               "s": "RSA, Diffie-Hellman, ECDH, X25519"
+              }
+             ]
+            },
+            {
+             "x": [
+              {
+               "s": "Breaks it. A copy of the data made today can be read then."
+              }
+             ]
+            }
+           ],
+           [
+            {
+             "x": [
+              {
+               "s": "Key exchange: hybrid or new"
+              }
+             ]
+            },
+            {
+             "x": [
+              {
+               "s": "ML-KEM, X25519MLKEM768, PQ3"
+              }
+             ]
+            },
+            {
+             "x": [
+              {
+               "s": "No attack is known."
+              }
+             ]
+            }
+           ],
+           [
+            {
+             "x": [
+              {
+               "s": "Signature: classical"
+              }
+             ]
+            },
+            {
+             "x": [
+              {
+               "s": "RSA, ECDSA, Ed25519"
+              }
+             ]
+            },
+            {
+             "x": [
+              {
+               "s": "Breaks it. From then on a signature can be forged. A copy made today exposes nothing."
+              }
+             ]
+            }
+           ],
+           [
+            {
+             "x": [
+              {
+               "s": "Signature: new"
+              }
+             ]
+            },
+            {
+             "x": [
+              {
+               "s": "ML-DSA, SLH-DSA"
+              }
+             ]
+            },
+            {
+             "x": [
+              {
+               "s": "No attack is known."
+              }
+             ]
+            }
+           ],
+           [
+            {
+             "x": [
+              {
+               "s": "Symmetric encryption"
+              }
+             ]
+            },
+            {
+             "x": [
+              {
+               "s": "AES, ChaCha20"
+              }
+             ]
+            },
+            {
+             "x": [
+              {
+               "s": "Weakens it in theory. It is not broken."
+              }
+             ]
+            }
+           ],
+           [
+            {
+             "x": [
+              {
+               "s": "Hash or password hash"
+              }
+             ]
+            },
+            {
+             "x": [
+              {
+               "s": "SHA-256, Argon2"
+              }
+             ]
+            },
+            {
+             "x": [
+              {
+               "s": "Weakens it in theory. It is not broken."
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "t": "p",
+          "k": "hint",
+          "x": [
+           {
+            "s": "NIST’s report "
+           },
+           {
+            "s": "IR 8547",
+            "a": "https://csrc.nist.gov/pubs/ir/8547/final"
+           },
+           {
+            "s": " lists the algorithms that it plans to retire. It says that it does not expect to move away from its symmetric standards, which include hash functions. Its "
+           },
+           {
+            "s": "questions and answers",
+            "a": "https://csrc.nist.gov/projects/post-quantum-cryptography/faqs"
+           },
+           {
+            "s": " say that AES with a 128-bit key will stay secure for decades."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "details",
+        "summary": [
+         {
+          "s": "Where to look"
+         }
+        ],
+        "b": [
+         {
+          "t": "ul",
+          "k": "plain",
+          "i": [
+           {
+            "x": [
+             {
+              "s": "A website. ",
+              "b": 1
+             },
+             {
+              "s": "A desktop browser can show the details of a secure connection in its developer tools. Look for the name of the key exchange. A name such as X25519MLKEM768 is a hybrid: X25519 is the classical half and MLKEM768 is the new half."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "A messaging app. ",
+              "b": 1
+             },
+             {
+              "s": "Its maker usually publishes how messages are protected. Search for the app’s name with the words security overview or protocol."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "A device. ",
+              "b": 1
+             },
+             {
+              "s": "The maker’s security guide says how stored files are encrypted, and how backups are."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "A password. ",
+              "b": 1
+             },
+             {
+              "s": "The password itself is not something that a quantum computer breaks. Ask how the login travels, and how the service stores the password."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "An identity app, a bank app, a card with a chip. ",
+              "b": 1
+             },
+             {
+              "s": "Read what the provider publishes. If it says nothing, choose Could not find out. That is a finding, and it becomes a question in your plan."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "k": "hint",
+          "x": [
+           {
+            "s": "Read and ask only. Do not scan, probe or test a service to find these answers."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "box",
+        "k": "stack",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "My inventory"
+           }
+          ]
+         },
+         {
+          "t": "ol",
+          "k": "irows",
+          "i": [
+           {
+            "b": [
+             {
+              "t": "p",
+              "k": "span",
+              "x": [
+               {
+                "s": "Row 1"
+               }
+              ]
+             },
+             {
+              "t": "box",
+              "k": "grid",
+              "b": [
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "What uses cryptography"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-0-what"
+               },
+               {
+                "t": "pick",
+                "label": [
+                 {
+                  "s": "Kind"
+                 }
+                ],
+                "options": [
+                 "Key exchange: classical",
+                 "Key exchange: hybrid or new",
+                 "Signature: classical",
+                 "Signature: new",
+                 "Symmetric encryption",
+                 "Hash or password hash",
+                 "Could not find out"
+                ],
+                "id": "f-inv-rows-0-kind"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Algorithm or name, as found"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-0-alg"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Years it must stay private"
+                 }
+                ],
+                "kind": "number",
+                "max": 150,
+                "id": "f-inv-rows-0-years"
+               },
+               {
+                "t": "pick",
+                "label": [
+                 {
+                  "s": "Who must act"
+                 }
+                ],
+                "options": [
+                 "Me",
+                 "The keeper",
+                 "The provider",
+                 "Many people together",
+                 "Nobody can"
+                ],
+                "id": "f-inv-rows-0-who"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Where I found this out"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-0-src"
+               }
+              ]
+             },
+             {
+              "t": "tool",
+              "k": "said"
+             }
+            ]
+           },
+           {
+            "b": [
+             {
+              "t": "p",
+              "k": "span",
+              "x": [
+               {
+                "s": "Row 2"
+               }
+              ]
+             },
+             {
+              "t": "box",
+              "k": "grid",
+              "b": [
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "What uses cryptography"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-1-what"
+               },
+               {
+                "t": "pick",
+                "label": [
+                 {
+                  "s": "Kind"
+                 }
+                ],
+                "options": [
+                 "Key exchange: classical",
+                 "Key exchange: hybrid or new",
+                 "Signature: classical",
+                 "Signature: new",
+                 "Symmetric encryption",
+                 "Hash or password hash",
+                 "Could not find out"
+                ],
+                "id": "f-inv-rows-1-kind"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Algorithm or name, as found"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-1-alg"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Years it must stay private"
+                 }
+                ],
+                "kind": "number",
+                "max": 150,
+                "id": "f-inv-rows-1-years"
+               },
+               {
+                "t": "pick",
+                "label": [
+                 {
+                  "s": "Who must act"
+                 }
+                ],
+                "options": [
+                 "Me",
+                 "The keeper",
+                 "The provider",
+                 "Many people together",
+                 "Nobody can"
+                ],
+                "id": "f-inv-rows-1-who"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Where I found this out"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-1-src"
+               }
+              ]
+             },
+             {
+              "t": "tool",
+              "k": "said"
+             }
+            ]
+           },
+           {
+            "b": [
+             {
+              "t": "p",
+              "k": "span",
+              "x": [
+               {
+                "s": "Row 3"
+               }
+              ]
+             },
+             {
+              "t": "box",
+              "k": "grid",
+              "b": [
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "What uses cryptography"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-2-what"
+               },
+               {
+                "t": "pick",
+                "label": [
+                 {
+                  "s": "Kind"
+                 }
+                ],
+                "options": [
+                 "Key exchange: classical",
+                 "Key exchange: hybrid or new",
+                 "Signature: classical",
+                 "Signature: new",
+                 "Symmetric encryption",
+                 "Hash or password hash",
+                 "Could not find out"
+                ],
+                "id": "f-inv-rows-2-kind"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Algorithm or name, as found"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-2-alg"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Years it must stay private"
+                 }
+                ],
+                "kind": "number",
+                "max": 150,
+                "id": "f-inv-rows-2-years"
+               },
+               {
+                "t": "pick",
+                "label": [
+                 {
+                  "s": "Who must act"
+                 }
+                ],
+                "options": [
+                 "Me",
+                 "The keeper",
+                 "The provider",
+                 "Many people together",
+                 "Nobody can"
+                ],
+                "id": "f-inv-rows-2-who"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Where I found this out"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-2-src"
+               }
+              ]
+             },
+             {
+              "t": "tool",
+              "k": "said"
+             }
+            ]
+           },
+           {
+            "b": [
+             {
+              "t": "p",
+              "k": "span",
+              "x": [
+               {
+                "s": "Row 4"
+               }
+              ]
+             },
+             {
+              "t": "box",
+              "k": "grid",
+              "b": [
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "What uses cryptography"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-3-what"
+               },
+               {
+                "t": "pick",
+                "label": [
+                 {
+                  "s": "Kind"
+                 }
+                ],
+                "options": [
+                 "Key exchange: classical",
+                 "Key exchange: hybrid or new",
+                 "Signature: classical",
+                 "Signature: new",
+                 "Symmetric encryption",
+                 "Hash or password hash",
+                 "Could not find out"
+                ],
+                "id": "f-inv-rows-3-kind"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Algorithm or name, as found"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-3-alg"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Years it must stay private"
+                 }
+                ],
+                "kind": "number",
+                "max": 150,
+                "id": "f-inv-rows-3-years"
+               },
+               {
+                "t": "pick",
+                "label": [
+                 {
+                  "s": "Who must act"
+                 }
+                ],
+                "options": [
+                 "Me",
+                 "The keeper",
+                 "The provider",
+                 "Many people together",
+                 "Nobody can"
+                ],
+                "id": "f-inv-rows-3-who"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Where I found this out"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-3-src"
+               }
+              ]
+             },
+             {
+              "t": "tool",
+              "k": "said"
+             }
+            ]
+           },
+           {
+            "b": [
+             {
+              "t": "p",
+              "k": "span",
+              "x": [
+               {
+                "s": "Row 5"
+               }
+              ]
+             },
+             {
+              "t": "box",
+              "k": "grid",
+              "b": [
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "What uses cryptography"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-4-what"
+               },
+               {
+                "t": "pick",
+                "label": [
+                 {
+                  "s": "Kind"
+                 }
+                ],
+                "options": [
+                 "Key exchange: classical",
+                 "Key exchange: hybrid or new",
+                 "Signature: classical",
+                 "Signature: new",
+                 "Symmetric encryption",
+                 "Hash or password hash",
+                 "Could not find out"
+                ],
+                "id": "f-inv-rows-4-kind"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Algorithm or name, as found"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-4-alg"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Years it must stay private"
+                 }
+                ],
+                "kind": "number",
+                "max": 150,
+                "id": "f-inv-rows-4-years"
+               },
+               {
+                "t": "pick",
+                "label": [
+                 {
+                  "s": "Who must act"
+                 }
+                ],
+                "options": [
+                 "Me",
+                 "The keeper",
+                 "The provider",
+                 "Many people together",
+                 "Nobody can"
+                ],
+                "id": "f-inv-rows-4-who"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Where I found this out"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-4-src"
+               }
+              ]
+             },
+             {
+              "t": "tool",
+              "k": "said"
+             }
+            ]
+           },
+           {
+            "b": [
+             {
+              "t": "p",
+              "k": "span",
+              "x": [
+               {
+                "s": "Row 6"
+               }
+              ]
+             },
+             {
+              "t": "box",
+              "k": "grid",
+              "b": [
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "What uses cryptography"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-5-what"
+               },
+               {
+                "t": "pick",
+                "label": [
+                 {
+                  "s": "Kind"
+                 }
+                ],
+                "options": [
+                 "Key exchange: classical",
+                 "Key exchange: hybrid or new",
+                 "Signature: classical",
+                 "Signature: new",
+                 "Symmetric encryption",
+                 "Hash or password hash",
+                 "Could not find out"
+                ],
+                "id": "f-inv-rows-5-kind"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Algorithm or name, as found"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-5-alg"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Years it must stay private"
+                 }
+                ],
+                "kind": "number",
+                "max": 150,
+                "id": "f-inv-rows-5-years"
+               },
+               {
+                "t": "pick",
+                "label": [
+                 {
+                  "s": "Who must act"
+                 }
+                ],
+                "options": [
+                 "Me",
+                 "The keeper",
+                 "The provider",
+                 "Many people together",
+                 "Nobody can"
+                ],
+                "id": "f-inv-rows-5-who"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Where I found this out"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-5-src"
+               }
+              ]
+             },
+             {
+              "t": "tool",
+              "k": "said"
+             }
+            ]
+           },
+           {
+            "b": [
+             {
+              "t": "p",
+              "k": "span",
+              "x": [
+               {
+                "s": "Row 7"
+               }
+              ]
+             },
+             {
+              "t": "box",
+              "k": "grid",
+              "b": [
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "What uses cryptography"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-6-what"
+               },
+               {
+                "t": "pick",
+                "label": [
+                 {
+                  "s": "Kind"
+                 }
+                ],
+                "options": [
+                 "Key exchange: classical",
+                 "Key exchange: hybrid or new",
+                 "Signature: classical",
+                 "Signature: new",
+                 "Symmetric encryption",
+                 "Hash or password hash",
+                 "Could not find out"
+                ],
+                "id": "f-inv-rows-6-kind"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Algorithm or name, as found"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-6-alg"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Years it must stay private"
+                 }
+                ],
+                "kind": "number",
+                "max": 150,
+                "id": "f-inv-rows-6-years"
+               },
+               {
+                "t": "pick",
+                "label": [
+                 {
+                  "s": "Who must act"
+                 }
+                ],
+                "options": [
+                 "Me",
+                 "The keeper",
+                 "The provider",
+                 "Many people together",
+                 "Nobody can"
+                ],
+                "id": "f-inv-rows-6-who"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Where I found this out"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-6-src"
+               }
+              ]
+             },
+             {
+              "t": "tool",
+              "k": "said"
+             }
+            ]
+           },
+           {
+            "b": [
+             {
+              "t": "p",
+              "k": "span",
+              "x": [
+               {
+                "s": "Row 8"
+               }
+              ]
+             },
+             {
+              "t": "box",
+              "k": "grid",
+              "b": [
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "What uses cryptography"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-7-what"
+               },
+               {
+                "t": "pick",
+                "label": [
+                 {
+                  "s": "Kind"
+                 }
+                ],
+                "options": [
+                 "Key exchange: classical",
+                 "Key exchange: hybrid or new",
+                 "Signature: classical",
+                 "Signature: new",
+                 "Symmetric encryption",
+                 "Hash or password hash",
+                 "Could not find out"
+                ],
+                "id": "f-inv-rows-7-kind"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Algorithm or name, as found"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-7-alg"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Years it must stay private"
+                 }
+                ],
+                "kind": "number",
+                "max": 150,
+                "id": "f-inv-rows-7-years"
+               },
+               {
+                "t": "pick",
+                "label": [
+                 {
+                  "s": "Who must act"
+                 }
+                ],
+                "options": [
+                 "Me",
+                 "The keeper",
+                 "The provider",
+                 "Many people together",
+                 "Nobody can"
+                ],
+                "id": "f-inv-rows-7-who"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Where I found this out"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-inv-rows-7-src"
+               }
+              ]
+             },
+             {
+              "t": "tool",
+              "k": "said"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Add a row"
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Plan",
+      "b": [
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "When to worry",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "When to worry"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "In 2015 the cryptographer "
+           },
+           {
+            "s": "Michele Mosca wrote the question as a sum",
+            "a": "https://eprint.iacr.org/2015/1075.pdf"
+           },
+           {
+            "s": ". It uses three numbers of years."
+           }
+          ]
+         },
+         {
+          "t": "ul",
+          "k": "plain",
+          "i": [
+           {
+            "x": [
+             {
+              "s": "x",
+              "b": 1
+             },
+             {
+              "s": " is how long the secret must stay private. You wrote it for each row."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "y",
+              "b": 1
+             },
+             {
+              "s": " is how long it takes to change the system."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "z",
+              "b": 1
+             },
+             {
+              "s": " is how long until a quantum computer can break the key."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "If x + y is more than z, the secret will be exposed, and the time to worry is now. Nobody knows z, so make three guesses: soon, in the middle and late."
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "box",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "y, in years"
+               }
+              ],
+              "kind": "line",
+              "id": "f-plan-y"
+             }
+            ]
+           },
+           {
+            "t": "box",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "z, soon"
+               }
+              ],
+              "kind": "line",
+              "id": "f-plan-z1"
+             }
+            ]
+           },
+           {
+            "t": "box",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "z, middle"
+               }
+              ],
+              "kind": "line",
+              "id": "f-plan-z2"
+             }
+            ]
+           },
+           {
+            "t": "box",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "z, late"
+               }
+              ],
+              "kind": "line",
+              "id": "f-plan-z3"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "b": [
+           {
+            "t": "p",
+            "k": "out",
+            "x": [
+             {
+              "s": "Type y and three guesses for z to see the sum for each row."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "k": "note",
+          "x": [
+           {
+            "s": "Some evidence for your guesses. In 2015 Mosca estimated a 1 in 7 chance that RSA with 2,048 bits would be broken by 2026, and a 1 in 2 chance by 2031. When this page was written, in December 2026, no such break had been made public. "
+           },
+           {
+            "s": "NIST plans",
+            "a": "https://csrc.nist.gov/pubs/ir/8547/final"
+           },
+           {
+            "s": " to deprecate RSA and elliptic curves after 2030, which means that they may still be used at some risk, and to disallow them after 2035. "
+           },
+           {
+            "s": "MAS proposed",
+            "a": "https://www.mas.gov.sg/publications/consultations/2026/consultation-paper-on-quantum-safe-migration-guidance-and-timelines-for-the-financial-sector"
+           },
+           {
+            "s": " that financial institutions finish their critical systems by the end of 2030."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Why I chose these three guesses for z"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-plan-zwhy"
+         }
+        ]
+       },
+       {
+        "t": "box",
+        "k": "stack",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "A dated plan"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "MAS proposed an order for financial institutions: an inventory, then a plan by 31 December 2027, the critical systems by 31 December 2030, and everything else by 31 December 2034. It was a proposal for consultation, not a rule. Write your own plan in the same form. Put first the rows where a copy made today can be read later."
+           }
+          ]
+         },
+         {
+          "t": "ol",
+          "k": "irows",
+          "i": [
+           {
+            "b": [
+             {
+              "t": "p",
+              "k": "span",
+              "x": [
+               {
+                "s": "Line 1"
+               }
+              ]
+             },
+             {
+              "t": "box",
+              "k": "grid g2",
+              "b": [
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "What will change"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-plan-lines-0-what"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "By when"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-plan-lines-0-by"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Who acts"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-plan-lines-0-who"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "How we will know that it is done"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-plan-lines-0-done"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "b": [
+             {
+              "t": "p",
+              "k": "span",
+              "x": [
+               {
+                "s": "Line 2"
+               }
+              ]
+             },
+             {
+              "t": "box",
+              "k": "grid g2",
+              "b": [
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "What will change"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-plan-lines-1-what"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "By when"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-plan-lines-1-by"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Who acts"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-plan-lines-1-who"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "How we will know that it is done"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-plan-lines-1-done"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "b": [
+             {
+              "t": "p",
+              "k": "span",
+              "x": [
+               {
+                "s": "Line 3"
+               }
+              ]
+             },
+             {
+              "t": "box",
+              "k": "grid g2",
+              "b": [
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "What will change"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-plan-lines-2-what"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "By when"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-plan-lines-2-by"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Who acts"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-plan-lines-2-who"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "How we will know that it is done"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-plan-lines-2-done"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "b": [
+             {
+              "t": "p",
+              "k": "span",
+              "x": [
+               {
+                "s": "Line 4"
+               }
+              ]
+             },
+             {
+              "t": "box",
+              "k": "grid g2",
+              "b": [
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "What will change"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-plan-lines-3-what"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "By when"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-plan-lines-3-by"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "Who acts"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-plan-lines-3-who"
+               },
+               {
+                "t": "field",
+                "label": [
+                 {
+                  "s": "How we will know that it is done"
+                 }
+                ],
+                "kind": "line",
+                "id": "f-plan-lines-3-done"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Add a line"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "k": "hint",
+          "x": [
+           {
+            "s": "A line can be small. Examples: move the family’s scans to a service that states how it protects them, delete the copies that are no longer needed, turn on updates for an old phone, ask one provider a question."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "One question for a provider",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "One question for a provider"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Choose the row that matters most among those you could not find out. Write one short, polite question to the provider. Send it only if your mentor agrees, and send it once. Write as yourself, not for a school or an organisation."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "My question"
+           }
+          ],
+          "hint": "For example: which key exchange protects my data on its way to you, and when do you plan to move to a post-quantum one?",
+          "kind": "lines",
+          "rows": 3,
+          "id": "f-plan-ask"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Where I sent it, and when"
+           }
+          ],
+          "kind": "line",
+          "id": "f-plan-sent"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "The reply, or that there was none"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-plan-reply"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Break",
+      "b": [
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "Read the message you recorded",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Read the message you recorded"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "You hold a public key and a ciphertext. You do not hold the private key. Find it."
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Break the key"
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         },
+         {
+          "t": "p",
+          "k": "hint",
+          "x": [
+           {
+            "s": "Nothing about the recording changed while it waited. Only the attacker’s ability changed. For a 2,048-bit key this search is hopeless on any ordinary computer. A large quantum computer would find the period by measuring, as in the Maths part."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "What does this mean for a secret that must last 30 years?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 3,
+          "id": "f-toy-note"
+         }
+        ]
+       },
+       {
+        "t": "box",
+        "k": "stack",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Swap with a classmate"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Give your inventory and your plan to a classmate for fifteen minutes. Their job is to find what is missing or wrong. Then do the same for theirs."
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "card",
+          "b": [
+           {
+            "t": "radios",
+            "legend": [
+             {
+              "s": "Things to try"
+             }
+            ],
+            "options": [
+             [
+              {
+               "s": "Find a place where cryptography is used that the inventory missed."
+              }
+             ],
+             [
+              {
+               "s": "Find a row marked as safe whose key is agreed in a way that is not."
+              }
+             ],
+             [
+              {
+               "s": "Find a line of the plan with no owner, no date or no way to tell that it is done."
+              }
+             ],
+             [
+              {
+               "s": "Find a row where the better answer is to keep less."
+              }
+             ],
+             [
+              {
+               "s": "Ask what the plan does about data that was copied before today."
+              }
+             ]
+            ],
+            "id": ""
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "card do",
+          "b": [
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "What my classmate found in mine"
+             }
+            ],
+            "kind": "lines",
+            "rows": 3,
+            "id": "f-attack-got"
+           },
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "My report on theirs"
+             }
+            ],
+            "hint": "Write one thing that is sound, one thing that is missing, and one suggestion. Be kind and useful.",
+            "kind": "lines",
+            "rows": 3,
+            "id": "f-attack-gave"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "What a plan cannot fix",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "What a plan cannot fix"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "A plan protects what is sent from now on. It cannot protect a copy that someone made last year."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Which of the keeper’s records may already have been copied? What can still be done about them?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 3,
+          "id": "f-attack-cannot"
+         }
+        ]
+       },
+       {
+        "t": "box",
+        "k": "stack",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Each time you used AI"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Write one entry each time you use an AI tool in this mission. Your mentor reads it to see who did the thinking."
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "stack",
+          "b": [
+           {
+            "t": "box",
+            "k": "card",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "What I asked the AI"
+               }
+              ],
+              "kind": "line",
+              "id": "f-log-0-ask"
+             },
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "What I kept"
+               }
+              ],
+              "kind": "line",
+              "id": "f-log-0-kept"
+             },
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "What I threw away, and why"
+               }
+              ],
+              "kind": "line",
+              "id": "f-log-0-threw"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Add an entry"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "k": "hint",
+        "x": [
+         {
+          "s": "Break only the key on this page. The "
+         },
+         {
+          "s": "cyber news pathway",
+          "a": "https://computing.sg/cybersec/"
+         },
+         {
+          "s": " has the same rule: use these skills only where you have permission to test."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "twist": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 5 of 6",
+    "title": "The twist"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Something is about to change. Your mentor will tell you what."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "",
+    "b": [
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What changed"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-twist-what"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What I will keep"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-twist-keep"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What I will change"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-twist-change"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Why"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-twist-why"
+     }
+    ]
+   }
+  ],
+  "explain": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 6 of 6",
+    "title": "Explain and pass on"
+   },
+   {
+    "t": "box",
+    "k": "stack",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "One page for the keeper"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Write for the keeper you met in Step 1. When they finish reading, they should know what to do first and what to ask. Explain every name of an algorithm that you use, or leave it out."
+       }
+      ]
+     },
+     {
+      "t": "box",
+      "k": "card do",
+      "b": [
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "My page"
+         }
+        ],
+        "kind": "lines",
+        "rows": 10,
+        "id": "f-page-text"
+       },
+       {
+        "t": "p",
+        "k": "hint",
+        "x": [
+         {
+          "s": "0 words. Aim for under 300."
+         }
+        ]
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "What happened when the keeper read it"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-page-tried"
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "What I changed afterwards"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-page-changed"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "k": "note",
+      "x": [
+       {
+        "s": "Say on the page that it comes from a student and is not professional advice. It is a list of first steps and of questions to put to a provider."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "stack",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Explain it from the mathematics"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Explain to a friend who is not in this class, with paper and N = 15. Take four minutes. Then your mentor changes N or a, and you carry on."
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Why a period gives the two primes."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Why the search is slow on an ordinary computer. Use your own counts."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "What a quantum computer measures, and why one measurement may not be enough."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "What nobody knows yet."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "box",
+      "k": "card do",
+      "b": [
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "The step that was hardest to explain"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-say-hard"
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "What I am still unsure of"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-say-unsure"
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "I explained it to (initials only)"
+         }
+        ],
+        "kind": "line",
+        "id": "f-say-to"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "stack",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Pass it down"
+       }
+      ]
+     },
+     {
+      "t": "box",
+      "k": "card do",
+      "b": [
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "Five sentences for a learner in Stage 8: what will break, what will not, and what to do"
+         }
+        ],
+        "kind": "lines",
+        "rows": 4,
+        "id": "f-say-young"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "stack",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Look again"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "The facts in this mission will change. Set a date to check them, and tell the keeper."
+       }
+      ]
+     },
+     {
+      "t": "box",
+      "k": "card do",
+      "b": [
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "The date I will check again"
+         }
+        ],
+        "hint": "Check NIST’s timeline, what MAS decided, and whether a larger number has been factored.",
+        "kind": "line",
+        "id": "f-say-again"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "What next?",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What next?"
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What I want to make better next, and for whom"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-say-next"
+     }
+    ]
+   }
+  ],
+  "evidence": [
+   {
+    "t": "stephead",
+    "title": "My evidence"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "This is your record of the mission. Copy it and keep it somewhere safe. If this browser loses it, nobody can get it back for you."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "",
+    "b": [
+     {
+      "t": "marks",
+      "items": [
+       "The keeper’s kinds of record, asked for with their yes",
+       "Two keys worked by hand",
+       "My prediction, made before any help",
+       "The search counted on six keys",
+       "A simulated measurement that gave the period",
+       "A message recorded, and read later by breaking its key",
+       "An inventory of at least 8 rows (0 so far)",
+       "A plan of at least 3 dated lines (0 so far)",
+       "One question for a provider",
+       "A review given and a review received",
+       "Each use of AI",
+       "One page for the keeper, read by the keeper",
+       "The spoken explanation",
+       "A date to look again"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "",
+    "b": [
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Your mentor writes one sentence about what they saw. Write one sentence back."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "My sentence back to my mentor"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-mentor-back"
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "row",
+    "b": [
+     {
+      "t": "tool",
+      "k": "button",
+      "s": "Copy my evidence"
+     },
+     {
+      "t": "tool",
+      "k": "button",
+      "s": "Save my evidence as a file"
+     }
+    ]
+   },
+   {
+    "t": "tool",
+    "k": "said"
+   },
+   {
+    "t": "tool",
+    "k": "record"
+   },
+   {
+    "t": "box",
+    "k": "row",
+    "b": [
+     {
+      "t": "tool",
+      "k": "button",
+      "s": "Clear my work from this browser"
+     }
+    ]
+   }
+  ],
+  "mentor": [
+   {
+    "t": "p",
+    "k": "eyebrow",
+    "x": [
+     {
+      "s": "For the mentor"
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "n": 2,
+    "x": [
+     {
+      "s": "Mentor notes"
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "A mentor can be a teacher, a parent or a volunteer in a community group."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "What this mission is for",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What this mission is for"
+       }
+      ]
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Learners"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Stage 11, usually at about age 17. Age is a guide: a learner starts at the stage that fits what they can already do. The circle is the world, and its question is: what should exist, and what should not?"
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Time"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "About 20 hours: 16 planned, and 4 left open for something that happened this term. The hours are a guide. Fit them to your learners and your timetable."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Quantum"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Can I trust secrets and chance? The learner sees why one kind of secret has an end date, and what a measurement gives."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Cybersecurity"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Can I trust it when someone attacks it? Here the attacker is patient: they copy now and read later."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Web3"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Can I trust a stranger with no middleman? A public record cannot be recalled or encrypted again, so many people must agree to move."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Ideas"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Proof, adversaries, chance and agreement."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Habit"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Own it, which is responsibility in practice."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Aim"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "What good will I do with it? In Step 6 the learner names what they want to make better next, and for whom."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Before this"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Learners need remainders and highest common factors. Both can be taught in the first hour."
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "A plan for the hours",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "A plan for the hours"
+       }
+      ]
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Week"
+          }
+         ]
+        },
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Steps"
+          }
+         ]
+        },
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Hours"
+          }
+         ]
+        },
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "What happens"
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Meet, Think first"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "2.5"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Interview the keeper. Break two tiny keys by hand. Record a classmate’s message with the first card of the Maths part, so that it can wait for four weeks."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "2"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Three ways, Maths"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "3"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Sketch three ways. Check the hand working, count the search and simulate a measurement."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "3"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Inventory"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "3"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "List at least eight places where cryptography is used, with where each fact was found."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "4"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Plan"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "2.5"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Do the sum for each row. Write dated lines. Draft one question for a provider."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "5"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Break"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "2"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Break the recorded key and read the message. Swap plans with a classmate."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "6"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "The twist"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Give the twist. Learners change the plan."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "7"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Explain and pass on"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "2"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "One page for the keeper, read by the keeper. Explain from the mathematics."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "Any"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Open"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "4"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Something from this term, such as a new standard, a new estimate or a claim in the news."
+          }
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "With about 10 hours, keep Think first, the first three tools of the Maths part, an inventory of five rows and a plan of three lines. Leave the simulated measurement and the question for a provider for another term."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Answers for Step 2",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Answers for Step 2"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "N = 21 and a = 2: the remainders are 2, 4, 8, 16, 11, 1, so the period is 6. Half way along is the third power, which leaves 8. The highest common factor of 7 and 21 is 7, and of 9 and 21 is 3. So 21 = 3 × 7."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "N = 15 and a = 14: the remainders are 14, 1, so the period is 2. Half way along the remainder is 14, which is one less than N. The highest common factors of 13 and 15, and of 15 and 15, are 1 and 15. Neither is a prime factor. The answer is to choose another a. For a product of two primes, at least half of all choices work."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "The prediction: about 2. The period can be as large as about half of N, and N doubles with each extra bit. Do not give these out. Learners check their own answers in Step 4."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "The twist",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "The twist"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Give it in week 6, after the swap. Do not announce it earlier. Choose one."
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "A reassuring reply. ",
+          "b": 1
+         },
+         {
+          "s": "A provider answers that everything is encrypted with AES-256, so there is nothing to do. Look for the next question: how is the AES key agreed or wrapped? If that part is RSA or an elliptic curve, a copy made today can still be read later."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "A headline. ",
+          "b": 1
+         },
+         {
+          "s": "A news story says that a quantum computer has broken RSA. Look for a learner who checks the size of the number, who confirmed the result and whether the method grows to real keys, before changing a single date."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "No money. ",
+          "b": 1
+         },
+         {
+          "s": "The keeper can change nothing this year that costs money. Look for answers that are free: keep less, keep it for a shorter time, move the oldest records offline, and ask providers for their dates."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "What to keep: the plan before, the plan after, and the reasons."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "The moment that tests the habit",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "The moment that tests the habit"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "A habit is real only when it costs something. Here it costs being right. In the swap, or in a provider’s reply, the learner finds that a row they marked as safe is not, or that advice they already gave the keeper was wrong."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "A learner who corrects the row, keeps the earlier version in view and tells the keeper what changed has kept the habit. Habits are never scored. Write one sentence about what you saw, and the learner writes one sentence back."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "My one sentence"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-mentor-says"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "What to look for",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What to look for"
+       }
+      ]
+     },
+     {
+      "t": "ol",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Did the learner do the thinking? The hand working and the AI use log show it."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Can they explain it and change it? Change N or a while they explain, and ask them to carry on."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Did they keep the habit when it cost something?"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "This mission gives evidence for one thing a learner can be trusted to do by the end of Stage 12: reason from the mathematics as well as from the tools. A learner who can only repeat that quantum computers break encryption has not shown it. One who can say which keys, why, and what is still unknown has. A level is a permission. You grant it on the evidence, and you can take it back."
+       }
+      ]
+     },
+     {
+      "t": "pick",
+      "label": [
+       {
+        "s": "Level for reasoning from the mathematics as well as from the tools"
+       }
+      ],
+      "options": [
+       "1: watches it being done",
+       "2: does it with a mentor beside them",
+       "3: does it with a mentor nearby to ask",
+       "4: does it alone",
+       "5: guides someone else through it"
+      ],
+      "id": "f-mentor-level"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "With no devices",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "With no devices"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "The four steps work by hand for N = 15, 21, 33 and 35. For the recorded message, a classmate multiplies two primes below 50 and hands over only the product, with a note in a sealed envelope. The envelope is opened when the learner has found both primes. The inventory and the plan work on paper. The count of multiplications can be done for three small keys and drawn as a graph."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Safety and permission",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Safety and permission"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Learners ask and read. Nobody logs in to, scans or tests a system that belongs to someone else. The only key that is broken is the one on this page."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "No names, account numbers or contents of records go on the page. Kinds of record only."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The recorded message is harmless and made for the task. The page keeps the ciphertext, and after the break it keeps the two primes."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "A learner’s page for the keeper is a list of first steps and questions. It is not professional advice, and it says so."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "A question goes to a provider only if you agree, once, and in the learner’s own name."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Lessons to draw on",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Lessons to draw on"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Securing data",
+          "a": "https://computing.sg/bettercomputing/h2/#topic-security"
+         },
+         {
+          "s": " (Better H2 Computing): symmetric and asymmetric encryption, hashing and digital signatures, which the inventory sorts."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Prove it",
+          "a": "https://computing.sg/ctsg/#rules-6"
+         },
+         {
+          "s": " (SG Computing Thinkers, JC 1 to 2): showing that something cannot be done, which is what reasoning from the mathematics asks for."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Cyber news pathway",
+          "a": "https://computing.sg/cybersec/"
+         },
+         {
+          "s": ": the Grade 12 outcome on new risks and defences, which names post-quantum cryptography, and the rules of play."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Why it is built this way",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Why it is built this way"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "The standards exist. In August 2024, NIST published ML-KEM, ML-DSA and SLH-DSA as its first three post-quantum standards ("
+         },
+         {
+          "s": "NIST",
+          "a": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards"
+         },
+         {
+          "s": ")."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The old algorithms have end dates. NIST’s report IR 8547 marks RSA, Diffie-Hellman and the elliptic-curve algorithms as deprecated after 2030 and disallowed after 2035. It says that encrypted data stays at risk because of the “harvest now, decrypt later” threat ("
+         },
+         {
+          "s": "NIST IR 8547",
+          "a": "https://csrc.nist.gov/pubs/ir/8547/final"
+         },
+         {
+          "s": ")."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Singapore is asking for an inventory first. On 6 November 2026, MAS published a consultation paper that proposed an inventory of cryptographic assets, a migration plan by 31 December 2027, critical systems by 31 December 2030 and the rest by 31 December 2034 ("
+         },
+         {
+          "s": "MAS",
+          "a": "https://www.mas.gov.sg/publications/consultations/2026/consultation-paper-on-quantum-safe-migration-guidance-and-timelines-for-the-financial-sector"
+         },
+         {
+          "s": "). CSA has published a Quantum-Safe Handbook and a Quantum Readiness Index ("
+         },
+         {
+          "s": "CSA",
+          "a": "https://www.csa.gov.sg/news-events/press-releases/csa-releases-a-quantum-safe-handbook-and-quantum-readiness-index/"
+         },
+         {
+          "s": ")."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The estimates keep falling. In May 2025, Craig Gidney estimated fewer than a million noisy qubits and under a week for a 2,048-bit key, where the 2019 estimate was 20 million qubits ("
+         },
+         {
+          "s": "Gidney",
+          "a": "https://arxiv.org/abs/2505.15917"
+         },
+         {
+          "s": ")."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The sum is Mosca’s. He wrote that if x + y is more than z, “we have a serious problem today” ("
+         },
+         {
+          "s": "Mosca, 2015",
+          "a": "https://eprint.iacr.org/2015/1075.pdf"
+         },
+         {
+          "s": ")."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Hybrid designs are in use. Apple’s PQ3 for iMessage combines elliptic curves with post-quantum encryption ("
+         },
+         {
+          "s": "Apple, 2024",
+          "a": "https://security.apple.com/blog/imessage-pq3/"
+         },
+         {
+          "s": "). Signal added a post-quantum ratchet beside its existing one ("
+         },
+         {
+          "s": "Signal, 2025",
+          "a": "https://signal.org/blog/spqr/"
+         },
+         {
+          "s": "). Chrome moved its hybrid key exchange to ML-KEM ("
+         },
+         {
+          "s": "Google, 2024",
+          "a": "https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html"
+         },
+         {
+          "s": "), and the hybrid groups for TLS 1.3 are in "
+         },
+         {
+          "s": "RFC 10024",
+          "a": "https://rfc-editor.org/info/rfc10024/"
+         },
+         {
+          "s": "."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "New algorithms can fail too, which is one reason for hybrids. In July 2022, two researchers at KU Leuven broke SIKE, which had reached the fourth round of NIST’s selection, on a single ordinary processor core ("
+         },
+         {
+          "s": "Castryck and Decru",
+          "a": "https://eprint.iacr.org/2022/975"
+         },
+         {
+          "s": ")."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The ordinary record is far from real keys. RSA-250, with 250 digits, was factored in February 2020 with about 2,700 core-years of computing ("
+         },
+         {
+          "s": "the announcement",
+          "a": "https://caramba.loria.fr/rsa250.txt"
+         },
+         {
+          "s": ")."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "k": "hint",
+      "x": [
+       {
+        "s": "Facts and links were checked on 29 December 2026. This field moves quickly, so check them again by 31 March 2027. The MAS paper was a proposal, and its consultation closed on 23 November 2026. Find out what MAS decided."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Back to the mission"
+     }
+    ]
+   }
+  ]
+ }
+}

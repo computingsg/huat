@@ -17,6 +17,7 @@ Please report a weakness in private. Write to huatbigbig@computing.sg, and say w
 
 - Put scripts in files, and add events with `addEventListener`. An inline `<script>` or `onclick=""` will not run.
 - Don't load scripts, styles or fonts from another site. Keep a copy here, with its licence.
+- The books are built on a computer, and no page loads what their build fetches. `books/tools/get-fonts.sh` fetches two typefaces from a named commit and checks each file against a sum. Keep it that way if a font is added.
 - Build the page with `h()` and `put()` from `shared/kit.js`, which add what a learner typed as text. Never use `innerHTML`.
 - Never commit a key, password or learner's details. This repository is public, and its history keeps everything. If a key gets in, cancel the key first, and then remove it.
 - All computing.sg sites share one browser store. Begin every saved key with `huat-`, and never save a learner's name, contact details or secrets.

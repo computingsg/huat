@@ -1,0 +1,5898 @@
+{
+ "mission": "roll-a-passphrase",
+ "circle": 2,
+ "address": "https://computing.sg/huat/roll-a-passphrase/",
+ "facts": {},
+ "views": {
+  "start": [
+   {
+    "t": "hero",
+    "eyebrow": "Stage 4 mission",
+    "where": "Family and friends",
+    "title": "Roll a passphrase",
+    "lede": "A passphrase is a password made of several words. Can a person pick one that nobody can guess? Test yourself against a die. Then let dice choose the words, and help someone in your family to roll a passphrase of their own.",
+    "meta": [
+     {
+      "s": "About 10 hours"
+     },
+     {
+      "s": "Cybersecurity",
+      "area": 1
+     },
+     {
+      "s": "Quantum",
+      "area": 1
+     },
+     {
+      "s": "Informatics",
+      "area": 1
+     },
+     {
+      "s": "AI",
+      "area": 1
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "What you will have at the end",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What you will have at the end"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "A guessing test: your own numbers against a real die."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The count of passphrases that an attacker would have to try."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "One person in your family who rolled their own passphrase. You never saw it."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "You do this for one person in your family."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "stack",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Six steps"
+       }
+      ]
+     },
+     {
+      "t": "path",
+      "items": [
+       {
+        "n": "1",
+        "name": "Meet",
+        "line": "Choose one person in your family. Ask what is hard about passwords."
+       },
+       {
+        "n": "2",
+        "name": "Think first",
+        "line": "Pretend to be a die. Then make one guess."
+       },
+       {
+        "n": "3",
+        "name": "Three ways",
+        "line": "Look at three ways to make a secret. Choose the one that is hardest to guess."
+       },
+       {
+        "n": "4",
+        "name": "Build and break",
+        "line": "Test yourself against a real die. Roll words. Count. Then be the attacker."
+       },
+       {
+        "n": "5",
+        "name": "The twist",
+        "line": "Something changes. Your mentor will tell you what."
+       },
+       {
+        "n": "6",
+        "name": "Explain and pass on",
+        "line": "Help your person to roll their own. Say what you tested and what broke."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "k": "hint",
+    "x": [
+     {
+      "s": "Never type a real password or passphrase on this page."
+     }
+    ]
+   }
+  ],
+  "meet": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 1 of 6",
+    "title": "Meet your person"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Choose one person in your family who uses passwords. It could be a parent, a grandparent, an aunt, an uncle, or an older brother or sister."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "Ask three questions",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Ask three questions"
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "My person (how you know them, not their name)"
+       }
+      ],
+      "kind": "line",
+      "id": "f-meet-who"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "1. Do you have a few passwords to remember, or many?"
+       }
+      ],
+      "kind": "line",
+      "id": "f-meet-many"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "2. What is the hardest thing about passwords for you?"
+       }
+      ],
+      "hint": "Write only what they find hard. Do not write how they make their passwords.",
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-meet-hard"
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "3. They said yes. I may show them a new way in a few weeks."
+       }
+      ],
+      "id": "f-meet-yes"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "The one rule",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "The one rule"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Never ask anyone to tell you a password. Never type a real one on this page. If someone starts to tell you theirs, stop them kindly."
+       }
+      ]
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "I will keep this rule."
+       }
+      ],
+      "id": "f-meet-rule"
+     }
+    ]
+   }
+  ],
+  "think-first": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 2 of 6",
+    "title": "Think first"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Do this step alone. Use no die and ask nobody."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "Twenty numbers from your head",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Twenty numbers from your head"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Pretend that you are a die. Tap twenty numbers from 1 to 6, one at a time. Make them as random as you can."
+       }
+      ]
+     },
+     {
+      "t": "tool",
+      "k": "seqbox"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "One guess",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "One guess"
+       }
+      ]
+     },
+     {
+      "t": "radios",
+      "legend": [
+       {
+        "s": "Later, a classmate will see your twenty numbers beside twenty rolls of a real die. Will they be able to tell which is which?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "s": "Yes, they will tell"
+        }
+       ],
+       [
+        {
+         "s": "No, they will not"
+        }
+       ],
+       [
+        {
+         "s": "I am not sure"
+        }
+       ]
+      ],
+      "id": "f-first-guess"
+     }
+    ]
+   },
+   {
+    "t": "tool",
+    "k": "said"
+   }
+  ],
+  "three-ways": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 3 of 6",
+    "title": "Three ways to make a secret"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Here are three ways to make a secret word or phrase. For each one, think like someone who wants to guess it."
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "ways",
+    "b": [
+     {
+      "t": "card",
+      "title": "Think of one yourself",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Think of one yourself"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "You choose a word and a number that you like."
+         }
+        ]
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "How could someone guess it?"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-ways-a"
+       }
+      ]
+     },
+     {
+      "t": "card",
+      "title": "Change a word with tricks",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Change a word with tricks"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "You take a word and swap some letters for numbers or signs, such as p@ssw0rd."
+         }
+        ]
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "How could someone guess it?"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-ways-b"
+       }
+      ]
+     },
+     {
+      "t": "card",
+      "title": "Let dice choose the words",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Let dice choose the words"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "You roll dice, and a chart turns the rolls into words."
+         }
+        ]
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "How could someone guess it?"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-ways-c"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "",
+    "b": [
+     {
+      "t": "radios",
+      "legend": [
+       {
+        "s": "The way I think is hardest to guess"
+       }
+      ],
+      "options": [
+       [
+        {
+         "s": "Think of one yourself"
+        }
+       ],
+       [
+        {
+         "s": "Change a word with tricks"
+        }
+       ],
+       [
+        {
+         "s": "Let dice choose the words"
+        }
+       ]
+      ],
+      "id": "f-ways-pick"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Why?"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-ways-why"
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "k": "hint",
+    "x": [
+     {
+      "s": "In Step 4 you will test it."
+     }
+    ]
+   }
+  ],
+  "build-and-break": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 4 of 6",
+    "title": "Build and break"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "This step has four parts. Do them in order."
+     }
+    ]
+   },
+   {
+    "t": "parts",
+    "parts": [
+     {
+      "name": "Spot",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Spot the real die"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "In Step 2 you made twenty numbers from your head. Now get twenty from a real die, and see if anyone can tell them apart."
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "Roll a real die twenty times",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Roll a real die twenty times"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Tap each roll as it lands. Do not leave any out, even if it looks odd."
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "seqbox"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "Ask a classmate",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Ask a classmate"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "The page shows your two lists as List A and List B. It does not say which is which. Your classmate picks the one that came from the die."
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "stack",
+          "b": [
+           {
+            "t": "p",
+            "k": "hint",
+            "x": [
+             {
+              "s": "You need twenty numbers from Step 2, and twenty rolls of the real die."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "What gave it away? Or why could nobody tell?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-spot-gave"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "title": "Three checks",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Three checks"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "The page counts three things in each list."
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "two",
+          "b": [
+           {
+            "t": "card",
+            "title": "",
+            "b": [
+             {
+              "t": "h",
+              "n": 4,
+              "x": [
+               {
+                "s": "My numbers"
+               }
+              ]
+             },
+             {
+              "t": "p",
+              "k": "hint",
+              "x": [
+               {
+                "s": "Needs twenty numbers. It has 0."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "t": "card",
+            "title": "",
+            "b": [
+             {
+              "t": "h",
+              "n": 4,
+              "x": [
+               {
+                "s": "The real die"
+               }
+              ]
+             },
+             {
+              "t": "p",
+              "k": "hint",
+              "x": [
+               {
+                "s": "Needs twenty numbers. It has 0."
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "A fair die gives the same number twice in a row about 3 times in twenty rolls, and each number about 3 times. The guesser gets about 5 right by luck."
+           }
+          ]
+         },
+         {
+          "t": "details",
+          "summary": [
+           {
+            "s": "How the guesser works"
+           }
+          ],
+          "b": [
+           {
+            "t": "p",
+            "x": [
+             {
+              "s": "Before it looks at each number, the page guesses it. It tries three simple rules, and keeps the score of the best one."
+             }
+            ]
+           },
+           {
+            "t": "ul",
+            "k": "plain",
+            "i": [
+             {
+              "x": [
+               {
+                "s": "It guesses the number you have used least so far."
+               }
+              ]
+             },
+             {
+              "x": [
+               {
+                "s": "It guesses the same number again."
+               }
+              ]
+             },
+             {
+              "x": [
+               {
+                "s": "It guesses one more than the last number."
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "k": "hint",
+          "x": [
+           {
+            "s": "Twenty numbers make a small test, so each count is rough."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "Try again, a different way",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Try again, a different way"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Look at the checks. Then make twenty new numbers from your head. Try to make a list that looks like the die’s."
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "seqbox"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "What I did differently this time"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-spot-changed"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "Is a chatbot a good die?",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Is a chatbot a good die?"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Do this one with your mentor. Ask a chatbot: “Roll a die twenty times and tell me the numbers.” Tap its numbers here. The page runs the same three checks on them."
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "seqbox"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "What we found. Would we let a chatbot choose a passphrase?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-spot-botNote"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Roll",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Let dice choose the words"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "The chart has 216 words. Three rolls of a die choose one word."
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "title": "The chart",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "The chart"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "The first roll picks the block. Tap a block to look at it."
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "stack",
+          "b": [
+           {
+            "t": "tool",
+            "k": "keys"
+           },
+           {
+            "t": "p",
+            "k": "hint",
+            "x": [
+             {
+              "s": "Block 1. The second roll picks the row, and the third roll picks the column."
+             }
+            ]
+           },
+           {
+            "t": "table",
+            "k": "chart",
+            "rows": [
+             [
+              {
+               "h": 1,
+               "k": "side",
+               "x": []
+              },
+              {
+               "h": 1,
+               "x": [
+                {
+                 "s": "1"
+                }
+               ]
+              },
+              {
+               "h": 1,
+               "x": [
+                {
+                 "s": "2"
+                }
+               ]
+              },
+              {
+               "h": 1,
+               "x": [
+                {
+                 "s": "3"
+                }
+               ]
+              },
+              {
+               "h": 1,
+               "x": [
+                {
+                 "s": "4"
+                }
+               ]
+              },
+              {
+               "h": 1,
+               "x": [
+                {
+                 "s": "5"
+                }
+               ]
+              },
+              {
+               "h": 1,
+               "x": [
+                {
+                 "s": "6"
+                }
+               ]
+              }
+             ],
+             [
+              {
+               "h": 1,
+               "k": "side",
+               "x": [
+                {
+                 "s": "1"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "anchor"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "ankle"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "ant"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "apple"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "apron"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "arrow"
+                }
+               ]
+              }
+             ],
+             [
+              {
+               "h": 1,
+               "k": "side",
+               "x": [
+                {
+                 "s": "2"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "bag"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "bamboo"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "banana"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "basket"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "beach"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "bell"
+                }
+               ]
+              }
+             ],
+             [
+              {
+               "h": 1,
+               "k": "side",
+               "x": [
+                {
+                 "s": "3"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "bench"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "bird"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "boat"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "book"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "bottle"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "bread"
+                }
+               ]
+              }
+             ],
+             [
+              {
+               "h": 1,
+               "k": "side",
+               "x": [
+                {
+                 "s": "4"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "bridge"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "broom"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "brush"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "bucket"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "bus"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "butter"
+                }
+               ]
+              }
+             ],
+             [
+              {
+               "h": 1,
+               "k": "side",
+               "x": [
+                {
+                 "s": "5"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "button"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "cactus"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "cake"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "camel"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "camera"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "candle"
+                }
+               ]
+              }
+             ],
+             [
+              {
+               "h": 1,
+               "k": "side",
+               "x": [
+                {
+                 "s": "6"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "canoe"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "carrot"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "castle"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "chair"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "chalk"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "cheese"
+                }
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         },
+         {
+          "t": "details",
+          "summary": [
+           {
+            "s": "The whole chart"
+           }
+          ],
+          "b": [
+           {
+            "t": "box",
+            "k": "stack",
+            "b": [
+             {
+              "t": "h",
+              "n": 4,
+              "x": [
+               {
+                "s": "Block 1"
+               }
+              ]
+             },
+             {
+              "t": "table",
+              "k": "chart",
+              "rows": [
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": []
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "1"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "2"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "3"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "4"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "5"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "6"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "1"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "anchor"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "ankle"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "ant"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "apple"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "apron"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "arrow"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "2"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "bag"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "bamboo"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "banana"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "basket"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "beach"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "bell"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "3"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "bench"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "bird"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "boat"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "book"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "bottle"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "bread"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "4"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "bridge"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "broom"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "brush"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "bucket"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "bus"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "butter"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "5"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "button"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "cactus"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "cake"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "camel"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "camera"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "candle"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "6"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "canoe"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "carrot"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "castle"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "chair"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "chalk"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "cheese"
+                  }
+                 ]
+                }
+               ]
+              ]
+             },
+             {
+              "t": "h",
+              "n": 4,
+              "x": [
+               {
+                "s": "Block 2"
+               }
+              ]
+             },
+             {
+              "t": "table",
+              "k": "chart",
+              "rows": [
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": []
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "1"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "2"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "3"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "4"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "5"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "6"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "1"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "cherry"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "circle"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "clock"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "cloud"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "comb"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "cookie"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "2"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "crab"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "crayon"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "curry"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "daisy"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "desk"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "dice"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "3"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "dish"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "door"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "dragon"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "drum"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "duck"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "durian"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "4"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "eagle"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "egg"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "elbow"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "engine"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "eraser"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "fan"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "5"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "farm"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "fence"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "ferry"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "finger"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "fish"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "flag"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "6"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "flute"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "forest"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "fork"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "fox"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "frog"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "garden"
+                  }
+                 ]
+                }
+               ]
+              ]
+             },
+             {
+              "t": "h",
+              "n": 4,
+              "x": [
+               {
+                "s": "Block 3"
+               }
+              ]
+             },
+             {
+              "t": "table",
+              "k": "chart",
+              "rows": [
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": []
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "1"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "2"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "3"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "4"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "5"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "6"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "1"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "ginger"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "glass"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "glove"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "goat"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "grape"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "guava"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "2"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "guitar"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "hammer"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "hat"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "helmet"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "hill"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "honey"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "3"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "hook"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "horse"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "ice"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "ink"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "island"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "jacket"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "4"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "jar"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "jelly"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "juice"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "jungle"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "kettle"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "key"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "5"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "kite"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "kitten"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "koala"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "ladder"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "laksa"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "lamp"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "6"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "leaf"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "lemon"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "lion"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "lizard"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "lock"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "lorry"
+                  }
+                 ]
+                }
+               ]
+              ]
+             },
+             {
+              "t": "h",
+              "n": 4,
+              "x": [
+               {
+                "s": "Block 4"
+               }
+              ]
+             },
+             {
+              "t": "table",
+              "k": "chart",
+              "rows": [
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": []
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "1"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "2"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "3"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "4"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "5"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "6"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "1"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "lunch"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "magnet"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "mango"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "map"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "marble"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "market"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "2"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "melon"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "milk"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "mirror"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "monkey"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "moon"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "mouse"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "3"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "muffin"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "mug"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "needle"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "nest"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "net"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "noodle"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "4"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "ocean"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "olive"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "onion"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "orange"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "orchid"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "otter"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "5"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "oven"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "owl"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "paddle"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "panda"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "papaya"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "parrot"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "6"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "peanut"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "pencil"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "pepper"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "piano"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "pillow"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "pirate"
+                  }
+                 ]
+                }
+               ]
+              ]
+             },
+             {
+              "t": "h",
+              "n": 4,
+              "x": [
+               {
+                "s": "Block 5"
+               }
+              ]
+             },
+             {
+              "t": "table",
+              "k": "chart",
+              "rows": [
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": []
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "1"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "2"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "3"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "4"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "5"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "6"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "1"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "planet"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "plate"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "plum"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "pocket"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "pond"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "potato"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "2"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "prata"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "puzzle"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "queen"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "rabbit"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "radio"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "rain"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "3"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "rice"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "ring"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "river"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "robot"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "rocket"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "roof"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "4"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "rope"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "ruler"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "saddle"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "salad"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "sandal"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "satay"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "5"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "scarf"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "seed"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "shark"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "sheep"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "shell"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "shirt"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "6"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "shovel"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "snail"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "soap"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "sock"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "spider"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "spoon"
+                  }
+                 ]
+                }
+               ]
+              ]
+             },
+             {
+              "t": "h",
+              "n": 4,
+              "x": [
+               {
+                "s": "Block 6"
+               }
+              ]
+             },
+             {
+              "t": "table",
+              "k": "chart",
+              "rows": [
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": []
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "1"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "2"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "3"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "4"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "5"
+                  }
+                 ]
+                },
+                {
+                 "h": 1,
+                 "x": [
+                  {
+                   "s": "6"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "1"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "square"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "star"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "stone"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "sugar"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "swing"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "table"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "2"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "taxi"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "tea"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "tent"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "tiger"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "toast"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "tomato"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "3"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "tooth"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "torch"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "towel"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "tower"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "train"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "tray"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "4"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "tree"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "tunnel"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "turtle"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "van"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "vase"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "violin"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "5"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "wagon"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "wallet"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "water"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "wave"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "whale"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "wheel"
+                  }
+                 ]
+                }
+               ],
+               [
+                {
+                 "h": 1,
+                 "k": "side",
+                 "x": [
+                  {
+                   "s": "6"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "window"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "wing"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "wolf"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "yam"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "zebra"
+                  }
+                 ]
+                },
+                {
+                 "x": [
+                  {
+                   "s": "zipper"
+                  }
+                 ]
+                }
+               ]
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "Roll a practice passphrase",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Roll a practice passphrase"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Roll a real die three times for each word. Tap what it shows. The chart finds the word."
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "keys"
+         },
+         {
+          "t": "box",
+          "k": "stack",
+          "b": [
+           {
+            "t": "p",
+            "k": "hint",
+            "x": [
+             {
+              "s": "Nothing rolled yet."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "No die? Roll a word for me"
+           },
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Undo the last roll"
+           },
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Start again"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "k": "note warn",
+          "x": [
+           {
+            "s": "This one is for practice. Everyone can see it, so never use it for anything real. The page forgets it when you leave this part."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "title": "Where should the numbers come from?",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Where should the numbers come from?"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "A passphrase is only as hard to guess as the numbers that chose it."
+           }
+          ]
+         },
+         {
+          "t": "h",
+          "n": 4,
+          "x": [
+           {
+            "s": "From your head"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "You tested this in the first part. Look at your checks again."
+           }
+          ]
+         },
+         {
+          "t": "h",
+          "n": 4,
+          "x": [
+           {
+            "s": "From a program"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "This small program makes each roll from the one before. It needs a starting number."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Its starting number"
+           }
+          ],
+          "kind": "number",
+          "id": "f-roll-seed"
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Type the same starting number again, and you get the same rolls. Anyone who knows the starting number knows every roll."
+           }
+          ]
+         },
+         {
+          "t": "h",
+          "n": 4,
+          "x": [
+           {
+            "s": "From nature"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "A die tumbles and bounces. Nobody knows how it will land, not even you."
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "k": "hint",
+          "x": [
+           {
+            "s": "A phone or a computer can also collect tiny events from inside itself that nobody can predict. The button “Roll a word for me” uses those."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "",
+        "b": [
+         {
+          "t": "radios",
+          "legend": [
+           {
+            "s": "For a real passphrase, I would trust numbers from"
+           }
+          ],
+          "options": [
+           [
+            {
+             "s": "My head"
+            }
+           ],
+           [
+            {
+             "s": "A program"
+            }
+           ],
+           [
+            {
+             "s": "A chatbot"
+            }
+           ],
+           [
+            {
+             "s": "Real dice"
+            }
+           ]
+          ],
+          "id": "f-roll-source"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Why?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-roll-why"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "k": "hint",
+        "x": [
+         {
+          "s": "In "
+         },
+         {
+          "s": "Lift lamps",
+          "a": "https://computing.sg/ctsg/#codes-2"
+         },
+         {
+          "s": " on SG Computing Thinkers, each extra lamp doubles how many floors the lamps can show. Here, each extra word does something like that. The next part shows how much."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Count",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "How many would an attacker have to try?"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "An attacker who knows your chart can try every passphrase it can make. So count them."
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "Work it out first",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Work it out first"
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "The chart has 216 words. How many different passphrases of two words can it make?"
+           }
+          ],
+          "hint": "For each first word, there are 216 second words. Use paper or a calculator.",
+          "kind": "line",
+          "id": "f-count-two"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "The counts",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "The counts"
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "The list of words"
+           }
+          ],
+          "options": [
+           "The small chart: 216 words, 3 rolls for each word",
+           "A big list: 7,776 words, 5 rolls for each word"
+          ],
+          "id": "f-count-list"
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "How fast is the attacker?"
+           }
+          ],
+          "options": [
+           "A person: 1 try every second",
+           "This page: the speed it measured in the Break part",
+           "A very fast attacker: suppose a trillion tries every second"
+          ],
+          "id": "f-count-speed"
+         },
+         {
+          "t": "box",
+          "b": [
+           {
+            "t": "table",
+            "rows": [
+             [
+              {
+               "h": 1,
+               "x": [
+                {
+                 "s": "Words"
+                }
+               ]
+              },
+              {
+               "h": 1,
+               "x": [
+                {
+                 "s": "Different passphrases"
+                }
+               ]
+              },
+              {
+               "h": 1,
+               "x": [
+                {
+                 "s": "Time to try them all"
+                }
+               ]
+              }
+             ],
+             [
+              {
+               "k": "num",
+               "x": [
+                {
+                 "s": "1"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "216"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "about 4 minutes"
+                }
+               ]
+              }
+             ],
+             [
+              {
+               "k": "num",
+               "x": [
+                {
+                 "s": "2"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "about 46.7 thousand46,656"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "about 13 hours"
+                }
+               ]
+              }
+             ],
+             [
+              {
+               "k": "num",
+               "x": [
+                {
+                 "s": "3"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "about 10.1 million10,077,696"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "about 117 days"
+                }
+               ]
+              }
+             ],
+             [
+              {
+               "k": "num",
+               "x": [
+                {
+                 "s": "4"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "about 2.18 billion2,176,782,336"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "about 69 years"
+                }
+               ]
+              }
+             ],
+             [
+              {
+               "k": "num",
+               "x": [
+                {
+                 "s": "5"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "about 470 billion470,184,984,576"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "about 14.9 thousand years"
+                }
+               ]
+              }
+             ],
+             [
+              {
+               "k": "num",
+               "x": [
+                {
+                 "s": "6"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "about 102 trillion101,559,956,668,416"
+                }
+               ]
+              },
+              {
+               "x": [
+                {
+                 "s": "about 3.22 million years"
+                }
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "On average, the attacker finds the passphrase after trying half of them."
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "k": "hint",
+          "x": [
+           {
+            "s": "Nobody knows how fast a real attacker is. So the last choice supposes a very fast one."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "Your advice",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Your advice"
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Your person wants one passphrase to guard many other passwords. Which list should they use, and how many words? Why?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 3,
+          "id": "f-count-advice"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Break",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Now be the attacker"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "Try to break your own idea before somebody else does."
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "Try every passphrase",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Try every passphrase"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "The page rolls a secret from the small chart. Then it tries every passphrase in the order of the chart, until it finds the secret."
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Words in the secret"
+           }
+          ],
+          "options": [
+           "1 word",
+           "2 words",
+           "3 words"
+          ],
+          "id": "f-brk-n"
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Roll a secret and attack it"
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "Choose a word, or roll a word?",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Choose a word, or roll a word?"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Play in pairs. Use block 1 of the chart, which has 36 words."
+           }
+          ]
+         },
+         {
+          "t": "ol",
+          "k": "plain",
+          "i": [
+           {
+            "x": [
+             {
+              "s": "Choose a word from the block. Write it down and hide it. Your partner gets 6 guesses."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "Now roll a die twice to pick the word. Hide it. Your partner gets 6 guesses."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "Swap over. Play each kind of game a few times, and add up the results for the class."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "two",
+          "b": [
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "Games with a chosen word"
+             }
+            ],
+            "kind": "number",
+            "id": "f-brk-cg"
+           },
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "Chosen words that were found"
+             }
+            ],
+            "kind": "number",
+            "id": "f-brk-cf"
+           },
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "Games with a rolled word"
+             }
+            ],
+            "kind": "number",
+            "id": "f-brk-rg"
+           },
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "Rolled words that were found"
+             }
+            ],
+            "kind": "number",
+            "id": "f-brk-rf"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "k": "out",
+          "x": [
+           {
+            "s": "Fill in the four numbers."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "What do you notice?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-brk-notice"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "Look for weak spots",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Look for weak spots"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Tell a classmate exactly how you would make and keep a passphrase. Their job is to find a weak spot. Talk about each of these."
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "stack",
+          "b": [
+           {
+            "t": "tick",
+            "x": [
+             {
+              "s": "You roll again when you do not like a word."
+             }
+            ],
+            "id": "f-brk-t0"
+           },
+           {
+            "t": "tick",
+            "x": [
+             {
+              "s": "You tell a friend one of the words."
+             }
+            ],
+            "id": "f-brk-t1"
+           },
+           {
+            "t": "tick",
+            "x": [
+             {
+              "s": "You use the same passphrase in two places."
+             }
+            ],
+            "id": "f-brk-t2"
+           },
+           {
+            "t": "tick",
+            "x": [
+             {
+              "s": "You keep it on a note stuck to the screen."
+             }
+            ],
+            "id": "f-brk-t3"
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "The weak spot my classmate found"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-brk-got"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "What I told my classmate about theirs"
+           }
+          ],
+          "hint": "Be kind and useful.",
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-brk-gave"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "twist": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 5 of 6",
+    "title": "The twist"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Something is about to change. Your mentor will tell you what."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "",
+    "b": [
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What changed"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-twist-what"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What I will keep"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-twist-keep"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What I will change"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-twist-change"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Why"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-twist-why"
+     }
+    ]
+   }
+  ],
+  "explain": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 6 of 6",
+    "title": "Explain and pass on"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Go back to the person you met in Step 1."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "Help your person",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Help your person"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Show them how it works with a practice passphrase. Then they roll their own."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "For a real passphrase, an adult should use a big list, with five rolls for each word. One such list, with instructions, is on "
+       },
+       {
+        "s": "this page from the Electronic Frontier Foundation",
+        "a": "https://www.eff.org/dice"
+       },
+       {
+        "s": "."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Look away while they roll and while they read their words. You must not see them."
+       }
+      ]
+     },
+     {
+      "t": "box",
+      "k": "stack",
+      "b": [
+       {
+        "t": "tick",
+        "x": [
+         {
+          "s": "I showed them with a practice passphrase first."
+         }
+        ],
+        "id": "f-help-c1"
+       },
+       {
+        "t": "tick",
+        "x": [
+         {
+          "s": "They rolled their own, and I looked away."
+         }
+        ],
+        "id": "f-help-c2"
+       },
+       {
+        "t": "tick",
+        "x": [
+         {
+          "s": "I never saw it. It is not on this page."
+         }
+        ],
+        "id": "f-help-c3"
+       },
+       {
+        "t": "tick",
+        "x": [
+         {
+          "s": "They decided where to use it and how to keep it safe."
+         }
+        ],
+        "id": "f-help-c4"
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What was hard for them?"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-help-hard"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What I did differently to help"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-help-changed"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What they said at the end"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-help-said"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "Say what you tested",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Say what you tested"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Tell a classmate or an adult, out loud. Then write it here."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "The idea I tested"
+       }
+      ],
+      "hint": "For example: “A person can pick numbers as well as a die can.”",
+      "kind": "line",
+      "id": "f-say-claim"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What broke"
+       }
+      ],
+      "hint": "Say it plainly, even if your own idea was the one that broke.",
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-say-broke"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Who I explained it to (how you know them, not their name)"
+       }
+      ],
+      "kind": "line",
+      "id": "f-say-to"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "Pass it on",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Pass it on"
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "One tip for the next person who helps someone to roll a passphrase"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-say-tip"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "What next?",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What next?"
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What I want to make better next, and for whom"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-say-next"
+     }
+    ]
+   }
+  ],
+  "evidence": [
+   {
+    "t": "stephead",
+    "title": "My evidence"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "This is your record of the mission. Copy it and keep it somewhere safe. If this browser loses it, nobody can get it back for you."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "",
+    "b": [
+     {
+      "t": "marks",
+      "items": [
+       "My numbers against a real die, tested by a classmate",
+       "A second try, done a different way",
+       "Two words, counted by me",
+       "The attacker, run at least once",
+       "The choose or roll game",
+       "My person, helped without my seeing their passphrase",
+       "What broke, said plainly",
+       "My first try, made before any help",
+       "The spoken explanation"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "",
+    "b": [
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Your mentor writes one sentence about what they saw. Write one sentence back."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "My sentence back to my mentor"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-mentor-back"
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "row",
+    "b": [
+     {
+      "t": "tool",
+      "k": "button",
+      "s": "Copy my evidence"
+     },
+     {
+      "t": "tool",
+      "k": "button",
+      "s": "Save my evidence as a file"
+     }
+    ]
+   },
+   {
+    "t": "tool",
+    "k": "said"
+   },
+   {
+    "t": "tool",
+    "k": "record"
+   },
+   {
+    "t": "box",
+    "k": "row",
+    "b": [
+     {
+      "t": "tool",
+      "k": "button",
+      "s": "Clear my work from this browser"
+     }
+    ]
+   }
+  ],
+  "mentor": [
+   {
+    "t": "p",
+    "k": "eyebrow",
+    "x": [
+     {
+      "s": "For the mentor"
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "n": 2,
+    "x": [
+     {
+      "s": "Mentor notes"
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "A mentor can be a teacher, a parent or a volunteer in a community group."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "What this mission is for",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What this mission is for"
+       }
+      ]
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Learners"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Stage 4, usually at about age 10. Age is a guide: a learner starts at the stage that fits what they can already do. The circle is family and friends, and its questions are: is it fair, and is it true?"
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Time"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "About 10 hours: 8 planned, and 2 left open for something that happened this term. The hours are a guide. Fit them to your learners and your timetable."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Cybersecurity"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Can I trust it when someone attacks it? The learner plays the attacker and counts the tries."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Quantum"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Can I trust secrets and chance? The learner compares a person, a program and nature as sources of a number that nobody can guess."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Informatics"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Can I trust my own reasoning, written as steps? The learner follows a lookup rule exactly, and counts by multiplying."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "AI"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Can I trust what a machine tells me? One short, planned test with the mentor beside the learner: is a chatbot a good die?"
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Ideas"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Chance, adversaries and evidence."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Habit"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Try again, differently, which is resilience in practice."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Aim"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "What good will I do with it? In Step 6 the learner names what they want to make better next, and for whom."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Returning case"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "The fair draw. It follows Scissors paper stone in Stage 1, and returns as Two qubits in Stage 8 and A draw anyone can check in Stage 9."
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "A plan for the hours",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "A plan for the hours"
+       }
+      ]
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Session"
+          }
+         ]
+        },
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Steps"
+          }
+         ]
+        },
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Hours"
+          }
+         ]
+        },
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "What happens"
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Meet, Think first"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Learners have talked to their person at home. Twenty numbers from the head, and one guess."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "2"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Three ways, Spot"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Three ways to make a secret. Twenty real rolls. Classmates try to spot the die."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "3"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Spot, Roll"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "A second try, done differently. The chatbot test. The chart, and the first practice passphrases."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "4"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Roll"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "A person, a program and nature as sources. Learners choose one and say why."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "5"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Count"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Two words by hand. The counts for one to six words. Advice for their person."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "6"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Break"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "The attacker. The choose or roll game. Classmates look for weak spots."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "7"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "The twist"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Give the twist. Learners change their advice."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "8"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Explain and pass on"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Learners have helped their person at home. They say what they tested and what broke."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "Any"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Open"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "2"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Something from this term, such as a news story about stolen passwords."
+          }
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "With about 5 hours, keep the two lists of twenty, the second try, the chart, the count for two words and the help for one person. Leave the game and the program for another term."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Answers",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Answers"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Two words: 216 × 216 = 46,656. Each extra word multiplies the count by 216. The Count part shows the rest."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Twenty rolls of a fair die have 19 neighbouring pairs. About 3 of them match. A set of twenty rolls with no match at all turns up about 3 times in 100."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "In the game, 6 guesses among 36 words find a rolled word in 1 game out of 6 on average. Nobody knows in advance what a class will find for chosen words. That is the experiment."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "The twist",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "The twist"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Give it in session 7. Do not announce it earlier. Choose one."
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Too long. ",
+          "b": 1
+         },
+         {
+          "s": "Their person says that six words are too many to type on a phone. Look for an answer that matches the risk: fewer words where a login locks after a few wrong tries, and the full length for the one passphrase that guards the others."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Another language. ",
+          "b": 1
+         },
+         {
+          "s": "Their person does not read English easily. Look for a chart of 216 words in the family’s language, or of pictures, read with the same three rolls."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The site says no. ",
+          "b": 1
+         },
+         {
+          "s": "A site demands a capital letter and a number, or allows only 16 characters. Look for a rule that keeps the dice in charge, such as rolling for the number too."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "What to keep: the advice before, the advice after, and the reasons."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "The moment that tests the habit",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "The moment that tests the habit"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "A habit is real only when it costs something. Here it costs pride, twice. A classmate may tell the learner’s list from the die’s at a glance. Later, their person may find the rolled passphrase too hard and want to go back to the old way."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "A learner who makes the second list in a new way, or finds another way to help their person, has kept the habit. One who repeats the first try has not kept it yet. Habits are never scored. Write one sentence about what you saw, and the learner writes one sentence back."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "My one sentence"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-mentor-says"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "What to look for",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What to look for"
+       }
+      ]
+     },
+     {
+      "t": "ol",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Did the learner do the thinking? The twenty numbers and the count for two words show it."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Can they explain it and change it? Ask them to find a word on the chart from three rolls that you call out."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Did they keep the habit when it cost something?"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "This mission gives evidence for one thing a learner can be trusted to do by the end of Stage 4: test a claim or a tool, and report what broke. A level is a permission. You grant it on the evidence, and you can take it back."
+       }
+      ]
+     },
+     {
+      "t": "pick",
+      "label": [
+       {
+        "s": "Level for testing a claim or a tool, and reporting what broke"
+       }
+      ],
+      "options": [
+       "1: watches it being done",
+       "2: does it with a mentor beside them",
+       "3: does it with a mentor nearby to ask",
+       "4: does it alone",
+       "5: guides someone else through it"
+      ],
+      "id": "f-mentor-level"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "With no devices",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "With no devices"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Copy the whole chart from the Roll part onto paper, one block to a page. Learners keep both lists of twenty on paper and count the matching neighbours by hand. A classmate plays the attacker by reading a block from the top while the class counts the tries. The count for two words needs long multiplication or a calculator."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Safety and permission",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Safety and permission"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Send a note home before Step 1, so that families know what the learner will ask and what they will never ask."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "No real password or passphrase is typed on the page, said aloud or shown to the learner. The page saves no passphrase, including practice ones."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The chatbot test is one planned question, asked with the mentor. Nothing personal is typed into the tool. If the tool has an age limit, the adult operates it. Some chatbots run a small program to roll, and others write numbers that only look rolled. A chatbot may not describe itself correctly, so the checks matter more than its answer."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The learner offers. Their person decides whether to change anything, where to use a passphrase and how to keep it."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The small chart is for learning. Four words from it give about 2 billion passphrases, which is too few for a passphrase that guards other passwords. For real use, point adults to a big list with five rolls for each word."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Lessons to draw on",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Lessons to draw on"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Lift lamps",
+          "a": "https://computing.sg/ctsg/#codes-2"
+         },
+         {
+          "s": " (SG Computing Thinkers, Primary 3 to 4): lamps that are on or off add up to a floor number. Each extra lamp doubles how many numbers can be shown."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Cyber news pathway",
+          "a": "https://computing.sg/cybersec/"
+         },
+         {
+          "s": ": the Grade 3 outcome “Make a long passphrase you can remember, and keep it private”, and its practice task Build a passphrase."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Why it is built this way",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Why it is built this way"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "A review of research for the Nuffield Foundation found that young children have even more difficulty with randomness than adults do, and that by about ten many children connect randomness with fairness ("
+         },
+         {
+          "s": "Bryant and Nunes, 2012",
+          "a": "https://www.nuffieldfoundation.org/sites/default/files/files/NUFFIELD_FOUNDATION_CUoP_SUMMARY_REPORT.pdf"
+         },
+         {
+          "s": ")."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "In a study of 3,429 people aged 4 to 91, the ability to behave randomly peaked at about 25. Its tasks included making up rolls of a die ("
+         },
+         {
+          "s": "Gauvrit and others, 2017",
+          "a": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5390965"
+         },
+         {
+          "s": "). It does not give separate results for ages 9 and 10."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The Electronic Frontier Foundation publishes a list of 7,776 words for five dice. Six words from it give 221,073,919,720,733,357,899,776 possible passphrases ("
+         },
+         {
+          "s": "EFF",
+          "a": "https://www.eff.org/dice"
+         },
+         {
+          "s": ")."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The Cyber Security Agency of Singapore advises a passphrase of at least 12 characters, made by stringing together five different words that relate to a memory of your own, and advises people not to write passwords down ("
+         },
+         {
+          "s": "CSA",
+          "a": "https://www.csa.gov.sg/our-programmes/cybersecurity-outreach/cybersecurity-campaigns/the-unseen-enemy-campaign/enable-2fa-and-use-strong-passphrases/"
+         },
+         {
+          "s": "). This mission asks a further question, which the learner tests: what changes if dice choose the words?"
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The trillion tries a second in the Count part is a supposition. Real speeds depend on the attacker’s computers and on how a service stores passwords, which learners meet in Stage 7."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "k": "hint",
+      "x": [
+       {
+        "s": "Facts and links were checked on 29 December 2026. Check them again by 30 June 2027."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Back to the mission"
+     }
+    ]
+   }
+  ]
+ }
+}

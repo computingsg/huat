@@ -1,0 +1,3696 @@
+{
+ "mission": "a-draw-anyone-can-check",
+ "circle": 5,
+ "address": "https://computing.sg/huat/a-draw-anyone-can-check/",
+ "facts": {},
+ "views": {
+  "start": [
+   {
+    "t": "hero",
+    "eyebrow": "Stage 9 mission",
+    "where": "Singapore",
+    "title": "A draw anyone can check",
+    "lede": "When a primary school has more applicants than places, a ballot decides who gets in. Work out a family’s chances from the published numbers. Then build a small draw that nobody has to take on trust, because anyone can check it.",
+    "meta": [
+     {
+      "s": "About 20 hours"
+     },
+     {
+      "s": "Cybersecurity",
+      "area": 1
+     },
+     {
+      "s": "Web3",
+      "area": 1
+     },
+     {
+      "s": "Quantum",
+      "area": 1
+     },
+     {
+      "s": "Informatics",
+      "area": 1
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "What you will have at the end",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What you will have at the end"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "A family’s chances in a ballot, worked out by hand and checked by running it 10,000 times."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "A working draw that anyone can check, used for one real decision."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "One page that explains it to parents."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "You build it for a parent who cannot see inside a ballot, and for the people in one small draw that you will run."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "stack",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Six steps"
+       }
+      ]
+     },
+     {
+      "t": "path",
+      "items": [
+       {
+        "n": "1",
+        "name": "Meet",
+        "line": "Ask a parent what they could check about a ballot. Find one small real draw to run."
+       },
+       {
+        "n": "2",
+        "name": "Think first",
+        "line": "Work out a family’s chances by hand, and make one prediction."
+       },
+       {
+        "n": "3",
+        "name": "Three ways",
+        "line": "Sketch three ways to make a draw that people trust. Then choose one."
+       },
+       {
+        "n": "4",
+        "name": "Build and break",
+        "line": "Check the chances. Build the draw. Compare three sources of random numbers. Then cheat."
+       },
+       {
+        "n": "5",
+        "name": "The twist",
+        "line": "Something changes. Your mentor will tell you what."
+       },
+       {
+        "n": "6",
+        "name": "Explain and pass on",
+        "line": "Run the real draw. Write one page for parents. Hand the draw over."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "k": "hint",
+    "x": [
+     {
+      "s": "Do not write full names, phone numbers or passwords on this page."
+     }
+    ]
+   }
+  ],
+  "meet": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 1 of 6",
+    "title": "Meet the people"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "A draw is fair only when the people in it can believe the result. Start with one of them."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "A parent",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "A parent"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Find a parent, guardian or neighbour who has registered a child for Primary 1, or will soon. Ask these three questions. Write what they say, even when it is not what you expected."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "The person (how you know them, not their name)"
+       }
+      ],
+      "kind": "line",
+      "id": "f-meet-who"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "1. What did you know about how the ballot was run?"
+       }
+      ],
+      "kind": "lines",
+      "rows": 3,
+      "id": "f-meet-knew"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "2. What would you have liked to check for yourself?"
+       }
+      ],
+      "kind": "lines",
+      "rows": 3,
+      "id": "f-meet-check"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "3. What would make you trust a draw that you could not watch?"
+       }
+      ],
+      "kind": "lines",
+      "rows": 3,
+      "id": "f-meet-trust"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "A draw of your own",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "A draw of your own"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Find one small draw near you where people care about the result. It could be the order of presentations, who gets the five places on a trip, or who picks a project topic first. In Step 6 you will run it with the draw that you build."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "The draw"
+       }
+      ],
+      "kind": "line",
+      "id": "f-meet-draw"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "The person in charge of it (their role, not their name)"
+       }
+      ],
+      "kind": "line",
+      "id": "f-meet-boss"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Ask first",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Ask first"
+       }
+      ]
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "The person in charge said yes. My draw may decide this."
+       }
+      ],
+      "id": "f-meet-ok1"
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "Everyone in the draw will be told how it works before it is run."
+       }
+      ],
+      "id": "f-meet-ok2"
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "Nobody pays to enter, and I will use entry numbers, not names."
+       }
+      ],
+      "id": "f-meet-ok3"
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "k": "hint",
+    "x": [
+     {
+      "s": "MOE explains the Primary 1 ballot on its page "
+     },
+     {
+      "s": "Understand how balloting works",
+      "a": "https://www.moe.gov.sg/primary/p1-registration/understand-balloting"
+     },
+     {
+      "s": "."
+     }
+    ]
+   }
+  ],
+  "think-first": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 2 of 6",
+    "title": "Think first"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Do this step alone, on paper. Use no program and no AI tool. It takes about 30 minutes."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "How the ballot decides",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "How the ballot decides"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "When a school has more applicants than places in a phase, the places go to these groups, in this order."
+       }
+      ]
+     },
+     {
+      "t": "ol",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Singapore Citizens living within 1 km of the school"
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Singapore Citizens living 1 km to 2 km away"
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Singapore Citizens living more than 2 km away"
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Permanent Residents living within 1 km"
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Permanent Residents living 1 km to 2 km away"
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Permanent Residents living more than 2 km away"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "The first group that does not fit goes to a ballot for the places that are left. MOE runs the ballot centrally by computer, and says that everyone in it has an equal chance."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "k": "hint",
+      "x": [
+       {
+        "s": "MOE gives two worked examples on "
+       },
+       {
+        "s": "Understand how balloting works",
+        "a": "https://www.moe.gov.sg/primary/p1-registration/understand-balloting"
+       },
+       {
+        "s": ". Read them first."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "A school to work out",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "A school to work out"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "These numbers are made up. In one phase, a school has 60 places and 104 applicants."
+       }
+      ]
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Group"
+          }
+         ]
+        },
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Applicants"
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "x": [
+          {
+           "s": "Singapore Citizens living within 1 km"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "38"
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "x": [
+          {
+           "s": "Singapore Citizens living 1 km to 2 km away"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "41"
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "x": [
+          {
+           "s": "Singapore Citizens living more than 2 km away"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "15"
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "x": [
+          {
+           "s": "Permanent Residents"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "10"
+          }
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "1. Which group goes to the ballot, and for how many places?"
+       }
+      ],
+      "kind": "line",
+      "id": "f-first-group"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "2. What is the chance that one family in that ballot gets a place?"
+       }
+      ],
+      "kind": "line",
+      "id": "f-first-one"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "3. Two friends are both in that ballot. What is the chance that both get a place?"
+       }
+      ],
+      "hint": "Show your working on paper, and keep the paper.",
+      "kind": "line",
+      "id": "f-first-both"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "One prediction",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "One prediction"
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "In Step 4 you will run this ballot 10,000 times. In how many of them will one named family get a place?"
+       }
+      ],
+      "hint": "Write one number. You will compare it with the real count.",
+      "kind": "number",
+      "max": 10000,
+      "id": "f-first-guess"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "One idea",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "One idea"
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "How could a draw be run so that someone who was not there can be sure it was fair?"
+       }
+      ],
+      "kind": "lines",
+      "rows": 3,
+      "id": "f-first-how"
+     }
+    ]
+   },
+   {
+    "t": "tool",
+    "k": "said"
+   }
+  ],
+  "three-ways": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 3 of 6",
+    "title": "Three ways"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "There is more than one way to make people trust a draw. Sketch how each of these would work for your own draw. Then choose one."
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "ways",
+    "b": [
+     {
+      "t": "card",
+      "title": "In front of everyone",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "In front of everyone"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "Numbered slips go into a box. Someone draws them while the entrants watch."
+         }
+        ]
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "What could go wrong?"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-ways-a"
+       }
+      ]
+     },
+     {
+      "t": "card",
+      "title": "By someone we trust",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "By someone we trust"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "One person or office runs a program in private and announces the result."
+         }
+        ]
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "What could go wrong?"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-ways-b"
+       }
+      ]
+     },
+     {
+      "t": "card",
+      "title": "So that anyone can check",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "So that anyone can check"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "The list and the fingerprint of a secret are published first. The secret is revealed afterwards, and anyone can repeat the draw. The practice draw in Step 4 works this way."
+         }
+        ]
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "What could go wrong?"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-ways-c"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "field",
+    "label": [
+     {
+      "s": "A fourth way of your own, if you have one"
+     }
+    ],
+    "kind": "line",
+    "id": "f-ways-own"
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "",
+    "b": [
+     {
+      "t": "radios",
+      "legend": [
+       {
+        "s": "The way I choose for my own draw"
+       }
+      ],
+      "options": [
+       [
+        {
+         "s": "In front of everyone"
+        }
+       ],
+       [
+        {
+         "s": "By someone we trust"
+        }
+       ],
+       [
+        {
+         "s": "So that anyone can check"
+        }
+       ],
+       [
+        {
+         "s": "My own way"
+        }
+       ]
+      ],
+      "id": "f-ways-pick"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Why this one?"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-ways-why"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Why not the others?"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-ways-whyNot"
+     }
+    ]
+   }
+  ],
+  "build-and-break": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 4 of 6",
+    "title": "Build and break"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Check your sums. Build the draw. Find out where its numbers should come from. Then try to cheat. This step has four parts."
+     }
+    ]
+   },
+   {
+    "t": "parts",
+    "parts": [
+     {
+      "name": "Chances",
+      "b": [
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "Check your answers",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Check your answers"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "This tool does two things. It works out the exact chance. It also runs the ballot many times with fair random numbers and counts what happened."
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "box",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "Entries in the ballot"
+               }
+              ],
+              "kind": "number",
+              "max": 5000,
+              "id": "f-sim-n"
+             }
+            ]
+           },
+           {
+            "t": "box",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "Places"
+               }
+              ],
+              "kind": "number",
+              "max": 5000,
+              "id": "f-sim-k"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Run the ballot 10,000 times"
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "The count and the exact chance differ a little. Why?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-sim-why"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "One real school",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "One real school"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "MOE publishes the numbers for each school and each phase of a past year, on "
+           },
+           {
+            "s": "Vacancies and balloting data",
+            "a": "https://www.moe.gov.sg/primary/p1-registration/past-vacancies-and-balloting-data"
+           },
+           {
+            "s": ". Find a school near you and one phase in which a ballot was held. The page gives the places in the ballot and the applicants in it."
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "box",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "School"
+               }
+              ],
+              "kind": "line",
+              "id": "f-real-school"
+             }
+            ]
+           },
+           {
+            "t": "box",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "Phase"
+               }
+              ],
+              "kind": "line",
+              "id": "f-real-phase"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "box",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "Places in the ballot"
+               }
+              ],
+              "kind": "number",
+              "id": "f-real-places"
+             }
+            ]
+           },
+           {
+            "t": "box",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "Applicants in it"
+               }
+              ],
+              "kind": "number",
+              "id": "f-real-applicants"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "What do these numbers not tell a family?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-real-missing"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Draw",
+      "b": [
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "The practice draw",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "The practice draw"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Everyone can use this one to rehearse. It runs on this page, and you can read exactly how it works."
+           }
+          ]
+         },
+         {
+          "t": "details",
+          "summary": [
+           {
+            "s": "How it works"
+           }
+          ],
+          "b": [
+           {
+            "t": "ol",
+            "k": "plain",
+            "i": [
+             {
+              "x": [
+               {
+                "s": "The organiser publishes the list of entries. The list has a fingerprint: 64 characters that change completely if one letter of the list changes."
+               }
+              ]
+             },
+             {
+              "x": [
+               {
+                "s": "The organiser chooses a secret and publishes only its fingerprint. This is the commitment. The secret can no longer be changed without everyone seeing."
+               }
+              ]
+             },
+             {
+              "x": [
+               {
+                "s": "After that, the entrants add a public number that the organiser cannot choose, such as dice rolled in front of them."
+               }
+              ]
+             },
+             {
+              "x": [
+               {
+                "s": "The organiser reveals the secret. The seed is the fingerprint of the secret, the public number and the list’s fingerprint together."
+               }
+              ]
+             },
+             {
+              "x": [
+               {
+                "s": "Each entry gets a score: the fingerprint of the seed and the entry. The lowest score comes first."
+               }
+              ]
+             },
+             {
+              "x": [
+               {
+                "s": "Anyone who repeats steps 4 and 5 gets the same order."
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "1. The list, with one entry on each line"
+           }
+          ],
+          "hint": "Use entry numbers. The page removes spaces at the ends of lines and blank lines, and puts the entries in order.",
+          "kind": "lines",
+          "rows": 6,
+          "id": "f-draw-list"
+         },
+         {
+          "t": "p",
+          "k": "hint",
+          "x": [
+           {
+            "s": "12 entries."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Places to give out"
+           }
+          ],
+          "kind": "number",
+          "id": "f-draw-places"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "2. The organiser’s secret"
+           }
+          ],
+          "hint": "Any text that nobody else could guess. Keep it hidden until step 4.",
+          "kind": "line",
+          "id": "f-draw-secret"
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Make a secret for me"
+           },
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Publish the two fingerprints"
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "3. The public number, added after publishing"
+           }
+          ],
+          "hint": "For a real draw, roll dice in front of the entrants and type what they show.",
+          "kind": "line",
+          "id": "f-draw-pub"
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Reveal the secret and draw"
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         },
+         {
+          "t": "details",
+          "summary": [
+           {
+            "s": "Checking a draw that someone else ran"
+           }
+          ],
+          "b": [
+           {
+            "t": "p",
+            "x": [
+             {
+              "s": "Type the list, the secret that was revealed and the public number above. Paste the two fingerprints that were published here. Then press the reveal button. You must get the same winners."
+             }
+            ]
+           },
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "The list’s fingerprint, as published"
+             }
+            ],
+            "kind": "line",
+            "id": "f-draw-claimList"
+           },
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "The commitment, as published"
+             }
+            ],
+            "kind": "line",
+            "id": "f-draw-claimCommit"
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Fill in the sample values"
+           },
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Start a new draw"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "Now write it yourself",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Now write it yourself"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "A draw that only one page can run is not checkable. Write the same draw in Python. It has 25 lines."
+           }
+          ]
+         },
+         {
+          "t": "pre",
+          "s": "import hashlib\n\ndef fingerprint(text):\n    return hashlib.sha256(text.encode(\"utf-8\")).hexdigest()\n\nentries = [\"E01\", \"E02\", \"E03\", \"E04\", \"E05\", \"E06\",\n           \"E07\", \"E08\", \"E09\", \"E10\", \"E11\", \"E12\"]\nplaces = 5\nsecret = \"teh-tarik-0915\"\npublic = \"463251\"\n\nentries.sort()\nlist_print = fingerprint(\"\\n\".join(entries))\ncommitment = fingerprint(secret)\nseed = fingerprint(secret + \"|\" + public + \"|\" + list_print)\n\nscores = []\nfor entry in entries:\n    scores.append([fingerprint(seed + \"|\" + entry), entry])\nscores.sort()\n\nprint(\"List:\", list_print)\nprint(\"Commitment:\", commitment)\nfor i in range(places):\n    print(i + 1, scores[i][1])"
+         },
+         {
+          "t": "ul",
+          "k": "plain small",
+          "i": [
+           {
+            "x": [
+             {
+              "s": "fingerprint",
+              "c": 1
+             },
+             {
+              "s": " turns any text into 64 characters. The same text always gives the same 64."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "entries.sort()",
+              "c": 1
+             },
+             {
+              "s": " puts the list in one agreed order, so the order in which people signed up cannot matter."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "commitment",
+              "c": 1
+             },
+             {
+              "s": " is what the organiser publishes before the draw. It fixes the secret without showing it."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "seed",
+              "c": 1
+             },
+             {
+              "s": " mixes the secret, the public number and the list. Change any one of them and the seed changes."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "scores.sort()",
+              "c": 1
+             },
+             {
+              "s": " puts the lowest score first. Nobody can choose a score."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Run it with the sample values. It must print the same list fingerprint and commitment as this page, and these five winners: "
+           },
+           {
+            "s": "E09, E02, E06, E03, E08",
+            "b": 1
+           },
+           {
+            "s": ". If it does not, your program or your reading of the six steps has a bug. Find it."
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Does your program agree with this page?"
+           }
+          ],
+          "options": [
+           "Yes, the same five winners",
+           "No, not yet"
+          ],
+          "id": "f-own-same"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "A bug I found on the way, and how I found it"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-own-bug"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "k": "hint",
+        "x": [
+         {
+          "s": "A check digit on a barcode is a small cousin of a fingerprint. See "
+         },
+         {
+          "s": "Barcode check",
+          "a": "https://computing.sg/ctsg/#codes-5"
+         },
+         {
+          "s": " on SG Computing Thinkers. For lists and loops in Python, see "
+         },
+         {
+          "s": "Python from zero",
+          "a": "https://computing.sg/bettercomputing/python/"
+         },
+         {
+          "s": "."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Randomness",
+      "b": [
+       {
+        "t": "box",
+        "k": "stack",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Where do the numbers come from?"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Your draw needs two numbers that nobody can guess: the organiser’s secret and the public number. Try three places they could come from."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "A person",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "A person"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Tap 60 digits, as randomly as you can."
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "seqbox"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Who could know this number before the draw?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-rand-know1"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Can anyone check where it came from?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-rand-check1"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "A program",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "A program"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "This small program makes each number from the one before: "
+           },
+           {
+            "s": "next = (last × 48271) mod 2147483647",
+            "c": 1
+           },
+           {
+            "s": ". It turns each number into a digit."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Its starting number"
+           }
+          ],
+          "kind": "number",
+          "id": "f-rand-seed"
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         },
+         {
+          "t": "p",
+          "k": "hint",
+          "x": [
+           {
+            "s": "Type the same starting number again and you get the same digits. Python’s random module works in this way, with a much longer formula. Its manual says that it should not be used for security. Python’s secrets module starts from numbers that the computer collects for this purpose."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Who could know this number before the draw?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-rand-know2"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Can anyone check where it came from?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-rand-check2"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "A quantum device",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "A quantum device"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Since June 2025, NIST, which is the standards institute of the United States, and the University of Colorado Boulder have run a free public service that makes random numbers from pairs of entangled photons. Each value comes with a record that anyone can trace. Open "
+           },
+           {
+            "s": "the randomness beacon",
+            "a": "https://random.colorado.edu/"
+           },
+           {
+            "s": ", copy one value and paste it here."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "A value from the beacon"
+           }
+          ],
+          "hint": "The page keeps the characters 0 to 9 and drops the letters a to f. The digits that are left stay fair.",
+          "kind": "lines",
+          "rows": 3,
+          "id": "f-rand-quantum"
+         },
+         {
+          "t": "p",
+          "k": "hint",
+          "x": [
+           {
+            "s": "0 digits found."
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "k": "hint",
+          "x": [
+           {
+            "s": "If you ran real qubits in Stage 8, you can paste digits from that run instead. A quantum simulator does not count. It is a program."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Who could know this number before the draw?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-rand-know3"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Can anyone check where it came from?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-rand-check3"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "title": "The same three checks on each",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "The same three checks on each"
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         },
+         {
+          "t": "p",
+          "k": "hint",
+          "x": [
+           {
+            "s": "The best guesser is the best of three simple rules: the digit used least so far, the same digit again, and one more than the last digit. Sixty digits is a small test, so each count is rough."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "Choose",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Choose"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "The checks can catch a person. They cannot tell a program from a quantum device. So what matters for your draw?"
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "The organiser’s secret will come from"
+           }
+          ],
+          "options": [
+           "A person",
+           "A program",
+           "A quantum device",
+           "Dice rolled in front of everyone"
+          ],
+          "id": "f-rand-secretFrom"
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "The public number will come from"
+           }
+          ],
+          "options": [
+           "A person",
+           "A program",
+           "A quantum device",
+           "Dice rolled in front of everyone"
+          ],
+          "id": "f-rand-pubFrom"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Why?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 3,
+          "id": "f-rand-why"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Break",
+      "b": [
+       {
+        "t": "box",
+        "k": "stack",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Now cheat"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "You are the organiser, and you want a friend to win. Try each of these on the practice draw."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "Change something after publishing",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Change something after publishing"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Go back to the Draw part. Publish, then change one entry of the list and reveal. Publish again, then change the secret and reveal."
+           }
+          ]
+         },
+         {
+          "t": "tick",
+          "x": [
+           {
+            "s": "I changed the list after publishing, and the page caught it."
+           }
+          ],
+          "id": "f-attack-caught1"
+         },
+         {
+          "t": "tick",
+          "x": [
+           {
+            "s": "I revealed a different secret, and the page caught it."
+           }
+          ],
+          "id": "f-attack-caught2"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "Choose the secret to suit a friend",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Choose the secret to suit a friend"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Suppose there is no public number. Before publishing anything, the organiser can try one secret after another, in private, until a friend comes first."
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "The entry to favour"
+           }
+          ],
+          "options": [
+           "E01",
+           "E02",
+           "E03",
+           "E04",
+           "E05",
+           "E06",
+           "E07",
+           "E08",
+           "E09",
+           "E10",
+           "E11",
+           "E12"
+          ],
+          "id": "f-attack-fav"
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Find a secret that puts this entry first"
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Now the entrants roll dice after the fingerprint is published. Type what they rolled"
+           }
+          ],
+          "kind": "line",
+          "id": "f-attack-pub"
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         },
+         {
+          "t": "p",
+          "k": "hint",
+          "x": [
+           {
+            "s": "The organiser had to fix the secret before the dice were rolled. That is why the order of the steps matters."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "A shuffle that looks fair",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "A shuffle that looks fair"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Many draws shuffle the list and take the top. Here are two shuffles. One of them is not fair."
+           }
+          ]
+         },
+         {
+          "t": "pre",
+          "s": "import secrets\n\ndef shuffle_a(names):\n    n = len(names)\n    for i in range(n):\n        j = secrets.randbelow(n)        # any position\n        names[i], names[j] = names[j], names[i]\n\ndef shuffle_b(names):\n    n = len(names)\n    for i in range(n - 1, 0, -1):\n        j = secrets.randbelow(i + 1)    # a position from 0 to i\n        names[i], names[j] = names[j], names[i]"
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Run each on A, B, C 60,000 times"
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Which shuffle is fair? How could you tell without running it?"
+           }
+          ],
+          "hint": "Count how many different ways each shuffle can go for three names. Can that number be shared equally among six orders?",
+          "kind": "lines",
+          "rows": 3,
+          "id": "f-attack-fair"
+         },
+         {
+          "t": "p",
+          "k": "note",
+          "x": [
+           {
+            "s": "This has happened. In 2010, Microsoft’s browser choice screen in Europe was meant to list five browsers in random order. Rob Weir, an engineer at IBM, ran its code 10,000 times. Internet Explorer came fifth in half of them. The code had shuffled the list by sorting it with random comparisons."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "box",
+        "k": "stack",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Swap with a classmate"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Give your own Python draw to a classmate for fifteen minutes. Their job is to rig it or break it. Then try to break theirs."
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "card",
+          "b": [
+           {
+            "t": "radios",
+            "legend": [
+             {
+              "s": "Things to try"
+             }
+            ],
+            "options": [
+             [
+              {
+               "s": "Enter the same entry twice."
+              }
+             ],
+             [
+              {
+               "s": "Change one character of the list after it is published."
+              }
+             ],
+             [
+              {
+               "s": "Reveal a different secret."
+              }
+             ],
+             [
+              {
+               "s": "Choose the public number yourself, as the organiser."
+              }
+             ],
+             [
+              {
+               "s": "Run the draw twice with the same values. Is the order the same?"
+              }
+             ],
+             [
+              {
+               "s": "Read the code. Find a step that the organiser could bend."
+              }
+             ]
+            ],
+            "id": ""
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "card do",
+          "b": [
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "What my classmate found in my draw"
+             }
+            ],
+            "kind": "lines",
+            "rows": 3,
+            "id": "f-swap-got"
+           },
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "My report on theirs"
+             }
+            ],
+            "hint": "Write one thing that works, one thing that failed, and one suggestion. Be kind and useful.",
+            "kind": "lines",
+            "rows": 3,
+            "id": "f-swap-gave"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "box",
+        "k": "stack",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Each time you used AI"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Write one entry each time you use an AI tool in this mission. Your mentor reads it to see who did the thinking."
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "stack",
+          "b": [
+           {
+            "t": "box",
+            "k": "card",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "What I asked the AI"
+               }
+              ],
+              "kind": "line",
+              "id": "f-log-0-ask"
+             },
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "What I kept"
+               }
+              ],
+              "kind": "line",
+              "id": "f-log-0-kept"
+             },
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "What I threw away, and why"
+               }
+              ],
+              "kind": "line",
+              "id": "f-log-0-threw"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Add an entry"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "k": "hint",
+        "x": [
+         {
+          "s": "Rig only practice draws, and a classmate’s after they say yes. The "
+         },
+         {
+          "s": "cyber news pathway",
+          "a": "https://computing.sg/cybersec/"
+         },
+         {
+          "s": " has the same rule: use these skills only where you have permission to test."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "twist": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 5 of 6",
+    "title": "The twist"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Something is about to change. Your mentor will tell you what."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "",
+    "b": [
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What changed"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-twist-what"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What I will keep"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-twist-keep"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What I will change"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-twist-change"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Why"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-twist-why"
+     }
+    ]
+   }
+  ],
+  "explain": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 6 of 6",
+    "title": "Explain and pass on"
+   },
+   {
+    "t": "box",
+    "k": "stack",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Run the real draw"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Use your own program for the draw that you found in Step 1. Publish first. Roll the dice in front of the entrants. Then reveal."
+       }
+      ]
+     },
+     {
+      "t": "box",
+      "k": "card do",
+      "b": [
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "Where I published the two fingerprints, and when"
+         }
+        ],
+        "kind": "line",
+        "id": "f-run-where"
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "How the public number was made, and who saw it"
+         }
+        ],
+        "kind": "line",
+        "id": "f-run-pub"
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "An entrant who checked the result without my help (initials only)"
+         }
+        ],
+        "kind": "line",
+        "id": "f-run-checker"
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "What they said"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-run-said"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "stack",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "One page for parents"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Write for the parent you met in Step 1. They should be able to check the sample draw with your page and a phone, without you in the room."
+       }
+      ]
+     },
+     {
+      "t": "box",
+      "k": "card do",
+      "b": [
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "My explanation"
+         }
+        ],
+        "kind": "lines",
+        "rows": 9,
+        "id": "f-parents-text"
+       },
+       {
+        "t": "p",
+        "k": "hint",
+        "x": [
+         {
+          "s": "0 words. Aim for under 250."
+         }
+        ]
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "What happened when the parent tried it"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-parents-tried"
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "What I changed afterwards"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-parents-said"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "k": "note",
+      "x": [
+       {
+        "s": "A clever draw that a parent cannot check is not finished. If they got stuck, change the explanation or change the draw."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "stack",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Say it aloud"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Explain your draw to a friend who is not in this class. Take three minutes. Then change one thing while your mentor watches."
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "What a family’s chance was, and how you know."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Why the organiser cannot choose the winners."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "One way you rigged it, and what stopped that."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "What you are still unsure of."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "box",
+      "k": "card do",
+      "b": [
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "The cheat I will show"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-say-fail"
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "What I am still unsure of"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-say-unsure"
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "I explained it to (initials only)"
+         }
+        ],
+        "kind": "line",
+        "id": "f-say-to"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "stack",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Hand it over"
+       }
+      ]
+     },
+     {
+      "t": "box",
+      "k": "card do",
+      "b": [
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "A note for the person who runs this draw next time"
+         }
+        ],
+        "hint": "Say what to publish and when, how to make the public number, and how anyone can check the result.",
+        "kind": "lines",
+        "rows": 4,
+        "id": "f-say-hand"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "What next?",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What next?"
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What I want to make better next, and for whom"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-say-next"
+     }
+    ]
+   }
+  ],
+  "evidence": [
+   {
+    "t": "stephead",
+    "title": "My evidence"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "This is your record of the mission. Copy it and keep it somewhere safe. If this browser loses it, nobody can get it back for you."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "",
+    "b": [
+     {
+      "t": "marks",
+      "items": [
+       "The chance calculation, by hand and by running it",
+       "The numbers for one real school",
+       "The practice draw, published and revealed",
+       "My own program, which agrees with the page",
+       "Three sources of random numbers, compared",
+       "Two ways to cheat, tried",
+       "The real draw, checked by an entrant",
+       "One page for parents, tried on a parent",
+       "My first attempt, made before any help",
+       "A review given and a review received",
+       "Each use of AI",
+       "The spoken explanation"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "",
+    "b": [
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Your mentor writes one sentence about what they saw. Write one sentence back."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "My sentence back to my mentor"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-mentor-back"
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "row",
+    "b": [
+     {
+      "t": "tool",
+      "k": "button",
+      "s": "Copy my evidence"
+     },
+     {
+      "t": "tool",
+      "k": "button",
+      "s": "Save my evidence as a file"
+     }
+    ]
+   },
+   {
+    "t": "tool",
+    "k": "said"
+   },
+   {
+    "t": "tool",
+    "k": "record"
+   },
+   {
+    "t": "box",
+    "k": "row",
+    "b": [
+     {
+      "t": "tool",
+      "k": "button",
+      "s": "Clear my work from this browser"
+     }
+    ]
+   }
+  ],
+  "mentor": [
+   {
+    "t": "p",
+    "k": "eyebrow",
+    "x": [
+     {
+      "s": "For the mentor"
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "n": 2,
+    "x": [
+     {
+      "s": "Mentor notes"
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "A mentor can be a teacher, a parent or a volunteer in a community group."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "What this mission is for",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What this mission is for"
+       }
+      ]
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Learners"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Stage 9, usually at about age 15. Age is a guide: a learner starts at the stage that fits what they can already do. The circle is Singapore, and its question is: can it be trusted at scale?"
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Time"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "About 20 hours: 16 planned, and 4 left open for something that happened this term. The hours are a guide. Fit them to your learners and your timetable."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Cybersecurity"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Can I trust it when someone attacks it? Here the attacker is the organiser."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Web3"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Can I trust a stranger with no middleman? A commitment and a public record replace the trusted person."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Quantum"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Can I trust secrets and chance? The learner asks where a number that nobody can guess comes from."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Informatics"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Can I trust my own reasoning, written as steps? Two programs must agree, and one shuffle is wrong."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Ideas"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Chance, proof, adversaries and agreement."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Habit"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Build for someone, which is care in practice."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Aim"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "What good will I do with it? In Step 6 the learner names what they want to make better next, and for whom."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Returning case"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "The fair draw. It follows Scissors paper stone in Stage 1, Roll a passphrase in Stage 4 and Two qubits in Stage 8. This is its last visit."
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "A plan for the hours",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "A plan for the hours"
+       }
+      ]
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Week"
+          }
+         ]
+        },
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Steps"
+          }
+         ]
+        },
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Hours"
+          }
+         ]
+        },
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "What happens"
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Meet, Think first"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "2"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Interview a parent. Find a real draw. Work out the chances by hand."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "2"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Three ways, Chances"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "2"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Sketch three ways. Check the hand answers by running the ballot, and with MOE’s published numbers."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "3"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Draw"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "2.5"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Use the practice draw. Write the same draw in Python until the two agree."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "4"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Randomness"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "2"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Compare a person, a program and a quantum device."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "5"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Break"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "2.5"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Rig the draw. Compare two shuffles. Swap with a classmate."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "6"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "The twist"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1.5"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Give the twist. Learners change the design."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "7"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "The real draw"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "2"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Publish, roll, reveal. One entrant checks the result."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "8"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Explain and pass on"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1.5"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "One page for parents, tried on a parent. Explain aloud. Hand over."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "Any"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Open"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "4"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Something from this term, such as a draw or a ballot in the news."
+          }
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "With about 10 hours, keep Think first, the Draw part, the rigging tool in the Break part and the real draw. Leave the Python program and the comparison of random numbers for another term."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Answers for Step 2",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Answers for Step 2"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "The 38 citizens within 1 km take 38 places. The 41 citizens living 1 km to 2 km away go to the ballot for the 22 places left. One family has 22 chances in 41, about 54%. Both friends get places with chance 22/41 × 21/40, about 28%. In 10,000 ballots, one family gets a place about 5,370 times."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Do not give these out. Learners check their own answers in Step 4."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "The twist",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "The twist"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Give it in week 6, after the swap. Do not announce it earlier. Choose one."
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "A late entry. ",
+          "b": 1
+         },
+         {
+          "s": "After the fingerprints are published, one entrant was left off the list by mistake. Look for a rule that was agreed before the draw, or a new publication that everyone can see. A quiet change to the list fails."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "No reveal. ",
+          "b": 1
+         },
+         {
+          "s": "The organiser says that the secret is lost. Perhaps they did not like the result. Look for designs that survive this, such as two organisers who each commit to a secret, or a rule published in advance for what happens next."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Three hundred entries. ",
+          "b": 1
+         },
+         {
+          "s": "The draw is now for a whole level, and results must be explained in more than one language. Look for what must change in the list, the checking and the page for parents."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "What to keep: the design before, the design after, and the reasons."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "The moment that tests the habit",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "The moment that tests the habit"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "A habit is real only when it costs something. Here it costs pride. The learner has built something clever, and the parent from Step 1 cannot follow it. Watch what the learner does next."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "A learner who rewrites the page, or simplifies the draw so that the parent can check it, has kept the habit. Habits are never scored. Write one sentence about what you saw, and the learner writes one sentence back."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "My one sentence"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-mentor-says"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "What to look for",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What to look for"
+       }
+      ]
+     },
+     {
+      "t": "ol",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Did the learner do the thinking? The hand calculation and the AI use log show it."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Can they explain it and change it? Ask for one change while you watch."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Did they keep the habit when it cost something?"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "This mission gives evidence for one thing a learner can be trusted to do by the end of Stage 10: ship software with tests and a review from someone else. The test is that two programs agree. The review is the classmate’s attack. A level is a permission. You grant it on the evidence, and you can take it back."
+       }
+      ]
+     },
+     {
+      "t": "pick",
+      "label": [
+       {
+        "s": "Level for shipping software with tests and a review from someone else"
+       }
+      ],
+      "options": [
+       "1: watches it being done",
+       "2: does it with a mentor beside them",
+       "3: does it with a mentor nearby to ask",
+       "4: does it alone",
+       "5: guides someone else through it"
+      ],
+      "id": "f-mentor-level"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "With no devices",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "With no devices"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "A sealed envelope does the work of the fingerprint. The organiser writes a secret number from 1 to 100, seals it and signs across the flap. The envelope is pinned up where all can see. The entrants roll dice for the public number. Then the envelope is opened. Add the two numbers, count that many places round the numbered list, and carry on round for each further place. Learners can still try to cheat, and can still work out the chances by hand."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Safety and permission",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Safety and permission"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "The real draw needs the yes of the person in charge, and entrants who know how it works. Keep the stakes small."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Nobody pays to enter. A draw that people pay to enter is a lottery, and learners do not run one."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Use entry numbers, not names."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "This mission does not test MOE’s ballot. It uses MOE’s published rules and numbers to practise working out chances."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Lessons to draw on",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Lessons to draw on"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Barcode check",
+          "a": "https://computing.sg/ctsg/#codes-5"
+         },
+         {
+          "s": " (SG Computing Thinkers, Secondary 3 to 4): a check digit catches a change, which is the idea behind a fingerprint."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Python from zero",
+          "a": "https://computing.sg/bettercomputing/python/"
+         },
+         {
+          "s": " and "
+         },
+         {
+          "s": "Better G3 Computing",
+          "a": "https://computing.sg/bettercomputing/g3/"
+         },
+         {
+          "s": ": lists, loops and functions for the learner’s own program."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Cyber news pathway",
+          "a": "https://computing.sg/cybersec/"
+         },
+         {
+          "s": ": the Grade 9 outcome on a threat model, and the rules of play."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Why it is built this way",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Why it is built this way"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "The ballot is real and the numbers are public. MOE says that computerised balloting is conducted centrally and that all applicants in a ballot have an equal chance ("
+         },
+         {
+          "s": "MOE",
+          "a": "https://www.moe.gov.sg/primary/p1-registration/understand-balloting"
+         },
+         {
+          "s": "). It publishes the places and applicants in each ballot ("
+         },
+         {
+          "s": "MOE data",
+          "a": "https://www.moe.gov.sg/primary/p1-registration/past-vacancies-and-balloting-data"
+         },
+         {
+          "s": ")."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "A random order can be wrong without anyone meaning it. In 2010 a test of Microsoft’s browser choice screen found Internet Explorer in fifth place half the time ("
+         },
+         {
+          "s": "Computerworld",
+          "a": "https://www.computerworld.com/article/1440228/microsoft-s-eu-ballot-fails-to-randomize-browser-order.html"
+         },
+         {
+          "s": ")."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Public dice are used for real decisions. Colorado audits its elections by checking a random sample of paper ballots. The seed that picks the sample is made by rolling 20 ten-sided dice at a public meeting ("
+         },
+         {
+          "s": "Colorado Secretary of State",
+          "a": "https://www.sos.state.co.us/pubs/elections/RLA/faqs.html"
+         },
+         {
+          "s": ")."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "A public quantum source exists. In June 2025, NIST and the University of Colorado Boulder opened a beacon that makes random numbers from entangled photons, with a record that anyone can trace ("
+         },
+         {
+          "s": "NIST",
+          "a": "https://www.nist.gov/node/1883571"
+         },
+         {
+          "s": ")."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Python’s manual warns that its random module “should not be used for security purposes” ("
+         },
+         {
+          "s": "Python documentation",
+          "a": "https://docs.python.org/3/library/random.html"
+         },
+         {
+          "s": ")."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "k": "hint",
+      "x": [
+       {
+        "s": "Facts and links were checked on 29 December 2026. Check them again by 30 June 2027."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Back to the mission"
+     }
+    ]
+   }
+  ]
+ }
+}

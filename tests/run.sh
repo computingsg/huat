@@ -10,3 +10,5 @@ for f in tests/*.test.js; do
   case "$f" in *.logic.test.js|tests/lib.test.js) continue;; esac
   echo "== $f"; node "$f"
 done
+# The books take their shared words from a copy of each mission page. A page that changed needs a new copy.
+node books/tools/outline.js --check

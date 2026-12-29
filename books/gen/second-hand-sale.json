@@ -1,0 +1,3631 @@
+{
+ "mission": "second-hand-sale",
+ "circle": 3,
+ "address": "https://computing.sg/huat/second-hand-sale/",
+ "facts": {},
+ "views": {
+  "start": [
+   {
+    "t": "hero",
+    "eyebrow": "Stage 5 mission",
+    "where": "My school",
+    "title": "The second-hand sale",
+    "lede": "Books, toys and uniforms that one family has outgrown are useful to another. Run a small sale of them. Ask buyers before you collect anything, set fair prices, and keep a record that every seller can check.",
+    "meta": [
+     {
+      "s": "About 10 hours"
+     },
+     {
+      "s": "A team of three to five"
+     },
+     {
+      "s": "Financial literacy",
+      "area": 1
+     },
+     {
+      "s": "Web3",
+      "area": 1
+     },
+     {
+      "s": "Informatics",
+      "area": 1
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "What you will have at the end",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What you will have at the end"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Ten buyers’ answers, asked before you collected a single thing."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "A sale record that every seller can check."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "An answer to one question: when someone pays by QR code, which records change, and who keeps them?"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "You do this for the buyers, and for every seller who trusts you with their things."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "stack",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Six steps"
+       }
+      ]
+     },
+     {
+      "t": "path",
+      "items": [
+       {
+        "n": "1",
+        "name": "Meet",
+        "line": "Ask ten likely buyers what they would buy, and for how much."
+       },
+       {
+        "n": "2",
+        "name": "Think first",
+        "line": "Set one price by yourself, and make one prediction."
+       },
+       {
+        "n": "3",
+        "name": "Three ways",
+        "line": "Look at three ways to keep the record. Agree where the money will go."
+       },
+       {
+        "n": "4",
+        "name": "Build and break",
+        "line": "Set the prices. Practise the record. Try to cheat it. Then run the sale."
+       },
+       {
+        "n": "5",
+        "name": "The twist",
+        "line": "Something changes. Your mentor will tell you what."
+       },
+       {
+        "n": "6",
+        "name": "Explain and pass on",
+        "line": "Compare what buyers said with what they did. Report to every seller."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "k": "hint",
+    "x": [
+     {
+      "s": "Use seller numbers, not names. Do not write phone numbers or bank details on this page."
+     }
+    ]
+   }
+  ],
+  "meet": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 1 of 6",
+    "title": "Meet your buyers"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Do not collect anything yet. First find out what people would buy."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Who to ask",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Who to ask"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Ask ten people who might come to your sale: people your own age, older pupils, parents and teachers."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Do not ask younger children to buy."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "A buyer may say no. Thank them, and choose “Nothing”. That answer is useful too."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "Ten buyers",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Ten buyers"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Ask each one: what would you buy at a second-hand sale, and what is the most you would pay for it?"
+       }
+      ]
+     },
+     {
+      "t": "ol",
+      "k": "lrows",
+      "i": [
+       {
+        "b": [
+         {
+          "t": "p",
+          "k": "span",
+          "x": [
+           {
+            "s": "1"
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Who"
+           }
+          ],
+          "options": [
+           "My age",
+           "Older pupil",
+           "Parent",
+           "Teacher",
+           "Other adult"
+          ],
+          "id": "f-meet-buyers-0-who"
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Would buy"
+           }
+          ],
+          "options": [
+           "Book",
+           "Toy or game",
+           "Uniform",
+           "Nothing"
+          ],
+          "id": "f-meet-buyers-0-what"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Most they would pay ($)"
+           }
+          ],
+          "kind": "line",
+          "id": "f-meet-buyers-0-pay"
+         }
+        ]
+       },
+       {
+        "b": [
+         {
+          "t": "p",
+          "k": "span",
+          "x": [
+           {
+            "s": "2"
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Who"
+           }
+          ],
+          "options": [
+           "My age",
+           "Older pupil",
+           "Parent",
+           "Teacher",
+           "Other adult"
+          ],
+          "id": "f-meet-buyers-1-who"
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Would buy"
+           }
+          ],
+          "options": [
+           "Book",
+           "Toy or game",
+           "Uniform",
+           "Nothing"
+          ],
+          "id": "f-meet-buyers-1-what"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Most they would pay ($)"
+           }
+          ],
+          "kind": "line",
+          "id": "f-meet-buyers-1-pay"
+         }
+        ]
+       },
+       {
+        "b": [
+         {
+          "t": "p",
+          "k": "span",
+          "x": [
+           {
+            "s": "3"
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Who"
+           }
+          ],
+          "options": [
+           "My age",
+           "Older pupil",
+           "Parent",
+           "Teacher",
+           "Other adult"
+          ],
+          "id": "f-meet-buyers-2-who"
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Would buy"
+           }
+          ],
+          "options": [
+           "Book",
+           "Toy or game",
+           "Uniform",
+           "Nothing"
+          ],
+          "id": "f-meet-buyers-2-what"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Most they would pay ($)"
+           }
+          ],
+          "kind": "line",
+          "id": "f-meet-buyers-2-pay"
+         }
+        ]
+       },
+       {
+        "b": [
+         {
+          "t": "p",
+          "k": "span",
+          "x": [
+           {
+            "s": "4"
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Who"
+           }
+          ],
+          "options": [
+           "My age",
+           "Older pupil",
+           "Parent",
+           "Teacher",
+           "Other adult"
+          ],
+          "id": "f-meet-buyers-3-who"
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Would buy"
+           }
+          ],
+          "options": [
+           "Book",
+           "Toy or game",
+           "Uniform",
+           "Nothing"
+          ],
+          "id": "f-meet-buyers-3-what"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Most they would pay ($)"
+           }
+          ],
+          "kind": "line",
+          "id": "f-meet-buyers-3-pay"
+         }
+        ]
+       },
+       {
+        "b": [
+         {
+          "t": "p",
+          "k": "span",
+          "x": [
+           {
+            "s": "5"
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Who"
+           }
+          ],
+          "options": [
+           "My age",
+           "Older pupil",
+           "Parent",
+           "Teacher",
+           "Other adult"
+          ],
+          "id": "f-meet-buyers-4-who"
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Would buy"
+           }
+          ],
+          "options": [
+           "Book",
+           "Toy or game",
+           "Uniform",
+           "Nothing"
+          ],
+          "id": "f-meet-buyers-4-what"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Most they would pay ($)"
+           }
+          ],
+          "kind": "line",
+          "id": "f-meet-buyers-4-pay"
+         }
+        ]
+       },
+       {
+        "b": [
+         {
+          "t": "p",
+          "k": "span",
+          "x": [
+           {
+            "s": "6"
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Who"
+           }
+          ],
+          "options": [
+           "My age",
+           "Older pupil",
+           "Parent",
+           "Teacher",
+           "Other adult"
+          ],
+          "id": "f-meet-buyers-5-who"
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Would buy"
+           }
+          ],
+          "options": [
+           "Book",
+           "Toy or game",
+           "Uniform",
+           "Nothing"
+          ],
+          "id": "f-meet-buyers-5-what"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Most they would pay ($)"
+           }
+          ],
+          "kind": "line",
+          "id": "f-meet-buyers-5-pay"
+         }
+        ]
+       },
+       {
+        "b": [
+         {
+          "t": "p",
+          "k": "span",
+          "x": [
+           {
+            "s": "7"
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Who"
+           }
+          ],
+          "options": [
+           "My age",
+           "Older pupil",
+           "Parent",
+           "Teacher",
+           "Other adult"
+          ],
+          "id": "f-meet-buyers-6-who"
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Would buy"
+           }
+          ],
+          "options": [
+           "Book",
+           "Toy or game",
+           "Uniform",
+           "Nothing"
+          ],
+          "id": "f-meet-buyers-6-what"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Most they would pay ($)"
+           }
+          ],
+          "kind": "line",
+          "id": "f-meet-buyers-6-pay"
+         }
+        ]
+       },
+       {
+        "b": [
+         {
+          "t": "p",
+          "k": "span",
+          "x": [
+           {
+            "s": "8"
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Who"
+           }
+          ],
+          "options": [
+           "My age",
+           "Older pupil",
+           "Parent",
+           "Teacher",
+           "Other adult"
+          ],
+          "id": "f-meet-buyers-7-who"
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Would buy"
+           }
+          ],
+          "options": [
+           "Book",
+           "Toy or game",
+           "Uniform",
+           "Nothing"
+          ],
+          "id": "f-meet-buyers-7-what"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Most they would pay ($)"
+           }
+          ],
+          "kind": "line",
+          "id": "f-meet-buyers-7-pay"
+         }
+        ]
+       },
+       {
+        "b": [
+         {
+          "t": "p",
+          "k": "span",
+          "x": [
+           {
+            "s": "9"
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Who"
+           }
+          ],
+          "options": [
+           "My age",
+           "Older pupil",
+           "Parent",
+           "Teacher",
+           "Other adult"
+          ],
+          "id": "f-meet-buyers-8-who"
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Would buy"
+           }
+          ],
+          "options": [
+           "Book",
+           "Toy or game",
+           "Uniform",
+           "Nothing"
+          ],
+          "id": "f-meet-buyers-8-what"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Most they would pay ($)"
+           }
+          ],
+          "kind": "line",
+          "id": "f-meet-buyers-8-pay"
+         }
+        ]
+       },
+       {
+        "b": [
+         {
+          "t": "p",
+          "k": "span",
+          "x": [
+           {
+            "s": "10"
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Who"
+           }
+          ],
+          "options": [
+           "My age",
+           "Older pupil",
+           "Parent",
+           "Teacher",
+           "Other adult"
+          ],
+          "id": "f-meet-buyers-9-who"
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "Would buy"
+           }
+          ],
+          "options": [
+           "Book",
+           "Toy or game",
+           "Uniform",
+           "Nothing"
+          ],
+          "id": "f-meet-buyers-9-what"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Most they would pay ($)"
+           }
+          ],
+          "kind": "line",
+          "id": "f-meet-buyers-9-pay"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "k": "out",
+      "x": [
+       {
+        "s": "Nobody asked yet."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Ask first",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Ask first"
+       }
+      ]
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "An adult has agreed to hold the money: a teacher, a parent or a group leader."
+       }
+      ],
+      "id": "f-meet-ok1"
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "We have a place and a time, and the person in charge of the place said yes."
+       }
+      ],
+      "id": "f-meet-ok2"
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "Each seller’s family agrees to what that seller will bring."
+       }
+      ],
+      "id": "f-meet-ok3"
+     }
+    ]
+   }
+  ],
+  "think-first": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 2 of 6",
+    "title": "Think first"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Each of you does this alone, on paper, before the team talks. Then choose one person’s answers to type here."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "One price",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "One price"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Look at what your ten buyers said. A storybook in good condition is on your table."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "The price I would put on it ($)"
+       }
+      ],
+      "kind": "line",
+      "id": "f-first-price"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "How I chose that price"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-first-how"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "One prediction",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "One prediction"
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Of the buyers who said they would buy something, how many will really buy on the day?"
+       }
+      ],
+      "hint": "Write one number. You will check it after the sale.",
+      "kind": "number",
+      "max": 10,
+      "id": "f-first-guess"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "One idea",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "One idea"
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "After the sale, how could a seller be sure that the record of their sales is right?"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-first-idea"
+     }
+    ]
+   },
+   {
+    "t": "tool",
+    "k": "said"
+   }
+  ],
+  "three-ways": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 3 of 6",
+    "title": "Three ways to keep the record"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Sellers hand you their things and trust you with the money. Here are three ways to keep the record. For each one, think how it could go wrong, by mistake or on purpose."
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "ways",
+    "b": [
+     {
+      "t": "card",
+      "title": "One book, one keeper",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "One book, one keeper"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "One person writes every sale in a book."
+         }
+        ]
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "How could it go wrong?"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-ways-a"
+       }
+      ]
+     },
+     {
+      "t": "card",
+      "title": "Every seller keeps a list",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Every seller keeps a list"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "Each seller writes down their own sales."
+         }
+        ]
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "How could it go wrong?"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-ways-b"
+       }
+      ]
+     },
+     {
+      "t": "card",
+      "title": "One record that checks itself",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "One record that checks itself"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "Every sale is a line with a short check code. The code is made from that line and the code before it. After each sale the code is read aloud, and the sellers write it down."
+         }
+        ]
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "How could it go wrong?"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-ways-c"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "",
+    "b": [
+     {
+      "t": "radios",
+      "legend": [
+       {
+        "s": "The way we choose"
+       }
+      ],
+      "options": [
+       [
+        {
+         "s": "One book, one keeper"
+        }
+       ],
+       [
+        {
+         "s": "Every seller keeps a list"
+        }
+       ],
+       [
+        {
+         "s": "One record that checks itself"
+        }
+       ]
+      ],
+      "id": "f-ways-pick"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Why?"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-ways-why"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "Where will the money go?",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Where will the money go?"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Agree this before the sale, with every seller. Changing it afterwards is not fair to them."
+       }
+      ]
+     },
+     {
+      "t": "radios",
+      "legend": [
+       {
+        "s": "We agreed"
+       }
+      ],
+      "options": [
+       [
+        {
+         "s": "Each seller keeps what their own things sold for"
+        }
+       ],
+       [
+        {
+         "s": "Each seller keeps a part, and a part goes to something we agreed on"
+        }
+       ],
+       [
+        {
+         "s": "All of it goes to something we agreed on"
+        }
+       ]
+      ],
+      "id": "f-ways-money"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "The details, and who agreed"
+       }
+      ],
+      "hint": "For example: half to each seller, and half to the class library. Use seller numbers, not names.",
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-ways-agreed"
+     }
+    ]
+   }
+  ],
+  "build-and-break": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 4 of 6",
+    "title": "Build and break"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "This step has four parts. The first three come before the sale."
+     }
+    ]
+   },
+   {
+    "t": "parts",
+    "parts": [
+     {
+      "name": "Prices",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Set the prices"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "Now collect the things. Give every seller a number, such as S1, and list what they bring."
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "Things for sale",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Things for sale"
+           }
+          ]
+         },
+         {
+          "t": "ol",
+          "k": "lrows",
+          "i": [
+           {
+            "b": [
+             {
+              "t": "p",
+              "k": "span",
+              "x": [
+               {
+                "s": "1"
+               }
+              ]
+             },
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "What it is"
+               }
+              ],
+              "kind": "line",
+              "id": "f-items-0-what"
+             },
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "Seller number"
+               }
+              ],
+              "kind": "line",
+              "id": "f-items-0-seller"
+             },
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "Price ($)"
+               }
+              ],
+              "kind": "line",
+              "id": "f-items-0-price"
+             }
+            ]
+           },
+           {
+            "b": [
+             {
+              "t": "p",
+              "k": "span",
+              "x": [
+               {
+                "s": "2"
+               }
+              ]
+             },
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "What it is"
+               }
+              ],
+              "kind": "line",
+              "id": "f-items-1-what"
+             },
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "Seller number"
+               }
+              ],
+              "kind": "line",
+              "id": "f-items-1-seller"
+             },
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "Price ($)"
+               }
+              ],
+              "kind": "line",
+              "id": "f-items-1-price"
+             }
+            ]
+           },
+           {
+            "b": [
+             {
+              "t": "p",
+              "k": "span",
+              "x": [
+               {
+                "s": "3"
+               }
+              ]
+             },
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "What it is"
+               }
+              ],
+              "kind": "line",
+              "id": "f-items-2-what"
+             },
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "Seller number"
+               }
+              ],
+              "kind": "line",
+              "id": "f-items-2-seller"
+             },
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "Price ($)"
+               }
+              ],
+              "kind": "line",
+              "id": "f-items-2-price"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Add another thing"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "k": "out",
+          "x": [
+           {
+            "s": "No prices yet."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "Fair prices",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Fair prices"
+           }
+          ]
+         },
+         {
+          "t": "ul",
+          "k": "plain",
+          "i": [
+           {
+            "x": [
+             {
+              "s": "Put the price on every thing, where a buyer can see it before asking."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "The same thing in the same condition has the same price for everyone."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "Say plainly if something is worn, or has a piece missing."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "How we made our prices fair"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-price-fair"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "Tell your buyers",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Tell your buyers"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Write a short poster or message. It says what is for sale, when, where, and that every price is marked. If an AI helper writes a first draft, check every fact and put it in your own words."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Our poster or message"
+           }
+          ],
+          "kind": "lines",
+          "rows": 4,
+          "id": "f-price-poster"
+         }
+        ]
+       },
+       {
+        "t": "box",
+        "k": "stack",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Each time you used AI"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Write one entry each time your team used an AI helper in this mission. Your mentor reads it to see who did the thinking."
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "stack",
+          "b": [
+           {
+            "t": "box",
+            "k": "card",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "What I asked the AI"
+               }
+              ],
+              "kind": "line",
+              "id": "f-log-0-ask"
+             },
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "What I kept"
+               }
+              ],
+              "kind": "line",
+              "id": "f-log-0-kept"
+             },
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "What I threw away, and why"
+               }
+              ],
+              "kind": "line",
+              "id": "f-log-0-threw"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Add an entry"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Record",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Practise the record"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "Rehearse before the day. One of you is the keeper, one is a buyer, and the rest are sellers with paper and a pencil."
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "title": "How the record checks itself",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "How the record checks itself"
+           }
+          ]
+         },
+         {
+          "t": "ol",
+          "k": "plain",
+          "i": [
+           {
+            "x": [
+             {
+              "s": "Every sale is one line: the thing, the seller, the price and how it was paid."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "The page turns the line, together with the code of the line before it, into a check code of five characters."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "The keeper reads the receipt number, the price and the code aloud. Every seller writes them down."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "If anyone changes an old line later, its code changes, and so does every code after it. The sellers’ paper will not agree."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "The practice record",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "The practice record"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "These sales are for practice. Use made-up sales, or the things on your list."
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "The thing that was sold"
+           }
+          ],
+          "options": [
+           "Something that is not on the list"
+          ],
+          "id": "f-practice-item"
+         },
+         {
+          "t": "box",
+          "k": "two",
+          "b": [
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "What it is"
+             }
+            ],
+            "kind": "line",
+            "id": "f-practice-what"
+           },
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "Seller number"
+             }
+            ],
+            "kind": "line",
+            "id": "f-practice-seller"
+           },
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "Price ($)"
+             }
+            ],
+            "kind": "line",
+            "id": "f-practice-price"
+           }
+          ]
+         },
+         {
+          "t": "radios",
+          "legend": [
+           {
+            "s": "Paid by"
+           }
+          ],
+          "options": [
+           [
+            {
+             "s": "Cash"
+            }
+           ],
+           [
+            {
+             "s": "PayNow to our adult"
+            }
+           ]
+          ],
+          "id": "f-practice-pay"
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Record the sale"
+           },
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Add six made-up sales"
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "stack",
+          "b": [
+           {
+            "t": "p",
+            "k": "hint",
+            "x": [
+             {
+              "s": "No sales in this record yet."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "details",
+          "summary": [
+           {
+            "s": "A buyer brings something back"
+           }
+          ],
+          "b": [
+           {
+            "t": "p",
+            "x": [
+             {
+              "s": "Nothing in the record is rubbed out. A thing that comes back gets a new line, and the buyer gets their money back."
+             }
+            ]
+           },
+           {
+            "t": "pick",
+            "label": [
+             {
+              "s": "The sale that is being undone"
+             }
+            ],
+            "options": [],
+            "id": "f-practice-back"
+           },
+           {
+            "t": "box",
+            "k": "row",
+            "b": [
+             {
+              "t": "tool",
+              "k": "button",
+              "s": "Record that it came back"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Clear the practice record"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "k": "hint",
+        "x": [
+         {
+          "s": "A check that catches a change is an old idea. Try "
+         },
+         {
+          "s": "Spot the flip",
+          "a": "https://computing.sg/ctsg/#codes-3"
+         },
+         {
+          "s": " on SG Computing Thinkers."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Cheat",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Try to cheat"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "k": "note",
+        "x": [
+         {
+          "s": "This part uses the practice record. Record at least four practice sales in the Record part first."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Sale day",
+      "b": [
+       {
+        "t": "h",
+        "n": 3,
+        "x": [
+         {
+          "s": "Sale day"
+         }
+        ]
+       },
+       {
+        "t": "p",
+        "x": [
+         {
+          "s": "This is the real record. Nothing in it can be rubbed out."
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "title": "Before you open",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Before you open"
+           }
+          ]
+         },
+         {
+          "t": "ul",
+          "k": "plain",
+          "i": [
+           {
+            "x": [
+             {
+              "s": "Every thing has its price on it."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "Every seller has paper and a pencil for the codes."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "An adult holds the money. If someone pays by PayNow, they pay that adult."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "The adult checks their own bank app before a thing is handed over. A screen on the buyer’s phone does not show that the money arrived."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "A buyer is free to say no. Nobody is pressed to buy, and you do not sell to younger children."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "The sale record",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "The sale record"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Record each sale as it happens. Give the buyer a receipt with the code on it."
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "The thing that was sold"
+           }
+          ],
+          "options": [
+           "Something that is not on the list"
+          ],
+          "id": "f-sale-item"
+         },
+         {
+          "t": "box",
+          "k": "two",
+          "b": [
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "What it is"
+             }
+            ],
+            "kind": "line",
+            "id": "f-sale-what"
+           },
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "Seller number"
+             }
+            ],
+            "kind": "line",
+            "id": "f-sale-seller"
+           },
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "Price ($)"
+             }
+            ],
+            "kind": "line",
+            "id": "f-sale-price"
+           }
+          ]
+         },
+         {
+          "t": "radios",
+          "legend": [
+           {
+            "s": "Paid by"
+           }
+          ],
+          "options": [
+           [
+            {
+             "s": "Cash"
+            }
+           ],
+           [
+            {
+             "s": "PayNow to our adult"
+            }
+           ]
+          ],
+          "id": "f-sale-pay"
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Record the sale"
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "stack",
+          "b": [
+           {
+            "t": "p",
+            "k": "hint",
+            "x": [
+             {
+              "s": "No sales in this record yet."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "details",
+          "summary": [
+           {
+            "s": "A buyer brings something back"
+           }
+          ],
+          "b": [
+           {
+            "t": "p",
+            "x": [
+             {
+              "s": "Nothing in the record is rubbed out. A thing that comes back gets a new line, and the buyer gets their money back."
+             }
+            ]
+           },
+           {
+            "t": "pick",
+            "label": [
+             {
+              "s": "The sale that is being undone"
+             }
+            ],
+            "options": [],
+            "id": "f-sale-back"
+           },
+           {
+            "t": "box",
+            "k": "row",
+            "b": [
+             {
+              "t": "tool",
+              "k": "button",
+              "s": "Record that it came back"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "Count up",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Count up"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Two people count, with the adult who holds the money."
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "two",
+          "b": [
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "Cash counted ($)"
+             }
+            ],
+            "kind": "line",
+            "id": "f-day-cash"
+           },
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "PayNow received, from the adult’s app ($)"
+             }
+            ],
+            "kind": "line",
+            "id": "f-day-paynow"
+           },
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "Things left on the table"
+             }
+            ],
+            "kind": "number",
+            "id": "f-day-left"
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "stack",
+          "b": [
+           {
+            "t": "p",
+            "k": "hint",
+            "x": [
+             {
+              "s": "Fill in the counts after the sale."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "If the numbers do not match, say so. Do not make them match."
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "k": "hint",
+          "x": [
+           {
+            "s": "Then save your evidence as a file, before anyone closes this page."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "What did not match, and what we did about it"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-day-did"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "Follow one QR payment",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Follow one QR payment"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Ask the adult to make or receive one PayNow payment while you watch. They can cover the account details."
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "The QR code tells the payer’s bank app who to pay. PayNow links a mobile number, an NRIC or FIN, or a business’s number (its UEN) to a bank account, and the money moves between banks through a system called FAST ("
+           },
+           {
+            "s": "Association of Banks in Singapore",
+            "a": "https://www.abs.org.sg/PayNow"
+           },
+           {
+            "s": ", "
+           },
+           {
+            "s": "Monetary Authority of Singapore",
+            "a": "https://www.mas.gov.sg/development/e-payments/paynow"
+           },
+           {
+            "s": "). Each bank keeps its own record of its customers’ accounts."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "What changed on the payer’s phone?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-qr-payer"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "What changed on the receiver’s phone?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-qr-receiver"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Which records changed, and who keeps each one?"
+           }
+          ],
+          "hint": "Count your own sale record too.",
+          "kind": "lines",
+          "rows": 3,
+          "id": "f-qr-keeps"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Who has to be trusted for this payment to work? Who can check?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-qr-trust"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "twist": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 5 of 6",
+    "title": "The twist"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Something is about to change. Your mentor will tell you what."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "",
+    "b": [
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What changed"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-twist-what"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What we will keep"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-twist-keep"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What we will change"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-twist-change"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Why"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-twist-why"
+     }
+    ]
+   }
+  ],
+  "explain": [
+   {
+    "t": "stephead",
+    "eyebrow": "Step 6 of 6",
+    "title": "Explain and pass on"
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "What buyers said, and what they did",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What buyers said, and what they did"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "k": "out",
+      "x": [
+       {
+        "s": "Nothing to compare yet."
+       }
+      ]
+     },
+     {
+      "t": "box",
+      "k": "two",
+      "b": [
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "Of the ten buyers you asked, how many came?"
+         }
+        ],
+        "kind": "number",
+        "max": 10,
+        "id": "f-after-came"
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "How many of the ten bought something?"
+         }
+        ],
+        "kind": "number",
+        "max": 10,
+        "id": "f-after-bought"
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Where did buyers do something different from what they said? Why, do you think?"
+       }
+      ],
+      "kind": "lines",
+      "rows": 3,
+      "id": "f-after-why"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "Did it help?",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Did it help?"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "A sale is not judged by how much money it made. It is judged by whether it helped the people it was for."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Who was helped, and how do you know?"
+       }
+      ],
+      "kind": "lines",
+      "rows": 3,
+      "id": "f-after-helped"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "Report to every seller",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Report to every seller"
+       }
+      ]
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "Every seller checked the last code against their own paper."
+       }
+      ],
+      "id": "f-after-s1"
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "Things that did not sell went back to their sellers, or where we agreed."
+       }
+      ],
+      "id": "f-after-s2"
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "The money went where we agreed, and the adult who held it signed for it."
+       }
+      ],
+      "id": "f-after-s3"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "We explained to another group how anyone can check our record. The group was"
+       }
+      ],
+      "kind": "line",
+      "id": "f-say-to"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "Pass it on",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Pass it on"
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "For the next team that runs a sale: one thing to keep"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-say-keep"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "And one thing to change"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-say-change"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "What next?",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What next?"
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "What we want to make better next, and for whom"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-say-next"
+     }
+    ]
+   }
+  ],
+  "evidence": [
+   {
+    "t": "stephead",
+    "title": "Our evidence"
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "This is your team’s record of the mission. Copy it or save it, and keep it somewhere safe. If this browser loses it, nobody can get it back for you."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "",
+    "b": [
+     {
+      "t": "marks",
+      "items": [
+       "Ten buyers’ answers, asked first (0 of 10)",
+       "A price and a prediction, made before the team talked",
+       "Where the money goes, agreed before the sale",
+       "Prices on our things, and how we made them fair",
+       "The practice record, and two ways to cheat it",
+       "The sale record, with every line matching its code",
+       "The count after the sale",
+       "The answer about one QR payment",
+       "What buyers said, and what they did",
+       "The report to every seller",
+       "The spoken explanation"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "k": "do",
+    "title": "",
+    "b": [
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Your mentor writes one sentence about what they saw. Write one sentence back."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "Our sentence back to our mentor"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-mentor-back"
+     }
+    ]
+   },
+   {
+    "t": "box",
+    "k": "row",
+    "b": [
+     {
+      "t": "tool",
+      "k": "button",
+      "s": "Copy our evidence"
+     },
+     {
+      "t": "tool",
+      "k": "button",
+      "s": "Save our evidence as a file"
+     }
+    ]
+   },
+   {
+    "t": "tool",
+    "k": "said"
+   },
+   {
+    "t": "tool",
+    "k": "record"
+   },
+   {
+    "t": "box",
+    "k": "row",
+    "b": [
+     {
+      "t": "tool",
+      "k": "button",
+      "s": "Clear our work from this browser"
+     }
+    ]
+   }
+  ],
+  "mentor": [
+   {
+    "t": "p",
+    "k": "eyebrow",
+    "x": [
+     {
+      "s": "For the mentor"
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "n": 2,
+    "x": [
+     {
+      "s": "Mentor notes"
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "A mentor can be a teacher, a parent or a volunteer in a community group."
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "What this mission is for",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What this mission is for"
+       }
+      ]
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Learners"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Stage 5, usually at about age 11, in teams of three to five. Age is a guide: a learner starts at the stage that fits what they can already do. The circle is my school, and its question is: does it work for someone else?"
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Time"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "About 10 hours: 8 planned, and 2 left open for something that happened this term. The hours are a guide. Fit them to your learners and your timetable."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Where"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "A class, a community group or a few families can run it. A classroom, a void deck or a living room will do."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Financial literacy"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Can I trust a promise about the future? A price, a receipt and an agreement about the money are all promises."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Web3"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Can I trust a stranger with no middleman? Sellers check the record themselves, and do not have to trust the keeper."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Informatics"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Can I trust my own reasoning, written as steps? Every line of the record is data with a rule that checks it."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Ideas"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Value, agreement, proof and evidence."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Habit"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Own it, which is responsibility in practice."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Aim"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "What good will I do with it? In Step 6 the team names what it wants to make better next, and for whom."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Venture"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "This is a venture: the team spots a need, tests it with buyers, and delivers. It is judged by whether it helped, and there is no contest for the most money."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Returning case"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "The second-hand sale. It follows The class market in Stage 3, and returns as The listing detective in Stage 7 and Escrow in Stage 10."
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "A plan for the hours",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "A plan for the hours"
+       }
+      ]
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Session"
+          }
+         ]
+        },
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Steps"
+          }
+         ]
+        },
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "Hours"
+          }
+         ]
+        },
+        {
+         "h": 1,
+         "x": [
+          {
+           "s": "What happens"
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Meet"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Who to ask and how. Teams ask their ten buyers before the next session."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "2"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Think first, Three ways"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "One price and one prediction, alone. Three ways to keep the record. Where the money goes."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "3"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Prices"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Collect and list the things. Set prices. Write the poster."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "4"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Record"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Rehearse with made-up sales. Sellers write the codes on paper."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "5"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Cheat"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Change a price. Make two changes that cancel. Swap with another team."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "6"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Sale day"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1.5"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "The sale, the count and one QR payment."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "7"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "The twist"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "0.5"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Give the twist. It can come during the sale."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "8"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Explain and pass on"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "1"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Said and did. The report to sellers. The note for the next team."
+          }
+         ]
+        }
+       ],
+       [
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "Any"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Open"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "x": [
+          {
+           "s": "2"
+          }
+         ]
+        },
+        {
+         "x": [
+          {
+           "s": "Something from this term, such as a news story about a scam on a second-hand listing."
+          }
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "With about 5 hours, keep the ten buyers, the practice record with one cheat, the sale and the count. Leave the QR payment and the swap for another term."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "The twist",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "The twist"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Choose one. Do not announce it earlier."
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "It comes back. ",
+          "b": 1
+         },
+         {
+          "s": "A buyer returns a toy that does not work. Look for a new line in the record and the money returned, and for a fair answer to who bears the loss."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The last half hour. ",
+          "b": 1
+         },
+         {
+          "s": "Half the things are unsold, and a seller wants to cut prices. Look for a rule that is fair to those who paid the full price earlier, and that is written down before it is used."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Two dollars short. ",
+          "b": 1
+         },
+         {
+          "s": "Rehearse it before the day: suppose the cash count is $2.00 below the record. Look for a team that says so at once, and tells the adult who holds the money."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "What to keep: the plan before, the plan after, and the reasons."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "The moment that tests the habit",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "The moment that tests the habit"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "A habit is real only when it costs something. Here it costs comfort. At some point a number will not match, or a line will be wrong. The team can say so and add a new line, or it can make the numbers match."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "A team that says so has kept the habit, even if the mistake was its own. Habits are never scored. Write one sentence about what you saw, and the team writes one sentence back."
+       }
+      ]
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "My one sentence"
+       }
+      ],
+      "kind": "lines",
+      "rows": 2,
+      "id": "f-mentor-says"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "What to look for",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "What to look for"
+       }
+      ]
+     },
+     {
+      "t": "ol",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Did the learners do the thinking? The price and the prediction from Step 2 show it."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Can they explain it and change it? Ask a seller, not the keeper, to show you how to check a line."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Did they keep the habit when it cost something?"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "This mission gives evidence for one thing a learner can be trusted to do by the end of Stage 6: run a small sale honestly, with fair prices and a record that anyone can check. A level is a permission. You grant it on the evidence, and you can take it back."
+       }
+      ]
+     },
+     {
+      "t": "pick",
+      "label": [
+       {
+        "s": "Level for running a small sale honestly, with fair prices and a record that anyone can check"
+       }
+      ],
+      "options": [
+       "1: watches it being done",
+       "2: does it with a mentor beside them",
+       "3: does it with a mentor nearby to ask",
+       "4: does it alone",
+       "5: guides someone else through it"
+      ],
+      "id": "f-mentor-level"
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "With no devices",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "With no devices"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Keep the record in a book, with a code that learners work out by hand. Start with the code 1. For each sale, multiply the code before by 3, add the price in cents, and keep the last three digits. Sales of $2.00, $4.00 and $3.00 give the codes 203, 9 and 327. A changed price changes every code after it, so the sellers’ paper still catches it."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Safety and permission",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Safety and permission"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "An adult holds the money, and two people count it. PayNow payments go to that adult, and learners do not handle anyone’s bank details."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "For a PayNow payment, the adult checks their own bank app. A picture of a payment on the buyer’s phone is not proof."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The record is kept in one browser. Save the evidence as a file as soon as the sale ends, and keep the sellers’ paper."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "A buyer must be free to say no. Learners do not sell to younger children, and nobody is pressed to buy."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Each seller’s family agrees to what is sold. Things are clean and safe, and faults are stated."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "In a school, ask the school leaders first. Schools have their own rules on sales and on raising money."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The page uses seller numbers. It keeps no names, phone numbers or bank details."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Lessons to draw on",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Lessons to draw on"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "Spot the flip",
+          "a": "https://computing.sg/ctsg/#codes-3"
+         },
+         {
+          "s": " (SG Computing Thinkers, Primary 5 to 6): check cards show which card was flipped. A check code on a line does the same job."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Cyber news pathway",
+          "a": "https://computing.sg/cybersec/"
+         },
+         {
+          "s": ": the Grade 6 outcome “Follow a plan for a suspected scam: stop, secure the account, save evidence, report”. Use it if a payment or a message about the sale looks wrong."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Why it is built this way",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Why it is built this way"
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "A short venture at this age can build skills. A trial in the Netherlands tested a five-day entrepreneurship programme with 2,751 pupils aged 11 to 12. Skills such as persistence, creativity and pro-activity improved. Their knowledge of business did not change, and their wish to become entrepreneurs did not rise ("
+         },
+         {
+          "s": "Huber, Sloof and Van Praag, 2014",
+          "a": "https://docs.iza.org/dp6512.pdf"
+         },
+         {
+          "s": ")."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "PayNow started in July 2017. It links a mobile number, an NRIC or FIN, or a UEN to a bank account, and transfers go through FAST ("
+         },
+         {
+          "s": "Association of Banks in Singapore",
+          "a": "https://www.abs.org.sg/PayNow"
+         },
+         {
+          "s": ", "
+         },
+         {
+          "s": "Monetary Authority of Singapore",
+          "a": "https://www.mas.gov.sg/development/e-payments/paynow"
+         },
+         {
+          "s": ")."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The check codes here are short, so that they can be read aloud and written by hand. A real system keeps the whole fingerprint, which learners meet in Stage 9."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "k": "hint",
+      "x": [
+       {
+        "s": "Facts and links were checked on 29 December 2026. Check them again by 30 June 2027."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "x": [
+     {
+      "s": "Back to the mission"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -13,6 +13,7 @@ The site is at https://computing.sg/huat/ .
 - `tools/mascot.py` draws Mebi. `tools/look.py` reads `shared/look.js` for the tools.
 - `tools/secure.py` checks the rules in `SECURITY.md`.
 - `tests/` checks the sums, and drives every page in a browser.
+- `books/` builds the four books for each circle from the same mission folders. A mission that is in a book also has `book.facts.js` (the numbers that the books print, worked out by `logic.js`) and `book.typ` (the pages that only the books have). See `books/README.md`.
 
 ## Add a mission
 

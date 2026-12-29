@@ -8,3 +8,12 @@
 __pycache__/
 .DS_Store
 node_modules/
+# The books: built files, fetched fonts, what the build writes for itself, and the solutions,
+# which are sent to mentors on request and never kept here
+books/out/
+books/typeset/fonts/
+books/gen/look.json
+books/gen/codes/
+books/private/
+# Pictures of the two leads, until the first sample of the books has been looked at
+books/pictures/

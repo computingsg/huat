@@ -1,0 +1,52 @@
+// The colour code, for print. Colour answers three questions, and it is never the only cue:
+//   Where am I?        One colour for each circle, with its name and the stages.
+//   What is it about?  One colour for each area, with an icon and the area's name.
+//   Did it work?       Green with a tick, or orange with a retry arrow, and the words.
+// The colours and icons are the site's own list (shared/look.js and shared/style.css), which books/tools/build.py
+// copies to books/gen/look.json. So a book and the site cannot drift apart.
+#let LOOK = json("/books/gen/look.json")
+#let edge = rgb(LOOK.edge)
+#let ink = rgb(LOOK.css.ink)
+#let muted = rgb(LOOK.css.muted)
+#let hair = rgb(LOOK.css.line)
+#let soft = rgb(LOOK.css.soft)
+#let ok-bg = rgb(LOOK.css.at("ok-bg"))
+#let ok-ink = rgb(LOOK.css.at("ok-ink"))
+#let retry-bg = rgb(LOOK.css.at("retry-bg"))
+#let retry-ink = rgb(LOOK.css.at("retry-ink"))
+#let mentor-grey = rgb(LOOK.css.mentor)
+#let display = "Bricolage Grotesque"
+#let body-font = "Source Sans 3"
+
+// A circle: its number from 1 to 6, its name, its stages and its colour. A tint is the colour mixed with white.
+#let circle-of(n) = { let c = LOOK.circles.at(n - 1); (n: n, name: c.name, stages: c.stages, ages: c.ages, colour: rgb(c.colour)) }
+#let tint(c, part) = color.mix((c, part), (white, 100 - part))
+
+// A line icon on a grid of 24, drawn as the site draws it. It is for the eye only: the word beside it carries the meaning.
+#let icon(d, size: 1em, colour: ink, weight: 2.2, grid: 24) = box(baseline: 15%, image(
+  bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + str(grid) + " " + str(grid) + "' fill='none' stroke='" + colour.to-hex() + "' stroke-width='" + str(weight) + "' stroke-linecap='round' stroke-linejoin='round'><path d='" + d + "'/></svg>"),
+  format: "svg", width: size, height: size))
+#let step-icon(key, ..args) = icon(LOOK.steps.at(key), ..args)
+#let named-icon(key, ..args) = icon(LOOK.icons.at(key), ..args)
+// The four kinds of book: a book to read, a pencil to write with, a tick for the answers and a compass for the mentor.
+#let KINDS = (
+  textbook: (name: "Textbook", who: "For the learner, to read", icon: "M12 6.5C9.2 4.300 5.5 4.100 2.800 5v12.900c2.700-.9 6.400-.7 9.200 1.500 2.800-2.200 6.500-2.400 9.200-1.500V5c-2.700-.9-6.400-.7-9.200 1.500zM12 6.500v12.900"),
+  activities: (name: "Activities book", who: "For the learner, to write in", icon: LOOK.steps.at("think-first")),
+  solutions: (name: "Solutions book", who: "For the mentor, on request", icon: "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0zM7.500 12.400l3 3 6.200-6.300"),
+  guide: (name: "Teaching guide", who: "For the mentor, to plan", icon: "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0zM15.400 8.600l-2 4.800-4.800 2 2-4.800z"),
+)
+
+// Mebi, the mascot, in a circle's colour. Its tail writes one of four marks: ask (a question mark), found (an exclamation mark),
+// again (a loop with an arrow) and pass (an arrow that ends in a red seed). tools/mascot.py draws the pictures.
+// It is decoration: what it shows is always said in words beside it.
+#let mebi(mark, circle: 1, size: 30mm, disc: true) = {
+  let pic = image("/shared/mascot/" + mark + "-" + str(circle) + ".svg", width: size * 0.86)
+  if disc { box(width: size, height: size, radius: 50%, fill: white, stroke: 1.6pt + edge, clip: false, align(center + horizon, move(dy: -0.01 * size, pic))) } else { box(pic) }
+}
+
+// An area's chip: its colour, its icon and its name.
+#let chip(name, size: 9pt) = {
+  let a = LOOK.areas.at(name, default: none)
+  if a == none { box(inset: (x: 0.7em, y: 0.34em), radius: 1em, stroke: 0.8pt + hair, text(size: size, weight: 600, name)) }
+  else { box(inset: (x: 0.7em, y: 0.34em), radius: 1em, fill: rgb(a.colour), text(size: size, weight: 600, fill: white, [#icon(a.icon, size: 1.05em, colour: white) #h(0.15em) #name])) }
+}
