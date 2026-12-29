@@ -28,6 +28,11 @@ const { start } = require('./serve.js');
   await p.fill('#f-first-qs-0-a', 'The liver');
   await p.fill('#f-first-guess', '3');
   assert.match(await p.locator('main .hint').last().textContent(), /First written on/);
+  // a step that holds work is filled in on the step bar, and a step that holds none is not
+  assert.equal(await p.locator('.steps a[href="#think-first"]').getAttribute('data-started'), '');
+  assert.match(await p.locator('.steps a[href="#think-first"]').getAttribute('aria-label'), /^Step 2: Think first\. Started\.$/);
+  assert.equal(await p.locator('.steps a[href="#twist"]').getAttribute('data-started'), null);
+  assert.equal(await p.locator('.steps a[href="#twist"]').getAttribute('aria-label'), 'Step 5: The twist');
   // Step 4: practice helper
   await p.click('.steps a[href="#build-and-break"]');
   const part = (name) => p.locator('.part', { hasText: name }).click();

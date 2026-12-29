@@ -1,4 +1,4 @@
-// The front page: every mission that exists has a card, every card opens its mission, and nothing is asked of another site.
+// The front page: every mission that exists has a card in its circle's band, every card opens its mission, and nothing is asked of another site.
 const H = require('./harness.js');
 const fs = require('fs');
 const path = require('path');
@@ -16,6 +16,15 @@ const assert = H.assert;
   assert.ok(!/[\u2014\u2013]/.test(text), 'no dashes');
   assert.ok(!/\bGrades?\s\d/.test(text), 'says Stage, not Grade');
   assert.equal(await p.locator('.steplist li').count(), 6);
+  // one band for each circle that has a mission, and every card names two or more areas
+  const circles = new Set(stages.map((s) => Math.ceil(s / 2)));
+  assert.equal(await p.locator('.band').count(), circles.size, 'one band for each circle that has a mission');
+  assert.equal(await p.locator('.band .who img').count(), circles.size, 'Mebi is on every band');
+  assert.ok((await p.locator('.cards a').evaluateAll((as) => as.map((a) => a.querySelectorAll('.chip').length))).every((n) => n >= 2), 'every card names two or more areas');
+  // Mebi's four tails, each with its words
+  assert.deepEqual(await p.locator('.tails strong').allTextContents(), ['Think first', 'Not yet', 'Done', 'Explain and pass on']);
+  assert.equal(await p.locator('.tails img').count(), 4);
+  assert.ok(await p.locator('img').count() > 0 && await H.pictures(p), 'every picture loaded');
   assert.ok(await p.evaluate(async () => { await document.fonts.ready; return document.fonts.check('600 20px "Bricolage Grotesque"') && document.fonts.check('400 18px "Source Sans 3"'); }), 'the site’s own fonts loaded');
   for (const [href, title, stage] of cards) {
     await p.goto(t.base);

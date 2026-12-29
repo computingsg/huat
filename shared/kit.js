@@ -1,7 +1,12 @@
 'use strict';
 // What every mission page shares: saved work, small builders, fields, the step bar, the evidence page and moving between views.
 // A mission file calls Kit.make(config), writes its views with the helpers it gets back, and calls K.start(views).
+// The colours, the icons and the mascot follow the colour code in look.js. tools/pages.py puts the circle on <body>.
 const Kit = (() => {
+  const HERE = (document.currentScript && document.currentScript.src) || '';
+  const LOOK = typeof Look === 'undefined' ? { circles: [], areas: {}, steps: {}, icons: {} } : Look;
+  const CIRCLE_NO = Number(document.body.getAttribute('data-circle')) || 0;
+  const CIRCLE = LOOK.circles[CIRCLE_NO - 1] || null;
   const G0 = 'https://computing.sg/bettercomputing/g0/#';
   const CT = 'https://computing.sg/ctsg/#';
   const CYBER = 'https://computing.sg/cybersec/';
@@ -36,6 +41,23 @@ const Kit = (() => {
     }
     return got === undefined || got === null || typeof got !== typeof base ? base : got;
   };
+  // A small line drawing from look.js. It is for the eye only: the word beside it carries the meaning.
+  const icon = (d, size = 18) => {
+    if (!d) return null;
+    const NS = 'http://www.w3.org/2000/svg';
+    const e = document.createElementNS(NS, 'svg');
+    for (const [k, v] of Object.entries({ class: 'ic', viewBox: '0 0 24 24', width: size, height: size, 'aria-hidden': 'true', focusable: 'false' })) e.setAttribute(k, v);
+    const line = document.createElementNS(NS, 'path');
+    line.setAttribute('d', d);
+    e.append(line);
+    return e;
+  };
+  // Mebi, the mascot, in this circle's colour. Its tail writes a mark: ask (a question mark), found (an exclamation mark),
+  // again (a loop with an arrow) or pass (an arrow with a red seed at its end). tools/mascot.py draws them.
+  // It is decoration, so it has no words of its own: what it shows is always said beside it.
+  const mascot = (mark, size = 96) => (CIRCLE && HERE ? h('span', { class: 'disc' }, h('img', { src: new URL(`mascot/${mark}-${CIRCLE_NO}.svg`, HERE).href, alt: '', width: size, height: Math.round(size * 23 / 24), decoding: 'async' })) : null);
+  // One of the lines under a mission's title. An area gets its colour and its icon.
+  const chip = (name) => { const a = LOOK.areas[name]; return a ? h('li', { class: 'chip', style: '--a:' + a.colour }, icon(a.icon, 15), name) : h('li', {}, name); };
   // A table of names and what they mean, and a table with a head row.
   const kv = (rows) => h('div', { class: 'tablewrap' }, h('table', {}, rows.map(([a, b]) => h('tr', {}, h('th', {}, a), h('td', {}, b)))));
   const table = (head, rows, num = []) => h('div', { class: 'tablewrap' }, h('table', {},
@@ -80,6 +102,7 @@ const Kit = (() => {
       if (cfg.onChange) cfg.onChange(path, S);
       save();
       live.forEach((f) => f(path));
+      markBar();
     };
 
     // ---------- fields ----------
@@ -136,7 +159,14 @@ const Kit = (() => {
     const sync = (paths) => paths.forEach((path) => { const el = document.getElementById(idOf(path)); if (!el) return; if (el.type === 'checkbox') el.checked = !!getp(path); else el.value = getp(path) ?? ''; });
 
     // ---------- steps ----------
-    const stepHead = (key) => { const i = STEPS.findIndex((s) => s[0] === key); return [p(`Step ${i + 1} of ${STEPS.length}`, 'eyebrow'), h('h2', { tabindex: '-1' }, STEPS[i][3] || STEPS[i][1])]; };
+    // The head of a step: its icon and number, and its name. Mebi asks at Think first, and passes a seed on at Explain and pass on.
+    const stepHead = (key) => {
+      const i = STEPS.findIndex((s) => s[0] === key);
+      const mark = { 'think-first': 'ask', explain: 'pass' }[key];
+      return [h('header', { class: 'stephead' },
+        h('div', { class: 'stack' }, h('p', { class: 'eyebrow' }, icon(LOOK.steps[key], 16), `Step ${i + 1} of ${STEPS.length}`), h('h2', { tabindex: '-1' }, STEPS[i][3] || STEPS[i][1])),
+        mark ? mascot(mark, 64) : null)];
+    };
     const around = (key) => {
       const i = STEPS.findIndex((s) => s[0] === key);
       return [i > 0 ? STEPS[i - 1] : ['start', 'Start'], i < STEPS.length - 1 ? STEPS[i + 1] : ['evidence', L.evidence]];
@@ -167,12 +197,15 @@ const Kit = (() => {
     };
 
     // ---------- views that every mission has ----------
-    const startView = (o) => () => [
-      h('div', { class: 'stack' },
-        p(o.eyebrow, 'eyebrow'),
-        h('h1', { tabindex: '-1' }, o.title),
-        p(o.lede, 'lede'),
-        h('ul', { class: 'meta' }, o.meta.map((m) => h('li', {}, m)))),
+    const startView = (o) => { startedBy = o.started || null; return startPage(o); };
+    const startPage = (o) => () => [
+      h('header', { class: 'hero' },
+        mascot('ask', 112),
+        h('div', { class: 'stack' },
+          h('div', { class: 'row' }, p(o.eyebrow, 'eyebrow'), CIRCLE ? h('span', { class: 'where' }, CIRCLE.name) : null),
+          h('h1', { tabindex: '-1' }, o.title),
+          p(o.lede, 'lede'),
+          h('ul', { class: 'meta' }, o.meta.map(chip)))),
       h('section', { class: 'card do' },
         h('h3', {}, o.haveTitle || 'What you will have at the end'),
         h('ul', { class: 'plain' }, o.have.map((x) => h('li', {}, x))),
@@ -180,7 +213,7 @@ const Kit = (() => {
       o.extra ? o.extra() : null,
       h('section', { class: 'stack' },
         h('h3', {}, 'Six steps'),
-        h('ol', { class: 'path' }, STEPS.map(([key, name, line], i) => h('li', {}, h('a', { href: '#' + key }, h('b', {}, i + 1), h('strong', {}, name), h('span', {}, line, o.started && o.started[key] && o.started[key]() ? [' ', h('em', {}, 'Started.')] : null)))))),
+        h('ol', { class: 'path' }, STEPS.map(([key, name, line], i) => h('li', {}, h('a', { href: '#' + key }, h('b', {}, i + 1), h('strong', {}, icon(LOOK.steps[key]), name), h('span', {}, line, o.started && o.started[key] && o.started[key]() ? [' ', h('em', {}, 'Started.')] : null)))))),
       o.hint ? p(o.hint, 'hint') : null,
     ];
     const twistView = (o = {}) => () => [
@@ -227,11 +260,15 @@ const Kit = (() => {
       };
       const clear = twice(o.clear || 'Clear my work from this browser', 'This cannot be undone. Press again to clear', () => { reset(cfg.blank()); saveNow(); show('start'); });
       live.push(() => { box.value = o.record(); });
+      // Done is filled in, in green with a tick. Not yet is hollow, in orange with a retry arrow. Each line says so in words,
+      // and Mebi's tail agrees: an exclamation mark when every line is done, and a loop until then.
+      const has = o.has();
+      const all = has.length > 0 && has.every((x) => x[1]);
       return [
-        h('h2', { tabindex: '-1' }, o.title || L.evidence),
+        h('header', { class: 'stephead' }, h('h2', { tabindex: '-1' }, icon(LOOK.icons.keep, 26), o.title || L.evidence), mascot(all ? 'found' : 'again', 64)),
         p(o.intro || 'This is your record of the mission. Copy it and keep it somewhere safe. If this browser loses it, nobody can get it back for you.'),
         h('section', { class: 'card' },
-          h('ul', { class: 'plain' }, o.has().map(([name, ok, more]) => h('li', { class: ok ? 'done' : 'todo' }, (ok ? 'Done: ' : 'Not yet: ') + name + (more && !ok ? ` (${more})` : ''))))),
+          h('ul', { class: 'marks' }, has.map(([name, ok, more]) => h('li', { class: ok ? 'done' : 'todo' }, icon(ok ? LOOK.icons.tick : LOOK.icons.retry), h('span', {}, (ok ? 'Done: ' : 'Not yet: ') + name + (more && !ok ? ` (${more})` : '')))))),
         h('section', { class: 'card do' },
           p(o.backIntro || 'Your mentor writes one sentence about what they saw. Write one sentence back.'),
           field(o.backLabel || 'My sentence back to my mentor', 'mentor.back', { area: true, rows: 2 })),
@@ -249,7 +286,7 @@ const Kit = (() => {
       h('h3', {}, o.title || 'What next?'),
       o.intro ? p(o.intro) : null,
       field(o.label || 'What I want to make better next, and for whom', 'say.next', { area: true, rows: 2, hint: o.hint }));
-    const mentorHead = (line) => [p('For the mentor', 'eyebrow'), h('h2', { tabindex: '-1' }, 'Mentor notes'), p(line || 'A mentor can be a teacher, a parent or a volunteer in a community group.')];
+    const mentorHead = (line) => [h('p', { class: 'eyebrow' }, icon(LOOK.icons.mentor, 16), 'For the mentor'), h('h2', { tabindex: '-1' }, 'Mentor notes'), p(line || 'A mentor can be a teacher, a parent or a volunteer in a community group.')];
     const levelPick = (label) => pick(label, 'mentor.level', LEVELS);
     const levelName = () => (LEVELS.find((l) => l[0] === S.mentor.level && l[0]) || [])[1];
 
@@ -259,18 +296,31 @@ const Kit = (() => {
     const note = document.getElementById('save-note');
     let V = {};
     let current = '';
+    let startedBy = null;
     const saveNote = () => { if (note) note.textContent = canSave ? L.saved : L.notSaved; };
     const drawBar = () => {
       put(bar,
         h('li', {}, h('a', { class: 'plain', href: '#start', 'aria-current': current === 'start' ? 'page' : null }, 'Start')),
-        ...STEPS.map(([key, name], i) => h('li', {}, h('a', { href: '#' + key, 'aria-label': `Step ${i + 1}: ${name}`, 'aria-current': current === key ? 'step' : null }, h('b', {}, i + 1), h('span', { class: 'nm' }, name)))),
+        ...STEPS.map(([key, name], i) => h('li', {}, h('a', { href: '#' + key, 'data-step': key, 'aria-label': `Step ${i + 1}: ${name}`, 'aria-current': current === key ? 'step' : null }, h('b', {}, i + 1), h('span', { class: 'nm' }, name)))),
         h('li', {}, h('a', { class: 'plain', href: '#evidence', 'aria-current': current === 'evidence' ? 'page' : null }, L.evidence)));
+      markBar();
       const on = bar.querySelector('[aria-current]');
       if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
     };
+    // A step that holds some of the learner's work is filled in on the bar. That says "started", never "done": the evidence page shows what is done.
+    const isStarted = (key) => { try { return !!(startedBy && startedBy[key] && startedBy[key]()); } catch (e) { return false; } };
+    function markBar() {
+      if (!bar) return;
+      bar.querySelectorAll('a[data-step]').forEach((a, i) => {
+        const on = isStarted(a.getAttribute('data-step'));
+        if (on) a.setAttribute('data-started', ''); else a.removeAttribute('data-started');
+        a.setAttribute('aria-label', `Step ${i + 1}: ${STEPS[i][1]}` + (on ? '. Started.' : ''));
+      });
+    }
     function show(name, first) {
       current = VIEWS.includes(name) ? name : 'start';
       live = [];
+      main.setAttribute('data-view', current);
       put(main, ...V[current]());
       drawBar();
       if (!first) { window.scrollTo(0, 0); const head = main.querySelector('h1, h2'); if (head) head.focus({ preventScroll: true }); }
@@ -302,7 +352,7 @@ const Kit = (() => {
     };
 
     return {
-      S, STEPS, h, put, p, out, when, text, pct, kv, table, twice,
+      S, STEPS, h, put, p, out, when, text, pct, kv, table, twice, icon, mascot,
       field, tick, pick, radios, seq, sync, getp, setp, changed, save,
       live: (f) => { live.push(f); }, stepHead, nextRow, parts,
       startView, twistView, aiLog, logLines, evidenceView, aimCard, mentorHead, levelPick, levelName, start, show,

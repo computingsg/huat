@@ -3,6 +3,7 @@
 set -e
 cd "$(dirname "$0")/.."
 python3 tools/secure.py
+python3 tools/pages.py --check
 for f in tests/*.logic.test.js tests/lib.test.js; do echo "== $f"; node "$f"; done
 [ "$1" = "logic" ] && exit 0
 for f in tests/*.test.js; do

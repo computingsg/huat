@@ -25,6 +25,8 @@ exports.launch = async (name) => {
   const part = (page, name) => page.locator('.part', { hasText: name }).click();
   return { b, p, m, errors, url, base, server, go, part };
 };
+// Every picture on the page has loaded. A page with none passes.
+exports.pictures = (page) => page.evaluate(async () => { const all = [...document.images]; await Promise.all(all.map((i) => i.decode().catch(() => {}))); return all.every((i) => i.naturalWidth > 0); });
 // Every view shows a heading, has no em or en dash, and fits a phone. Parts of a long step are checked one by one.
 exports.everyView = async (t, parts = {}) => {
   const { p, m, go, url } = t;
@@ -32,6 +34,9 @@ exports.everyView = async (t, parts = {}) => {
     await go(p, v);
     const head = await p.locator('main h1, main h2').first().textContent();
     assert.ok(head && head.length > 2, 'heading on ' + v);
+    // the page says which view it shows, because each kind of block takes its shape from that
+    assert.equal(await p.locator('main').getAttribute('data-view'), v, 'main names the view ' + v);
+    assert.ok(await exports.pictures(p), 'every picture loaded on ' + v);
     for (const name of parts[v] || [null]) {
       if (name) { await t.part(p, name); await p.waitForTimeout(60); }
       const text = await p.locator('body').innerText();

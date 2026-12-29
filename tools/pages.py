@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
-"""Writes each mission's page and the guard block of the front page.
+"""Writes each mission's page, the mascot's pictures, and four blocks of the front page: the guard, the missions, the six steps
+and Mebi's four tails.
 
-Run it after adding a mission, or after changing a title or the policy:  python3 tools/pages.py
+Run it after adding a mission, or after changing a title, the policy or the colour code:  python3 tools/pages.py
+To see whether anything it writes is out of date, without changing a file:               python3 tools/pages.py --check
 """
 import html
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from look import AREAS, CIRCLES, LOOK, circle_of, icon  # noqa: E402
+import mascot  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -40,6 +47,26 @@ MISSIONS = [
      'Someone can copy encrypted data today and read it years later. Learn the mathematics, list where you and one keeper of records rely on cryptography, and write a dated plan to move.'),
 ]
 
+# The six steps of every mission, as the front page lists them. The keys match the icons in shared/look.js.
+STEPS = [
+    ('meet', 'Meet', 'Find the person the work is for, and ask what they need.'),
+    ('think-first', 'Think first', 'Try it alone, before any help or any tool.'),
+    ('three-ways', 'Three ways', 'Sketch three ways to do it. Then choose one.'),
+    ('build-and-break', 'Build and break', 'Make it, test it, and try to break it.'),
+    ('twist', 'The twist', 'Something changes, and the plan has to change too.'),
+    ('explain', 'Explain and pass on', 'Say it aloud, hand it on, and name what to make better next.'),
+]
+
+# Mebi's four tails, as the front page explains them, in the order a learner meets them. tools/mascot.py draws the marks.
+# The front page shows all four in one fur colour, so that only the tail differs.
+TAILS = [
+    ('ask', 'Think first', 'A question mark. You try on your own, before any help.'),
+    ('again', 'Not yet', 'A loop. Some of your evidence is still to come.'),
+    ('found', 'Done', 'An exclamation mark. All of your evidence is in.'),
+    ('pass', 'Explain and pass on', 'An arrow with a red saga seed. You hand your work on.'),
+]
+TAILS_CIRCLE = 4
+
 
 def guard(up):
     policy = '; '.join(f'{k} {v}' for k, v in POLICY.items())
@@ -52,6 +79,8 @@ def guard(up):
 
 def mission_page(folder, stage, age, hours, title, areas, line):
     t, d = html.escape(title), html.escape(line, quote=True)
+    c = circle_of(stage)
+    colour = CIRCLES[c - 1]['colour']
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -62,8 +91,9 @@ def mission_page(folder, stage, age, hours, title, areas, line):
 <meta name="robots" content="noindex">
 {guard('../')}
 <link rel="stylesheet" href="../shared/style.css">
+<link rel="icon" type="image/svg+xml" href="../shared/mascot/ask-{c}.svg">
 </head>
-<body>
+<body data-stage="{stage}" data-circle="{c}" style="--c:{colour}">
 <a class="skip" href="#main">Skip to the mission</a>
 <nav class="steps" aria-label="Steps of the mission"><div class="wrap"><ol id="steps"></ol></div></nav>
 <main id="main" class="wrap" tabindex="-1"><noscript><p>This page needs JavaScript to show the mission.</p></noscript></main>
@@ -72,6 +102,7 @@ def mission_page(folder, stage, age, hours, title, areas, line):
 <p><a href="#evidence" id="foot-evidence">Evidence</a> · <a href="#mentor">Mentor notes</a> · <a href="../">All missions</a></p>
 <p>Free to share and adapt for non-commercial use, with credit, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>. Code: <a href="https://github.com/computingsg/huat/blob/main/LICENSE-CODE.txt">MIT</a>.</p>
 </div></footer>
+<script src="../shared/look.js"></script>
 <script src="../shared/kit.js"></script>
 <script src="../shared/lib.js"></script>
 <script src="logic.js"></script>
@@ -81,32 +112,89 @@ def mission_page(folder, stage, age, hours, title, areas, line):
 """
 
 
-def cards(done):
-    """The list of missions on the front page."""
-    rows = ['<!-- missions: written by tools/pages.py -->', '<ul class="cards">']
-    for folder, stage, age, hours, title, areas, line in MISSIONS:
-        if folder in done:
+def chips(areas):
+    """One chip for each area: its colour, its icon and its name."""
+    out = []
+    for name in areas.split(' · '):
+        a = AREAS[name]
+        out.append(f'<span class="chip" style="--a:{a["colour"]}">{icon(a["icon"], 15)}{html.escape(name)}</span>')
+    return '<span class="chips">' + ' '.join(out) + '</span>'
+
+
+def bands(done):
+    """The missions on the front page: one band for each circle that has a mission, in the circle's colour."""
+    rows = ['<!-- missions: written by tools/pages.py -->', '<div class="bands">']
+    for n, c in enumerate(CIRCLES, 1):
+        mine = [m for m in MISSIONS if m[0] in done and circle_of(m[1]) == n]
+        if not mine:
+            continue
+        rows.append(f'<section class="band" style="--c:{c["colour"]}" aria-labelledby="circle-{n}">')
+        rows.append(f'<div class="who"><span class="disc"><img src="shared/mascot/ask-{n}.svg" alt="" width="72" height="69" decoding="async"></span>'
+                    f'<div><h3 id="circle-{n}">{html.escape(c["name"])}</h3><p><span>{html.escape(c["stages"])},</span> <span>{html.escape(c["ages"])}</span></p></div></div>')
+        rows.append('<ul class="cards">')
+        for folder, stage, age, hours, title, areas, line in mine:
             rows.append(f'<li><a href="{folder}/"><span class="stage">Stage {stage} · usually about age {age} · about {hours} hours</span>'
-                        f'<strong>{html.escape(title)}</strong><span>{html.escape(line)}</span><span class="areas">{html.escape(areas)}</span></a></li>')
-    rows += ['</ul>', '<!-- /missions -->']
+                        f'<strong>{html.escape(title)}</strong><span>{html.escape(line)}</span>{chips(areas)}</a></li>')
+        rows += ['</ul>', '</section>']
+    rows += ['</div>', '<!-- /missions -->']
     return '\n'.join(rows)
 
 
-def write_all():
-    done = []
-    for m in MISSIONS:
-        if (ROOT / m[0] / 'mission.js').exists():
-            (ROOT / m[0] / 'index.html').write_text(mission_page(*m), encoding='utf-8')
-            done.append(m[0])
-    home = ROOT / 'index.html'
-    s = home.read_text(encoding='utf-8')
-    for name, block in (('guard', guard('')), ('missions', cards(done))):
+def steps():
+    """The six steps on the front page, each with its icon."""
+    rows = ['<!-- steps: written by tools/pages.py -->', '<ol class="steplist">']
+    for n, (key, name, line) in enumerate(STEPS, 1):
+        rows.append(f'<li><b>{n}</b><strong>{icon(LOOK["steps"][key], 18)}{html.escape(name)}</strong><span>{html.escape(line)}</span></li>')
+    rows += ['</ol>', '<!-- /steps -->']
+    return '\n'.join(rows)
+
+
+def tails():
+    """Mebi's four tails on the front page, each with what it means. The words say what the picture shows, so alt is empty."""
+    rows = ['<!-- tails: written by tools/pages.py -->', '<ul class="tails">']
+    for mark, name, line in TAILS:
+        assert mark in mascot.MARKS
+        rows.append(f'<li><span class="disc"><img src="shared/mascot/{mark}-{TAILS_CIRCLE}.svg" alt="" width="72" height="69" decoding="async"></span>'
+                    f'<strong>{html.escape(name)}</strong><span class="say">{html.escape(line)}</span></li>')
+    rows += ['</ul>', '<!-- /tails -->']
+    return '\n'.join(rows)
+
+
+def outputs():
+    """Everything this tool writes, by its path below the top folder, and the missions that exist."""
+    done = [m[0] for m in MISSIONS if (ROOT / m[0] / 'mission.js').exists()]
+    out = {f'{m[0]}/index.html': mission_page(*m) for m in MISSIONS if m[0] in done}
+    out.update(mascot.pictures())
+    s = (ROOT / 'index.html').read_text(encoding='utf-8')
+    for name, block in (('guard', guard('')), ('missions', bands(done)), ('steps', steps()), ('tails', tails())):
         s, n = re.subn(rf'<!-- {name}: written by tools/pages\.py -->.*?<!-- /{name} -->', lambda m: block, s, flags=re.S)
         if n != 1:
             raise SystemExit(f'index.html needs one {name} block')
-    home.write_text(s, encoding='utf-8')
+    out['index.html'] = s
+    return out, done
+
+
+def stale():
+    """The files that differ from what this tool would write, and pictures that it no longer writes."""
+    out, _ = outputs()
+    bad = [rel for rel, text in out.items() if not (ROOT / rel).exists() or (ROOT / rel).read_text(encoding='utf-8') != text]
+    bad += [str(p.relative_to(ROOT)) for p in sorted((ROOT / 'shared' / 'mascot').glob('*.svg')) if str(p.relative_to(ROOT)) not in out]
+    return bad
+
+
+def write_all():
+    out, done = outputs()
+    (ROOT / 'shared' / 'mascot').mkdir(exist_ok=True)
+    for rel, text in out.items():
+        (ROOT / rel).write_text(text, encoding='utf-8')
     return done
 
 
 if __name__ == '__main__':
-    print('wrote:', ', '.join(write_all()), 'and the front page')
+    if '--check' in sys.argv[1:]:
+        old = stale()
+        for rel in old:
+            print(f'{rel}: out of date. Run python3 tools/pages.py')
+        print('Pages and pictures are up to date.' if not old else f'{len(old)} file(s) out of date.')
+        sys.exit(1 if old else 0)
+    print('wrote:', ', '.join(write_all()), 'the mascot and the front page')

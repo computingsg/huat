@@ -13,6 +13,16 @@
   --good: #166b49;
   --bad: #b0342a;
   --warn: #7a5200;
+  /* The colour code (see look.js). --c is the circle's colour: tools/pages.py sets it on a mission page and on each band of the front page.
+     --edge is the ink that outlines anything in a circle's colour, in both themes. --page is the paper, tinted by the circle. */
+  --edge: #16213f;
+  --page: var(--paper);
+  --hero: #fff4dc;
+  --ok-bg: #d5f2e3;
+  --ok-ink: #0f5639;
+  --retry-bg: #ffe3d3;
+  --retry-ink: #8a3a0a;
+  --mentor: #eceef4;
   --display: "Bricolage Grotesque", "Source Sans 3", system-ui, sans-serif;
   --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -22,6 +32,7 @@
     --paper: #11141d; --card: #191d2a; --ink: #e8ebf5; --muted: #a2abc2; --line: #2e3549; --soft: #202637;
     --pen: #8fb2ff; --pen-ink: #0d1530; --mark: #e9cf4a; --mark-ink: #221c00;
     --good: #6fd2a4; --bad: #ff9b8f; --warn: #f0c36a;
+    --ok-bg: #143b2b; --ok-ink: #8fe3bb; --retry-bg: #40240f; --retry-ink: #ffbe8f; --mentor: #242a3a;
     color-scheme: dark;
   }
 }
@@ -29,12 +40,16 @@
   --paper: #11141d; --card: #191d2a; --ink: #e8ebf5; --muted: #a2abc2; --line: #2e3549; --soft: #202637;
   --pen: #8fb2ff; --pen-ink: #0d1530; --mark: #e9cf4a; --mark-ink: #221c00;
   --good: #6fd2a4; --bad: #ff9b8f; --warn: #f0c36a;
+  --ok-bg: #143b2b; --ok-ink: #8fe3bb; --retry-bg: #40240f; --retry-ink: #ffbe8f; --mentor: #242a3a;
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 var(--body); }
+body { margin: 0; background: var(--page); color: var(--ink); font: 18px/1.5 var(--body); }
+/* A mission page takes its circle's colour: the highlighter, a tint on the paper and the line under the step bar. */
+body[data-circle] { --mark: var(--c); --mark-ink: var(--edge); }
+@supports (background: color-mix(in srgb, red 10%, white)) { body[data-circle] { --page: color-mix(in srgb, var(--c) 10%, var(--paper)); } }
 .wrap { max-width: 46rem; margin: 0 auto; padding-inline: 16px; }
 a { color: var(--pen); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; border-radius: 4px; }
@@ -42,7 +57,8 @@ a { color: var(--pen); text-underline-offset: 3px; }
 .skip:focus { left: 8px; z-index: 5; }
 
 /* Step bar */
-.steps { position: sticky; top: 0; z-index: 3; background: var(--paper); border-bottom: 1px solid var(--line); }
+.steps { position: sticky; top: 0; z-index: 3; background: var(--page); border-bottom: 1px solid var(--line); }
+body[data-circle] .steps { border-bottom: 5px solid var(--c); }
 .steps ol { display: flex; gap: 6px; list-style: none; margin: 0; padding: 10px 0; overflow-x: auto; scrollbar-width: thin; }
 .steps a { display: flex; align-items: center; gap: 8px; white-space: nowrap; padding: 6px 12px 6px 6px; border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 16px; border: 1px solid transparent; }
 /* On narrow screens only the step you are on shows its name. */
@@ -53,6 +69,8 @@ a { color: var(--pen); text-underline-offset: 3px; }
 .steps b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--soft); font: 700 14px/1 var(--body); font-variant-numeric: tabular-nums; }
 .steps a[aria-current] { background: var(--mark); color: var(--mark-ink); font-weight: 600; }
 .steps a[aria-current] b { background: var(--mark-ink); color: var(--mark); }
+/* A step that holds some work is filled in with the circle's colour. */
+.steps a[data-started]:not([aria-current]) b { background: var(--mark); color: var(--mark-ink); }
 
 main { padding-top: 36px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 22px; }
 main:focus { outline: none; }
@@ -267,3 +285,77 @@ table.next td.hit { background: var(--mark); color: var(--mark-ink); font-weight
 canvas.spectrum { display: block; width: 100%; height: 150px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
 /* One line of working for each row of an inventory */
 ul.sums { display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- The colour code: where am I, what is it about, did it work ---------- */
+/* A line drawing beside a word */
+.ic { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.eyebrow .ic, .path strong .ic, .steplist strong .ic, h2 .ic { vertical-align: -0.16em; margin-right: 0.4em; }
+/* An area: its colour, its icon and its name */
+.chip { display: inline-flex; align-items: center; gap: 5px; background: var(--a, var(--pen)); color: #fff; border-radius: 999px; padding: 3px 11px 3px 8px; font: 600 14px/1.35 var(--body); }
+.meta li.chip { padding: 4px 12px 4px 9px; font-size: 15px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+/* Mebi, the mascot, sits on a white disc, so that it shows on its own colour */
+.disc { flex: none; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: #fff; border: 2px solid var(--edge); overflow: hidden; }
+.disc img { display: block; width: 76%; height: auto; margin-top: -3%; }
+.stephead .disc img, .band .disc img, .tails .disc img { width: 84%; }
+
+/* The head of a page, in the circle's colour. The front page has no circle, so its head is cream. */
+.hero { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; background: var(--c, var(--hero)); color: var(--edge); border: 2px solid var(--edge); border-radius: 22px; padding: 22px 24px; }
+.hero > .disc { order: 2; width: 148px; height: 148px; }
+.hero .eyebrow { margin: 0; background: #fff; color: var(--edge); border: 2px solid var(--edge); border-radius: 999px; padding: 1px 12px; font-size: 15px; }
+.hero .where { font-weight: 600; font-size: 16px; }
+.hero .meta li { background: #fff; color: var(--edge); }
+.hero .meta li.chip { background: var(--a); color: #fff; }
+@media (max-width: 40rem) {
+  .hero { display: block; position: relative; padding: 16px; }
+  .hero > .disc { position: absolute; top: 14px; right: 14px; width: 84px; height: 84px; }
+  .hero > .stack > .row { min-height: 78px; padding-right: 96px; align-content: center; }
+}
+/* The head of a step. Mebi is beside it at Think first, at Explain and pass on, and on the evidence page. */
+.stephead { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.stephead .disc { width: 78px; height: 78px; }
+
+/* Think first: a dashed edge, because nothing here is final yet */
+main[data-view="think-first"] .card.do { border: 2px dashed var(--ink); }
+/* The twist: a folded corner */
+main[data-view="twist"] .card.do { position: relative; border-top-right-radius: 0; }
+main[data-view="twist"] .card.do::after { content: ""; position: absolute; top: -1px; right: -1px; width: 34px; height: 34px; background: linear-gradient(to bottom left, var(--page) 50%, var(--mark) 50%); border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); border-bottom-left-radius: 10px; }
+/* Explain and pass on: a speech bubble */
+main[data-view="explain"] .card.do { position: relative; border-bottom-left-radius: 3px; }
+main[data-view="explain"] .card.do::after { content: ""; position: absolute; left: 26px; bottom: -9px; width: 16px; height: 16px; background: var(--card); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transform: rotate(45deg); }
+/* What I keep: a shadow in the circle's colour */
+main[data-view="evidence"] .card { box-shadow: 6px 6px 0 var(--mark); }
+main[data-view="evidence"] .card.do { border-left: 1px solid var(--line); }
+/* Done is filled in, in green with a tick. Not yet is hollow, in orange with a retry arrow and a dashed edge. The words say it too. */
+.marks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.marks li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; border: 1.5px solid; border-radius: 10px; padding: 8px 12px; font-weight: 600; }
+.marks li .ic { width: 26px; height: 26px; padding: 5px; border-radius: 50%; stroke-width: 2.6; }
+.marks .done { background: var(--ok-bg); color: var(--ok-ink); }
+.marks .done .ic { background: var(--ok-ink); color: var(--ok-bg); }
+.marks .todo { background: var(--card); color: var(--retry-ink); border-style: dashed; }
+.marks .todo .ic { background: var(--retry-bg); }
+/* For the mentor: grey, with a double edge, so that a learner sees at once that the page is not theirs */
+main[data-view="mentor"] .card, main[data-view="mentor"] .card.do { background: var(--mentor); border: 4px double var(--muted); }
+
+/* Mebi's four tails on the front page, each with what it means */
+.tails { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (min-width: 46rem) { .tails { grid-template-columns: repeat(4, 1fr); } }
+.tails li { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding: 14px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+.tails .disc { width: 92px; height: 92px; margin-bottom: 4px; }
+.tails strong { font-family: var(--display); font-size: 1.1rem; line-height: 1.2; }
+.tails .say { color: var(--muted); font-size: 16px; }
+
+/* The front page: one band for each circle, in its colour */
+.home.wrap { max-width: 62rem; }
+.bands { display: flex; flex-direction: column; gap: 14px; }
+.band { display: grid; grid-template-columns: 21rem 1fr; gap: 14px 18px; align-items: center; background: var(--c); color: var(--edge); border: 2px solid var(--edge); border-radius: 22px; padding: 16px; }
+.band .who { display: flex; align-items: center; gap: 12px; }
+.band .disc { width: 88px; height: 88px; }
+.band h3 { font-size: 1.4rem; font-weight: 700; }
+.band .who p { font-size: 15px; font-weight: 600; line-height: 1.35; margin-top: 3px; }
+.band .who p span { display: block; }
+.band .who p span + span { font-weight: 400; }
+.band .cards { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.band .cards a { border: 2px solid var(--edge); border-radius: 16px; }
+@media (max-width: 50rem) { .band { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) { .cards a { transition: transform 0.12s ease, box-shadow 0.12s ease; } .band .cards a:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--edge); } }
