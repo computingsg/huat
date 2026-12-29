@@ -305,6 +305,7 @@
       "from": "$4.00",
       "to": "$1.00",
       "by": "$3.00",
+      "byCents": 300,
       "up": 0
      }
     ],
@@ -410,6 +411,7 @@
       "from": "$4.00",
       "to": "$3.00",
       "by": "$1.00",
+      "byCents": 100,
       "up": 0
      },
      {
@@ -419,6 +421,7 @@
       "from": "$1.50",
       "to": "$2.50",
       "by": "$1.00",
+      "byCents": 100,
       "up": 1
      }
     ],
@@ -524,6 +527,7 @@
       "from": "$2.00",
       "to": "$3.00",
       "by": "$1.00",
+      "byCents": 100,
       "up": 1
      },
      {
@@ -533,6 +537,7 @@
       "from": "$2.50",
       "to": "$1.50",
       "by": "$1.00",
+      "byCents": 100,
       "up": 0
      }
     ],
@@ -640,6 +645,7 @@
       "from": "$3.00",
       "to": "$13.00",
       "by": "$10.00",
+      "byCents": 1000,
       "up": 1
      }
     ],
@@ -738,6 +744,7 @@
       "from": "$4.00",
       "to": "$4.50",
       "by": "$0.50",
+      "byCents": 50,
       "up": 1
      },
      {
@@ -747,6 +754,7 @@
       "from": "$3.00",
       "to": "$1.50",
       "by": "$1.50",
+      "byCents": 150,
       "up": 0
      }
     ],
@@ -832,6 +840,120 @@
      }
     ],
     "pageDiffer": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "far": {
+    "changes": [
+     {
+      "n": 1,
+      "item": "Storybook",
+      "seller": "S1",
+      "from": "$2.00",
+      "to": "$3.25",
+      "by": "$1.25",
+      "byCents": 125,
+      "up": 1
+     },
+     {
+      "n": 3,
+      "item": "School shirt",
+      "seller": "S3",
+      "from": "$3.00",
+      "to": "$1.75",
+      "by": "$1.25",
+      "byCents": 125,
+      "up": 0
+     }
+    ],
+    "lines": [
+     {
+      "n": 1,
+      "item": "Storybook",
+      "price": "$3.25",
+      "was": 203,
+      "code": 328,
+      "differ": 1,
+      "changed": 1
+     },
+     {
+      "n": 2,
+      "item": "Board game",
+      "price": "$4.00",
+      "was": 9,
+      "code": 384,
+      "differ": 1,
+      "changed": 0
+     },
+     {
+      "n": 3,
+      "item": "School shirt",
+      "price": "$1.75",
+      "was": 327,
+      "code": 327,
+      "differ": 0,
+      "changed": 1
+     },
+     {
+      "n": 4,
+      "item": "Puzzle",
+      "price": "$1.50",
+      "was": 131,
+      "code": 131,
+      "differ": 0,
+      "changed": 0
+     },
+     {
+      "n": 5,
+      "item": "Comic",
+      "price": "$1.00",
+      "was": 493,
+      "code": 493,
+      "differ": 0,
+      "changed": 0
+     },
+     {
+      "n": 6,
+      "item": "Soft toy",
+      "price": "$2.50",
+      "was": 729,
+      "code": 729,
+      "differ": 0,
+      "changed": 0
+     }
+    ],
+    "differ": [
+     1,
+     2
+    ],
+    "total": "$14.00",
+    "same": 1,
+    "sellers": [
+     {
+      "seller": "S1",
+      "before": "$3.50",
+      "now": "$4.75",
+      "change": 125
+     },
+     {
+      "seller": "S2",
+      "before": "$5.00",
+      "now": "$5.00",
+      "change": 0
+     },
+     {
+      "seller": "S3",
+      "before": "$5.50",
+      "now": "$4.25",
+      "change": -125
+     }
+    ],
+    "pageDiffer": [
+     1,
      2,
      3,
      4,
@@ -1186,7 +1308,83 @@
     "even": 1
    }
   ],
-  "firstCode": 1
+  "firstCode": 1,
+  "codes": {
+   "site": 28629151,
+   "letters": 31,
+   "hand": 1000
+  },
+  "backLow": {
+   "prev": 9,
+   "cents": 250,
+   "price": "$2.50",
+   "times": 27,
+   "sum": -223,
+   "code": 777
+  },
+  "swapSeller": {
+   "n": 2,
+   "item": "Board game",
+   "from": "S2",
+   "to": "S1",
+   "price": "$4.00",
+   "pageDiffer": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "twists": {
+   "back": {
+    "before": "$15.00",
+    "after": "$12.50",
+    "halfBefore": "$7.50",
+    "halfAfter": "$6.25"
+   },
+   "half": {
+    "list": [
+     {
+      "what": "Board game",
+      "seller": "S2",
+      "price": "$4.00",
+      "half": "$2.00"
+     },
+     {
+      "what": "School shorts",
+      "seller": "S4",
+      "price": "$3.00",
+      "half": "$1.50"
+     },
+     {
+      "what": "Chapter book",
+      "seller": "S5",
+      "price": "$2.00",
+      "half": "$1.00"
+     },
+     {
+      "what": "Yo-yo",
+      "seller": "S5",
+      "price": "$1.00",
+      "half": "$0.50"
+     }
+    ],
+    "n": 4,
+    "full": "$10.00",
+    "cut": "$5.00"
+   },
+   "short": {
+    "by": "$2.00",
+    "n": 5,
+    "item": "Storybook",
+    "price": "$2.00",
+    "recordCash": "$10.50",
+    "recordPaynow": "$4.50",
+    "cash": "$8.50",
+    "paynow": "$6.50"
+   }
+  }
  },
  "views": {
   "start": [

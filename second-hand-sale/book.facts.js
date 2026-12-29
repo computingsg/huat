@@ -93,7 +93,7 @@ const cheat = (changes) => {
   const before = bySeller(PRACTICE), now = bySeller(after);
   const page = Sale.tamper((() => { const out = []; PRACTICE.forEach((r) => Sale.add(out, { ...r, i: -1 })); return out; })(), changes);
   return {
-    changes: changes.map(([n, c]) => ({ n, item: PRACTICE[n - 1].item, seller: PRACTICE[n - 1].seller, from: money(PRACTICE[n - 1].cents), to: money(c), by: money(Math.abs(c - PRACTICE[n - 1].cents)), up: c > PRACTICE[n - 1].cents ? 1 : 0 })),
+    changes: changes.map(([n, c]) => ({ n, item: PRACTICE[n - 1].item, seller: PRACTICE[n - 1].seller, from: money(PRACTICE[n - 1].cents), to: money(c), by: money(Math.abs(c - PRACTICE[n - 1].cents)), byCents: Math.abs(c - PRACTICE[n - 1].cents), up: c > PRACTICE[n - 1].cents ? 1 : 0 })),
     lines: coded(after).map((x, i) => ({ n: x.n, item: x.item, price: x.price, was: practice.codes[i], code: x.code, differ: x.code !== practice.codes[i] ? 1 : 0, changed: changes.some(([n]) => n === x.n) ? 1 : 0 })),
     differ: codes.map((c, i) => (c !== practice.codes[i] ? i + 1 : 0)).filter(Boolean),
     total: money(sum(after.map((r) => r.cents))), same: sum(after.map((r) => r.cents)) === sum(PRACTICE.map((r) => r.cents)) ? 1 : 0,
@@ -180,4 +180,39 @@ if (!(median(paid) < median(pays))) fail('the middle price paid should be lower 
 // ---------- the middle of a list, for practice ----------
 const mids = [[150, 100, 300, 200, 250], [100, 150, 200, 300], [200, 50, 400, 100, 300, 150]].map((a) => ({ list: a.map(money), sorted: sorted(a).map(money), mid: money(median(a)), even: a.length % 2 === 0 ? 1 : 0 }));
 
-module.exports = { buyers, first, things, practice, cheats, day, after, mids, firstCode: FIRST_CODE };
+// ---------- the two codes, for the mentor's books ----------
+// How many values each code can take.
+const codes = { site: Sale.ALPHABET.length ** 5, letters: Sale.ALPHABET.length, hand: 1000 };
+// A thing that comes back when the code before is small: the sum falls below zero, and 1,000 is added.
+const lowPrev = practice.codes[1];
+const backLow = { prev: lowPrev, cents: 250, price: money(250), times: lowPrev * 3, sum: lowPrev * 3 - 250, code: paperCode(lowPrev, -250) };
+if (!(backLow.sum < 0) || backLow.code !== backLow.sum + 1000) fail('the example of a thing that comes back should fall below zero once');
+// The hand code is made from the price alone, so a line whose seller is changed keeps every code on paper. The page's code changes.
+const swapSeller = (() => {
+  const make = (rows) => { const out = []; rows.forEach((r) => Sale.add(out, { ...r, i: -1 })); return out; };
+  const before = make(PRACTICE), to = PRACTICE[0].seller;
+  const after = make(PRACTICE.map((r, i) => (i === 1 ? { ...r, seller: to } : r)));
+  return { n: 2, item: PRACTICE[1].item, from: PRACTICE[1].seller, to, price: money(PRACTICE[1].cents), pageDiffer: after.filter((x, i) => x.code !== before[i].code).map((x) => x.n) };
+})();
+if (swapSeller.from === swapSeller.to || swapSeller.pageDiffer.join(' ') !== '2 3 4 5 6') fail('the page’s code should change when the seller of a line changes');
+
+// ---------- Step 5: the three twists in numbers, for the mentor's books ----------
+const unsoldRows = THINGS.filter((t) => !dayRows.some((r) => r.item === t[0]));
+if (unsoldRows.some((t) => t[2] % 2)) fail('the price of an unsold thing cannot be halved to a whole cent');
+const twoShort = dayRows.map((r, i) => ({ ...r, n: i + 1 })).find((r) => r.pay === 'cash' && r.cents === 200);
+if (!twoShort) fail('the story needs one cash sale of $2.00, for the twist Two dollars short');
+if (tDay.all % 2) fail('the total before the thing came back cannot be halved to a whole cent');
+const twists = {
+  // It comes back: the total and the shared half, before and after
+  back: { before: money(tDay.all), after: money(tEnd.all), halfBefore: money(tDay.all / 2), halfAfter: money(tEnd.all / 2) },
+  // The last half hour: what the unsold things would bring at half price
+  half: { list: unsoldRows.map(([what, seller, c]) => ({ what, seller, price: money(c), half: money(c / 2) })), n: unsoldRows.length, full: money(sum(unsoldRows.map((t) => t[2]))), cut: money(sum(unsoldRows.map((t) => t[2])) / 2) },
+  // Two dollars short: one cash sale of $2.00 that was really paid by PayNow leaves the cash short and the PayNow over
+  short: { by: money(200), n: twoShort.n, item: twoShort.item, price: money(twoShort.cents), recordCash: money(tDay.cash), recordPaynow: money(tDay.paynow), cash: money(tDay.cash - 200), paynow: money(tDay.paynow + 200) },
+};
+// A pair of changes two lines apart that leaves the total, and the last code, as they were. Every code between them still changes.
+const far = cheat([[1, PRACTICE[0].cents + 125], [3, PRACTICE[2].cents - 125]]);
+if (!far.same || far.differ.join(' ') !== '1 2') fail('the pair of changes two lines apart should keep the total and change only the first two codes');
+cheats.far = far;
+
+module.exports = { buyers, first, things, practice, cheats, day, after, mids, firstCode: FIRST_CODE, codes, backLow, swapSeller, twists };

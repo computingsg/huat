@@ -97,6 +97,8 @@
 // A table of a mentor's book: a head row and plain rows.
 #let g-table(head, rows, widths) = {
   set par(justify: false)
+  // A row stays whole: it moves to the next page before it breaks across two.
+  set table.cell(breakable: false)
   table(columns: widths, stroke: none, inset: (x: 2.2mm, y: 1.8mm), align: left + top,
     fill: (x, y) => if y == 0 { soft } else { none },
     table.header(table.hline(stroke: 0.9pt + edge), ..head.map(h => text(weight: 600, h)), table.hline(stroke: 0.9pt + edge)),

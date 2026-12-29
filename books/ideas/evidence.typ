@@ -43,3 +43,31 @@
   mebi-asks(asks)
   v(0.4fr)
 })
+
+// Stage 5, in The second-hand sale. The third visit: what people say they will do is a clue, and what they do is stronger.
+// Stage 1 said that one good score is a clue. Stage 4 said that passing a check is not proof. Here the evidence is about people.
+// said and did are the numbers of buyers who said that they would buy and who bought; named and paid are the middle prices.
+#let stage-5(said: 0, did: 0, named: none, paid: none, guesses: (), asks: none) = idea-page("Evidence", areas: ("Financial literacy", "Informatics"), {
+  page-title[What people say, and what they do]
+  par[Before the sale, #said buyers said that they would buy something. On the day, #did of them did.]
+  v(1fr)
+  context {
+    let colour = cc()
+    let who(bought) = box(width: 15mm, height: 15mm, radius: 50%, fill: if bought { colour } else { white }, stroke: (if bought { 2pt } else { 1.1pt }) + edge,
+      align(center + horizon, if bought { icon(LOOK.icons.tick, size: 8mm, colour: edge, weight: 3) } else { text(size: 1.1em, weight: 700, fill: muted, features: (), sym.times) }))
+    align(center, stack(spacing: 2.6mm,
+      stack(dir: ltr, spacing: 3mm, ..range(said).map(i => who(i < did))),
+      text(size: 0.72em, weight: 600, fill: muted)[A tick is a buyer who said yes and bought. A cross is one who said yes and did not.]))
+  }
+  v(1fr)
+  grid(columns: (1fr, 1fr), column-gutter: 4mm,
+    ..((named, [The middle price that buyers named]), (paid, [The middle price that buyers paid])).map(((price, what)) => block(width: 100%, inset: (x: 3mm, y: 3.4mm), radius: R, fill: white, stroke: 1.1pt + edge,
+      align(center, stack(spacing: 2.2mm, h-display(1.5em, price), text(size: 0.76em, weight: 600, what))))))
+  v(1fr)
+  par[Saying costs nothing. Buying costs money, and a walk to the canteen after school. So an answer to a question is a clue, and what people do is stronger evidence.]
+  if guesses.len() > 0 { par(guesses.join(" ")) }
+  par[Asking was still worth it. The answers told the team what kinds of thing to collect.]
+  v(1fr)
+  mebi-asks(asks)
+  v(0.4fr)
+})

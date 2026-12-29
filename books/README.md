@@ -9,7 +9,7 @@ Each circle of two stages has four books. They are built from the same mission f
 | Teaching guide | The mentor | The plan, each step with its pages, the twist, what to look for, and what a learner may say |
 | Solutions book | The mentor, on request | The answers, checks for a learner's own work, and what each of five levels may sound like |
 
-So far there are two volumes, with one mission each. `stages-1-2` holds Scissors paper stone, for Stage 1, and `stages-3-4` holds Roll a passphrase, for Stage 4. They are the working samples for the rest.
+So far there are three volumes, with one mission each. `stages-1-2` holds Scissors paper stone, for Stage 1, `stages-3-4` holds Roll a passphrase, for Stage 4, and `stages-5-6` holds The second-hand sale, for Stage 5. They are the working samples for the rest.
 
 ## What a mission gives the books
 
@@ -41,18 +41,20 @@ A page number in one book that points into another is filled in by building unti
 
 - Every page is A4 and has words on it. Every font is embedded, and is one of the two families.
 - No long dash, no "Grade" before a number, and no page number left as a question mark.
-- The twist stays a secret. A mission names the words of its twist and the learner's pages that must not say them. For Scissors paper stone, no page of the Activities book says "die", and no page of the Textbook says it before the page that tells the twist. For Roll a passphrase the mentor chooses one of three twists, so no page of the Activities book names any of them, and the Textbook names none before the page that tells Wen's.
-- It notes each picture that is still to draw, and each textbook page with more words than its stage allows. For Stages 1 and 2 the aim is about 50 words of main text on a page, and no more than 80. For Stages 3 and 4 it is about 100, and no more than 140. Labels inside a drawing are not counted.
+- The twist stays a secret. A mission names the words of its twist and the learner's pages that must not say them. For Scissors paper stone, no page of the Activities book says "die", and no page of the Textbook says it before the page that tells the twist. For Roll a passphrase and The second-hand sale the mentor chooses one of three twists, so no page of the Activities book names any of them, and the Textbook names none before the page that tells the team's.
+- It notes each picture that is still to draw, and each textbook page with more words than its stage allows. For Stages 1 and 2 the aim is about 50 words of main text on a page, and no more than 80. For Stages 3 and 4 it is about 100, and no more than 140. For Stages 5 and 6 it is about 150, and no more than 200. Labels inside a drawing are not counted.
 
 ## Rules for a page
 
 - The site's words for stages, mentors and hours hold here too. See the README at the top.
-- A learner's page has one job. A Textbook page for Stages 1 and 2 has about 50 words, and one for Stages 3 and 4 about 100.
+- A learner's page has one job. A Textbook page for Stages 1 and 2 has about 50 words, one for Stages 3 and 4 about 100, and one for Stages 5 and 6 about 150.
 - Each kind of block keeps its shape from the site: a dashed edge at Think first, a bar at the side at Build and break, a folded corner at The twist, a speech bubble at Explain and pass on, a shadow at What I keep, and a double edge on grey for the mentor.
 - Mebi asks and never tells. Each of its questions is written once, and the Solutions book says what to listen for.
 - The learner's books do not tell the twist before the learner has met it. The Teaching guide and the Solutions book do.
-- A cultural thread changes the task, and the exchange runs both ways. In Scissors paper stone the children meet suit in Batam, and the old chart cannot guess a game with other moves. In Roll a passphrase a family from Korea shows them yut at the New Year, and four sticks turn out to be fair for a game and not for a secret. Then the children show the family how to roll a practice passphrase.
+- A cultural thread changes the task, and the exchange runs both ways. In Scissors paper stone the children meet suit in Batam, and the old chart cannot guess a game with other moves. In Roll a passphrase a family from Korea shows them yut at the New Year, and four sticks turn out to be fair for a game and not for a secret. Then the children show the family how to roll a practice passphrase. In The second-hand sale a classmate from the Netherlands shows her blanket of old toys on King's Day, where a buyer may bargain and no record is kept. The class holds that beside its own marked prices and its record, and then shows her Share-A-Textbook, where used books are given and not sold.
 - A page of the Activities book runs with paper, a pencil and what a home has: one die, four ice-cream sticks or coins. Where the site has a tool, the book has a way to do the same by hand, and the mentor's books give its square code.
+- Where the site works something out that a learner cannot do by hand, the books use a way that they can. The site's sale record has a check code of five characters. The books' record has a code of up to three digits: three times the code before, plus the price in cents, and the last three digits of that. The site's mentor notes give the same rule for a sale with no devices. The Teaching guide sets the two codes side by side, and the Solutions book works out what the short one misses.
+- In a mentor's book a row of a table stays whole. It moves to the next page before it breaks across two.
 - Nothing decorates. A picture, a drawing or a colour says something that the words beside it also say.
 
 ## Pictures
@@ -72,7 +74,7 @@ The pages of the Solutions book are in `books/private/`, which is not in the rep
 ## Before a book is printed
 
 - No class has tried these pages. The rows of "What a child may say" or "What a learner may say" in the Teaching guide, and the sample answers in the Solutions book, come from the design of the mission. Replace them with what learners say, once there is a trial.
-- A reader from Indonesia checks the two pages on suit. A reader from Korea checks the three pages on yut and Seollal.
+- A reader from Indonesia checks the two pages on suit. A reader from Korea checks the three pages on yut and Seollal. A reader from the Netherlands checks the three pages on King's Day.
 - Speakers of Hokkien, Mandarin, Malay and Tamil say the name Mebi aloud. An illustrator checks Mebi against known characters.
 - A Malay Singaporean reader checks the name Adi.
 - Each mission's facts and links have a date to check them again. It is in the mission's mentor notes, and in the Teaching guide.
