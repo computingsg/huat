@@ -37,7 +37,7 @@ MISSIONS = [
     ('a-draw-anyone-can-check', 9, 15, 20, 'A draw anyone can check', 'Cybersecurity · Web3 · Quantum · Informatics',
      'Work out a family’s chances in a school ballot from the published numbers. Then build a small draw that nobody has to take on trust.'),
     ('harvest-now-decrypt-later', 11, 17, 20, 'Harvest now, decrypt later', 'Quantum · Cybersecurity · Web3',
-     'List where a small organisation relies on cryptography, mark what a large quantum computer would break, and write a dated plan to move.'),
+     'Someone can copy encrypted data today and read it years later. Learn the mathematics, list where you and one keeper of records rely on cryptography, and write a dated plan to move.'),
 ]
 
 

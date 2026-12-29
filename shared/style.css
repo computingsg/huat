@@ -247,3 +247,23 @@ tr.differ td.code:last-child { color: var(--bad); }
 table.next { width: auto; }
 table.next th, table.next td { text-align: center; padding: 8px 14px; white-space: nowrap; }
 table.next td.hit { background: var(--mark); color: var(--mark-ink); font-weight: 700; }
+
+/* Rows that hold more fields than fit on one line, such as an inventory */
+.irows { display: flex; flex-direction: column; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.irow { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.irow .n { font: 700 15px/1.3 var(--body); color: var(--muted); }
+.irow .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.3fr) minmax(0, 0.95fr); gap: 8px 10px; align-items: end; }
+.irow .grid.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.irow label { font-size: 15px; color: var(--muted); font-weight: 400; }
+.irow .field { gap: 3px; min-width: 0; }
+.irow input[type="number"], .irow input[type="date"] { max-width: none; }
+.irow .hint:empty { display: none; }
+@media (max-width: 52rem) { .irow .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 34rem) { .irow .grid, .irow .grid.g2 { grid-template-columns: minmax(0, 1fr); } }
+/* A row of two fields, the first one wider */
+.lrow.two-up { grid-template-columns: 2rem minmax(0, 2fr) minmax(0, 1fr); }
+@media (max-width: 34rem) { .lrow.two-up { grid-template-columns: 1.6rem minmax(0, 1fr); } .lrow.two-up > .field:last-child { grid-column: auto; } }
+/* The chance of each measurement, drawn as a comb of peaks */
+canvas.spectrum { display: block; width: 100%; height: 150px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+/* One line of working for each row of an inventory */
+ul.sums { display: flex; flex-direction: column; gap: 8px; }
