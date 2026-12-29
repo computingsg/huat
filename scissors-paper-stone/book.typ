@@ -10,8 +10,6 @@
 
 #let NAME = (s: "scissors", p: "paper", t: "stone")
 #let CODES = ("s", "p", "t")
-#let cap(s) = upper(s.first()) + s.slice(1)
-#let group(n) = { let s = str(n); if s.len() > 3 { s.slice(0, s.len() - 3) + "," + s.slice(s.len() - 3) } else { s } }
 
 // ---------- the three marks, as the site draws them: a V, a square and a ring ----------
 #let mv(code, size: 1em, colour: ink) = {
@@ -19,12 +17,6 @@
   else if code == "p" { box(inset: (x: size * 0.09), baseline: 16%, box(width: size, height: size, radius: size * 0.12, stroke: size * 0.15 + colour)) }
   else { box(inset: (x: size * 0.09), baseline: 16%, box(width: size, height: size, radius: 50%, stroke: size * 0.15 + colour)) }
 }
-#let cellbox(body, size, fill: white, n: none, strong: false, dashed: false) = box(width: size, height: size, radius: 1.5mm, fill: fill,
-  stroke: if dashed { (paint: edge, thickness: 1.1pt, dash: (3pt, 2.4pt)) } else { (if strong { 2.2pt } else { 1.1pt }) + edge }, {
-  if n != none { place(top + left, dx: 0.8mm, dy: 0.6mm, text(size: 6pt, fill: muted, features: (), str(n))) }
-  if body != none { align(center + horizon, body) }
-})
-#let gutters(n, small: 1.4mm, big: 3.4mm) = range(calc.max(n - 1, 0)).map(i => if calc.rem(i, 5) == 4 { big } else { small })
 // A row of throws in boxes, in fives. fill and strong pick out some boxes; ask adds an empty box at the end.
 #let strip(codes, size: 12mm, per: 10, numbers: true, fill: i => white, strong: i => false, ask: false) = stack(spacing: 2.2mm, ..range(calc.ceil(codes.len() / per)).map(r => {
   let part = codes.slice(r * per, calc.min(codes.len(), (r + 1) * per))
@@ -33,8 +25,6 @@
   if last { cells.push(cellbox(text(size: size * 0.62, weight: 700, fill: muted, features: (), "?"), size, dashed: true)) }
   grid(columns: (size,) * cells.len(), column-gutter: gutters(cells.len()), ..cells)
 }))
-#let yes = box(width: 6.6mm, height: 6.6mm, radius: 50%, fill: ok-ink, align(center + horizon, icon(LOOK.icons.tick, size: 4.4mm, colour: white, weight: 3)))
-#let no = box(width: 6.6mm, height: 6.6mm, align(center + horizon, text(size: 13pt, weight: 700, fill: muted, features: (), sym.times)))
 // Rounds of a game in rows that line up: what was thrown, what was guessed, and whether the guess was right.
 #let rounds(rows, size: 12mm) = {
   let n = rows.first().at(1).len()
@@ -89,9 +79,6 @@
 // A guess card: one move, drawn large, with its name.
 #let guess-card(code, w: 30mm, name: true) = box(width: w, height: w * 1.3, radius: 3mm, stroke: 1.3pt + edge, fill: white,
   align(center + horizon, stack(spacing: 3.4mm, mv(code, size: w * 0.42), if name { text(size: 0.8em, weight: 600, cap(NAME.at(code))) })))
-// A score, as a number out of ten with its words.
-#let score(label, n, of: 10) = box(inset: (x: 4mm, y: 3mm), radius: R, stroke: 1.1pt + edge, fill: white,
-  stack(spacing: 2.2mm, text(size: 0.66em, weight: 600, fill: muted, label), [#h-display(1.5em, str(n)) #h(0.15em) #text(size: 0.82em)[right out of #of]]))
 // The three lines that a chart gives: after each move, the guess.
 #let chart-lines(lines, size: 6.4mm) = stack(spacing: 3mm, ..CODES.map(c => [After #h(0.15em) #mv(c, size: size)#h(0.1em), guess #h(0.15em) #mv(lines.at(c), size: size)#h(0.08em).]))
 
@@ -133,7 +120,6 @@
   know: [I know that Wen throws #NAME.at(W.favourite) most, because I counted #W.counts.at(W.favourite) out of #W.throws.len().],
   guessing: [I was only guessing when I played against the die.],
 )
-#let your-turn(key) = go-to[Your turn. Activities book, #page-of("activities", key).]
 
 // =====================================================================================================================
 // The textbook: read together, about 50 words on a page.
@@ -147,13 +133,7 @@
   ref-mark("sps")
   secret-mark(m.title, SECRET, "sps", "sps-twist")
   spread(
-    context block(width: 100%, radius: R + 1.4mm, fill: cc(), stroke: 1.3pt + edge, inset: (x: 7mm, y: 6mm), {
-      grid(columns: (1fr, auto), align: (left + horizon, right + horizon),
-        text(size: 0.56em, weight: 700, tracking: 0.06em, fill: edge, upper[Stage #m.stage mission]),
-        m.meta.filter(x => x.at("area", default: 0) == 1).map(x => chip(x.s, size: 0.56em)).join(h(0.4em)))
-      v(1.5mm)
-      par(leading: 0.4em, h-display(2em, m.title, weight: 800))
-    }),
+    mission-title(m),
     scene("opening", height: 96mm),
     says("adi", face: "happy", size: FACE)[I win again! I can guess your next move.],
     says("wen", face: "doubtful", side: "right", size: FACE)[Really? Show me.],
@@ -204,7 +184,7 @@
     par(say(m, site-line(m, "three-ways", "Here are").x)),
     centre(strip(F.example.throws, size: 12.2mm, per: 11, ask: true)),
     mebi-asks(size: 34mm, ASK.next),
-    centre(block(width: 86%, inset: (x: 5mm, y: 4mm), radius: R, stroke: 2.2pt + edge, fill: white, align(center, text(weight: 700)[Say your guess aloud. Then turn the page.]))))
+    stop-here(width: 86%)[Say your guess aloud. Then turn the page.])
   pagebreak()
 
   // ---- 6: the favourite, and same again ----
@@ -328,7 +308,7 @@
       v(2mm)
       wspace(112mm, label: [Draw the new partner here, after you have met it.])
     }),
-    centre(block(width: 88%, inset: (x: 5mm, y: 4mm), radius: R, stroke: 2.2pt + edge, fill: white, align(center, text(weight: 700)[Stop here. Turn the page after you have met the new partner.]))),
+    stop-here[Stop here. Turn the page after you have met the new partner.],
     foot: your-turn("sps-twist"))
   pagebreak()
 
@@ -409,11 +389,7 @@
         [A die has no favourite.],
         [I ask first. Anyone can say no.])
     }),
-    context block(width: 100%, radius: R, fill: tint(cc(), 30), stroke: 1.3pt + edge, inset: 5mm, [
-      #text(size: 0.6em, weight: 700, tracking: 0.06em, upper[What I can be trusted to do])
-      #v(1mm)
-      #text(size: 1.1em, weight: 600)[I can say how I know. I can say when I am guessing.]
-    ]),
+    trusted[I can say how I know. I can say when I am guessing.],
     centre(mebi("found", circle: m.circle, size: 44mm)))
 }
 
@@ -421,19 +397,12 @@
 // The activities book: the learner's own pages to write in. Every page runs on paper, cards and one die.
 // The twist stays a secret here too: these pages say "my new partner", and never what it is.
 // =====================================================================================================================
-#let read-first(key) = context block(width: 100%, inset: (x: 3.4mm, y: 2.2mm), radius: R, stroke: (paint: edge, thickness: 0.9pt, dash: (4pt, 3pt)),
-  text(size: 0.86em, weight: 600)[#icon(KINDS.textbook.icon, size: 1em, colour: edge, weight: 2) #h(0.3em) The story is in the Textbook, #page-of("textbook", key).])
 // Ten or twenty empty boxes in rows that line up, each row with its label.
 #let blank-rounds(labels, n: 10, size: 11.4mm, small: ()) = grid(columns: (auto,) + (size,) * n, column-gutter: (3mm,) + gutters(n), row-gutter: 2.2mm, align: (right + horizon,) + (center + horizon,) * n,
   ..labels.enumerate().map(((r, l)) => (box(width: 22mm, align(right, par(leading: 0.4em, text(size: 0.7em, weight: 600, fill: muted, l)))),)
     + range(n).map(i => if small.contains(r) { box(width: size * 0.7, height: size * 0.7, radius: 50%, stroke: 1.1pt + rule-colour, fill: white) } else { cellbox(none, size, n: if r == 0 { i + 1 }) })).flatten())
-#let score-line(body, of: 10) = block[#body #h(0.3em) #wbox(size: 12mm) #h(0.3em) out of #of]
 #let mark-choices = choices(CODES.map(c => [#mv(c, size: 0.9em) #h(0.25em) #cap(NAME.at(c))]))
-#let radio-options(key, starts, part: none) = {
-  let got = all-blocks(view(m, key, part: part)).find(b => b.t == "radios" and plain(b.legend).starts-with(starts))
-  if got == none { panic(m.name + ": no choice that starts \"" + starts + "\" in " + key) }
-  got.options.map(o => plain(o))
-}
+#let radio-options(key, starts, part: none) = radio-options-of(m, key, starts, part: part)
 
 #let activities() = {
   let asking = site-card(m, "meet", "Ask first")
@@ -442,11 +411,7 @@
   step("meet")
   ref-mark("sps-meet")
   secret-mark(m.title, SECRET, "sps-meet", "sps-kept")
-  context block(width: 100%, radius: R + 1.4mm, fill: cc(), stroke: (paint: edge, thickness: 1.5pt, dash: (5pt, 3.5pt)), inset: (x: 6mm, y: 5mm), {
-    text(size: 0.66em, weight: 700, tracking: 0.06em, fill: edge, upper[Stage #m.stage mission])
-    v(1mm)
-    par(leading: 0.4em, h-display(1.9em, m.title, weight: 800))
-  })
+  mission-title-write(m)
   spread(
     read-first("sps"),
     card(title: [Ask first], {
@@ -677,50 +642,8 @@
 // The teaching guide: for the mentor. Most of it is the site's own mentor text, shown step by step with the pages of the
 // two learner's books beside it. The parts that only the guide has are marked "only in the guide" below.
 // =====================================================================================================================
-#let page-no(kind, key) = { let p = REFS.at(kind, default: (:)).at(key, default: none); if p == none { "?" } else { str(p) } }
-// "page 5", "pages 5 and 6" or "pages 5 to 7": where a part of the mission is in one of the learner's books.
-#let pages-of(kind, first, last: none) = {
-  let a = page-no(kind, first)
-  let b = if last == none { a } else { page-no(kind, last) }
-  if a == b [page #a] else if a != "?" and b != "?" and int(b) == int(a) + 1 [pages #a and #b] else [pages #a to #b]
-}
-// Where a part of the mission is in the two learner's books.
-#let pages-line(t, a) = block(width: 100%, sticky: true, inset: (x: 3mm, y: 2mm), radius: 1.4mm, fill: mentor-grey, stroke: 0.8pt + muted, {
-  set text(size: 0.92em, weight: 600)
-  let cells = ()
-  if t != none { cells.push([#icon(KINDS.textbook.icon, size: 1em, colour: edge, weight: 2) #h(0.2em) Textbook, #t]) }
-  if a != none { cells.push([#icon(KINDS.activities.icon, size: 1em, colour: edge, weight: 2) #h(0.2em) Activities book, #a]) }
-  grid(columns: (1fr,) * cells.len(), column-gutter: 4mm, ..cells)
-})
-#let g-head(body) = block(above: 1.5em, below: 0.7em, sticky: true, h-display(1.5em, body))
-#let g-step(key) = context {
-  let s = step-of(m, key)
-  step-mark(key, s.n, s.name)
-  block(above: 1.6em, below: 0.7em, sticky: true, grid(columns: (auto, 1fr), column-gutter: 3mm, align: horizon,
-    box(width: 9mm, height: 9mm, radius: 50%, fill: cc(), stroke: 1pt + edge, align(center + horizon, step-icon(key, size: 5.2mm, colour: edge))),
-    h-display(1.4em)[Step #s.n: #all-blocks(view(m, key)).find(b => b.t == "stephead").title]))
-}
-// A table of the guide's own: a head row and plain rows.
-#let g-table(head, rows, widths) = {
-  set par(justify: false)
-  table(columns: widths, stroke: none, inset: (x: 2.2mm, y: 1.8mm), align: left + top,
-    fill: (x, y) => if y == 0 { soft } else { none },
-    table.header(table.hline(stroke: 0.9pt + edge), ..head.map(h => text(weight: 600, h)), table.hline(stroke: 0.9pt + edge)),
-    ..rows.map(r => (..r, table.hline(stroke: 0.5pt + hair))).flatten(),
-    table.hline(stroke: 0.9pt + edge))
-}
-
-// The mission's name on a mentor's page: a grey double edge, a band in the circle colour, and a few words below it.
-#let mentor-band(body) = context block(width: 100%, radius: 2mm, fill: mentor-grey, stroke: (paint: muted, thickness: 2.4pt), inset: 1.2mm, block(width: 100%, radius: 1.2mm, stroke: 0.8pt + muted, inset: 0mm, clip: true, {
-  block(width: 100%, fill: cc(), inset: (x: 5mm, y: 4mm), below: 0mm, {
-    grid(columns: (1fr, auto), align: (left + horizon, right + horizon),
-      text(size: 0.8em, weight: 700, tracking: 0.06em, upper[Stage #m.stage mission]),
-      m.meta.map(x => if x.at("area", default: 0) == 1 { chip(x.s, size: 0.78em) } else { box(inset: (x: 0.7em, y: 0.34em), radius: 1em, fill: white, stroke: 0.8pt + edge, text(size: 0.78em, weight: 600, x.s)) }).join(h(0.4em)))
-    v(1mm)
-    h-display(2.4em, m.title, weight: 800)
-  })
-  block(width: 100%, inset: (x: 5mm, y: 3.6mm), text(size: 1.08em, body))
-}))
+#let g-step(key) = g-step-of(m, key)
+#let mentor-band(body) = mentor-band-of(m, body)
 // Lines of the site that speak of the page itself, which a book cannot say. Each must still be on the site, or the build stops.
 #let ON-SCREEN = (
   start: ("This page is for the adult who leads: a teacher, a parent or a volunteer. The child needs no screen.",),
@@ -821,10 +744,7 @@
     let pick = inside(c).find(b => b.t == "pick")
     if pick != none {
       par(text(weight: 600, say(m, pick.label) + [:]))
-      grid(columns: (1fr,) * pick.options.len(), column-gutter: 1.6mm, ..pick.options.map(o => block(width: 100%, height: 19mm, inset: 2mm, radius: 1.4mm, stroke: 0.8pt + muted, fill: mentor-grey, {
-        let (n, words) = o.split(": ")
-        text(size: 0.92em)[#text(weight: 700, n) #linebreak() #words]
-      })))
+      levels(pick.options)
     }
   }
 

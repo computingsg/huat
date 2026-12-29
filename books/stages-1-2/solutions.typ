@@ -34,10 +34,7 @@ Each mission gives evidence for one thing that a learner can be trusted to do. Y
 #v(1mm)
 #{
   let pick = all-blocks(view(sps.m, "mentor")).find(b => b.t == "pick")
-  grid(columns: (1fr,) * pick.options.len(), column-gutter: 1.6mm, ..pick.options.map(o => block(width: 100%, height: 19mm, inset: 2mm, radius: 1.4mm, stroke: 0.8pt + muted, fill: mentor-grey, {
-    let (n, words) = o.split(": ")
-    text(size: 0.92em)[#text(weight: 700, n) #linebreak() #words]
-  })))
+  levels(pick.options)
 }
 #v(1mm)
 A level is a permission. You grant it on the evidence, and you can take it back. For each mission, this book shows what each level may sound like. Those sample sentences are made up to show a level. They are not learners' words.

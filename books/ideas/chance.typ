@@ -19,3 +19,20 @@
   mebi-asks(asks)
   v(0.5fr)
 })
+
+// Stage 4, in Roll a passphrase. The second visit: a die has no memory, so its lists have repeats, and a list with none is rare.
+// Stage 1 counted a die. Here the learner has just failed to copy one, and sees why. dots is the mission's picture of 100 lists
+// of twenty fair rolls, by how many times a number comes twice in a row. never is how many of the 100 have no such pair,
+// and expect is how many pairs a list has on average. Both come from the mission's sums.
+#let stage-4(dots: none, never: 3, expect: 3, asks: none) = idea-page("Chance", areas: ("Quantum",), {
+  page-title[What chance looks like]
+  par[A die has no memory. It does not know what it rolled last. So the same number can come twice in a row, or even three times.]
+  v(1fr)
+  dots
+  v(1fr)
+  par[Out of 100 lists of twenty fair rolls, only about #never have no number twice in a row. Most have about #expect such pairs.]
+  par[A person remembers the last number, and steers away from it. That is how a list from a head gives itself away.]
+  v(1fr)
+  mebi-asks(asks)
+  v(0.4fr)
+})

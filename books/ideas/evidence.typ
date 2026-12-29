@@ -21,3 +21,25 @@
   mebi-asks(asks)
   v(0.5fr)
 })
+
+// Stage 4, in Roll a passphrase. The second visit: a check can catch a fake, and it cannot prove that a list is random.
+// Stage 1 said that one good score is a clue. Here three lists pass the same three checks, and only one of them is hard to predict.
+// checks is the mission's table of the three lists and their checks; made is a list of (who made it, how, and who can predict it).
+#let stage-4(checks: none, made: (), asks: none) = idea-page("Evidence", areas: ("AI", "Cybersecurity"), {
+  page-title[Passing a check is not proof]
+  par[Three lists of twenty numbers. All three pass the three checks.]
+  v(1fr)
+  checks
+  v(1fr)
+  grid(columns: (1fr,) * made.len(), column-gutter: 3mm, ..made.map(((who, how, so)) => block(width: 100%, inset: 3.4mm, radius: R, fill: white, stroke: 1.1pt + edge, {
+    set par(leading: 0.5em)
+    block(below: 0.6em, text(size: 0.8em, weight: 700, who))
+    block(below: 0.6em, text(size: 0.8em, how))
+    text(size: 0.8em, weight: 600, so)
+  })))
+  v(1fr)
+  par[A check can catch a fake. It cannot prove that a list is random. To trust a list, ask how it was made.]
+  v(1fr)
+  mebi-asks(asks)
+  v(0.4fr)
+})

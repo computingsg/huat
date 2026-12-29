@@ -55,6 +55,14 @@
   if p == none { panic(m.name + ": no line that starts \"" + starts + "\" in " + key) }
   p
 }
+// Any block of one kind whose words start with the given words: a field, a tick, a choice. The build stops if it is gone.
+#let site-find(m, key, kind, starts, part: none) = {
+  let b = all-blocks(view(m, key, part: part)).find(b => b.t == kind and words-of(b).starts-with(starts))
+  if b == none { panic(m.name + ": no " + kind + " that starts \"" + starts + "\" in " + key) }
+  b
+}
+// The words of a question without the number in front of it: "1. Do you ..." as "Do you ...".
+#let unnumbered(s) = s.replace(regex("^\\d+\\. "), "")
 // The words inside the first pair of quotation marks, and the last sentence of some words.
 #let quoted(s) = { let got = s.match(regex("“([^”]*)”")); if got == none { panic("no quotation marks in: " + s) }; got.captures.first() }
 #let last-sentence(s) = s.matches(regex("[^.?!]+[.?!]+")).last().text.trim()
