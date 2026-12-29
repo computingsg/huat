@@ -59,7 +59,9 @@ A page number in one book that points into another is filled in by building unti
 
 `books/pictures/` holds the pictures. It is not in the repository yet: the pictures of Wen and Adi wait until the first sample has been looked at. Without a picture, a lead is a disc with a first letter, and a scene is a frame that says what the picture will show. So the books build either way.
 
-The leads grow, so each circle has its own pictures of them. Those for Stages 1 and 2 are in `books/pictures/leads/`, and those of a later circle in a folder named after its stages, such as `leads/stages-3-4/`. Another person who speaks, such as a grandmother, is `people-<name>.png` in the same folder. The pictures for Stages 3 and 4 are not drawn yet.
+The leads grow, so each circle has its own pictures of them. Those for Stages 1 and 2 are in `books/pictures/leads/`, and those of a later circle in a folder named after its stages, such as `leads/stages-3-4/`. Another person who speaks, such as a grandmother, is `people-<name>.png` in the same folder: a round portrait cut from a scene. A person may have a second portrait for another mood, such as `people-ah-ma-puzzled.png`.
+
+A scene is drawn at 3:2, with its subject in the middle band, and the band is cut to the page's frame. The scenes of a mission are in a folder named after its stage, such as `stage-4/`. A picture is checked at full size against the page it serves. Where a detail was wrong, the correction is drawn over it and the first version is kept beside it: one hand of suit for Stage 1, and the flat sides of two yut sticks for Stage 4.
 
 Mebi is drawn in code, by `tools/mascot.py`, as on the site.
 

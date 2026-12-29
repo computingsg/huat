@@ -127,6 +127,8 @@ const one = async (browser, base, name) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(base + name + '/');
+  const outlineFile = path.join(ROOT, name, 'book.outline.js');
+  const before = (fs.existsSync(outlineFile) ? require(outlineFile).before : null) || {};
   const views = {};
   for (const v of VIEWS) {
     await page.evaluate((x) => { location.hash = x; }, v);
@@ -137,6 +139,13 @@ const one = async (browser, base, name) => {
     const lead = got.blocks.filter((b) => !(b.t === 'box' && /\bwide\b/.test(b.k || '')) && !(b.t === 'tool' && /\bparts\b/.test(b.k || '')));
     const parts = [];
     for (const label of got.parts) {
+      // A part can stay closed until an earlier part has been used. The mission says what to press first, in book.outline.js.
+      for (const step of before[v + '/' + label] || []) {
+        await page.locator('.part', { hasText: step.part }).click();
+        await page.waitForTimeout(80);
+        await page.getByRole('button', { name: step.button, exact: true }).click();
+        await page.waitForTimeout(80);
+      }
       await page.locator('.part', { hasText: label }).click();
       await page.waitForTimeout(80);
       const again = await page.evaluate(read);

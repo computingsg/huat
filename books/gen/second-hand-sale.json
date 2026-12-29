@@ -2,7 +2,1192 @@
  "mission": "second-hand-sale",
  "circle": 3,
  "address": "https://computing.sg/huat/second-hand-sale/",
- "facts": {},
+ "facts": {
+  "buyers": {
+   "list": [
+    {
+     "n": 1,
+     "who": 0,
+     "what": 0,
+     "pay": "$2.00"
+    },
+    {
+     "n": 2,
+     "who": 1,
+     "what": 1,
+     "pay": "$3.00"
+    },
+    {
+     "n": 3,
+     "who": 2,
+     "what": 2,
+     "pay": "$5.00"
+    },
+    {
+     "n": 4,
+     "who": 3,
+     "what": 0,
+     "pay": "$2.00"
+    },
+    {
+     "n": 5,
+     "who": 0,
+     "what": 3,
+     "pay": ""
+    },
+    {
+     "n": 6,
+     "who": 2,
+     "what": 0,
+     "pay": "$1.50"
+    },
+    {
+     "n": 7,
+     "who": 0,
+     "what": 1,
+     "pay": "$2.50"
+    },
+    {
+     "n": 8,
+     "who": 4,
+     "what": 3,
+     "pay": ""
+    },
+    {
+     "n": 9,
+     "who": 1,
+     "what": 0,
+     "pay": "$1.00"
+    },
+    {
+     "n": 10,
+     "who": 2,
+     "what": 3,
+     "pay": ""
+    }
+   ],
+   "asked": 10,
+   "yes": 7,
+   "no": 3,
+   "book": 4,
+   "toy": 2,
+   "uniform": 1,
+   "pays": [
+    "$1.00",
+    "$1.50",
+    "$2.00",
+    "$2.00",
+    "$2.50",
+    "$3.00",
+    "$5.00"
+   ],
+   "mid": "$2.00",
+   "midAt": 4,
+   "low": "$1.00",
+   "high": "$5.00"
+  },
+  "first": {
+   "price": "$3.00",
+   "new": "$12.00",
+   "guess": 7,
+   "adi": 5
+  },
+  "things": {
+   "list": [
+    {
+     "n": 1,
+     "what": "Storybook",
+     "seller": "S1",
+     "price": "$2.00"
+    },
+    {
+     "n": 2,
+     "what": "Comic",
+     "seller": "S1",
+     "price": "$1.00"
+    },
+    {
+     "n": 3,
+     "what": "Puzzle",
+     "seller": "S1",
+     "price": "$1.50"
+    },
+    {
+     "n": 4,
+     "what": "School shirt",
+     "seller": "S2",
+     "price": "$3.00"
+    },
+    {
+     "n": 5,
+     "what": "Remote car",
+     "seller": "S2",
+     "price": "$2.50"
+    },
+    {
+     "n": 6,
+     "what": "Board game",
+     "seller": "S2",
+     "price": "$4.00"
+    },
+    {
+     "n": 7,
+     "what": "Soft toy",
+     "seller": "S3",
+     "price": "$2.50"
+    },
+    {
+     "n": 8,
+     "what": "Picture book",
+     "seller": "S3",
+     "price": "$1.50"
+    },
+    {
+     "n": 9,
+     "what": "School shorts",
+     "seller": "S4",
+     "price": "$3.00"
+    },
+    {
+     "n": 10,
+     "what": "Card game",
+     "seller": "S4",
+     "price": "$1.00"
+    },
+    {
+     "n": 11,
+     "what": "Chapter book",
+     "seller": "S5",
+     "price": "$2.00"
+    },
+    {
+     "n": 12,
+     "what": "Yo-yo",
+     "seller": "S5",
+     "price": "$1.00"
+    }
+   ],
+   "n": 12,
+   "sellers": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+   ],
+   "low": "$1.00",
+   "mid": "$2.00",
+   "high": "$4.00",
+   "sorted": [
+    "$1.00",
+    "$1.00",
+    "$1.00",
+    "$1.50",
+    "$1.50",
+    "$2.00",
+    "$2.00",
+    "$2.50",
+    "$2.50",
+    "$3.00",
+    "$3.00",
+    "$4.00"
+   ],
+   "over": 5,
+   "overList": [
+    "School shirt",
+    "Remote car",
+    "Board game",
+    "Soft toy",
+    "School shorts"
+   ]
+  },
+  "practice": {
+   "lines": [
+    {
+     "n": 1,
+     "item": "Storybook",
+     "seller": "S1",
+     "cents": 200,
+     "pay": "cash",
+     "price": "$2.00",
+     "prev": 1,
+     "times": 3,
+     "total": 203,
+     "code": 203,
+     "site": "2NNK7"
+    },
+    {
+     "n": 2,
+     "item": "Board game",
+     "seller": "S2",
+     "cents": 400,
+     "pay": "paynow",
+     "price": "$4.00",
+     "prev": 203,
+     "times": 609,
+     "total": 1009,
+     "code": 9,
+     "site": "S86W8"
+    },
+    {
+     "n": 3,
+     "item": "School shirt",
+     "seller": "S3",
+     "cents": 300,
+     "pay": "cash",
+     "price": "$3.00",
+     "prev": 9,
+     "times": 27,
+     "total": 327,
+     "code": 327,
+     "site": "RR8A4"
+    },
+    {
+     "n": 4,
+     "item": "Puzzle",
+     "seller": "S1",
+     "cents": 150,
+     "pay": "cash",
+     "price": "$1.50",
+     "prev": 327,
+     "times": 981,
+     "total": 1131,
+     "code": 131,
+     "site": "VPVSU"
+    },
+    {
+     "n": 5,
+     "item": "Comic",
+     "seller": "S2",
+     "cents": 100,
+     "pay": "cash",
+     "price": "$1.00",
+     "prev": 131,
+     "times": 393,
+     "total": 493,
+     "code": 493,
+     "site": "6SACQ"
+    },
+    {
+     "n": 6,
+     "item": "Soft toy",
+     "seller": "S3",
+     "cents": 250,
+     "pay": "paynow",
+     "price": "$2.50",
+     "prev": 493,
+     "times": 1479,
+     "total": 1729,
+     "code": 729,
+     "site": "72URU"
+    }
+   ],
+   "n": 6,
+   "total": "$14.00",
+   "codes": [
+    203,
+    9,
+    327,
+    131,
+    493,
+    729
+   ],
+   "last": 729,
+   "shown": 3
+  },
+  "cheats": {
+   "one": {
+    "changes": [
+     {
+      "n": 2,
+      "item": "Board game",
+      "seller": "S2",
+      "from": "$4.00",
+      "to": "$1.00",
+      "by": "$3.00",
+      "up": 0
+     }
+    ],
+    "lines": [
+     {
+      "n": 1,
+      "item": "Storybook",
+      "price": "$2.00",
+      "was": 203,
+      "code": 203,
+      "differ": 0,
+      "changed": 0
+     },
+     {
+      "n": 2,
+      "item": "Board game",
+      "price": "$1.00",
+      "was": 9,
+      "code": 709,
+      "differ": 1,
+      "changed": 1
+     },
+     {
+      "n": 3,
+      "item": "School shirt",
+      "price": "$3.00",
+      "was": 327,
+      "code": 427,
+      "differ": 1,
+      "changed": 0
+     },
+     {
+      "n": 4,
+      "item": "Puzzle",
+      "price": "$1.50",
+      "was": 131,
+      "code": 431,
+      "differ": 1,
+      "changed": 0
+     },
+     {
+      "n": 5,
+      "item": "Comic",
+      "price": "$1.00",
+      "was": 493,
+      "code": 393,
+      "differ": 1,
+      "changed": 0
+     },
+     {
+      "n": 6,
+      "item": "Soft toy",
+      "price": "$2.50",
+      "was": 729,
+      "code": 429,
+      "differ": 1,
+      "changed": 0
+     }
+    ],
+    "differ": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "total": "$11.00",
+    "same": 0,
+    "sellers": [
+     {
+      "seller": "S1",
+      "before": "$3.50",
+      "now": "$3.50",
+      "change": 0
+     },
+     {
+      "seller": "S2",
+      "before": "$5.00",
+      "now": "$2.00",
+      "change": -300
+     },
+     {
+      "seller": "S3",
+      "before": "$5.50",
+      "now": "$5.50",
+      "change": 0
+     }
+    ],
+    "pageDiffer": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "two": {
+    "changes": [
+     {
+      "n": 2,
+      "item": "Board game",
+      "seller": "S2",
+      "from": "$4.00",
+      "to": "$3.00",
+      "by": "$1.00",
+      "up": 0
+     },
+     {
+      "n": 4,
+      "item": "Puzzle",
+      "seller": "S1",
+      "from": "$1.50",
+      "to": "$2.50",
+      "by": "$1.00",
+      "up": 1
+     }
+    ],
+    "lines": [
+     {
+      "n": 1,
+      "item": "Storybook",
+      "price": "$2.00",
+      "was": 203,
+      "code": 203,
+      "differ": 0,
+      "changed": 0
+     },
+     {
+      "n": 2,
+      "item": "Board game",
+      "price": "$3.00",
+      "was": 9,
+      "code": 909,
+      "differ": 1,
+      "changed": 1
+     },
+     {
+      "n": 3,
+      "item": "School shirt",
+      "price": "$3.00",
+      "was": 327,
+      "code": 27,
+      "differ": 1,
+      "changed": 0
+     },
+     {
+      "n": 4,
+      "item": "Puzzle",
+      "price": "$2.50",
+      "was": 131,
+      "code": 331,
+      "differ": 1,
+      "changed": 1
+     },
+     {
+      "n": 5,
+      "item": "Comic",
+      "price": "$1.00",
+      "was": 493,
+      "code": 93,
+      "differ": 1,
+      "changed": 0
+     },
+     {
+      "n": 6,
+      "item": "Soft toy",
+      "price": "$2.50",
+      "was": 729,
+      "code": 529,
+      "differ": 1,
+      "changed": 0
+     }
+    ],
+    "differ": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "total": "$14.00",
+    "same": 1,
+    "sellers": [
+     {
+      "seller": "S1",
+      "before": "$3.50",
+      "now": "$4.50",
+      "change": 100
+     },
+     {
+      "seller": "S2",
+      "before": "$5.00",
+      "now": "$4.00",
+      "change": -100
+     },
+     {
+      "seller": "S3",
+      "before": "$5.50",
+      "now": "$5.50",
+      "change": 0
+     }
+    ],
+    "pageDiffer": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "button": {
+    "changes": [
+     {
+      "n": 1,
+      "item": "Storybook",
+      "seller": "S1",
+      "from": "$2.00",
+      "to": "$3.00",
+      "by": "$1.00",
+      "up": 1
+     },
+     {
+      "n": 6,
+      "item": "Soft toy",
+      "seller": "S3",
+      "from": "$2.50",
+      "to": "$1.50",
+      "by": "$1.00",
+      "up": 0
+     }
+    ],
+    "lines": [
+     {
+      "n": 1,
+      "item": "Storybook",
+      "price": "$3.00",
+      "was": 203,
+      "code": 303,
+      "differ": 1,
+      "changed": 1
+     },
+     {
+      "n": 2,
+      "item": "Board game",
+      "price": "$4.00",
+      "was": 9,
+      "code": 309,
+      "differ": 1,
+      "changed": 0
+     },
+     {
+      "n": 3,
+      "item": "School shirt",
+      "price": "$3.00",
+      "was": 327,
+      "code": 227,
+      "differ": 1,
+      "changed": 0
+     },
+     {
+      "n": 4,
+      "item": "Puzzle",
+      "price": "$1.50",
+      "was": 131,
+      "code": 831,
+      "differ": 1,
+      "changed": 0
+     },
+     {
+      "n": 5,
+      "item": "Comic",
+      "price": "$1.00",
+      "was": 493,
+      "code": 593,
+      "differ": 1,
+      "changed": 0
+     },
+     {
+      "n": 6,
+      "item": "Soft toy",
+      "price": "$1.50",
+      "was": 729,
+      "code": 929,
+      "differ": 1,
+      "changed": 1
+     }
+    ],
+    "differ": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "total": "$14.00",
+    "same": 1,
+    "sellers": [
+     {
+      "seller": "S1",
+      "before": "$3.50",
+      "now": "$4.50",
+      "change": 100
+     },
+     {
+      "seller": "S2",
+      "before": "$5.00",
+      "now": "$5.00",
+      "change": 0
+     },
+     {
+      "seller": "S3",
+      "before": "$5.50",
+      "now": "$4.50",
+      "change": -100
+     }
+    ],
+    "pageDiffer": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "ten": {
+    "changes": [
+     {
+      "n": 3,
+      "item": "School shirt",
+      "seller": "S3",
+      "from": "$3.00",
+      "to": "$13.00",
+      "by": "$10.00",
+      "up": 1
+     }
+    ],
+    "lines": [
+     {
+      "n": 1,
+      "item": "Storybook",
+      "price": "$2.00",
+      "was": 203,
+      "code": 203,
+      "differ": 0,
+      "changed": 0
+     },
+     {
+      "n": 2,
+      "item": "Board game",
+      "price": "$4.00",
+      "was": 9,
+      "code": 9,
+      "differ": 0,
+      "changed": 0
+     },
+     {
+      "n": 3,
+      "item": "School shirt",
+      "price": "$13.00",
+      "was": 327,
+      "code": 327,
+      "differ": 0,
+      "changed": 1
+     },
+     {
+      "n": 4,
+      "item": "Puzzle",
+      "price": "$1.50",
+      "was": 131,
+      "code": 131,
+      "differ": 0,
+      "changed": 0
+     },
+     {
+      "n": 5,
+      "item": "Comic",
+      "price": "$1.00",
+      "was": 493,
+      "code": 493,
+      "differ": 0,
+      "changed": 0
+     },
+     {
+      "n": 6,
+      "item": "Soft toy",
+      "price": "$2.50",
+      "was": 729,
+      "code": 729,
+      "differ": 0,
+      "changed": 0
+     }
+    ],
+    "differ": [],
+    "total": "$24.00",
+    "same": 0,
+    "sellers": [
+     {
+      "seller": "S1",
+      "before": "$3.50",
+      "now": "$3.50",
+      "change": 0
+     },
+     {
+      "seller": "S2",
+      "before": "$5.00",
+      "now": "$5.00",
+      "change": 0
+     },
+     {
+      "seller": "S3",
+      "before": "$5.50",
+      "now": "$15.50",
+      "change": 1000
+     }
+    ],
+    "pageDiffer": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "hide": {
+    "changes": [
+     {
+      "n": 2,
+      "item": "Board game",
+      "seller": "S2",
+      "from": "$4.00",
+      "to": "$4.50",
+      "by": "$0.50",
+      "up": 1
+     },
+     {
+      "n": 3,
+      "item": "School shirt",
+      "seller": "S3",
+      "from": "$3.00",
+      "to": "$1.50",
+      "by": "$1.50",
+      "up": 0
+     }
+    ],
+    "lines": [
+     {
+      "n": 1,
+      "item": "Storybook",
+      "price": "$2.00",
+      "was": 203,
+      "code": 203,
+      "differ": 0,
+      "changed": 0
+     },
+     {
+      "n": 2,
+      "item": "Board game",
+      "price": "$4.50",
+      "was": 9,
+      "code": 59,
+      "differ": 1,
+      "changed": 1
+     },
+     {
+      "n": 3,
+      "item": "School shirt",
+      "price": "$1.50",
+      "was": 327,
+      "code": 327,
+      "differ": 0,
+      "changed": 1
+     },
+     {
+      "n": 4,
+      "item": "Puzzle",
+      "price": "$1.50",
+      "was": 131,
+      "code": 131,
+      "differ": 0,
+      "changed": 0
+     },
+     {
+      "n": 5,
+      "item": "Comic",
+      "price": "$1.00",
+      "was": 493,
+      "code": 493,
+      "differ": 0,
+      "changed": 0
+     },
+     {
+      "n": 6,
+      "item": "Soft toy",
+      "price": "$2.50",
+      "was": 729,
+      "code": 729,
+      "differ": 0,
+      "changed": 0
+     }
+    ],
+    "differ": [
+     2
+    ],
+    "total": "$13.00",
+    "same": 0,
+    "sellers": [
+     {
+      "seller": "S1",
+      "before": "$3.50",
+      "now": "$3.50",
+      "change": 0
+     },
+     {
+      "seller": "S2",
+      "before": "$5.00",
+      "now": "$5.50",
+      "change": 50
+     },
+     {
+      "seller": "S3",
+      "before": "$5.50",
+      "now": "$4.00",
+      "change": -150
+     }
+    ],
+    "pageDiffer": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  "day": {
+   "lines": [
+    {
+     "n": 1,
+     "item": "Comic",
+     "seller": "S1",
+     "cents": 100,
+     "pay": "cash",
+     "price": "$1.00",
+     "prev": 1,
+     "times": 3,
+     "total": 103,
+     "code": 103,
+     "site": "VJVY2",
+     "late": 0,
+     "payName": "Cash"
+    },
+    {
+     "n": 2,
+     "item": "School shirt",
+     "seller": "S2",
+     "cents": 300,
+     "pay": "paynow",
+     "price": "$3.00",
+     "prev": 103,
+     "times": 309,
+     "total": 609,
+     "code": 609,
+     "site": "CBYSP",
+     "late": 0,
+     "payName": "PayNow"
+    },
+    {
+     "n": 3,
+     "item": "Soft toy",
+     "seller": "S3",
+     "cents": 250,
+     "pay": "cash",
+     "price": "$2.50",
+     "prev": 609,
+     "times": 1827,
+     "total": 2077,
+     "code": 77,
+     "site": "E2346",
+     "late": 0,
+     "payName": "Cash"
+    },
+    {
+     "n": 4,
+     "item": "Remote car",
+     "seller": "S2",
+     "cents": 250,
+     "pay": "cash",
+     "price": "$2.50",
+     "prev": 77,
+     "times": 231,
+     "total": 481,
+     "code": 481,
+     "site": "8FHBW",
+     "late": 0,
+     "payName": "Cash"
+    },
+    {
+     "n": 5,
+     "item": "Storybook",
+     "seller": "S1",
+     "cents": 200,
+     "pay": "cash",
+     "price": "$2.00",
+     "prev": 481,
+     "times": 1443,
+     "total": 1643,
+     "code": 643,
+     "site": "3556C",
+     "late": 0,
+     "payName": "Cash"
+    },
+    {
+     "n": 6,
+     "item": "Picture book",
+     "seller": "S3",
+     "cents": 150,
+     "pay": "cash",
+     "price": "$1.50",
+     "prev": 643,
+     "times": 1929,
+     "total": 2079,
+     "code": 79,
+     "site": "FNEUM",
+     "late": 0,
+     "payName": "Cash"
+    },
+    {
+     "n": 7,
+     "item": "Puzzle",
+     "seller": "S1",
+     "cents": 150,
+     "pay": "paynow",
+     "price": "$1.50",
+     "prev": 79,
+     "times": 237,
+     "total": 387,
+     "code": 387,
+     "site": "STKKD",
+     "late": 0,
+     "payName": "PayNow"
+    },
+    {
+     "n": 8,
+     "item": "Card game",
+     "seller": "S4",
+     "cents": 100,
+     "pay": "cash",
+     "price": "$1.00",
+     "prev": 387,
+     "times": 1161,
+     "total": 1261,
+     "code": 261,
+     "site": "QR7EU",
+     "late": 1,
+     "payName": "Cash"
+    }
+   ],
+   "n": 8,
+   "late": {
+    "item": "Card game",
+    "n": 8,
+    "price": "$1.00",
+    "seller": "S4"
+   },
+   "count": {
+    "lines": 7,
+    "record": {
+     "cash": "$9.50",
+     "paynow": "$4.50",
+     "all": "$14.00"
+    },
+    "cash": "$10.50",
+    "paynow": "$4.50",
+    "extra": "$1.00",
+    "left": 4,
+    "expected": 5
+   },
+   "after": {
+    "cash": "$10.50",
+    "paynow": "$4.50",
+    "all": "$15.00"
+   },
+   "sold": 8,
+   "left": 4,
+   "unsold": [
+    "Board game",
+    "School shorts",
+    "Chapter book",
+    "Yo-yo"
+   ],
+   "paynow": [
+    {
+     "item": "School shirt",
+     "price": "$3.00"
+    },
+    {
+     "item": "Puzzle",
+     "price": "$1.50"
+    }
+   ],
+   "back": {
+    "item": "Remote car",
+    "of": 4,
+    "n": 9,
+    "price": "$2.50",
+    "seller": "S2",
+    "code": 533,
+    "site": "X3MMX",
+    "prev": 261,
+    "times": 783,
+    "total": 533
+   },
+   "end": {
+    "cash": "$8.00",
+    "paynow": "$4.50",
+    "all": "$12.50",
+    "kept": 7,
+    "sellers": [
+     {
+      "seller": "S1",
+      "sold": "$4.50",
+      "half": "$2.25",
+      "cents": 450
+     },
+     {
+      "seller": "S2",
+      "sold": "$3.00",
+      "half": "$1.50",
+      "cents": 300
+     },
+     {
+      "seller": "S3",
+      "sold": "$4.00",
+      "half": "$2.00",
+      "cents": 400
+     },
+     {
+      "seller": "S4",
+      "sold": "$1.00",
+      "half": "$0.50",
+      "cents": 100
+     },
+     {
+      "seller": "S5",
+      "sold": "$0.00",
+      "half": "$0.00",
+      "cents": 0
+     }
+    ],
+    "shared": "$6.25",
+    "sellersGet": "$6.25"
+   },
+   "lastBefore": 261
+  },
+  "after": {
+   "came": 6,
+   "bought": 4,
+   "yesBought": 3,
+   "noBought": 1,
+   "others": 4,
+   "midPaid": "$1.50",
+   "paid": [
+    "$1.00",
+    "$1.00",
+    "$1.50",
+    "$1.50",
+    "$2.00",
+    "$2.50",
+    "$3.00"
+   ],
+   "kept": 7,
+   "list": [
+    {
+     "n": 1,
+     "came": 1,
+     "bought": "Storybook"
+    },
+    {
+     "n": 2,
+     "came": 1,
+     "bought": ""
+    },
+    {
+     "n": 3,
+     "came": 1,
+     "bought": "School shirt"
+    },
+    {
+     "n": 4,
+     "came": 1,
+     "bought": ""
+    },
+    {
+     "n": 5,
+     "came": 0,
+     "bought": ""
+    },
+    {
+     "n": 6,
+     "came": 0,
+     "bought": ""
+    },
+    {
+     "n": 7,
+     "came": 1,
+     "bought": "Soft toy"
+    },
+    {
+     "n": 8,
+     "came": 1,
+     "bought": "Comic"
+    },
+    {
+     "n": 9,
+     "came": 0,
+     "bought": ""
+    },
+    {
+     "n": 10,
+     "came": 0,
+     "bought": ""
+    }
+   ]
+  },
+  "mids": [
+   {
+    "list": [
+     "$1.50",
+     "$1.00",
+     "$3.00",
+     "$2.00",
+     "$2.50"
+    ],
+    "sorted": [
+     "$1.00",
+     "$1.50",
+     "$2.00",
+     "$2.50",
+     "$3.00"
+    ],
+    "mid": "$2.00",
+    "even": 0
+   },
+   {
+    "list": [
+     "$1.00",
+     "$1.50",
+     "$2.00",
+     "$3.00"
+    ],
+    "sorted": [
+     "$1.00",
+     "$1.50",
+     "$2.00",
+     "$3.00"
+    ],
+    "mid": "$1.75",
+    "even": 1
+   },
+   {
+    "list": [
+     "$2.00",
+     "$0.50",
+     "$4.00",
+     "$1.00",
+     "$3.00",
+     "$1.50"
+    ],
+    "sorted": [
+     "$0.50",
+     "$1.00",
+     "$1.50",
+     "$2.00",
+     "$3.00",
+     "$4.00"
+    ],
+    "mid": "$1.75",
+    "even": 1
+   }
+  ],
+  "firstCode": 1
+ },
  "views": {
   "start": [
    {
@@ -1819,10 +3004,154 @@
        },
        {
         "t": "p",
-        "k": "note",
         "x": [
          {
-          "s": "This part uses the practice record. Record at least four practice sales in the Record part first."
+          "s": "Suppose the keeper is not honest. They hold the device, so they can change an old line and work out every code again. Try it on the practice record. The real record is not touched."
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "tool",
+        "title": "Change a price quietly",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Change a price quietly"
+           }
+          ]
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "The line to change"
+           }
+          ],
+          "options": [
+           "Line 1: Storybook, $2.00",
+           "Line 2: Board game, $4.00",
+           "Line 3: School shirt, $3.00",
+           "Line 4: Puzzle, $1.50",
+           "Line 5: Comic, $1.00",
+           "Line 6: Soft toy, $2.50"
+          ],
+          "id": "f-cheat-n"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Its new price ($)"
+           }
+          ],
+          "kind": "line",
+          "id": "f-cheat-to"
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Change it and work out the codes again"
+           },
+           {
+            "t": "tool",
+            "k": "button",
+            "s": "Make two changes that cancel"
+           }
+          ]
+         },
+         {
+          "t": "tool",
+          "k": "live"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "What a code cannot catch",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "What a code cannot catch"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "A sale that was never written down has no line and no code. So the record is not enough by itself."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "What else will you count or check on the day?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-cheat-limit"
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "k": "do",
+        "title": "Swap with another team",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Swap with another team"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Let another team try to cheat your practice record while your sellers hold their paper. Then try theirs."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "What they tried, and what caught it"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-cheat-got"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "What we told them about their record"
+           }
+          ],
+          "hint": "Be kind and useful.",
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-cheat-gave"
          }
         ]
        }

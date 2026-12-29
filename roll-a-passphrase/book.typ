@@ -145,7 +145,8 @@
   yut: ("stage-4/rap-yut.png", [The Kims' living room at the New Year. Jiwoo's grandmother throws four wooden sticks above a mat. Jiwoo, Wen and Adi kneel around the board, and Mebi watches a stick fall.]),
 )
 #let scene(key, height: 70mm) = picture(SCENES.at(key).at(0), height: height, shows: SCENES.at(key).at(1))
-#let ah-ma(body, side: "left", size: 21mm) = other-says([Ah Ma], body, key: "ah-ma", side: side, size: size)
+// Ah Ma has two portraits: smiling at home, and puzzled at her stall with her phone.
+#let ah-ma(body, side: "left", size: 21mm, face: none) = other-says([Ah Ma], body, key: if face == none { "ah-ma" } else { "ah-ma-" + face }, side: side, size: size)
 // Mebi's questions, written once. The textbook asks them, and the solutions book says what to listen for.
 #let ASK = (
   open: [Can a person pick a password that nobody can guess?],
@@ -197,7 +198,7 @@
     mission-title(m),
     scene("stall", height: 84mm),
     par[Ah Ma's phone asks for a password again. The bank app has one. The app for orders has one. So does the app for her supplier.],
-    ah-ma(size: FACE)[So many passwords. How to remember them all?],
+    ah-ma(size: FACE, face: "puzzled")[So many passwords. How to remember them all?],
     says("wen", face: "thinking", side: "right", size: FACE)[We are learning about this at school, Ah Ma. Let me find out.],
     mebi-asks(ASK.open))
   pagebreak()
@@ -215,7 +216,7 @@
     says("wen", size: FACE)[#q1],
     ah-ma(side: "right", size: FACE)[Many. More every year.],
     says("wen", size: FACE)[#q2],
-    ah-ma(side: "right", size: FACE)[I forget which one goes where.],
+    ah-ma(side: "right", size: FACE, face: "puzzled")[I forget which one goes where.],
     says("wen", size: FACE)[May I show you a new way in a few weeks?],
     ah-ma(side: "right", size: FACE)[Can. But make it quick. I have a stall to run.])
   pagebreak()
@@ -230,7 +231,7 @@
     }),
     par[Ah Ma starts to tell Wen the password for her bank.],
     says("wen", face: "surprised", size: FACE)[Stop, Ah Ma! Please don't tell me. A password is only for you.],
-    ah-ma(side: "right", size: FACE)[Not even you?],
+    ah-ma(side: "right", size: FACE, face: "puzzled")[Not even you?],
     says("wen", size: FACE)[Not even me. I can help you without ever seeing it.],
     mebi-asks(ASK.rule),
     foot: your-turn("rap-meet"))
@@ -598,7 +599,7 @@
   if fields.len() != 4 { panic(m.name + ": the twist no longer asks four things") }
   page-title(above: [Your twist may be a different one])[What changed for Wen]
   spread(
-    ah-ma(size: FACE)[Six words? Too long! I have customers waiting.],
+    ah-ma(size: FACE, face: "puzzled")[Six words? Too long! I have customers waiting.],
     l-table(([], [Wen's answer]), (
       (text(weight: 700, fields.at(0)), [Ah Ma says that six words are too many to type at the stall.]),
       (text(weight: 700, fields.at(1)), [Dice choose the words. Six words from the big list stay for the one passphrase that guards her other passwords.]),
@@ -620,9 +621,9 @@
   page-title[#help.title]
   spread(
     par[#say(m, nth(view(m, "explain"), "p", 1).x) #say(m, nth(inside(help), "p", 1).x)],
-    scene("help", height: 62mm),
+    scene("help", height: 66mm),
     par[#first-sentence(plain(nth(inside(help), "p", 2).x)) #say(m, nth(inside(help), "p", 3).x)],
-    ah-ma(size: FACE)[Aiyah, the words are so small. My old way is easier.],
+    ah-ma(size: FACE, face: "puzzled")[Aiyah, the words are so small. My old way is easier.],
     par[Wen cannot read the words for her. So she tries another way to help: she makes the list bigger on the screen. Then she turns her back again.],
     par[Ah Ma decides where to use her passphrase and how to keep it safe. That choice is hers.],
     foot: your-turn("rap-explain"))
