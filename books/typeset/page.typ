@@ -121,9 +121,13 @@
     }
     place(dx: 24mm, dy: 26mm, block(width: 162mm, {
       text(font: display, weight: 700, size: 15pt, tracking: 0.22em, fill: edge, "HUAT")
-      v(7mm)
-      par(leading: 0.36em, text(font: display, weight: 800, size: 62pt, fill: edge, [Stages\ #c.stages.replace("Stages ", "")]))
-      v(3mm)
+      // The gaps are lengths, and the size is set inside the block, so that every kind of book gets the same
+      // cover whatever its own text size, and the gap between the two lines is measured in the title's own em.
+      block(above: 14mm, below: 11mm, {
+        set text(font: display, weight: 800, size: 62pt, fill: edge)
+        set par(leading: 0.34em)
+        [Stages\ #c.stages.replace("Stages ", "")]
+      })
       text(font: body-font, weight: 600, size: 22pt, fill: edge, c.name)
     }))
     place(center, dy: 122mm, mebi(tail, circle: circle, size: 82mm))
