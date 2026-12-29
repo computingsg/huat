@@ -10,6 +10,10 @@ Its fur takes the circle's colour, and its tail has one pale ring for each circl
 
 The shape of the tail carries the meaning, and the colour is a second cue. Orchid is used for nothing else: no circle,
 area or feedback has it, so the question mark stands apart on every fur. The arrow keeps the circle's colour.
+
+It is drawn in the flat cartoon style of the two leads, Wen and Adi, as they are at Stages 1 and 2: big glossy eyes, an
+open smile, a firm outline, and one step of shade on the side away from the light, which comes from the upper left.
+
 tools/pages.py writes one picture for each mark and each circle into shared/mascot/. A page shows them with alt="",
 because the words beside them say the same.
 """
@@ -21,23 +25,98 @@ INK = LOOK['edge']
 CREAM = '#fff4dc'
 RED = '#e23b3b'
 BLUSH = '#ff7d95'
+MOUTH = '#8d2438'   # the inside of an open smile
+TONGUE = '#ff8fa0'
 ASK = '#c046e2'     # the tail at "Think first": orchid, which nothing else in the colour code uses
 GOOD = '#3fbf83'    # the tail at "It worked"
 RETRY = '#ff9a3d'   # the tail at "Not yet. Try again, differently"
 MARKS = ('ask', 'found', 'again', 'pass')
 WIDE, HIGH = 240, 230
+LINE = 6            # the outline of the body, ears, paws and feet
 
 
 def f(v):
     return f'{v:.1f}'.rstrip('0').rstrip('.')
 
 
+def shade(colour):
+    """One step darker, leaning a little to violet: the shaded side of the fur."""
+    r, g, b = (int(colour[i:i + 2], 16) for i in (1, 3, 5))
+    return '#%02x%02x%02x' % (round(r * .88), round(g * .83), round(b * .91))
+
+
+def lune(cx, cy, rx, ry, dx, dy, colour):
+    """The shaded edge of an oval: the part of it that the same oval, moved by (dx, dy), does not cover."""
+    ux, uy = dx / rx, dy / ry
+    phi, alpha = math.atan2(uy, ux), math.acos(math.hypot(ux, uy) / 2)
+
+    def on(a):
+        return cx + rx * math.cos(a), cy + ry * math.sin(a)
+    (x0, y0), (x1, y1) = on(phi + alpha), on(phi - alpha)
+    return (f'<path d="M{f(x0)} {f(y0)} A{f(rx)} {f(ry)} 0 1 1 {f(x1)} {f(y1)} '
+            f'A{f(rx)} {f(ry)} 0 0 0 {f(x0)} {f(y0)} Z" fill="{colour}"/>')
+
+
+def oval(cx, cy, rx, ry, fur, rot=0, dx=-5, dy=-11):
+    """A furry oval with its shaded edge and its outline. (dx, dy) points at the light, and sets how wide the shade is."""
+    turn = f' transform="rotate({rot} {f(cx)} {f(cy)})"' if rot else ''
+    if rot:                                  # the shade stays on the lower right when the oval is turned
+        a = math.radians(-rot)
+        dx, dy = dx * math.cos(a) - dy * math.sin(a), dx * math.sin(a) + dy * math.cos(a)
+    return (f'<g{turn}><ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}" fill="{fur}"/>'
+            + lune(cx, cy, rx, ry, dx, dy, shade(fur))
+            + f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}" fill="none" stroke="{INK}" stroke-width="{LINE}"/></g>')
+
+
+def paw(x, y, fur, rot=0, rx=14, ry=12):
+    return oval(x, y, rx, ry, fur, rot=rot, dx=-2.5, dy=-4.5)
+
+
 def eye(x, y, look):
+    """One dark, glossy oval with a spark of light. It has no white and no rim, so it can never look like glasses."""
     x += look[0]
     y += look[1]
-    return (f'<ellipse cx="{f(x)}" cy="{f(y)}" rx="6.6" ry="8.6" fill="{INK}"/>'
-            f'<circle cx="{f(x + 2.2)}" cy="{f(y - 3.2)}" r="2.7" fill="#fff"/>'
-            f'<circle cx="{f(x - 2.2)}" cy="{f(y + 3.4)}" r="1.3" fill="#fff" opacity=".8"/>')
+    return (f'<ellipse cx="{f(x)}" cy="{f(y)}" rx="9.3" ry="12.8" fill="{INK}"/>'
+            f'<circle cx="{f(x + 2.8)}" cy="{f(y - 5)}" r="3.4" fill="#fff"/>'
+            f'<circle cx="{f(x - 2.8)}" cy="{f(y + 5.6)}" r="1.5" fill="#fff" opacity=".7"/>')
+
+
+def smile(cx, y, half, deep):
+    """An open smile, dark inside, with a tongue."""
+    k = half * .55
+    return (f'<path d="M{f(cx - half)} {f(y)} Q{f(cx)} {f(y + half * .34)} {f(cx + half)} {f(y)} '
+            f'C{f(cx + half)} {f(y + deep * .62)} {f(cx + k)} {f(y + deep)} {f(cx)} {f(y + deep)} '
+            f'C{f(cx - k)} {f(y + deep)} {f(cx - half)} {f(y + deep * .62)} {f(cx - half)} {f(y)} Z" '
+            f'fill="{MOUTH}" stroke="{INK}" stroke-width="3.4" stroke-linejoin="round"/>'
+            f'<path d="M{f(cx - half * .66)} {f(y + deep * .68)} '
+            f'C{f(cx - half * .36)} {f(y + deep * .44)} {f(cx + half * .36)} {f(y + deep * .44)} {f(cx + half * .66)} {f(y + deep * .68)} '
+            f'C{f(cx + half * .46)} {f(y + deep * .9)} {f(cx + half * .24)} {f(y + deep * .93)} {f(cx)} {f(y + deep * .93)} '
+            f'C{f(cx - half * .24)} {f(y + deep * .93)} {f(cx - half * .46)} {f(y + deep * .9)} {f(cx - half * .66)} {f(y + deep * .68)} Z" '
+            f'fill="{TONGUE}"/>')
+
+
+def mouth(mark, cx, y):
+    """Each mark has its own mouth, so that the face agrees with the tail."""
+    if mark == 'found':                      # the widest smile
+        return smile(cx, y, 15.5, 21)
+    if mark == 'pass':                       # a smile
+        return smile(cx, y, 13.5, 17.5)
+    if mark == 'again':                      # a sure, closed grin
+        return (f'<path d="M{f(cx - 10.5)} {f(y + 1.5)} Q{f(cx)} {f(y + 12.5)} {f(cx + 10.5)} {f(y + 1.5)}" fill="none" '
+                f'stroke="{INK}" stroke-width="4" stroke-linecap="round"/>')
+    # ask: a small round mouth, as when you wonder
+    return f'<ellipse cx="{f(cx + .5)}" cy="{f(y + 6.5)}" rx="5.4" ry="6.4" fill="{MOUTH}" stroke="{INK}" stroke-width="3.2"/>'
+
+
+def face(mark, cx, y, gap=23):
+    """The eyes, the blush, the red dot nose and the mouth. y is the height of the eyes."""
+    look = {'ask': (1.6, -2.4), 'found': (0, -.6), 'pass': (2.4, -1), 'again': (.6, -1.8)}[mark]
+    return (eye(cx - gap, y, look) + eye(cx + gap, y, look)
+            + f'<ellipse cx="{f(cx - gap - 14.5)}" cy="{f(y + 22)}" rx="9.5" ry="5.8" fill="{BLUSH}" opacity=".6"/>'
+            + f'<ellipse cx="{f(cx + gap + 14.5)}" cy="{f(y + 22)}" rx="9.5" ry="5.8" fill="{BLUSH}" opacity=".6"/>'
+            + f'<circle cx="{f(cx)}" cy="{f(y + 14.5)}" r="5.2" fill="{RED}"/>'
+            + f'<circle cx="{f(cx + 1.6)}" cy="{f(y + 12.8)}" r="1.6" fill="#fff" opacity=".9"/>'
+            + mouth(mark, cx, y + 22.5))
 
 
 def seed(x, y, r=13, rot=-18):
@@ -104,33 +183,24 @@ def tail(mark, colour, n):
 
 def body(mark, fur, n):
     o = [tail(mark, {'ask': ASK, 'found': GOOD, 'again': RETRY}.get(mark, fur), n)]
-    for x in (80, 160):                      # small ears
-        o.append(f'<circle cx="{x}" cy="104" r="12.5" fill="{fur}" stroke="{INK}" stroke-width="5"/><circle cx="{x}" cy="105" r="5" fill="{CREAM}"/>')
-    for x in (94, 146):                      # feet
-        o.append(f'<ellipse cx="{x}" cy="209" rx="17" ry="9.5" fill="{fur}" stroke="{INK}" stroke-width="5"/>')
-    o.append(f'<ellipse cx="120" cy="154" rx="68" ry="59" fill="{fur}" stroke="{INK}" stroke-width="5"/>')
-    o.append(f'<path d="M120 131 C108 114 72 122 74 150 C76 173 104 188 120 188 C136 188 164 173 166 150 C168 122 132 114 120 131 Z" fill="{CREAM}"/>')
-
-    def arm(x, y, rot, rx=12):
-        return f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="9" fill="{fur}" stroke="{INK}" stroke-width="5" transform="rotate({rot} {x} {y})"/>'
-    if mark == 'pass':
-        o.append(arm(58, 172, 28) + arm(190, 160, -22, 16))
-    elif mark == 'found':
-        o.append(arm(52, 138, -48) + arm(188, 138, 48))
-    elif mark == 'again':
-        o.append(arm(58, 172, 28) + arm(188, 140, 48))
+    for x in (77, 163):                      # small ears
+        o.append(f'<circle cx="{x}" cy="106" r="14" fill="{fur}" stroke="{INK}" stroke-width="{LINE}"/><circle cx="{x}" cy="107" r="6" fill="{CREAM}"/>')
+    for x in (95, 145):                      # feet
+        o.append(oval(x, 214, 18, 10.5, fur, dx=-2, dy=-4))
+    if mark == 'ask':                        # while it wonders, one arm rests behind the body
+        o.append(paw(187, 172, fur, -20))
+    o.append(oval(120, 153, 67, 62.5, fur, dx=-6, dy=-13))
+    # the cream face, shaped like a heart
+    o.append(f'<path d="M120 116 C110 101 78 102 70 128 C62 154 79 193 120 193 C161 193 178 154 170 128 C162 102 130 101 120 116 Z" fill="{CREAM}"/>')
+    if mark == 'pass':                       # one arm reaches out, towards the seed
+        o.append(paw(55, 172, fur, 25) + paw(193, 158, fur, -22, rx=17, ry=11.5))
+    elif mark == 'found':                    # both arms up
+        o.append(paw(52, 134, fur, -40) + paw(188, 134, fur, 40))
+    elif mark == 'again':                    # one arm up
+        o.append(paw(55, 172, fur, 25) + paw(188, 134, fur, 40))
     else:
-        o.append(arm(58, 172, 28) + arm(182, 172, -28))
-    look = {'ask': (1.5, -2.5), 'found': (0, -1), 'pass': (2.6, -2.4), 'again': (0.8, -3)}[mark]
-    o.append(eye(98, 148, look) + eye(142, 148, look))
-    o.append(f'<ellipse cx="84" cy="164" rx="8.5" ry="5" fill="{BLUSH}" opacity=".6"/><ellipse cx="156" cy="164" rx="8.5" ry="5" fill="{BLUSH}" opacity=".6"/>')
-    o.append(f'<circle cx="120" cy="158" r="5.4" fill="{RED}"/><circle cx="121.7" cy="156.3" r="1.6" fill="#fff" opacity=".85"/>')
-    if mark == 'found':
-        o.append(f'<path d="M111 167 Q120 182 129 167 Z" fill="{INK}" stroke="{INK}" stroke-width="3.5" stroke-linejoin="round"/>')
-    elif mark == 'again':
-        o.append(f'<path d="M111.5 167.5 Q120 176 128.5 167.5" fill="none" stroke="{INK}" stroke-width="3.6" stroke-linecap="round"/>')
-    else:
-        o.append(f'<path d="M111 167 Q115.5 173 120 167 Q124.5 173 129 167" fill="none" stroke="{INK}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>')
+        o.append(paw(55, 168, fur, 25))
+    o.append(face(mark, 120, 144))
     return ''.join(o)
 
 
