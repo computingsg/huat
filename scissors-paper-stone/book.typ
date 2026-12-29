@@ -166,7 +166,7 @@
   let game = inside(site-card(m, "meet", "The game"))
   spread(
     { par(say(m, nth(game, "p", 1).x)); list(..nth(game, "ul", 1).i.map(i => say(m, i.x))) },
-    scene("hands", height: 58mm),
+    scene("hands", height: 66mm),
     { par[Adi makes three guess cards. He draws one move on each.]; v(1mm); centre(stack(dir: ltr, spacing: 10mm, ..CODES.map(c => guess-card(c, w: 34mm)))) })
   pagebreak()
 
@@ -376,7 +376,7 @@
   page-title(above: [Another place, another game])[A day in Batam]
   spread(
     par[In the school holidays, the two families take a ferry to Batam, in Indonesia. Adi's cousins live there.],
-    scene("batam", height: 64mm),
+    scene("batam", height: 86mm),
     { par[The cousins play a game called suit. It has three moves too.]
       v(1mm)
       grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm, ..(([Thumb], [the elephant]), ([First finger], [the person]), ([Little finger], [the ant])).map(((f, w)) =>
@@ -388,7 +388,7 @@
   ref-mark("sps-suit")
   page-title[A new game needs a new tally]
   spread(
-    scene("suit", height: 56mm),
+    scene("suit", height: 66mm),
     says("adi", face: "thinking", size: FACE)[My chart is for scissors, paper and stone. It cannot guess an elephant.],
     says("wen", face: "happy", side: "right", size: FACE)[Then we count again. May we write down your moves?],
     par[The cousins say yes. Wen draws three new marks, and tallies 20 rounds of suit. Then she and Adi show the cousins how to make a guessing chart.],
