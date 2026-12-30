@@ -22,7 +22,7 @@
 // ---------- the pack as a document ----------
 // The edition is in the foot of every page, because the sheets of a pack are separated. Change it whenever a page of the
 // pack changes. The first packs, of 30 December 2026, carry no edition: a sheet without one is from edition 1.
-#let EDITION = [Edition 3, 30 December 2026]
+#let EDITION = [Edition 4, 30 December 2026]
 #let sheet-name = state("huat-trial-sheet", none)
 #let trial-book(m, body) = {
   set document(title: "HUAT, trial pack, " + m.title, author: "computing.sg")

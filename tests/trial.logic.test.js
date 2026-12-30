@@ -98,6 +98,9 @@ assert.equal((layout.slice(layout.indexOf('#let report-pages'), layout.indexOf('
   assert.ok(t.includes("In the die's list it happened 3 times."));
   // the record's twist is the site that says no, and the story in the books uses the passphrase that is too long
   assert.ok(t.includes('a capital letter and a number') && !t.includes('too many to type'));
+  // nobody reports what an adult chose to do with a real passphrase: both records stay with the practice one
+  assert.ok(t.split('practice passphrase').length === 3 && !/now use|rolled a passphrase,/.test(t));
+  assert.ok(read('roll-a-passphrase', 'mission.js').includes('Nobody reports that choice.'));
 }
 
 // ---- Stage 5: the things sold and not sold add up ----

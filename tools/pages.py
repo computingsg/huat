@@ -36,7 +36,7 @@ MISSIONS = [
     ('scissors-paper-stone', 1, 7, 8, 'Scissors paper stone', 'Quantum · AI',
      'Can you guess my next move? Tally a partner’s throws, find the pattern and make a paper chart that guesses. Then try to guess a die.'),
     ('roll-a-passphrase', 4, 10, 10, 'Roll a passphrase', 'Cybersecurity · Quantum · Informatics · AI',
-     'Can a person pick numbers that nobody can guess? Test yourself against a die, let dice choose the words, and help someone in your family to roll a passphrase.'),
+     'Can a person pick numbers that nobody can guess? Test yourself against a die, let dice choose the words, and show someone in your family how to roll a passphrase.'),
     ('second-hand-sale', 5, 11, 10, 'The second-hand sale', 'Financial literacy · Web3 · Informatics',
      'Run a sale of outgrown books, toys and uniforms, with fair prices and a record that every seller can check.'),
     ('study-helper', 8, 14, 15, 'The study helper', 'AI · Informatics · Cybersecurity',

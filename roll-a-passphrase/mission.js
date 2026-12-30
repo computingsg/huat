@@ -17,6 +17,8 @@
   const SOURCE = { head: 'My head', program: 'A program', bot: 'A chatbot', dice: 'Real dice' };
   const LISTS = [['small', 'The small chart: 216 words, 3 rolls for each word'], ['big', 'A big list: 7,776 words, 5 rolls for each word']];
   const SPEEDS = [['person', 'A person: 1 try every second'], ['page', 'This page: the speed it measured in the Break part'], ['fast', 'A very fast attacker: suppose a trillion tries every second']];
+  // How the help in Step 6 can end. Each of the three counts.
+  const ENDS = [['own', 'They rolled their own, and I looked away.'], ['practice', 'We practised only. What they do later is private.'], ['played', 'They said no, or had no time. I showed it to someone who played my person.']];
   const WEAK = [
     'You roll again when you do not like a word.',
     'You tell a friend one of the words.',
@@ -36,11 +38,13 @@
     count: { two: '', list: 'small', speed: 'person', advice: '' },
     brk: { n: '2', last: null, cg: '', cf: '', rg: '', rf: '', notice: '', t0: false, t1: false, t2: false, t3: false, got: '', gave: '' },
     twist: { what: '', keep: '', change: '', why: '' },
-    help: { c1: false, c2: false, c3: false, c4: false, hard: '', changed: '', said: '' },
+    help: { c1: false, c2: false, c3: false, c4: false, end: '', hard: '', changed: '', said: '' },
     say: { claim: '', broke: '', to: '', tip: '', next: '' },
     mentor: { level: '', says: '', back: '' },
   });
-  const K = Kit.make({ key: 'huat-roll-a-passphrase-1', file: 'roll-a-passphrase-evidence.txt', steps: STEPS, blank, stamps: ['first'] });
+  // An answer saved before the three endings: “They rolled their own” was a tick then.
+  const fix = (s) => { if (!s.help.end && s.help.c2) s.help.end = 'own'; };
+  const K = Kit.make({ key: 'huat-roll-a-passphrase-1', file: 'roll-a-passphrase-evidence.txt', steps: STEPS, blank, stamps: ['first'], fix });
   const { S, h, put, p, out, when, text, field, tick, pick, radios, changed, stepHead, nextRow, CT, CYBER } = K;
   const rnd = Lib.fairMany();
   const times = (n) => (n === 1 ? '1 time' : `${n} times`);
@@ -64,16 +68,16 @@
 
   V.start = K.startView({
     eyebrow: 'Stage 4 mission', title: 'Roll a passphrase',
-    lede: 'A passphrase is a password made of several words. Can a person pick one that nobody can guess? Test yourself against a die. Then let dice choose the words, and help someone in your family to roll a passphrase of their own.',
+    lede: 'A passphrase is a password made of several words. Can a person pick one that nobody can guess? Test yourself against a die. Then let dice choose the words, and show someone in your family how to roll a passphrase of their own.',
     meta: ['About 10 hours', 'Cybersecurity', 'Quantum', 'Informatics', 'AI'],
-    have: ['A guessing test: your own numbers against a real die.', 'The count of passphrases that an attacker would have to try.', 'One person in your family who rolled their own passphrase. You never saw it.'],
+    have: ['A guessing test: your own numbers against a real die.', 'The count of passphrases that an attacker would have to try.', 'One person, shown how to roll a passphrase. You never saw a real one.'],
     forWhom: 'You do this for one person in your family.',
     started, hint: 'Never type a real password or passphrase on this page.',
   });
 
   V.meet = () => [
     ...stepHead('meet'),
-    p('Choose one person in your family who uses passwords. It could be a parent, a grandparent, an aunt, an uncle, or an older brother or sister.'),
+    p('Choose one person in your family who uses passwords. It could be a parent, a grandparent, an aunt, an uncle, or an older brother or sister. They may say no. Then ask someone else, or tell your mentor.'),
     h('section', { class: 'card do' },
       h('h3', {}, 'Ask three questions'),
       field('My person (how you know them, not their name)', 'meet.who'),
@@ -403,14 +407,14 @@
     p('Go back to the person you met in Step 1.'),
     h('section', { class: 'card do' },
       h('h3', {}, 'Help your person'),
-      p('Show them how it works with a practice passphrase. Then they roll their own.'),
+      p('Show them how it works with a practice passphrase. What they do next is their choice.'),
       h('p', {}, 'For a real passphrase, an adult should use a big list, with five rolls for each word. One such list, with instructions, is on ', out(EFF, 'this page from the Electronic Frontier Foundation'), '.'),
-      p('Look away while they roll and while they read their words. You must not see them.'),
+      p('If they roll their own, look away while they roll and while they read their words. You must not see them.'),
       h('div', { class: 'stack' },
         tick('I showed them with a practice passphrase first.', 'help.c1'),
-        tick('They rolled their own, and I looked away.', 'help.c2'),
-        tick('I never saw it. It is not on this page.', 'help.c3'),
-        tick('They decided where to use it and how to keep it safe.', 'help.c4')),
+        radios('What happened next? Each of these counts.', 'help.end', ENDS),
+        tick('I never saw a real passphrase. None is on this page.', 'help.c3')),
+      p('Where they use a passphrase, and how they keep it safe, is for them to decide. You do not need to know.'),
       field('What was hard for them?', 'help.hard', { area: true, rows: 2 }),
       field('What I did differently to help', 'help.changed', { area: true, rows: 2 }),
       field('What they said at the end', 'help.said', { area: true, rows: 2 })),
@@ -461,7 +465,8 @@
     add(`Weak spots talked about: ${WEAK.filter((w, i) => S.brk['t' + i]).length} of ${WEAK.length}.`); kv('The weak spot my classmate found', S.brk.got); kv('What I told my classmate', S.brk.gave); add('');
     add('5 THE TWIST'); kv('What changed', S.twist.what); kv('Keep', S.twist.keep); kv('Change', S.twist.change); kv('Why', S.twist.why); add('');
     add('6 EXPLAIN AND PASS ON');
-    add(`Helping my person: ${[S.help.c1, S.help.c2, S.help.c3, S.help.c4].filter(Boolean).length} of 4 checks ticked.`);
+    add(`Shown with a practice passphrase first: ${S.help.c1 ? 'yes' : 'not ticked'}. I never saw a real passphrase: ${S.help.c3 ? 'yes' : 'not ticked'}.`);
+    kv('What happened next', Object.fromEntries(ENDS)[S.help.end]);
     kv('What was hard for them', S.help.hard); kv('What I did differently', S.help.changed); kv('What they said', S.help.said);
     kv('The idea I tested', S.say.claim); kv('What broke', S.say.broke); kv('Explained to', S.say.to); kv('My tip for the next person', S.say.tip); kv('What I want to make better next', S.say.next); add('');
     add('MENTOR'); kv('Level for testing a claim or a tool, and reporting what broke', K.levelName()); kv('My mentor’s sentence', S.mentor.says); kv('My sentence back', S.mentor.back);
@@ -476,7 +481,7 @@
       ['Two words, counted by me', !!text(S.count.two), ''],
       ['The attacker, run at least once', !!S.brk.last, ''],
       ['The choose or roll game', num(S.brk.cg) > 0 && num(S.brk.rg) > 0, ''],
-      ['My person, helped without my seeing their passphrase', S.help.c2 && S.help.c3, ''],
+      ['My person, shown how, without my seeing a real passphrase', S.help.c1 && S.help.c3 && !!S.help.end, ''],
       ['What broke, said plainly', !!text(S.say.broke), ''],
       ['My first try, made before any help', !!S.first.t0, ''],
       ['The spoken explanation', !!text(S.say.to), ''],
@@ -510,7 +515,7 @@
         ['5', 'Count', '1', 'Two words by hand. The counts for one to six words. Advice for their person.'],
         ['6', 'Break', '1', 'The attacker. The choose or roll game. Classmates look for weak spots.'],
         ['7', 'The twist', '1', 'Give the twist. Learners change their advice.'],
-        ['8', 'Explain and pass on', '1', 'Learners have helped their person at home. They say what they tested and what broke.'],
+        ['8', 'Explain and pass on', '1', 'Learners have shown their person, or someone who plays the person. They say what they tested and what broke.'],
         ['Any', 'Open', '2', 'Something from this term, such as a news story about stolen passwords.'],
       ], [0, 2]),
       p('With about 5 hours, keep the two lists of twenty, the second try, the chart, the count for two words and the help for one person. Leave the attacker and the game for another term.')),
@@ -543,10 +548,11 @@
     h('section', { class: 'card' },
       h('h3', {}, 'Safety and permission'),
       h('ul', { class: 'plain' },
-        h('li', {}, 'Send a note home before Step 1, so that families know what the learner will ask and what they will never ask.'),
+        h('li', {}, 'Send a note home before Step 1. It says what the learner will ask and will never ask, and that an adult may say no or stop at any time.'),
         h('li', {}, 'No real password or passphrase is typed on the page, said aloud or shown to the learner. The page saves no passphrase, including practice ones.'),
         h('li', {}, 'The chatbot test is one planned question, asked with the mentor. Nothing personal is typed into the tool. If the tool has an age limit, the adult operates it. Some chatbots run a small program to roll, and others write numbers that only look rolled. A chatbot may not describe itself correctly, so the checks matter more than its answer.'),
-        h('li', {}, 'The learner offers. Their person decides whether to change anything, where to use a passphrase and how to keep it.'),
+        h('li', {}, 'The learner offers. Their person decides whether to change anything, where to use a passphrase and how to keep it. Nobody reports that choice.'),
+        h('li', {}, 'A no counts. If the person says no, has no time or wants to practise only, the learner finishes all the same. You, a classmate or another adult can play the person, with practice words only.'),
         h('li', {}, 'The small chart is for learning. Four words from it give about 2 billion passphrases, which is too few for a passphrase that guards other passwords. For real use, point adults to a big list with five rolls for each word.'))),
     h('section', { class: 'card' },
       h('h3', {}, 'Lessons to draw on'),

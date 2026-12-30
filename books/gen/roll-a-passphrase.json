@@ -2309,7 +2309,7 @@
     "eyebrow": "Stage 4 mission",
     "where": "Family and friends",
     "title": "Roll a passphrase",
-    "lede": "A passphrase is a password made of several words. Can a person pick one that nobody can guess? Test yourself against a die. Then let dice choose the words, and help someone in your family to roll a passphrase of their own.",
+    "lede": "A passphrase is a password made of several words. Can a person pick one that nobody can guess? Test yourself against a die. Then let dice choose the words, and show someone in your family how to roll a passphrase of their own.",
     "meta": [
      {
       "s": "About 10 hours"
@@ -2367,7 +2367,7 @@
        {
         "x": [
          {
-          "s": "One person in your family who rolled their own passphrase. You never saw it."
+          "s": "One person, shown how to roll a passphrase. You never saw a real one."
          }
         ]
        }
@@ -2453,7 +2453,7 @@
     "t": "p",
     "x": [
      {
-      "s": "Choose one person in your family who uses passwords. It could be a parent, a grandparent, an aunt, an uncle, or an older brother or sister."
+      "s": "Choose one person in your family who uses passwords. It could be a parent, a grandparent, an aunt, an uncle, or an older brother or sister. They may say no. Then ask someone else, or tell your mentor."
      }
     ]
    },
@@ -6874,7 +6874,7 @@
       "t": "p",
       "x": [
        {
-        "s": "Show them how it works with a practice passphrase. Then they roll their own."
+        "s": "Show them how it works with a practice passphrase. What they do next is their choice."
        }
       ]
      },
@@ -6897,7 +6897,7 @@
       "t": "p",
       "x": [
        {
-        "s": "Look away while they roll and while they read their words. You must not see them."
+        "s": "If they roll their own, look away while they roll and while they read their words. You must not see them."
        }
       ]
      },
@@ -6915,31 +6915,47 @@
         "id": "f-help-c1"
        },
        {
-        "t": "tick",
-        "x": [
+        "t": "radios",
+        "legend": [
          {
-          "s": "They rolled their own, and I looked away."
+          "s": "What happened next? Each of these counts."
          }
         ],
-        "id": "f-help-c2"
+        "options": [
+         [
+          {
+           "s": "They rolled their own, and I looked away."
+          }
+         ],
+         [
+          {
+           "s": "We practised only. What they do later is private."
+          }
+         ],
+         [
+          {
+           "s": "They said no, or had no time. I showed it to someone who played my person."
+          }
+         ]
+        ],
+        "id": "f-help-end"
        },
        {
         "t": "tick",
         "x": [
          {
-          "s": "I never saw it. It is not on this page."
+          "s": "I never saw a real passphrase. None is on this page."
          }
         ],
         "id": "f-help-c3"
-       },
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
        {
-        "t": "tick",
-        "x": [
-         {
-          "s": "They decided where to use it and how to keep it safe."
-         }
-        ],
-        "id": "f-help-c4"
+        "s": "Where they use a passphrase, and how they keep it safe, is for them to decide. You do not need to know."
        }
       ]
      },
@@ -7115,7 +7131,7 @@
        "Two words, counted by me",
        "The attacker, run at least once",
        "The choose or roll game",
-       "My person, helped without my seeing their passphrase",
+       "My person, shown how, without my seeing a real passphrase",
        "What broke, said plainly",
        "My first try, made before any help",
        "The spoken explanation"
@@ -7703,7 +7719,7 @@
         {
          "x": [
           {
-           "s": "Learners have helped their person at home. They say what they tested and what broke."
+           "s": "Learners have shown their person, or someone who plays the person. They say what they tested and what broke."
           }
          ]
         }
@@ -8012,7 +8028,7 @@
        {
         "x": [
          {
-          "s": "Send a note home before Step 1, so that families know what the learner will ask and what they will never ask."
+          "s": "Send a note home before Step 1. It says what the learner will ask and will never ask, and that an adult may say no or stop at any time."
          }
         ]
        },
@@ -8033,7 +8049,14 @@
        {
         "x": [
          {
-          "s": "The learner offers. Their person decides whether to change anything, where to use a passphrase and how to keep it."
+          "s": "The learner offers. Their person decides whether to change anything, where to use a passphrase and how to keep it. Nobody reports that choice."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "A no counts. If the person says no, has no time or wants to practise only, the learner finishes all the same. You, a classmate or another adult can play the person, with practice words only."
          }
         ]
        },

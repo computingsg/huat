@@ -121,19 +121,26 @@ const tap = async (p, box, digits) => { for (const d of digits) await box.locato
   assert.match(await p.locator('.card.tool').textContent(), /This page tried about [\d.,]+ (thousand|million) passphrases every second\./);
   // Step 6 and the record
   await p.click('.steps a[href="#explain"]');
-  await p.locator('label.check', { hasText: 'They rolled their own' }).click();
-  await p.locator('label.check', { hasText: 'I never saw it' }).click();
+  // The person may say no. Each of the three endings counts, once the showing and the rule are ticked.
+  assert.equal(await p.locator('fieldset label.check').count(), 3);
+  await p.locator('label.check', { hasText: 'I showed them with a practice passphrase first' }).click();
+  await p.locator('label.check', { hasText: 'I never saw a real passphrase' }).click();
+  await p.click('.steps a[href="#evidence"]');
+  assert.ok(!(await p.locator('main li.done').allTextContents()).some((x) => x.includes('My person')), 'no ending chosen yet');
+  await p.click('.steps a[href="#explain"]');
+  await p.locator('label.check', { hasText: 'They said no, or had no time' }).click();
   await p.fill('#f-say-broke', 'My own list was easy to spot.');
   const rec = await H.record(t);
   for (const s of ['ROLL A PASSPHRASE. MY EVIDENCE', 'No passphrase is kept in this record.', 'My numbers: 1 2 3 4 5 6 1 2 3 4 5 6 1 2 3 4 5 6 1 2. Same number twice in a row 0 times.', 'The guesser got 19 of 19.',
     'My guess: will a classmate tell which list is the die’s: I am not sure', 'The real die: 3 3 5 1 6 2 2 4 6 6 1 3 5 5 2 4 1 6 3 2. Same number twice in a row 4 times.', 'Classmates who picked the real die: 1 of 2.',
     'My second try: 2 2 5 1 1 4 6 3 3 2 5 6 6 1 4 2 3 5 5 4.', 'Practice words rolled: 3.', 'For a real passphrase I would trust numbers from: Real dice', 'Passphrases of two words, worked out by me: 46656',
-    'The attacker found a secret of 3 words after ', 'Choose or roll game: chosen words found in 6 of 10 games, rolled words found in 2 of 12 games.', 'Helping my person: 2 of 4 checks ticked.', 'What broke: My own list was easy to spot.']) assert.ok(rec.includes(s), 'record has: ' + s);
+    'The attacker found a secret of 3 words after ', 'Choose or roll game: chosen words found in 6 of 10 games, rolled words found in 2 of 12 games.', 'Shown with a practice passphrase first: yes. I never saw a real passphrase: yes.',
+    'What happened next: They said no, or had no time. I showed it to someone who played my person.', 'What broke: My own list was easy to spot.']) assert.ok(rec.includes(s), 'record has: ' + s);
   assert.ok(!rec.includes(secret), 'the record does not hold the attacked secret');
   assert.ok(!rec.includes(Pass.word(4, 2, 6) + ' ' + Pass.word(1, 1, 1)), 'the record does not hold a practice passphrase');
   const saved = await p.evaluate(() => { for (let i = 0; i < 20 && document.readyState; i++); return JSON.stringify(localStorage); });
   const done = await p.locator('main li.done').allTextContents();
-  assert.ok(done.includes('Done: My numbers against a real die, tested by a classmate') && done.includes('Done: A second try, done a different way') && done.includes('Done: The attacker, run at least once') && done.includes('Done: My person, helped without my seeing their passphrase'), done.join(' | '));
+  assert.ok(done.includes('Done: My numbers against a real die, tested by a classmate') && done.includes('Done: A second try, done a different way') && done.includes('Done: The attacker, run at least once') && done.includes('Done: My person, shown how, without my seeing a real passphrase'), done.join(' | '));
   await p.waitForTimeout(500);
   const store = await p.evaluate(() => JSON.stringify(localStorage));
   assert.ok(!store.includes(secret) && !/"rolls"/.test(store), 'nothing saved in the browser holds a passphrase');
@@ -144,6 +151,14 @@ const tap = async (p, box, digits) => { for (const d of digits) await box.locato
   assert.match(await p.locator('.card.tool p.big + p').textContent(), /^That was a secret of 3 words\./);
   await part(p, 'Spot');
   assert.equal(await p.locator('.two .card').count(), 3);
+  // An answer saved before the three endings was a tick. It opens as “They rolled their own”.
+  // The page saves as it is left, so the old answer is put in from the front page.
+  await p.goto(t.base);
+  await p.evaluate(() => { const k = 'huat-roll-a-passphrase-1'; const s = JSON.parse(localStorage.getItem(k)); delete s.help.end; s.help.c2 = true; localStorage.setItem(k, JSON.stringify(s)); });
+  await p.goto(t.url);
+  await p.click('.steps a[href="#explain"]');
+  assert.ok(await p.locator('label.check', { hasText: 'They rolled their own' }).locator('input').isChecked(), 'an old tick opens as the first ending');
+  assert.ok(!(await p.locator('label.check', { hasText: 'We practised only' }).locator('input').isChecked()));
   await H.everyView(t, { 'build-and-break': ['Spot', 'Roll', 'Count', 'Break'] });
   await H.saveFile(t, 'roll-a-passphrase-evidence.txt');
   await H.clear(t, 'Roll a passphrase');

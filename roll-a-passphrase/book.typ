@@ -625,7 +625,7 @@
     par[#first-sentence(plain(nth(inside(help), "p", 2).x)) #say(m, nth(inside(help), "p", 3).x)],
     ah-ma(size: FACE, face: "puzzled")[Aiyah, the words are so small. My old way is easier.],
     par[Wen cannot read the words for her. So she tries another way to help: she makes the list bigger on the screen. Then she turns her back again.],
-    par[Ah Ma decides where to use her passphrase and how to keep it safe. That choice is hers.],
+    par[Ah Ma decides where to use her passphrase and how to keep it safe. That choice is hers. If she had said no, Wen's work would still count.],
     foot: your-turn("rap-explain"))
   pagebreak()
 
@@ -758,6 +758,7 @@
       lines(2)
       v(2mm)
       tick-line(plain(site-find(m, "meet", "tick", "3. ").x))
+      par(hint[If they say no, thank them. Ask someone else, or tell your mentor. Someone can play your person, and that counts just the same.])
     }),
     card(title: [#site-card(m, "meet", "The one rule").title], {
       par[#first-sentence(plain(rule.x)) Never write a real one in this book. #last-sentence(plain(rule.x))]
@@ -1075,7 +1076,16 @@
       par[#first-sentence(plain(nth(inside(help), "p", 2).x)) Your mentor can show them where to find one.]
       par(text(weight: 600, say(m, nth(inside(help), "p", 3).x)))
       v(1mm)
-      stack(spacing: 3mm, ..all-blocks(inside(help)).filter(b => b.t == "tick").map(b => tick-line(plain(b.x).replace("It is not on this page.", "It is not in this book."))))
+      let ticks = all-blocks(inside(help)).filter(b => b.t == "tick")
+      let next = site-find(m, "explain", "radios", "What happened next?")
+      if ticks.len() != 2 or next.options.len() != 3 { panic(m.name + ": the ticks under Help your person have changed. Read this page again.") }
+      stack(spacing: 2.6mm,
+        tick-line(plain(ticks.at(0).x)),
+        ask[What happened next? Tick one. Each of the three counts.],
+        ..next.options.map(o => pad(left: 5mm, tick-line(plain(o)))),
+        tick-line(plain(ticks.at(1).x).replace("None is on this page.", "None is in this book.")))
+      v(1mm)
+      par(hint(say(m, nth(inside(help), "p", 4).x)))
     }),
     ..all-blocks(inside(help)).filter(b => b.t == "field").map(b => { ask(plain(b.label)); lines(2) }))
   pagebreak()
@@ -1135,13 +1145,13 @@
   // so that these lines are read again.
   let on-site = all-blocks(view(m, "evidence")).find(b => b.t == "marks").items
   let read-on = ("My numbers against a real die, tested by a classmate", "A second try, done a different way", "Two words, counted by me", "The attacker, run at least once", "The choose or roll game",
-    "My person, helped without my seeing their passphrase", "What broke, said plainly", "My first try, made before any help", "The spoken explanation")
+    "My person, shown how, without my seeing a real passphrase", "What broke, said plainly", "My first try, made before any help", "The spoken explanation")
   if on-site != read-on { panic(m.name + ": the site's list of evidence has changed. Read the page What we kept again.") }
   page-title[What we kept]
   let kept = (
     ([My first try, made before any help], "rap-think"), ([My numbers against a real die, tested by a classmate], "rap-spot"), ([A second try, done a different way], "rap-again"),
     ([Two words, counted by me], "rap-count"), ([The attacker, played at least once], "rap-break"), ([The choose or roll game], "rap-game"),
-    ([My person, helped without my seeing their passphrase], "rap-explain"), ([What broke, said plainly], "rap-say"), ([What I tested, said aloud], "rap-say"))
+    ([My person, shown how, without my seeing a real passphrase], "rap-explain"), ([What broke, said plainly], "rap-say"), ([What I tested, said aloud], "rap-say"))
   spread(
     kept-keys(),
     keep(title: "My evidence", stack(spacing: 3mm, ..kept.map(((words, key)) => grid(columns: (auto, 1fr, auto), column-gutter: 0.6em, align: (left + horizon, left + horizon, right + horizon),
@@ -1203,7 +1213,7 @@
   mentor-band(m.lede)
   grid(columns: (1fr, 1fr), column-gutter: 6mm,
     { block(above: 1.2em, below: 0.5em, h-display(1.1em)[What the learner will have at the end])
-      list(..at-end.map(x => x.replace("your own numbers", "their own numbers").replace("in your family", "in their family").replace("You never saw it.", "The learner never saw it.")))
+      list(..at-end.map(x => x.replace("your own numbers", "their own numbers").replace("in your family", "in their family").replace("You never saw a real one.", "The learner never saw a real one.")))
       par[All of it is in the learner's Activities book.] },
     { block(above: 1.2em, below: 0.5em, h-display(1.1em)[You need])
       list(
