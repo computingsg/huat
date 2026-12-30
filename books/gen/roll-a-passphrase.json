@@ -2895,9 +2895,27 @@
           "t": "p",
           "x": [
            {
-            "s": "The page shows your two lists as List A and List B. It does not say which is which. Your classmate picks the one that came from the die."
+            "s": "The page shows your two lists as List A and List B. It picks the order by chance, and it does not say which is which."
            }
           ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Your classmate says which list came from the die, and why. Type their reason before they tap."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Their reason, before the page tells them"
+           }
+          ],
+          "kind": "line",
+          "id": "f-spot-why"
          },
          {
           "t": "box",
@@ -3022,7 +3040,7 @@
             "t": "p",
             "x": [
              {
-              "s": "Before it looks at each number, the page guesses it. It tries three simple rules, and keeps the score of the best one."
+              "s": "Before it looks at each number, the page guesses it. It tries three simple rules, and keeps the best score."
              }
             ]
            },
@@ -7801,6 +7819,14 @@
       "t": "p",
       "x": [
        {
+        "s": "One classmate who picks the real die proves little, because a coin would pick it half the time. Look at the reason, which is given before the answer, and at how many classmates picked it."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
         "s": "In the game, 6 guesses among 36 words find a rolled word in 1 game out of 6 on average. Nobody knows in advance what a class will find for chosen words. That is the experiment."
        }
       ]
@@ -8002,7 +8028,7 @@
       "t": "p",
       "x": [
        {
-        "s": "Copy the whole chart from the Roll part onto paper, one block to a page. Learners keep both lists of twenty on paper and count the matching neighbours by hand. A classmate plays the attacker by reading a block from the top while the class counts the tries. The count for two words needs long multiplication or a calculator."
+        "s": "Copy the whole chart from the Roll part onto paper, one block to a page. Learners keep both lists of twenty on paper and count the matching neighbours by hand. A coin decides which list is List A. A classmate plays the attacker by reading a block from the top while the class counts the tries. The count for two words needs long multiplication or a calculator."
        }
       ]
      }

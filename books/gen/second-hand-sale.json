@@ -69,6 +69,7 @@
    "asked": 10,
    "yes": 7,
    "no": 3,
+   "declined": 2,
    "book": 4,
    "toy": 2,
    "uniform": 1,
@@ -1103,7 +1104,9 @@
     "paynow": "$4.50",
     "extra": "$1.00",
     "left": 4,
-    "expected": 5
+    "expected": 5,
+    "start": "$10.00",
+    "box": "$20.50"
    },
    "after": {
     "cash": "$10.50",
@@ -1184,6 +1187,7 @@
   },
   "after": {
    "came": 6,
+   "noCard": 4,
    "bought": 4,
    "yesBought": 3,
    "noBought": 1,
@@ -1199,6 +1203,7 @@
     "$3.00"
    ],
    "kept": 7,
+   "midSold": "$1.75",
    "list": [
     {
      "n": 1,
@@ -1579,7 +1584,14 @@
        {
         "x": [
          {
-          "s": "A buyer may say no. Thank them, and choose “Nothing”. That answer is useful too."
+          "s": "A person may not want to answer. Thank them, and ask someone else."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "A person who answers may say that they would buy nothing. Choose “Nothing”. That answer is useful too."
          }
         ]
        }
@@ -1606,6 +1618,14 @@
       "x": [
        {
         "s": "Ask each one: what would you buy at a second-hand sale, and what is the most you would pay for it?"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Then offer each one a card with their row number on it, and no name. Ask them to show the card if they come to the sale. They are free to say no."
        }
       ]
      },
@@ -2986,7 +3006,7 @@
            {
             "x": [
              {
-              "s": "The keeper reads the receipt number, the price and the code aloud. Every seller writes them down."
+              "s": "The keeper reads the receipt number, the seller, the price and the code aloud. Every seller writes them down, and rings their own lines."
              }
             ]
            },
@@ -3421,7 +3441,21 @@
            {
             "x": [
              {
+              "s": "Two of you have counted the change in the box with the adult, and written the amount down. It is not money from the sale."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
               "s": "The adult checks their own bank app before a thing is handed over. A screen on the buyer’s phone does not show that the money arrived."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "One of you holds the list of your ten buyers, to tick each card that a buyer shows."
              }
             ]
            },
@@ -3624,11 +3658,21 @@
             "t": "field",
             "label": [
              {
-              "s": "Cash counted ($)"
+              "s": "Cash in the box now ($)"
              }
             ],
             "kind": "line",
             "id": "f-day-cash"
+           },
+           {
+            "t": "field",
+            "label": [
+             {
+              "s": "Change that was in the box at the start ($)"
+             }
+            ],
+            "kind": "line",
+            "id": "f-day-start"
            },
            {
             "t": "field",
@@ -3649,6 +3693,50 @@
             ],
             "kind": "number",
             "id": "f-day-left"
+           }
+          ]
+         },
+         {
+          "t": "details",
+          "summary": [
+           {
+            "s": "Money went into the box, or came out, during the sale"
+           }
+          ],
+          "b": [
+           {
+            "t": "p",
+            "x": [
+             {
+              "s": "Write it here, so that the count stays right. Money given back to a buyer has its own line in the record, so leave it out here. A note that is swapped for coins changes nothing."
+             }
+            ]
+           },
+           {
+            "t": "box",
+            "k": "two",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "Put in during the sale ($)"
+               }
+              ],
+              "kind": "line",
+              "id": "f-day-added"
+             },
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "Taken out during the sale ($)"
+               }
+              ],
+              "kind": "line",
+              "id": "f-day-out"
+             }
+            ]
            }
           ]
          },
@@ -3926,32 +4014,39 @@
       ]
      },
      {
-      "t": "box",
-      "k": "two",
-      "b": [
+      "t": "field",
+      "label": [
        {
-        "t": "field",
-        "label": [
-         {
-          "s": "Of the ten buyers you asked, how many came?"
-         }
-        ],
-        "kind": "number",
-        "max": 10,
-        "id": "f-after-came"
-       },
-       {
-        "t": "field",
-        "label": [
-         {
-          "s": "How many of the ten bought something?"
-         }
-        ],
-        "kind": "number",
-        "max": 10,
-        "id": "f-after-bought"
+        "s": "Of the ten buyers you asked, how many came?"
        }
-      ]
+      ],
+      "hint": "Count the cards that were shown, and anyone else you are sure about.",
+      "kind": "number",
+      "max": 10,
+      "id": "f-after-came"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "How many of the ten bought something?"
+       }
+      ],
+      "kind": "number",
+      "max": 10,
+      "id": "f-after-bought"
+     },
+     {
+      "t": "field",
+      "label": [
+       {
+        "s": "For how many of the ten do you not know?"
+       }
+      ],
+      "hint": "A card that was not shown does not tell you that the person stayed away.",
+      "kind": "number",
+      "max": 10,
+      "id": "f-after-unsure"
      },
      {
       "t": "field",
@@ -4019,7 +4114,7 @@
       "t": "tick",
       "x": [
        {
-        "s": "Every seller checked the last code against their own paper."
+        "s": "Every seller checked every receipt, seller, price and code against their own paper, and then their own total."
        }
       ],
       "id": "f-after-s1"
@@ -5029,6 +5124,13 @@
        {
         "x": [
          {
+          "s": "Change that an adult lends for the box is counted with them before the first sale, and goes back to them at the end. It is never shared out as money from the sale."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
           "s": "For a PayNow payment, the adult checks their own bank app. A picture of a payment on the buyer’s phone is not proof."
          }
         ]
@@ -5071,7 +5173,7 @@
        {
         "x": [
          {
-          "s": "The page uses seller numbers. It keeps no names, phone numbers or bank details."
+          "s": "The page uses seller numbers, and a buyer’s card carries only a row number. The page keeps no names, phone numbers or bank details."
          }
         ]
        }

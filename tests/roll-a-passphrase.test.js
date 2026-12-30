@@ -29,6 +29,11 @@ const tap = async (p, box, digits) => { for (const d of digits) await box.locato
   assert.match(cards[1], /^The real dieThe same number twice in a row: 4 timesHow often 1, 2, 3, 4, 5 and 6 came up: 3, 4, 4, 2, 3, 4The guesser got \d+ of 19 right$/);
   assert.match(await p.locator('main').textContent(), /The guesser gets 4 or 5 right by luck\./);
   // the blind test: the page does not say which list is which until a classmate picks
+  // the classmate's reason is asked for above the two lists, so that it is typed before the page tells the answer
+  const order = await p.locator('.card.tool').first().evaluate((c) => [...c.children].map((e) => e.querySelector('#f-spot-why') ? 'why' : e.querySelector('#f-spot-gave') ? 'gave' : e.querySelector('button') ? 'test' : '').filter(Boolean));
+  assert.deepEqual(order, ['why', 'test', 'gave'], 'the reason comes before the test, and what gave it away after');
+  assert.match(await p.locator('.card.tool').first().textContent(), /It picks the order by chance, and it does not say which is which\.Your classmate says which list came from the die, and why\. Type their reason before they tap\./);
+  await p.fill('#f-spot-why', 'List B has doubles.');
   await p.getByRole('button', { name: 'Show the two lists' }).click();
   const a1 = (await p.locator('.card.tool ol.seq').nth(0).locator('li').allTextContents()).join('');
   const b1 = (await p.locator('.card.tool ol.seq').nth(1).locator('li').allTextContents()).join('');
@@ -132,7 +137,7 @@ const tap = async (p, box, digits) => { for (const d of digits) await box.locato
   await p.fill('#f-say-broke', 'My own list was easy to spot.');
   const rec = await H.record(t);
   for (const s of ['ROLL A PASSPHRASE. MY EVIDENCE', 'No passphrase is kept in this record.', 'My numbers: 1 2 3 4 5 6 1 2 3 4 5 6 1 2 3 4 5 6 1 2. Same number twice in a row 0 times.', 'The guesser got 19 of 19.',
-    'My guess: will a classmate tell which list is the die’s: I am not sure', 'The real die: 3 3 5 1 6 2 2 4 6 6 1 3 5 5 2 4 1 6 3 2. Same number twice in a row 4 times.', 'Classmates who picked the real die: 1 of 2.',
+    'My guess: will a classmate tell which list is the die’s: I am not sure', 'The real die: 3 3 5 1 6 2 2 4 6 6 1 3 5 5 2 4 1 6 3 2. Same number twice in a row 4 times.', 'Classmates who picked the real die: 1 of 2.', 'Their reason, before the answer: List B has doubles.',
     'My second try: 2 2 5 1 1 4 6 3 3 2 5 6 6 1 4 2 3 5 5 4.', 'Practice words rolled: 3.', 'For a real passphrase I would trust numbers from: Real dice', 'Passphrases of two words, worked out by me: 46656',
     'The attacker found a secret of 3 words after ', 'Choose or roll game: chosen words found in 6 of 10 games, rolled words found in 2 of 12 games.', 'Shown with a practice passphrase first: yes. I never saw a real passphrase: yes.',
     'What happened next: They said no, or had no time. I showed it to someone who played my person.', 'What broke: My own list was easy to spot.']) assert.ok(rec.includes(s), 'record has: ' + s);

@@ -52,5 +52,10 @@ const paper = (prices) => { let c = 1; return prices.map((p) => (c = Sale.paperC
 assert.deepEqual(paper([200, 400, 300]), [203, 9, 327]);
 const p1 = paper([200, 400, 300, 150, 100, 250]), p2 = paper([200, 500, 300, 150, 0, 250]);
 assert.equal(p1[0], p2[0]); assert.ok([1, 2, 3, 4, 5].every((i) => p1[i] !== p2[i]), p1 + ' / ' + p2);
+// the cash that came from sales: the change from the start and money put in are taken away, and money taken out is added back
+assert.equal(Sale.fromSales(2050, 1000, 0, 0), 1050);
+assert.equal(Sale.fromSales(350), 350);
+assert.equal(Sale.fromSales(1350, 1000, 500, 500), 350);
+assert.equal(Sale.fromSales(850, 1000, 0, 500), 350);
 console.log('codes:', rec.map((x) => x.code).join(' '));
 console.log('sale logic checks passed');

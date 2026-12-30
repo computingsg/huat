@@ -60,7 +60,10 @@ const Sale = (() => {
   };
   // A code that can be worked out by hand: three times the code before, plus the price in cents, keeping the last three digits.
   const paperCode = (prev, c) => (((prev * 3 + c) % 1000) + 1000) % 1000;
+  // The cash that came from sales: what is in the box now, less the change that was in it at the start and any money put in
+  // during the sale, plus any money taken out. A note that is swapped for coins changes none of these.
+  const fromSales = (now, start, added, out) => now - (start || 0) - (added || 0) + (out || 0);
   const PRACTICE = [['Storybook', 'S1', 200, 'cash'], ['Board game', 'S2', 400, 'paynow'], ['School shirt', 'S3', 300, 'cash'], ['Puzzle', 'S1', 150, 'cash'], ['Comic', 'S2', 100, 'cash'], ['Soft toy', 'S3', 250, 'paynow']];
-  return { ALPHABET, START, code, add, refund, check, recode, kept, totals, soldItems, cents, money, median, tamper, paperCode, PRACTICE };
+  return { ALPHABET, START, code, add, refund, check, recode, kept, totals, soldItems, cents, money, median, tamper, paperCode, fromSales, PRACTICE };
 })();
 if (typeof module !== 'undefined') module.exports = Sale;

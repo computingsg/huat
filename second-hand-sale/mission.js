@@ -34,16 +34,21 @@
     practice: [],
     sale: [],
     cheat: { n: '', to: '', one: false, two: false, limit: '', got: '', gave: '' },
-    day: { cash: '', paynow: '', left: '', did: '' },
+    day: { cash: '', start: '', added: '', out: '', paynow: '', left: '', did: '' },
     qr: { how: '', payer: '', receiver: '', keeps: '', trust: '' },
     twist: { what: '', keep: '', change: '', why: '' },
-    after: { came: '', bought: '', why: '', helped: '', s1: false, s2: false, s3: false },
+    after: { came: '', bought: '', unsure: '', why: '', helped: '', s1: false, s2: false, s3: false, every: false },
     say: { to: '', keep: '', change: '', next: '' },
     mentor: { level: '', says: '', back: '' },
   });
   const K = Kit.make({
     key: 'huat-second-hand-sale-1', file: 'the-second-hand-sale-evidence.txt', steps: STEPS, blank, stamps: ['first'],
-    fix: (s) => { if (!s.log.length) s.log = [{ ask: '', kept: '', threw: '' }]; if (!s.items.length) s.items = [{ what: '', seller: '', price: '' }]; },
+    fix: (s) => {
+      if (!s.log.length) s.log = [{ ask: '', kept: '', threw: '' }];
+      if (!s.items.length) s.items = [{ what: '', seller: '', price: '' }];
+      // The first tick of the report once asked about the last code alone. It asks about every line now, so an old tick is taken off once.
+      if (!s.after.every) { s.after.s1 = false; s.after.every = true; }
+    },
     labels: { evidence: 'Our evidence' },
   });
   const { S, h, put, p, out, when, text, field, tick, pick, radios, changed, stepHead, nextRow, CT, CYBER } = K;
@@ -58,6 +63,14 @@
     const pays = yes.map((x) => cents(x.pay)).filter((c) => c !== null && c > 0);
     const n = (k) => b.filter((x) => x.what === k).length;
     return { asked: b.length, yes: yes.length, book: n('book'), toy: n('toy'), uniform: n('uniform'), mid: Sale.median(pays) };
+  };
+  // The cash that came from sales, in cents: what is in the box now, less the change from the start and any money put in, plus any money
+  // taken out. An empty box for one of those three is read as nothing. It is null while the cash is not typed, or one of the four is not an amount.
+  const counted = () => {
+    const now = cents(S.day.cash);
+    const [start, added, out] = ['start', 'added', 'out'].map((k) => (text(S.day[k]) === '' ? 0 : cents(S.day[k])));
+    if (now === null || start === null || added === null || out === null) return null;
+    return { now, start, added, out, cash: Sale.fromSales(now, start, added, out) };
   };
   const priced = () => S.items.map((it, i) => ({ i, what: text(it.what), seller: text(it.seller), cents: cents(it.price) })).filter((x) => x.what && x.cents !== null);
 
@@ -98,10 +111,12 @@
         h('ul', { class: 'plain' },
           h('li', {}, 'Ask ten people who might come to your sale: people your own age, older pupils, parents and teachers.'),
           h('li', {}, 'Do not ask younger children to buy.'),
-          h('li', {}, 'A buyer may say no. Thank them, and choose “Nothing”. That answer is useful too.'))),
+          h('li', {}, 'A person may not want to answer. Thank them, and ask someone else.'),
+          h('li', {}, 'A person who answers may say that they would buy nothing. Choose “Nothing”. That answer is useful too.'))),
       h('section', { class: 'card do' },
         h('h3', {}, 'Ten buyers'),
         p('Ask each one: what would you buy at a second-hand sale, and what is the most you would pay for it?'),
+        p('Then offer each one a card with their row number on it, and no name. Ask them to show the card if they come to the sale. They are free to say no.'),
         h('ol', { class: 'lrows' }, S.meet.buyers.map((x, i) => h('li', { class: 'lrow' },
           h('span', { class: 'n' }, i + 1),
           pick('Who', `meet.buyers.${i}.who`, WHO),
@@ -229,7 +244,7 @@
         h('b', {}, `Receipt ${last.n}`),
         h('span', {}, last.of ? `Came back: ${last.item}. ${money(-last.cents)} returned to the buyer.` : `${last.item}${last.seller ? `, from seller ${last.seller}` : ''}. ${money(last.cents)}, paid by ${last.pay === 'paynow' ? 'PayNow' : 'cash'}.`),
         h('span', { class: 'code' }, last.code),
-        h('span', { class: 'hint' }, 'Read the receipt number, the price and the code aloud. Every seller writes them down.')) : null);
+        h('span', { class: 'hint' }, 'Read the receipt number, the seller, the price and the code aloud. Every seller writes them down.')) : null);
       put(body,
         all.length ? K.table(['Line', 'Thing', 'Seller', 'Price', 'Paid by', 'Code'], all.map((x) => [x.n, x.of ? `Came back: ${x.item} (line ${x.of})` : x.item, x.seller, money(x.cents), x.pay === 'paynow' ? 'PayNow' : 'Cash', x.code]), [0, 3]) : p('No sales in this record yet.', 'hint'),
         all.length ? p(ok.ok ? `All ${lines(all.length)} match their codes.` : `Line ${ok.bad} does not match its code. The record was changed after it was written.`, ok.ok ? 'fine' : 'flag') : null,
@@ -289,7 +304,7 @@
       h('ol', { class: 'plain' },
         h('li', {}, 'Every sale is one line: the thing, the seller, the price and how it was paid.'),
         h('li', {}, 'The page turns the line, together with the code of the line before it, into a check code of five characters.'),
-        h('li', {}, 'The keeper reads the receipt number, the price and the code aloud. Every seller writes them down.'),
+        h('li', {}, 'The keeper reads the receipt number, the seller, the price and the code aloud. Every seller writes them down, and rings their own lines.'),
         h('li', {}, 'If anyone changes an old line later, its code changes, and so does every code after it. The sellers’ paper will not agree.'))),
     record('practice', { practice: true, title: 'The practice record', intro: 'These sales are for practice. Use made-up sales, or the things on your list.' }),
     h('p', { class: 'hint' }, 'A check that catches a change is an old idea. Try ', out(CT + 'codes-3', 'Spot the flip'), ' on SG Computing Thinkers.'),
@@ -354,9 +369,13 @@
     const sum = h('div', { class: 'stack' });
     const draw = () => {
       const t = Sale.totals(S.sale), rows = [];
-      const cash = cents(S.day.cash), pn = cents(S.day.paynow), left = text(S.day.left) === '' ? null : Number(S.day.left);
+      const c = counted(), pn = cents(S.day.paynow), left = text(S.day.left) === '' ? null : Number(S.day.left);
       const gap = (name, counted, recorded) => { if (counted === null) return; const d = counted - recorded; rows.push([d === 0 ? 'fine' : 'flag', `${name}: the record says ${money(recorded)}, and the count is ${money(counted)}. ` + (d === 0 ? 'They match.' : d < 0 ? `${money(-d)} is missing.` : `There is ${money(d)} too much.`)]); };
-      gap('Cash', cash, t.cash); gap('PayNow', pn, t.paynow);
+      if (c) {
+        if (c.start || c.added || c.out) rows.push(['', `Cash from sales: ${money(c.now)} in the box` + (c.start ? `, less ${money(c.start)} from the start` : '') + (c.added ? `, less ${money(c.added)} put in` : '') + (c.out ? `, plus ${money(c.out)} taken out` : '') + `, is ${money(c.cash)}.`]);
+        gap('Cash', c.cash, t.cash);
+      } else if (cents(S.day.cash) !== null) rows.push(['flag', 'Type each amount as a number, such as 10 or 10.50.']);
+      gap('PayNow', pn, t.paynow);
       if (left !== null && Number.isFinite(left)) {
         const listed = priced().length, extra = S.sale.filter((x) => !x.of && x.i < 0).length, expect = listed - Sale.soldItems(S.sale).size;
         rows.push([left === expect ? 'fine' : 'flag', `Things left: the list and the record say ${expect}, and the count is ${left}. ` + (left === expect ? 'They match.' : 'They do not match.') + (extra ? ` ${things(extra)} sold from outside the list.` : '')]);
@@ -374,16 +393,24 @@
           h('li', {}, 'Every thing has its price on it.'),
           h('li', {}, 'Every seller has paper and a pencil for the codes.'),
           h('li', {}, 'An adult holds the money. If someone pays by PayNow, they pay that adult.'),
+          h('li', {}, 'Two of you have counted the change in the box with the adult, and written the amount down. It is not money from the sale.'),
           h('li', {}, 'The adult checks their own bank app before a thing is handed over. A screen on the buyer’s phone does not show that the money arrived.'),
+          h('li', {}, 'One of you holds the list of your ten buyers, to tick each card that a buyer shows.'),
           h('li', {}, 'A buyer is free to say no. Nobody is pressed to buy, and you do not sell to younger children.'))),
       record('sale', { title: 'The sale record', intro: 'Record each sale as it happens. Give the buyer a receipt with the code on it.' }),
       h('section', { class: 'card do' },
         h('h3', {}, 'Count up'),
         p('Two people count, with the adult who holds the money.'),
         h('div', { class: 'two' },
-          field('Cash counted ($)', 'day.cash', { inputmode: 'decimal' }),
+          field('Cash in the box now ($)', 'day.cash', { inputmode: 'decimal' }),
+          field('Change that was in the box at the start ($)', 'day.start', { inputmode: 'decimal' }),
           field('PayNow received, from the adult’s app ($)', 'day.paynow', { inputmode: 'decimal' }),
           field('Things left on the table', 'day.left', { type: 'number', inputmode: 'numeric', min: 0 })),
+        h('details', { open: !!(text(S.day.added) || text(S.day.out)) }, h('summary', {}, 'Money went into the box, or came out, during the sale'),
+          p('Write it here, so that the count stays right. Money given back to a buyer has its own line in the record, so leave it out here. A note that is swapped for coins changes nothing.'),
+          h('div', { class: 'two' },
+            field('Put in during the sale ($)', 'day.added', { inputmode: 'decimal' }),
+            field('Taken out during the sale ($)', 'day.out', { inputmode: 'decimal' }))),
         sum,
         p('If the numbers do not match, say so. Do not make them match.'),
         p('Then save your evidence as a file, before anyone closes this page.', 'hint'),
@@ -416,9 +443,10 @@
     const said = p('', 'out');
     const draw = () => {
       const b = buyers(), sold = Sale.kept(S.sale).map((x) => x.cents), bits = [];
-      if (b.asked) bits.push(`Before the sale, ${b.yes} of ${b.asked} buyers said they would buy something` + (b.mid !== null ? `, and the middle price they named was ${money(b.mid)}.` : '.'));
+      if (b.asked) bits.push(`Before the sale, ${b.yes} of ${b.asked} buyers said they would buy something.` + (b.mid !== null ? ` They each named the most they would pay, and the middle of those prices was ${money(b.mid)}.` : ''));
       if (text(S.first.guess) !== '') bits.push(`In Step 2 you predicted that ${S.first.guess} of them would really buy.`);
-      if (sold.length) bits.push(`On the day, the middle price paid was ${money(Sale.median(sold))}, over ${things(sold.length)}.`);
+      if (sold.length) bits.push(`On the day, ${things(sold.length)} ${sold.length === 1 ? 'was' : 'were'} sold and kept, and the middle of their prices was ${money(Sale.median(sold))}.`);
+      if (b.mid !== null && sold.length) bits.push('The first price is about the people who answered. The second is about the things that were sold. These are different groups, so the two prices cannot show whether anyone paid less than they said.');
       said.textContent = bits.join(' ') || 'Nothing to compare yet.';
     };
     K.live((path) => { if (path.startsWith('after.')) draw(); });
@@ -428,9 +456,9 @@
       h('section', { class: 'card do' },
         h('h3', {}, 'What buyers said, and what they did'),
         said,
-        h('div', { class: 'two' },
-          field('Of the ten buyers you asked, how many came?', 'after.came', { type: 'number', inputmode: 'numeric', min: 0, max: 10 }),
-          field('How many of the ten bought something?', 'after.bought', { type: 'number', inputmode: 'numeric', min: 0, max: 10 })),
+        field('Of the ten buyers you asked, how many came?', 'after.came', { type: 'number', inputmode: 'numeric', min: 0, max: 10, hint: 'Count the cards that were shown, and anyone else you are sure about.' }),
+        field('How many of the ten bought something?', 'after.bought', { type: 'number', inputmode: 'numeric', min: 0, max: 10 }),
+        field('For how many of the ten do you not know?', 'after.unsure', { type: 'number', inputmode: 'numeric', min: 0, max: 10, hint: 'A card that was not shown does not tell you that the person stayed away.' }),
         field('Where did buyers do something different from what they said? Why, do you think?', 'after.why', { area: true })),
       h('section', { class: 'card do' },
         h('h3', {}, 'Did it help?'),
@@ -438,7 +466,7 @@
         field('Who was helped, and how do you know?', 'after.helped', { area: true })),
       h('section', { class: 'card do' },
         h('h3', {}, 'Report to every seller'),
-        tick('Every seller checked the last code against their own paper.', 'after.s1'),
+        tick('Every seller checked every receipt, seller, price and code against their own paper, and then their own total.', 'after.s1'),
         tick('Things that did not sell went back to their sellers, or where we agreed.', 'after.s2'),
         tick('The money went where we agreed, and the adult who held it signed for it.', 'after.s3'),
         field('We explained to another group how anyone can check our record. The group was', 'say.to')),
@@ -481,10 +509,11 @@
     add(`Tried to cheat: one changed price ${S.cheat.one ? 'yes' : 'not yet'}, two changes that cancel ${S.cheat.two ? 'yes' : 'not yet'}.`);
     kv('What else we count or check', S.cheat.limit); kv('What another team tried, and what caught it', S.cheat.got); kv('What we told them', S.cheat.gave);
     recordLines(add, 'The sale record', S.sale);
-    add(`Counted: cash ${text(S.day.cash) || '?'}, PayNow ${text(S.day.paynow) || '?'}, things left ${text(S.day.left) || '?'}.`); kv('What did not match, and what we did', S.day.did);
+    const c = counted();
+    add(`Counted: cash in the box ${text(S.day.cash) || '?'}, change at the start ${text(S.day.start) || 'none written'}` + (text(S.day.added) || text(S.day.out) ? `, put in ${text(S.day.added) || '0'}, taken out ${text(S.day.out) || '0'}` : '') + (c ? `, so cash from sales ${money(c.cash)}` : '') + `. PayNow ${text(S.day.paynow) || '?'}, things left ${text(S.day.left) || '?'}.`); kv('What did not match, and what we did', S.day.did);
     kv('The QR payment we followed', Object.fromEntries(HOW)[S.qr.how]); kv('What changed for the payer', S.qr.payer); kv('What changed for the receiver', S.qr.receiver); kv('Which records changed, and who keeps them', S.qr.keeps); kv('Who has to be trusted, and who can check', S.qr.trust); add('');
     add('5 THE TWIST'); kv('What changed', S.twist.what); kv('Keep', S.twist.keep); kv('Change', S.twist.change); kv('Why', S.twist.why); add('');
-    add('6 EXPLAIN AND PASS ON'); kv('Of the ten buyers, came', S.after.came); kv('Bought', S.after.bought); kv('Where they did something different, and why', S.after.why); kv('Who was helped, and how we know', S.after.helped);
+    add('6 EXPLAIN AND PASS ON'); kv('Of the ten buyers, came', S.after.came); kv('Bought', S.after.bought); kv('Do not know about', S.after.unsure); kv('Where they did something different, and why', S.after.why); kv('Who was helped, and how we know', S.after.helped);
     add(`Report to sellers: ${[S.after.s1, S.after.s2, S.after.s3].filter(Boolean).length} of 3 checks ticked.`); kv('Explained to', S.say.to); kv('Keep', S.say.keep); kv('Change', S.say.change); kv('What we want to make better next', S.say.next); add('');
     add('MENTOR'); kv('Level for running a small sale honestly, with fair prices and a record that anyone can check', K.levelName()); kv('Our mentor’s sentence', S.mentor.says); kv('Our sentence back', S.mentor.back);
     return out2.join('\n');
@@ -568,13 +597,14 @@
       h('h3', {}, 'Safety and permission'),
       h('ul', { class: 'plain' },
         h('li', {}, 'An adult holds the money, and two people count it. PayNow payments go to that adult, and learners do not handle anyone’s bank details.'),
+        h('li', {}, 'Change that an adult lends for the box is counted with them before the first sale, and goes back to them at the end. It is never shared out as money from the sale.'),
         h('li', {}, 'For a PayNow payment, the adult checks their own bank app. A picture of a payment on the buyer’s phone is not proof.'),
         h('li', {}, 'No real payment is needed to finish. The QR payment can be followed on paper. With a real one, the adult says what their own app shows, and no learner has to look at a phone or an account.'),
         h('li', {}, 'The record is kept in one browser. Save the evidence as a file as soon as the sale ends, and keep the sellers’ paper.'),
         h('li', {}, 'A buyer must be free to say no. Learners do not sell to younger children, and nobody is pressed to buy.'),
         h('li', {}, 'Each seller’s family agrees to what is sold. Things are clean and safe, and faults are stated.'),
         h('li', {}, 'In a school, ask the school leaders first. Schools have their own rules on sales and on raising money.'),
-        h('li', {}, 'The page uses seller numbers. It keeps no names, phone numbers or bank details.'))),
+        h('li', {}, 'The page uses seller numbers, and a buyer’s card carries only a row number. The page keeps no names, phone numbers or bank details.'))),
     h('section', { class: 'card' },
       h('h3', {}, 'Lessons to draw on'),
       h('ul', { class: 'plain' },

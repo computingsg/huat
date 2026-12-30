@@ -13,6 +13,10 @@ const KEY = 'huat-second-hand-sale-1';
   await p.click('.steps a[href="#meet"]');
   assert.equal(await p.locator('.lrow').count(), 10);
   assert.equal(await p.locator('main p.out').textContent(), 'Nobody asked yet.');
+  // Not wanting to answer is kept apart from an answer of "Nothing", and a card with a row number lets the team know a buyer again without a name.
+  const who = await p.locator('section.card', { hasText: 'Who to ask' }).locator('li').allTextContents();
+  assert.deepEqual(who.slice(2), ['A person may not want to answer. Thank them, and ask someone else.', 'A person who answers may say that they would buy nothing. Choose “Nothing”. That answer is useful too.']);
+  assert.ok((await main()).includes('Then offer each one a card with their row number on it, and no name.'));
   const buyers = [['classmate', 'book', '2'], ['classmate', 'toy', '3'], ['older', 'book', '1.50'], ['parent', 'uniform', '5'], ['teacher', 'nothing', ''], ['parent', 'book', '2.50'], ['classmate', 'toy', '4'], ['adult', 'nothing', ''], ['older', 'toy', '3'], ['parent', 'uniform', '6']];
   for (let i = 0; i < 10; i++) {
     await p.selectOption(`#f-meet-buyers-${i}-who`, buyers[i][0]);
@@ -65,6 +69,7 @@ const KEY = 'huat-second-hand-sale-1';
   await p.getByRole('button', { name: 'Record the sale' }).click();
   assert.equal(await p.locator('.receipt .code').textContent(), want[0].code);
   assert.match(await p.locator('.receipt').textContent(), /^Receipt 1Storybook, from seller S1\. \$2\.00, paid by cash\./);
+  assert.ok((await p.locator('.receipt').textContent()).includes('Read the receipt number, the seller, the price and the code aloud.'));
   assert.equal(await p.locator('#f-practice-item option').count(), 4);   // a sold thing is no longer offered
   await p.locator('label.check', { hasText: 'PayNow to our adult' }).click();
   await p.getByRole('button', { name: 'Record the sale' }).click();
@@ -141,6 +146,22 @@ const KEY = 'huat-second-hand-sale-1';
   await p.fill('#f-day-cash', '4');
   assert.ok((await main()).includes('There is $0.50 too much.'));
   await p.fill('#f-day-cash', '3.50'); await p.fill('#f-day-left', '1');
+  // Change that was in the box at the start is not money from the sale. Money put in or taken out during the sale is counted too.
+  const count = p.locator('section.card', { hasText: 'Count up' });
+  assert.ok(!(await p.locator('#f-day-added').isVisible()), 'the two lines for money put in or taken out stay folded away until they are needed');
+  await p.fill('#f-day-cash', '13.50'); await p.fill('#f-day-start', '10');
+  said = await count.innerText();
+  for (const s of ['Cash from sales: $13.50 in the box, less $10.00 from the start, is $3.50.', 'Cash: the record says $3.50, and the count is $3.50. They match.']) assert.ok(said.includes(s), s + ' in ' + said);
+  await count.locator('summary').click();
+  await p.fill('#f-day-added', '5');
+  said = await count.innerText();
+  for (const s of ['Cash from sales: $13.50 in the box, less $10.00 from the start, less $5.00 put in, is -$1.50.', 'Cash: the record says $3.50, and the count is -$1.50. $5.00 is missing.']) assert.ok(said.includes(s), s + ' in ' + said);
+  await p.fill('#f-day-out', '5');
+  assert.ok((await count.innerText()).includes('Cash from sales: $13.50 in the box, less $10.00 from the start, less $5.00 put in, plus $5.00 taken out, is $3.50.'));
+  await p.fill('#f-day-start', 'ten');
+  said = await count.innerText();
+  assert.ok(said.includes('Type each amount as a number, such as 10 or 10.50.') && !said.includes('Cash: the record says'), said);
+  await p.fill('#f-day-start', '10'); await p.fill('#f-day-added', ''); await p.fill('#f-day-out', '');
   // One payment is followed in one of two ways. The made-up one needs no phone and no payer, and it is the practice record’s PayNow sale.
   const qr = p.locator('section.card', { hasText: 'Follow one QR payment' });
   assert.equal(await qr.locator('fieldset label.check').count(), 2);
@@ -154,11 +175,12 @@ const KEY = 'huat-second-hand-sale-1';
   await p.fill('#f-twist-what', 'A buyer brought a toy back.');
   // Step 6
   await p.click('.steps a[href="#explain"]');
-  assert.equal(await p.locator('main p.out').textContent(), 'Before the sale, 8 of 10 buyers said they would buy something, and the middle price they named was $3.00. In Step 2 you predicted that 5 of them would really buy. On the day, the middle price paid was $2.00, over 3 things.');
-  await p.fill('#f-after-came', '6'); await p.fill('#f-after-bought', '3');
+  // Each middle price is named with its group: people who answered, and things that were sold.
+  assert.equal(await p.locator('main p.out').textContent(), 'Before the sale, 8 of 10 buyers said they would buy something. They each named the most they would pay, and the middle of those prices was $3.00. In Step 2 you predicted that 5 of them would really buy. On the day, 3 things were sold and kept, and the middle of their prices was $2.00. The first price is about the people who answered. The second is about the things that were sold. These are different groups, so the two prices cannot show whether anyone paid less than they said.');
+  await p.fill('#f-after-came', '6'); await p.fill('#f-after-bought', '3'); await p.fill('#f-after-unsure', '2');
   await p.fill('#f-after-why', 'Some said yes to be kind.');
   await p.fill('#f-after-helped', 'Three families got things they needed.');
-  for (const s of ['Every seller checked the last code', 'Things that did not sell went back', 'The money went where we agreed']) await p.locator('label.check', { hasText: s }).click();
+  for (const s of ['Every seller checked every receipt, seller, price and code', 'Things that did not sell went back', 'The money went where we agreed']) await p.locator('label.check', { hasText: s }).click();
   await p.fill('#f-say-to', 'The other class.');
   await p.fill('#f-say-next', 'A swap shelf for storybooks, for the Stage 1 classes.');
   const rec = await H.record(t);
@@ -170,7 +192,7 @@ const KEY = 'huat-second-hand-sale-1';
     'Ask first: 1 of 3 checks ticked', 'My price for the storybook: 2', 'My prediction: buyers who will really buy: 5', 'We chose: One record that checks itself', 'Where the money goes: Each seller keeps a part, and a part goes to something we agreed on',
     'Things for sale with a price: 4.', '  Puzzle | S1 | $1.50', 'AI use log: 1 entry.', 'Practice record: 5 lines. Every line matches its code. Cash $6.00, PayNow $0.00, total $6.00. 3 things sold.', `  4. Came back: Board game (line 2) | S2 | -$4.00 | PayNow | ${want[3].code}`,
     'Tried to cheat: one changed price yes, two changes that cancel yes.', 'The sale record: 3 lines. Every line matches its code. Cash $3.50, PayNow $4.00, total $7.50. 3 things sold.', `  3. Puzzle | S1 | $1.50 | cash | ${real[2].code}`,
-    'Counted: cash 3.50, PayNow 4, things left 1.', 'The QR payment we followed: A made-up payment, on paper.', 'What changed for the payer: Their account has $4.00 less.', 'Which records changed, and who keeps them: The payer’s bank, the receiver’s bank and our sale record.', 'Of the ten buyers, came: 6', 'Report to sellers: 3 of 3 checks ticked.', 'What we want to make better next: A swap shelf for storybooks, for the Stage 1 classes.']) assert.ok(rec.includes(s), 'record has: ' + s);
+    'Counted: cash in the box 13.50, change at the start 10, so cash from sales $3.50. PayNow 4, things left 1.', 'The QR payment we followed: A made-up payment, on paper.', 'What changed for the payer: Their account has $4.00 less.', 'Which records changed, and who keeps them: The payer’s bank, the receiver’s bank and our sale record.', 'Of the ten buyers, came: 6', 'Do not know about: 2', 'Report to sellers: 3 of 3 checks ticked.', 'What we want to make better next: A swap shelf for storybooks, for the Stage 1 classes.']) assert.ok(rec.includes(s), 'record has: ' + s);
   const done = await p.locator('main li.done').allTextContents();
   for (const s of ['Done: Ten buyers’ answers, asked first', 'Done: The practice record, and two ways to cheat it', 'Done: The sale record, with every line matching its code', 'Done: The count after the sale', 'Done: The report to every seller']) assert.ok(done.includes(s), s + ' in ' + done.join(' | '));
   assert.equal(await p.locator('main li.todo').count(), 0, (await p.locator('main li.todo').allTextContents()).join(' | '));
@@ -191,6 +213,21 @@ const KEY = 'huat-second-hand-sale-1';
   assert.ok((await p2.inputValue('#record')).includes('The sale record: 3 lines. Line 2 does not match its code.'));
   assert.ok((await p2.locator('main li.todo').allTextContents()).includes('Not yet: The sale record, with every line matching its code'));
   await p2.close();
+  // Work saved before the count asked about change, and before the report asked about every line. The old tick is taken off once, and the cash reads as it did.
+  const p3 = await p.context().newPage();
+  await p3.addInitScript(([k, s]) => { if (sessionStorage.getItem('old-save')) return; sessionStorage.setItem('old-save', '1'); const o = JSON.parse(s); delete o.after.every; delete o.after.unsure; delete o.day.start; delete o.day.added; delete o.day.out; o.day.cash = '3.50'; localStorage.setItem(k, JSON.stringify(o)); }, [KEY, store]);
+  await p3.goto(t.url + '#explain');
+  assert.equal(await p3.locator('label.check', { hasText: 'Every seller checked every receipt' }).locator('input').isChecked(), false, 'a tick given for the last code alone does not stand for every line');
+  assert.equal(await p3.locator('label.check', { hasText: 'Things that did not sell went back' }).locator('input').isChecked(), true);
+  await p3.goto(t.url + '#evidence');
+  assert.ok((await p3.inputValue('#record')).includes('Counted: cash in the box 3.50, change at the start none written, so cash from sales $3.50. PayNow 4, things left 1.'));
+  assert.ok((await p3.locator('main li.todo').allTextContents()).includes('Not yet: The report to every seller'));
+  await p3.goto(t.url + '#explain');
+  await p3.locator('label.check', { hasText: 'Every seller checked every receipt' }).click();
+  await p3.waitForTimeout(500);
+  await p3.reload();
+  assert.equal(await p3.locator('label.check', { hasText: 'Every seller checked every receipt' }).locator('input').isChecked(), true, 'a new tick stays after a reload');
+  await p3.close();
   // a phone with the same work: every view fits, and so does the widest table
   await t.m.context().addInitScript(([k, s]) => { if (!localStorage.getItem(k)) localStorage.setItem(k, s); }, [KEY, store]);
   await H.everyView(t, { 'build-and-break': ['Prices', 'Record', 'Cheat', 'Sale day'] });

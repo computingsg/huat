@@ -196,9 +196,15 @@ def query_secrets(src, inputs):
 
 
 def check_spreads(src, inputs):
-    """A pair of pages that face each other starts on a left-hand page, which has an even number."""
-    return [f'{src.relative_to(ROOT)}: "{v["what"]}" must start on a left-hand page, and it is on page {v["page"]}. Add or take away a page before it.'
-            for v in query(src, '<left>', inputs) if v['page'] % 2]
+    """A pair of pages that face each other starts on a left-hand page, which has an even number.
+    A stop box stands on a right-hand page, which has an odd number, so that the answer is over the leaf."""
+    rel = src.relative_to(ROOT)
+    faults = [f'{rel}: "{v["what"]}" must start on a left-hand page, and it is on page {v["page"]}. Add or take away a page before it.'
+              for v in query(src, '<left>', inputs) if v['page'] % 2]
+    faults += [f'{rel}: {v["what"]} must stand on a right-hand page, so that its answer is over the leaf, and it is on page {v["page"]}. '
+               'Add or take away a page before it.'
+               for v in query(src, '<right>', inputs) if v['page'] % 2 == 0]
+    return faults
 
 
 def merged(name, books, per):

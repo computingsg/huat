@@ -18,6 +18,8 @@
 #let mentor-band(body) = mentor-band-of(m, body)
 // One of the site's lines, by its first words, as words to print.
 #let told(key, starts, part: none) = say(m, site-line(m, key, starts, part: part).x)
+// A line of the site with some of its words changed for paper. The build stops if the site no longer says them.
+#let reword(s, from, to) = { if not s.contains(from) { panic(m.name + ": the site no longer says \"" + from + "\"") }; s.replace(from, to) }
 #let num(v, size: 1em) = text(size: size, weight: 700, features: (), str(v))
 #let num-word(n) = ("no", "one", "two", "three", "four", "five", "six").at(n)
 
@@ -112,6 +114,18 @@
     place(dx: 31mm, dy: 12mm, box(width: size, height: size, align(center + horizon, box(inset: (x: 2.6mm, y: 1.8mm), radius: 1.4mm, fill: white, stroke: 1pt + edge, text(size: 0.8em, weight: 700, features: ())[#side × #side]))))
   })
 }
+// One word: the chart's words in a row, from the first to the last. The square above grows out of this row.
+#let row-216(size: 110mm, height: 11mm) = context {
+  let colour = cc()
+  let lab(b) = text(size: 0.66em, weight: 600, fill: muted, b)
+  let side = F.chart.size
+  box(width: size, height: height + 7mm, {
+    place(dx: 0mm, dy: 0mm, box(width: size, { place(left, lab(F.attack.first)); place(right, lab(F.attack.last)) }))
+    place(dx: 0mm, dy: 7mm, rect(width: size, height: height, radius: 1mm, fill: tint(colour, 30), stroke: 1.2pt + edge))
+    for i in range(1, 6) { place(dx: i * size / 6, dy: 7mm, line(angle: 90deg, length: height, stroke: 0.5pt + white)) }
+    place(dx: 0mm, dy: 7mm, box(width: size, height: height, align(center + horizon, box(inset: (x: 2.6mm, y: 1.4mm), radius: 1.4mm, fill: white, stroke: 1pt + edge, text(size: 0.8em, weight: 700, features: ())[#side words]))))
+  })
+}
 // The attacker's tries, in the order of the chart. items is a list of (the number of the try, the word, whether it is the secret).
 #let tries(items, width: 100%) = context {
   let colour = cc()
@@ -163,6 +177,7 @@
   trust: [For a real passphrase, which numbers would you trust? Why?],
   made: [What would you ask about a list, before you let it choose a secret?],
   left: [The attacker knows your chart. What do they still not know?],
+  twice: [With two words, are there twice as many to try, or far more?],
   two: [For each first word there are #F.chart.size second words. So how many passphrases of two words are there?],
   order: [#cap(F.attack.kite.phrase) is try #F.attack.kite.at, and #F.attack.wave.phrase is try #F.attack.wave.at. Is #F.attack.wave.phrase the safer word?],
   class: [What does your class find?],
@@ -244,8 +259,11 @@
   let later = site-find(m, "think-first", "radios", "Later, a classmate")
   spread(
     par(told("think-first", "Do this step alone")),
-    par[Wen pretends that she is a die. She writes twenty numbers from 1 to 6, as random as she can make them.],
-    centre(box(width: 150mm, slots(20, size: 13.4mm, filled: one.numbers.map(v => num(v, size: 7mm))))),
+    par[Wen pretends that she is a die. She writes twenty numbers from 1 to 6, as random as she can make them, and turns her card over.],
+    // The numbers are not printed here. A reader who had seen them could pick Wen's list in Step 4 from memory.
+    centre(context block(inset: (x: 5mm, y: 4mm), radius: R, fill: white, stroke: 1.3pt + edge, stack(spacing: 2.6mm,
+      num-strip((none,) * one.n, fill: i => tint(cc(), 30)),
+      text(size: 0.62em, weight: 600, fill: muted)[Wen's card, face down. You will see her numbers in Step 4.]))),
     par[Then she makes one guess. Later, Adi will see her twenty numbers beside twenty rolls of a real die. Will he be able to tell which is which?],
     says("wen", size: FACE)[#plain(later.options.at(1)). My numbers look random to me.],
     mebi-asks(ASK.random),
@@ -291,7 +309,7 @@
   page-title(above: [Part 1 of 4])[Spot the real die]
   spread(
     par[Now Wen rolls a real die twenty times. She writes down every roll and leaves none out, even when one looks odd.],
-    par[She copies her two lists onto a card as List A and List B. She does not say which is which.],
+    par[She tosses a coin to choose which list is List A. Then she copies both lists onto one card in the same way. She does not say which is which.],
     context block(width: 100%, inset: (x: 3mm, y: 4mm), radius: R, fill: white, stroke: 1.3pt + edge, align(center, stack(spacing: 4mm,
       named-strip([List A], one.numbers), named-strip([List B], die.numbers)))),
     par[Adi looks at the card for a long time.],
@@ -308,6 +326,7 @@
       named-strip([List A], one.numbers, link: one.same), named-strip([List B], die.numbers, link: die.same),
       text(size: 0.62em, weight: 600, fill: muted)[A bar joins two numbers that are the same.]))),
     says("wen", face: "surprised", side: "right", size: FACE)[I never wrote a number twice in a row. It did not feel random!],
+    par[Adi gave his reason before Wen told him the answer. A right pick alone could be luck, because a coin picks the right list half the time. A reason can be checked.],
     par[Wen guessed that nobody could tell. Her guess was wrong. Now she knows something that she did not know before.],
     foot: your-turn("rap-spot"))
   pagebreak()
@@ -378,7 +397,7 @@
       v(1.5mm)
       says("wen", size: FACE)[This time I let some numbers come twice in a row. And I let 4 come more often than 3.] },
     checks-table((([Wen's first list], one), ([Wen's second list], two), ([The real die], die)), first: 1fr, bars: 11mm),
-    par[Adi looks at the second list beside the die's. This time he cannot tell which is which.],
+    par[Adi has seen the die's rolls, so Wen rolls twenty new ones. Adi looks at her second list beside them. This time he cannot tell which is which.],
     mebi-asks(ASK.pass),
     foot: your-turn("rap-again"))
   pagebreak()
@@ -481,13 +500,26 @@
     so: par[So a secret is safe only when there are a great many of them, each as likely as the others. Then even a tireless attacker runs out of time.])
   pagebreak()
 
-  // ---- 20: count, the question ----
+  // ---- 20: count, one word first ----
+  // This page and the next face each other. The question stops on the right-hand one, so that its answer is over the leaf.
   ref-mark("rap-count")
+  left-mark("How many would an attacker have to try?")
   let count-part = view(m, "build-and-break", part: "Count")
   page-title(above: [Part 3 of 4])[#nth(count-part, "h", 1).x.first().s]
   spread(
     par(say(m, nth(count-part, "p", 1).x)),
-    par[With one word, the attacker has only #F.counts.small.at(0).count words to try. Now take two words. Every first word can go with every second word.],
+    par[Start with one word. The chart has #F.chart.size words, so the attacker has only #F.counts.small.at(0).count to try.],
+    centre(row-216()),
+    par[At 1 try a second, a person gets through them all in #F.counts.small.at(0).person.],
+    says("wen", face: "thinking", size: FACE)[So two words would take twice as long?],
+    mebi-asks(ASK.twice))
+  pagebreak()
+
+  // ---- 21: count, two words: the question ----
+  ref-mark("rap-count-two")
+  page-title[Now take two words]
+  spread(
+    par[Every first word can go with every second word.],
     centre(square-216()),
     mebi-asks(size: 32mm, ASK.two),
     stop-here[Work it out in your Activities book, on #page-of("activities", "rap-count"). Then turn the page.])
@@ -813,8 +845,12 @@
       twenty()
     }),
     card(title: [#spot("Ask a classmate").title], {
-      par[Copy your twenty numbers from #page-of("activities", "rap-think") and your twenty rolls onto one piece of paper. Call them List A and List B. Do not say which is which.]
-      par[#last-sentence(plain(nth(inside(spot("Ask a classmate")), "p", 1).x)) Did they pick the right one? Ring one.]
+      // On the site the page picks the order by chance. On paper a coin does.
+      par[Toss a coin. Heads: your twenty numbers from #page-of("activities", "rap-think") are List A. Tails: your twenty rolls are List A. Copy both lists onto one piece of paper in the same way. Do not say which is which.]
+      par[#first-sentence(plain(nth(inside(spot("Ask a classmate")), "p", 2).x)) Write their reason before you tell them the answer.]
+      wl(reword(label("build-and-break", "Their reason", part: "Spot"), "before the page tells them", "before I tell them"))
+      v(1mm)
+      par[Now tell them. Did they pick the right one? Ring one.]
       choices(("Yes", "No"))
       v(1mm)
       ask(label("build-and-break", "What gave it away?", part: "Spot"))
@@ -900,7 +936,9 @@
     }),
     checks-write(),
     { ask(label("build-and-break", "What I did differently", part: "Spot")); lines(2) },
-    { ask[Can a classmate tell my new list from the die's? Ring one.]; choices(("Yes", "No")) })
+    { ask[Can a classmate tell my new list from the die's?]
+      par(hint[Ask a classmate who has not seen your rolls, or roll twenty new numbers first. Toss the coin again. Ring one.])
+      choices(("Yes", "No")) })
   pagebreak()
 
   // ---- 9: is a chatbot a good die? ----

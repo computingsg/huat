@@ -33,7 +33,7 @@
     meet: { who: '', many: '', hard: '', yes: false, rule: false },
     first: { head: [], guess: '', t0: 0, t1: 0 },
     ways: { a: '', b: '', c: '', pick: '', why: '' },
-    spot: { die: [], tests: [], shown: null, gave: '', head2: [], changed: '', bot: [], botNote: '' },
+    spot: { die: [], tests: [], shown: null, why: '', gave: '', head2: [], changed: '', bot: [], botNote: '' },
     roll: { words: 0, seed: '7', source: '', why: '' },
     count: { two: '', list: 'small', speed: 'person', advice: '' },
     brk: { n: '2', last: null, cg: '', cf: '', rg: '', rf: '', notice: '', t0: false, t1: false, t2: false, t3: false, got: '', gave: '' },
@@ -180,7 +180,9 @@
         K.seq('spot.die', FACES, { max: 20, keys: 'Add a roll', label: 'Twenty rolls of the die' })),
       h('section', { class: 'card tool' },
         h('h3', {}, 'Ask a classmate'),
-        p('The page shows your two lists as List A and List B. It does not say which is which. Your classmate picks the one that came from the die.'),
+        p('The page shows your two lists as List A and List B. It picks the order by chance, and it does not say which is which.'),
+        p('Your classmate says which list came from the die, and why. Type their reason before they tap.'),
+        field('Their reason, before the page tells them', 'spot.why'),
         testBox,
         field('What gave it away? Or why could nobody tell?', 'spot.gave', { area: true, rows: 2 })),
       h('section', { class: 'card' },
@@ -189,7 +191,7 @@
         checks,
         p(`A fair die gives the same number twice in a row about 3 times in twenty rolls, and each number about 3 times. The guesser gets ${LUCK} right by luck.`),
         h('details', {}, h('summary', {}, 'How the guesser works'),
-          p('Before it looks at each number, the page guesses it. It tries three simple rules, and keeps the score of the best one.'),
+          p('Before it looks at each number, the page guesses it. It tries three simple rules, and keeps the best score.'),
           h('ul', { class: 'plain' }, Lib.GUESSERS.map((g) => h('li', {}, g[1])))),
         p('Twenty numbers make a small test, so each count is rough.', 'hint')),
       h('section', { class: 'card do' },
@@ -453,6 +455,7 @@
     add(listLine('The real die', S.spot.die));
     const n = S.spot.tests.length;
     add(n ? `Classmates who picked the real die: ${S.spot.tests.filter(Boolean).length} of ${n}.` : 'No classmate has tried to spot the die yet.');
+    kv('Their reason, before the answer', S.spot.why);
     kv('What gave it away', S.spot.gave);
     add(listLine('My second try', S.spot.head2)); kv('What I did differently', S.spot.changed);
     add(listLine('A chatbot', S.spot.bot)); kv('What we found about the chatbot', S.spot.botNote);
@@ -523,6 +526,7 @@
       h('h3', {}, 'Answers'),
       p('Two words: 216 × 216 = 46,656. Each extra word multiplies the count by 216. The Count part shows the rest.'),
       p('Twenty rolls of a fair die have 19 neighbouring pairs. About 3 of them match. A set of twenty rolls with no match at all turns up about 3 times in 100.'),
+      p('One classmate who picks the real die proves little, because a coin would pick it half the time. Look at the reason, which is given before the answer, and at how many classmates picked it.'),
       p('In the game, 6 guesses among 36 words find a rolled word in 1 game out of 6 on average. Nobody knows in advance what a class will find for chosen words. That is the experiment.')),
     h('section', { class: 'card' },
       h('h3', {}, 'The twist'),
@@ -544,7 +548,7 @@
       K.levelPick('Level for testing a claim or a tool, and reporting what broke')),
     h('section', { class: 'card' },
       h('h3', {}, 'With no devices'),
-      p('Copy the whole chart from the Roll part onto paper, one block to a page. Learners keep both lists of twenty on paper and count the matching neighbours by hand. A classmate plays the attacker by reading a block from the top while the class counts the tries. The count for two words needs long multiplication or a calculator.')),
+      p('Copy the whole chart from the Roll part onto paper, one block to a page. Learners keep both lists of twenty on paper and count the matching neighbours by hand. A coin decides which list is List A. A classmate plays the attacker by reading a block from the top while the class counts the tries. The count for two words needs long multiplication or a calculator.')),
     h('section', { class: 'card' },
       h('h3', {}, 'Safety and permission'),
       h('ul', { class: 'plain' },

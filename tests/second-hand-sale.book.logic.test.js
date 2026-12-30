@@ -90,6 +90,17 @@ assert.equal(sum(E.sellers.map((s) => cents(s.half))), cents(E.shared));
 assert.equal(cents(E.shared) + cents(E.sellersGet), cents(E.all));
 assert.equal(cents(E.cash) + cents(E.paynow), cents(E.all));
 
+// ---- the change in the box: $20.50 at the count, less the $10.00 from the start, is $10.50 from sales ----
+const C = F.day.count;
+assert.equal(C.start, '$10.00');
+assert.equal(C.box, '$20.50');
+assert.equal(cents(C.box) - cents(C.start), cents(C.cash));
+assert.equal(Sale.fromSales(cents(C.box), cents(C.start), 0, 0), cents(C.cash));
+assert.equal(cents(C.cash) - cents(C.record.cash), 100);                 // $1.00 too much, before the late line
+assert.equal(F.day.after.cash, C.cash);                                  // with the late line, the cash agrees at $10.50
+assert.equal(cents(E.cash), cents(C.cash) - cents(back.price));          // $8.00 after Monday's refund
+assert.equal(cents(E.cash) + cents(E.paynow), 1250);
+
 // ---- the three twists in the Textbook's numbers ----
 const T = F.twists;
 assert.equal(cents(T.back.before) - cents(T.back.after), cents(back.price));
@@ -108,4 +119,13 @@ assert.equal(cents(T.short.price), cents(T.short.by));
 // ---- what buyers said and what they did ----
 assert.equal(F.after.yesBought + F.after.noBought, F.after.bought);
 assert.equal(F.after.bought + F.after.others, F.day.sold);
+assert.equal(F.after.came + F.after.noCard, F.buyers.asked);            // a card was shown, or the team does not know
+assert.ok(F.after.list.every((b) => !b.bought || b.came === 1));         // nobody is said to have bought without a card
+// the two middle prices: the most that seven buyers named, and the prices of the seven things that were sold and kept
+const named = F.buyers.pays.map(cents), kept = F.after.paid.map(cents);
+assert.equal(named.length, 7); assert.equal(kept.length, 7);
+assert.equal(Sale.median(named), 200); assert.equal(Sale.median(kept), 150);
+// the eight sales of the Friday, before the car came back, have another middle: $1.75
+assert.equal(Sale.median(F.day.lines.map((l) => l.cents)), 175);
+assert.equal(F.after.midSold, '$1.75');
 console.log('second-hand-sale book facts: all checks passed');

@@ -48,12 +48,21 @@
   v(1mm)
   par(leading: 0.4em, h-display(1.9em, m.title, weight: 800))
 })
-// From a Textbook page to the learner's own page, and back.
+#let page-no(kind, key) = { let p = REFS.at(kind, default: (:)).at(key, default: none); if p == none { "?" } else { str(p) } }
+// "page 5", "pages 5 and 6" or "pages 5 to 7": where a part of the mission is in one of the learner's books.
+#let pages-of(kind, first, last: none) = {
+  let a = page-no(kind, first)
+  let b = if last == none { a } else { page-no(kind, last) }
+  if a == b [page #a] else if a != "?" and b != "?" and int(b) == int(a) + 1 [pages #a and #b] else [pages #a to #b]
+}
+// From a Textbook page to the learner's own page, and back. last names the last page, where the story runs over more than one.
 #let your-turn(key) = go-to[Your turn. Activities book, #page-of("activities", key).]
-#let read-first(key) = context block(width: 100%, inset: (x: 3.4mm, y: 2.2mm), radius: R, stroke: (paint: edge, thickness: 0.9pt, dash: (4pt, 3pt)),
-  text(size: 0.86em, weight: 600)[#icon(KINDS.textbook.icon, size: 1em, colour: edge, weight: 2) #h(0.3em) The story is in the Textbook, #page-of("textbook", key).])
-// A line that tells the learner to stop, before a page that would give something away.
-#let stop-here(body, width: 88%) = centre(block(width: width, inset: (x: 5mm, y: 4mm), radius: R, stroke: 2.2pt + edge, fill: white, align(center, text(weight: 700, body))))
+#let read-first(key, last: none) = context block(width: 100%, inset: (x: 3.4mm, y: 2.2mm), radius: R, stroke: (paint: edge, thickness: 0.9pt, dash: (4pt, 3pt)),
+  text(size: 0.86em, weight: 600)[#icon(KINDS.textbook.icon, size: 1em, colour: edge, weight: 2) #h(0.3em) The story is in the Textbook, #pages-of("textbook", key, last: last).])
+// A line that tells the learner to stop, before a page that would give something away. It stands on a right-hand page,
+// so that the answer is over the leaf and not on the page beside it. The build stops if it does not.
+#let stop-here(body, width: 88%) = centre(block(width: width, inset: (x: 5mm, y: 4mm), radius: R, stroke: 2.2pt + edge, fill: white,
+  align(center, text(weight: 700, [#body#right-mark("A stop box")]))))
 #let score-line(body, of: 10) = block[#body #h(0.3em) #wbox(size: 12mm) #h(0.3em) out of #of]
 // What this mission gives evidence for, on the page of What I keep.
 #let trusted(body) = context block(width: 100%, radius: R, fill: tint(cc(), 30), stroke: 1.3pt + edge, inset: 5mm, [
@@ -69,13 +78,6 @@
 }
 
 // ---------- a mentor's page ----------
-#let page-no(kind, key) = { let p = REFS.at(kind, default: (:)).at(key, default: none); if p == none { "?" } else { str(p) } }
-// "page 5", "pages 5 and 6" or "pages 5 to 7": where a part of the mission is in one of the learner's books.
-#let pages-of(kind, first, last: none) = {
-  let a = page-no(kind, first)
-  let b = if last == none { a } else { page-no(kind, last) }
-  if a == b [page #a] else if a != "?" and b != "?" and int(b) == int(a) + 1 [pages #a and #b] else [pages #a to #b]
-}
 // Where a part of the mission is in the two learner's books.
 #let pages-line(t, a) = block(width: 100%, sticky: true, inset: (x: 3mm, y: 2mm), radius: 1.4mm, fill: mentor-grey, stroke: 0.8pt + muted, {
   set text(size: 0.92em, weight: 600)

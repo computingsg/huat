@@ -11,6 +11,8 @@
 #let secret-mark(mission, words, first, last) = [#metadata((mission: mission, words: words, first: first, last: last)) <secret>]
 // A page that must be a left-hand page, because it faces the page after it. The build stops if it is not.
 #let left-mark(what) = context [#metadata((what: what, page: counter(page).get().first(), at: here().page())) <left>]
+// A page that must be a right-hand page, because the page after it gives its answer. The build stops if it is not.
+#let right-mark(what) = context [#metadata((what: what, page: counter(page).get().first(), at: here().page())) <right>]
 #let page-of(kind, key) = { let p = REFS.at(kind, default: (:)).at(key, default: none); if p == none [page ?] else [page #p] }
 
 // ---------- what the page knows about where it is ----------

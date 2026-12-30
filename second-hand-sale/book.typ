@@ -116,6 +116,13 @@
   set par(leading: 0.5em)
   grid(columns: (1fr, auto), row-gutter: 2.2mm, text(weight: 700)[Receipt #l.n], small-label[Seller #l.seller], l.item, num(l.price), [Paid by], pay-name(l), text(weight: 700)[Code], num(l.code))
 })
+// A question mark of the size of the tick and the cross: the team does not know.
+#let unknown = box(width: 6.6mm, height: 6.6mm, align(center + horizon, text(size: 13pt, weight: 700, fill: muted, features: ())[?]))
+// A take-away sum in three boxes: what is there, what is taken away, and what is left. Each box has an amount and a few words.
+#let take-away(parts) = context grid(columns: (1fr, auto, 1fr, auto, 1fr), column-gutter: 2.4mm, align: center + horizon,
+  ..parts.enumerate().map(((i, (amount, what))) => (block(width: 100%, inset: (x: 2.4mm, y: 3mm), radius: R, fill: if i == 2 { tint(cc(), 30) } else { white }, stroke: 1.1pt + edge,
+    align(center, stack(spacing: 2mm, num(amount, size: 1.15em), par(leading: 0.45em, text(size: 0.74em, weight: 600, what))))),)
+    + if i < 2 { (text(size: 1.3em, weight: 700, features: (), if i == 0 { sym.minus } else { "=" }),) } else { () }).flatten())
 // Who keeps a record, and what changed in it. For a diagram of one payment.
 #let records(rows) = grid(columns: (1fr, 1fr), column-gutter: 3.4mm, row-gutter: 3.4mm, ..rows.map(((who, what)) => block(width: 100%, height: 25mm, inset: (x: 3.6mm, y: 3mm), radius: R, fill: white, stroke: 1.1pt + edge, {
   set par(leading: 0.5em)
@@ -148,6 +155,7 @@
   total: [The total is the same as before. So who could notice, and how?],
   hold: [The keeper holds the record. What do the sellers hold?],
   both: [The codes miss one kind of change, and the total misses another. What do the two catch together?],
+  change: [At the end, the box will hold the change and the money from sales. How can the team tell them apart?],
   check: [Which of these four records can the team check for itself?],
   match: [The cash is #D.count.extra more than the record says, and one thing is gone. What could have happened?],
   keep: [What would you keep, and what would you change?],
@@ -198,6 +206,10 @@
   step("meet")
   page-title[#all-blocks(view(m, "meet")).find(b => b.t == "stephead").title]
   let who = nth(inside(site-card(m, "meet", "Who to ask")), "ul", 1).i.map(i => plain(i.x))
+  // Not wanting to answer is one thing, and an answer of "Nothing" is another. The site keeps them apart, and so do these pages.
+  if who.len() != 4 or not who.at(2).starts-with("A person may not want to answer") or not who.at(3).contains("“Nothing”") { panic(m.name + ": the site's list of who to ask has changed. Read the pages about the ten buyers again.") }
+  // Each person who answers is offered a card with a row number, so that the team can know them again without a name.
+  let card-line = site-line(m, "meet", "Then offer each one a card with their row number")
   let q = plain(nth(inside(site-card(m, "meet", "Ten buyers")), "p", 1).x)
   if not q.starts-with("Ask each one: ") { panic(m.name + ": the site no longer starts the question for buyers with Ask each one") }
   let oks = all-blocks(inside(site-card(m, "meet", "Ask first"))).filter(b => b.t == "tick").map(b => plain(b.x))
@@ -208,6 +220,7 @@
     fenna(side: "right", size: FACE)[One year I took my roller skates. Nobody wanted them, and I carried them home again.],
     par[So the team asks ten people who might come: classmates, older pupils, parents and teachers. Each one hears the same question.],
     boxed[#cap(q.replace("Ask each one: ", ""))],
+    par[Adi gives each person who answers a card with the number of their row, and no name. “Bring it to the sale, if you come,” he says.],
     par[One rule: #lower(who.at(1).first())#who.at(1).slice(1)],
     card(title: [#site-card(m, "meet", "Ask first").title], {
       par[Three things need a yes before the team collects anything.]
@@ -226,7 +239,8 @@
   spread(
     buyers-table(),
     par[Of the ten, #B.yes would buy something: #B.book a book, #B.toy a toy or a game, and #B.uniform a uniform.],
-    par[#cap(num-word(B.no)) would buy nothing. #last-sentence(who.at(2)) Fenna writes those down as carefully as the others.],
+    par[#cap(num-word(B.no)) would buy nothing. #last-sentence(who.at(3)) Fenna writes those down as carefully as the others.],
+    par[#cap(num-word(B.declined)) more people did not want to answer. The team thanked them and asked someone else, so the table has no row for them.],
     mebi-asks(ASK.nothing),
     foot: your-turn("shs-buyers"))
   pagebreak()
@@ -487,11 +501,28 @@
   spread(
     scene("table", height: 66mm),
     par[It is Friday, after school. Adi's mother sits at the end of the table with the cash box and her phone. #told("build-and-break", "This is the real record", part: "Sale day")],
-    card(title: [#day("Before you open").title], { set list(spacing: 0.75em); list(..bullets(day("Before you open"))) }),
+    card(title: [#day("Before you open").title], { set list(spacing: 0.75em); list(..bullets(day("Before you open"))) }))
+  pagebreak()
+
+  // ---- 22: the change in the box. It is not money from the sale, so it is counted and written down before the first buyer comes. ----
+  ref-mark("shs-change")
+  let comic = thing("Comic")
+  page-title(above: [Before the first sale])[The change in the box]
+  spread(
+    par[A buyer may pay for a #comic.price #lower(comic.what) with a note. Then the team has to give change. So the box needs coins before the sale starts, and Adi's mother puts in #C.start of her own.],
+    says("adi", face: "surprised", size: FACE)[We have #C.start already, and we have not sold a thing!],
+    says("wen", face: "thinking", side: "right", size: FACE)[It is not ours. It is your mother's change, and it goes back to her at the end.],
+    par[Wen and Fenna count it with Adi's mother. Then Wen writes it at the top of the record book, above line 1.],
+    card(title: [At the top of the record book], grid(columns: (auto, 1fr), column-gutter: 5mm, row-gutter: 2.8mm,
+      [Change in the box at the start], num(C.start),
+      [Counted by], [Wen and Fenna, with Adi's mother],
+      [It goes back to], [Adi's mother, after the count])),
+    par[If more money goes into the box during the sale, or some comes out, Wen will write that down too. A note that is swapped for coins changes nothing.],
+    mebi-asks(ASK.change),
     foot: your-turn("shs-day"))
   pagebreak()
 
-  // ---- 22: the record fills up ----
+  // ---- 23: the record fills up ----
   ref-mark("shs-sales")
   let shown = D.lines.slice(0, C.lines)
   let paid = D.paynow
@@ -502,7 +533,7 @@
     rec-table(shown),
     grid(columns: (auto, 1fr), column-gutter: 5mm, align: horizon,
       receipt(shown.at(2)),
-      par[After each sale Wen reads the receipt number, the price and the code aloud. The #num-word(T.sellers.len()) sellers write them down.]),
+      par[After each sale Wen reads the receipt number, the seller, the price and the code aloud. The #num-word(T.sellers.len()) sellers write them down, and each rings their own lines.]),
     par[#cap(num-word(paid.len())) buyers pay by PayNow. Each time, Adi's mother looks at her own bank app before the thing is handed over.],
     foot: your-turn("shs-sales"))
   pagebreak()
@@ -529,9 +560,10 @@
   let count = day("Count up")
   page-title[#count.title]
   spread(
-    par[The sale is over. #say(m, nth(inside(count), "p", 1).x) Wen and Fenna count, and Adi's mother reads the PayNow total from her app.],
+    par[The sale is over. #say(m, nth(inside(count), "p", 1).x) Wen and Fenna count the box. Then they take away the change from the start, which is not money from the sale. Adi's mother reads the PayNow total from her app.],
+    take-away(((C.box, [in the box now]), (C.start, [change from the start]), (C.cash, [cash from sales]))),
     l-table(([], [The record says], [The count], []), (
-      (text(weight: 700)[Cash], num(C.record.cash), num(C.cash), [#no #h(0.3em) #C.extra too much]),
+      (text(weight: 700)[Cash from sales], num(C.record.cash), num(C.cash), [#no #h(0.3em) #C.extra too much]),
       (text(weight: 700)[PayNow], num(C.record.paynow), num(C.paynow), [#yes #h(0.3em) They match]),
       (text(weight: 700)[Things left], num(C.expected), num(C.left), [#no #h(0.3em) They do not match]),
     ), (auto, 1fr, 1fr, 1.3fr), size: 0.92em),
@@ -600,16 +632,17 @@
   page-title[#said.title]
   spread(
     l-table(([], [Said they would buy], [Came], [Bought]),
-      A.list.map(a => (num(a.n), WHAT.at(B.list.at(a.n - 1).what), if a.came == 1 { yes } else { no }, if a.bought == "" { [] } else { text(weight: 700, a.bought) })), (auto, 1fr, auto, 1fr), size: 0.86em, pad: 1.5mm),
-    par[Of the ten buyers, #A.came came and #A.bought bought something. Of the #B.yes who had said yes, #A.yesBought bought.],
-    par[Buyer #surprise.n had said “#WHAT.last()”, and went home with a #lower(surprise.bought). The other #num-word(A.others) sales were to people whom the team had never asked.],
+      A.list.map(a => (num(a.n), WHAT.at(B.list.at(a.n - 1).what), if a.came == 1 { yes } else { unknown }, if a.bought == "" { [] } else { text(weight: 700, a.bought) })), (auto, 1fr, auto, 1fr), size: 0.86em, pad: 1.5mm),
+    par[Of the ten buyers, #A.came showed their card at the table, so the team knows that they came. #cap(num-word(A.bought)) of them bought something. Of the #B.yes who had said yes, #A.yesBought bought.],
+    par[No card came from the other #num-word(A.noCard). That does not show that they stayed away, so the team writes a question mark.],
+    par[Buyer #surprise.n had said “#WHAT.last()”, and went home with a #lower(surprise.bought). The other #num-word(A.others) sales were to people who showed no card.],
     says("wen", face: "surprised", size: FACE)[I predicted #F.first.guess! And Adi said #F.first.adi.],
     foot: your-turn("shs-said"))
   pagebreak()
 
   // ---- 29: idea, evidence ----
   ref-mark("shs-evidence")
-  evidence.stage-5(said: B.yes, did: A.yesBought, named: B.mid, paid: A.midPaid, asks: ASK.predict)
+  evidence.stage-5(said: B.yes, did: A.yesBought, named: B.mid, paid: A.midPaid, kept: A.kept, asks: ASK.predict)
   pagebreak()
 
   // ---- 30: report to every seller ----
@@ -620,7 +653,7 @@
   let none-sold = E.sellers.filter(s => s.cents == 0)
   page-title[#report.title]
   spread(
-    par[Every seller holds the last code on their paper against the record: #back.code. They agree. Adi's mother counts out the money and signs for it.],
+    par[Every seller holds their paper against the record, line by line: the receipt, the seller, the price and the code. Every line agrees, down to the last code, #back.code. Then each seller adds up their own lines. Adi's mother counts out the money and signs for it.],
     l-table(([Seller], [Sold], [Half to the seller], [Half to the class library]),
       E.sellers.map(s => (text(weight: 700, s.seller), num(s.sold), num(s.half), num(s.half))) + ((text(weight: 700)[Total], num(E.all), num(E.sellersGet), num(E.shared)),), (auto, 1fr, 1fr, 1fr), size: 0.88em, pad: 1.7mm),
     par[The #num-word(D.left) things that did not sell still belong to their sellers. Seller #none-sold.first().seller sold nothing this time.],
@@ -766,7 +799,7 @@
     boxed[#reword(plain(names.x), "on this page", "in this book")],
     card(title: [#who.title], {
       set list(spacing: 0.75em)
-      list(..nth(inside(who), "ul", 1).i.map(i => [#plain(i.x).replace("choose “Nothing”", "write “Nothing”")]))
+      list(..nth(inside(who), "ul", 1).i.map(i => { let x = plain(i.x); if x.contains("“Nothing”") { reword(x, "Choose “Nothing”", "Write “Nothing”") } else { x } }))
     }),
     card(title: [#first.title], {
       par[Tick each one when it is done. Do this before you collect anything.]
@@ -782,6 +815,7 @@
   spread(
     read-first("shs-answers"),
     boxed[#plain(nth(inside(ten), "p", 1).x)],
+    par(plain(nth(inside(ten), "p", 2).x)),
     w-table(([], [Who], [Would buy], [#pay-label]), 10, (9mm, 1fr, 1fr, 46mm), cell: numbered),
     block({ set par(leading: 0.55em); hint[Who: #WHO.join(", "). \ Would buy: #WHAT.join(", "). A buyer who says “#WHAT.last()” names no price.] }),
     block({ set par(leading: 1.5em); [#nbox() of 10 asked. #h(0.6em) #nbox() would buy something: #nbox() a book, #nbox() a toy or a game, #nbox() a uniform.] }))
@@ -937,7 +971,7 @@
       w-table(sums, 6, sums-w, cell: numbered) },
     { ask[A seller's paper]
       par(hint(aloud))
-      grid(columns: (1fr, 1fr), column-gutter: 5mm, ..range(2).map(k => w-table(([Receipt], [Price], [Code]), 3, (auto, 1fr, 1fr), cell: (r, c) => if c == 0 { num(k * 3 + r + 1) } else { none }))) },
+      grid(columns: (1fr, 1fr), column-gutter: 5mm, ..range(2).map(k => w-table(([Receipt], [Seller], [Price], [Code]), 3, (auto, 0.8fr, 1fr, 1fr), cell: (r, c) => if c == 0 { num(k * 3 + r + 1) } else { none }))) },
     card(title: [#plain(back-card.summary)], {
       par(say(m, nth(back-card.b, "p", 1).x))
       par[On paper, take the price away where you would add it. If the price is the larger number, add #group(F.codes.hand) to the other number first.]
@@ -1000,16 +1034,18 @@
   let open = day("Before you open")
   page-title(above: [Part 4 of 4])[#plain(nth(view(m, "build-and-break", part: "Sale day"), "h", 1).x)]
   spread(
-    read-first("shs-day"),
+    read-first("shs-day", last: "shs-change"),
     card(title: [#open.title], {
       par[Tick each one before the first buyer comes.]
       for i in nth(inside(open), "ul", 1).i { tick-line(say(m, i.x)) }
     }),
     card(title: [Who does what], w-table(([The job], [Who in our team]), 4, (1.5fr, 1fr), h: 9.2mm,
-      cell: (r, c) => if c == 0 { ([Keeps the record, and reads each code aloud], [Writes the receipt, and hands over the thing], [Counts at the end, with the adult], [Counts at the end, with the adult]).at(r) } else { none })),
+      cell: (r, c) => if c == 0 { ([Keeps the record, and reads each line aloud], [Writes the receipt, and hands over the thing], [Holds the list of ten buyers, and ticks each card], [Count at the end, with the adult: two of us]).at(r) } else { none })),
     grid(columns: (auto, 1fr), column-gutter: 6mm, align: horizon,
       receipt-blank(),
-      par[Give every buyer a receipt. Cut slips of paper, and write one for each sale.]))
+      stack(spacing: 5mm,
+        par[Give every buyer a receipt. Cut slips of paper, and write one for each sale.],
+        block({ set par(leading: 0.6em); [Change in the box at the start #h(0.3em) #nbox(w: 26mm, money: true) \ #hint[It goes back to the adult who lent it.]] }))))
   pagebreak()
 
   // ---- 14: the sale record ----
@@ -1045,13 +1081,27 @@
   // ---- 16: count up ----
   ref-mark("shs-count")
   let count = day("Count up")
-  let counted = all-blocks(inside(count)).filter(b => b.t == "field" and b.id.starts-with("f-day-") and b.id != "f-day-did").map(b => plain(b.label))
-  if counted.len() != 3 { panic(m.name + ": the site no longer counts three things after the sale") }
+  // The site's own names for what is counted, by the id of each box. The first four make the cash that came from sales.
+  let named(id) = { let f = all-blocks(inside(count)).find(b => b.t == "field" and b.id == id); if f == none { panic(m.name + ": the site no longer has the box " + id + " in Count up") }; plain(f.label) }
+  let no-dollar(x) = reword(x, " ($)", "")
+  let sum-rows = (([], "f-day-cash"), (sym.minus, "f-day-start"), (sym.minus, "f-day-added"), (sym.plus, "f-day-out"))
+  let swap = all-blocks(inside(count)).find(b => b.t == "details")
+  if swap == none or not plain(nth(swap.b, "p", 1).x).ends-with("A note that is swapped for coins changes nothing.") { panic(m.name + ": the site no longer says that a note swapped for coins changes nothing") }
+  // what is left out of the sum, in the site's words: money given back to a buyer, and a note swapped for coins
+  let left-out = reword(plain(nth(swap.b, "p", 1).x), "Write it here, so that the count stays right. ", "")
+  let counted = ([Cash from sales], named("f-day-paynow"), named("f-day-left"))
   page-title[#count.title]
   spread(
     read-first("shs-count"),
     par(say(m, nth(inside(count), "p", 1).x)),
-    w-table(([], [The record says], [The count], [Do they match?]), 3, (1.6fr, 1fr, 1fr, 1fr), h: 13mm, cell: (r, c) => if c == 0 { text(weight: 700, counted.at(r)) } else { none }),
+    card(title: [The cash that came from sales], {
+      grid(columns: (7mm, 1fr, auto), column-gutter: 2mm, row-gutter: 2.2mm, align: (center + horizon, left + horizon, right + horizon),
+        ..sum-rows.map(((sign, id)) => (text(weight: 700, features: (), sign), no-dollar(named(id)), nbox(w: 30mm, money: true))).flatten(),
+        text(weight: 700, features: ())[=], text(weight: 700)[Cash from sales], nbox(w: 30mm, money: true))
+      v(0.6mm)
+      par(hint[Leave a box empty if the answer is nothing. #left-out])
+    }),
+    w-table(([], [The record says], [The count], [Do they match?]), 3, (1.6fr, 1fr, 1fr, 1fr), h: 11.5mm, cell: (r, c) => if c == 0 { text(weight: 700, counted.at(r)) } else { none }),
     boxed(say(m, nth(inside(count), "p", 2).x)),
     { ask(lab("build-and-break", "What did not match, and what we did about it", part: "Sale day")); lines(3) },
     block({ set par(leading: 1.5em); [The two of us who counted: #gap(42mm) and #gap(42mm) \ The adult who holds the money ticks here #h(0.3em) #box(width: 7mm, height: 7mm, radius: 1mm, stroke: 1.1pt + edge, baseline: 25%)] }))
@@ -1077,7 +1127,8 @@
     read-first("shs-said"),
     par[Look at your ten buyers again, on #page-of("activities", "shs-buyers").],
     w-table(([], [Said they would buy], [Came?], [Bought]), 10, (9mm, 1fr, 26mm, 1fr), h: 8.6mm, cell: numbered),
-    block({ set par(leading: 1.5em); [#lab("explain", "Of the ten buyers you asked, how many came?") #nbox() \ #lab("explain", "How many of the ten bought something?") #nbox() \ My prediction in Step 2 #nbox() #h(1em) Buyers who said yes, and then bought #nbox()] }),
+    block({ set par(leading: 0.55em); hint[Came? Write yes or no, or a question mark when you do not know. #lab-hint("explain", "Of the ten buyers you asked, how many came?") #lab-hint("explain", "For how many of the ten do you not know?")] }),
+    block({ set par(leading: 1.5em); [#lab("explain", "Of the ten buyers you asked, how many came?") #nbox() \ #lab("explain", "How many of the ten bought something?") #nbox() \ #lab("explain", "For how many of the ten do you not know?") #nbox() \ My prediction in Step 2 #nbox() #h(1em) Buyers who said yes, and then bought #nbox()] }),
     { ask(lab("explain", "Where did buyers do something different")); lines(3) })
   pagebreak()
 
@@ -1220,7 +1271,8 @@
         [A place and a time, agreed with the person in charge of the place. In a school, ask the school leaders first.],
         [Used things from a few sellers, each with their family's agreement.],
         [For each learner, the Textbook to read and the Activities book to write in.],
-        [Slips of paper for receipts and for the sellers' codes, price stickers, and a box with some change.]) })
+        [Slips of paper for receipts and for the sellers' codes, price stickers, and ten small cards for the buyers who answer.],
+        [A box with some change. The adult who lends it counts it with two learners before the first sale, and takes it back after the count.]) })
   g-head(mc("What this mission is for").title)
   site-table(m, nth(inside(mc("What this mission is for")), "table", 1), widths: (auto, 1fr))
 
@@ -1267,7 +1319,7 @@
       (text(weight: 600)[How many codes there are], [#group(F.codes.site).], [#group(F.codes.hand).]),
       (text(weight: 600)[What it misses], [Nothing that a learner will find by hand.], [A change of exactly #ten.by, a few pairs of changes, and any change to the thing, the seller or how it was paid.]),
     ), (auto, 1fr, 1.25fr))
-    par[The Textbook shows the first weak spot on #page-of("textbook", "shs-swap"), and says what still catches it: the total. The Solutions book works out all three. Because the hand code does not see who the seller is, let the keeper read the seller's number aloud too, and let each seller ring the lines that are theirs.]
+    par[The Textbook shows the first weak spot on #page-of("textbook", "shs-swap"), and says what still catches it: the total. The Solutions book works out all three. The hand code does not see who the seller is. So the keeper reads the seller's number aloud too, and each seller rings their own lines, as the site asks.]
     par[When a thing comes back, the learner takes its price away where they would add it. If the price is the larger number, they add #group(F.codes.hand) to the other number first. With the code #F.backLow.prev before it, a thing of #F.backLow.price that comes back gives #F.backLow.prev × 3 = #F.backLow.times. The price, #F.backLow.cents cents, is larger. So the sum is #group(F.backLow.times + F.codes.hand) #sym.minus #F.backLow.cents, and the code is #F.backLow.code.]
   })
 
@@ -1292,12 +1344,15 @@
     "How the record checks itself": [The learner works out a code of up to three digits by hand. The rule is on #page-of("textbook", "shs-code") of the Textbook, and the section above says how it differs from the site's code.],
     "The practice record": [The team rehearses on #page-of("activities", "shs-record") of the Activities book: one page holds the keeper's record and a seller's paper. A thing that comes back gets a new line there too.],
     "Change a price quietly": [On the site, one button changes a price and another makes two changes that cancel. In the Activities book the learner makes both by hand, on #page-of("activities", "shs-cheat"). The Textbook's two examples are on #pages-of("textbook", "shs-cheat", last: "shs-cancel").],
-    "The sale record": [On paper, the keeper writes the record on #page-of("activities", "shs-sales") of the Activities book. Each seller needs a slip of paper for the receipt numbers, the prices and the codes.],
-    "Count up": [In the Textbook the count finds #C.extra too much and one thing gone, on #pages-of("textbook", "shs-count", last: "shs-own"). A learner had sold a thing while the keeper was away, and says so. If your team's numbers match, ask how they would know that no sale was missed.],
+    "The sale record": [On paper, the keeper writes the record on #page-of("activities", "shs-sales") of the Activities book. Each seller needs a slip of paper for the receipt numbers, the sellers, the prices and the codes.],
+    "Count up": [In the Textbook, Adi's mother lends #C.start of change, on #page-of("textbook", "shs-change"). The count takes it away, and then finds #C.extra too much and one thing gone, on #pages-of("textbook", "shs-count", last: "shs-own"). A learner had sold a thing while the keeper was away, and says so. If your team's numbers match, ask how they would know that no sale was missed.],
   )
   let drop(b) = b.t == "ol" and b.at("k", default: "") == "lrows"
+  // a short card whose ticks belong together stays on one page
+  let together = ("Report to every seller",)
   let shown(blocks, key) = for x in prune(blocks, drop) {
-    show-blocks(m, (x,), key: key, skip: SKIP)
+    let it = show-blocks(m, (x,), key: key, skip: SKIP)
+    if x.t == "card" and x.title in together { block(breakable: false, width: 100%, it) } else { it }
     if x.t == "card" and x.title in beside { in-books(beside.at(x.title)) }
   }
   for (key, t, t-last, a, a-last) in steps {
@@ -1349,10 +1404,12 @@
     ([“We trust our keeper, so we do not need codes.”], [Trust in a friend is taken for proof.], [“How would a seller who does not know the keeper be sure?”], page-of("textbook", "shs-proof")),
     ([“The total is the same, so nothing was changed.”], [Two changes can cancel.], [“Whose money moved? Who would notice?”], page-of("textbook", "shs-cancel")),
     ([“All the codes match, so nothing is missing.”], [A matching code is taken to show that every sale was written down.], [“What would the codes look like if a sale was never written down?”], page-of("textbook", "shs-limit")),
+    ([“We made #C.box!”], [The change from the start is counted as money from the sale.], [“Whose money was in the box before the first buyer came?”], page-of("textbook", "shs-change")),
     ([“We are #C.extra over. Let us add a line to make it match.”], [The team wants the numbers to match more than it wants to know what happened.], [“What do you know happened, and what do you only guess?” A line goes in only for a sale that someone can vouch for.], page-of("textbook", "shs-count")),
     ([“She showed me the payment on her phone, so she has paid.”], [A screen on the buyer's phone is taken as proof.], [“Whose record shows that the money arrived?”], page-of("textbook", "shs-day")),
     ([“Let us make it cheaper for my friend.”], [A kindness to one buyer is unfair to the others.], [“What did your poster promise every buyer?”], page-of("textbook", "shs-fair")),
     ([“The AI wrote the poster, so it is right.”], [A tool's draft is trusted without a check.], [“Which facts in it can you check against your own list?”], page-of("textbook", "shs-poster")),
+    ([“Buyers paid less than they said.”], [Two groups are taken for one: the people who answered, and the things that were sold.], [“Who named the #B.mid? Which things make the #A.midPaid? Are they the same people?”], page-of("textbook", "shs-evidence")),
   ), (0.95fr, 1.05fr, 1.3fr, auto))
 
   // ---- only in the guide: less, and more ----

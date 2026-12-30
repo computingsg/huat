@@ -11,8 +11,11 @@ const sorted = (a) => [...a].sort((x, y) => x - y);
 
 // ---------- Step 1: ten buyers ----------
 // who and what are places in the page's two lists: My age, Older pupil, Parent, Teacher, Other adult; Book, Toy or game, Uniform, Nothing.
-// pay is the most they would pay, in cents. came and bought say what each one did on the day of the sale.
+// pay is the most they would pay, in cents. came says that the buyer showed their card at the table on the day of the sale, and
+// bought names what they went home with. A buyer with came 0 showed no card: the team does not know whether they stayed away.
 const NOTHING = 3;
+// People who did not want to answer. The team thanked them and asked someone else, so they have no row.
+const DECLINED = 2;
 const ASKED = [
   { who: 0, what: 0, pay: 200, came: 1, bought: 'Storybook' },
   { who: 1, what: 1, pay: 300, came: 1, bought: '' },
@@ -29,7 +32,7 @@ const yes = ASKED.filter((b) => b.what !== NOTHING);
 const pays = sorted(yes.map((b) => b.pay));
 const buyers = {
   list: ASKED.map((b, i) => ({ n: i + 1, who: b.who, what: b.what, pay: b.what === NOTHING ? '' : money(b.pay) })),
-  asked: ASKED.length, yes: yes.length, no: ASKED.length - yes.length,
+  asked: ASKED.length, yes: yes.length, no: ASKED.length - yes.length, declined: DECLINED,
   book: yes.filter((b) => b.what === 0).length, toy: yes.filter((b) => b.what === 1).length, uniform: yes.filter((b) => b.what === 2).length,
   pays: pays.map(money), mid: money(median(pays)), midAt: (pays.length + 1) / 2, low: money(pays[0]), high: money(pays[pays.length - 1]),
 };
@@ -127,6 +130,9 @@ const thing = (name) => { const t = THINGS.find((x) => x[0] === name); if (!t) f
 // The sales in the order they were written down. The card game was sold in a rush and written down late, after the count.
 const SOLD = [['Comic', 'cash'], ['School shirt', 'paynow'], ['Soft toy', 'cash'], ['Remote car', 'cash'], ['Storybook', 'cash'], ['Picture book', 'cash'], ['Puzzle', 'paynow'], ['Card game', 'cash']];
 const LATE = 'Card game', BACK = 'Remote car';
+// The change that Adi's mother lends for the box, in cents. Two of the team count it with her before the first sale, and it goes
+// back to her after the count. It is not money from the sale, so the count takes it away.
+const FLOAT = 1000;
 const dayRows = SOLD.map(([name, pay]) => ({ ...thing(name), pay }));
 const backAt = SOLD.findIndex((x) => x[0] === BACK) + 1;
 const withBack = [...dayRows, { ...thing(BACK), cents: -thing(BACK).cents, pay: 'cash', of: backAt }];
@@ -151,6 +157,8 @@ const day = {
   count: {
     lines: early.length, record: say(tEarly), cash: money(tDay.cash), paynow: money(tDay.paynow), extra: money(tDay.cash - tEarly.cash),
     left: THINGS.length - dayRows.length, expected: THINGS.length - early.length,
+    // what the box holds at the count, with the change from the start still in it
+    start: money(FLOAT), box: money(tDay.cash + FLOAT),
   },
   after: say(tDay), sold: dayRows.length, left: THINGS.length - dayRows.length,
   unsold: THINGS.filter((t) => !dayRows.some((r) => r.item === t[0])).map((t) => t[0]),
@@ -162,6 +170,7 @@ const day = {
   lastBefore: endLines[dayRows.length - 1].code,
 };
 if (day.count.extra !== '$1.00' || day.count.expected !== day.count.left + 1) fail('the count should find one dollar too much and one thing fewer than the record says');
+if (Sale.fromSales(tDay.cash + FLOAT, FLOAT, 0, 0) !== tDay.cash || day.count.box !== '$20.50' || day.count.start !== '$10.00') fail('the box should hold $20.50 at the count: $10.00 of change from the start, and $10.50 from sales');
 if (sum(sellersEnd.map((s) => s.cents)) !== tEnd.all) fail('the sellers’ totals do not add up to the total of the record');
 
 // ---------- Step 6: what buyers said, and what they did ----------
@@ -169,12 +178,18 @@ const paid = sorted(keptRows.map((x) => x.cents));
 const boughtAsked = ASKED.filter((b) => b.bought);
 boughtAsked.forEach((b) => { if (!dayRows.some((r) => r.item === b.bought)) fail('a buyer bought something that was not sold: ' + b.bought); });
 const after = {
-  came: ASKED.filter((b) => b.came).length, bought: boughtAsked.length,
+  came: ASKED.filter((b) => b.came).length, noCard: ASKED.filter((b) => !b.came).length, bought: boughtAsked.length,
   yesBought: boughtAsked.filter((b) => b.what !== NOTHING).length, noBought: boughtAsked.filter((b) => b.what === NOTHING).length,
   others: dayRows.length - boughtAsked.length, midPaid: money(median(paid)), paid: paid.map(money), kept: paid.length,
+  // the middle of all the sales of the Friday, before the car came back. The Solutions book gives it, so that a mentor sees why the group must be named.
+  midSold: money(median(dayRows.map((r) => r.cents))),
   list: ASKED.map((b, i) => ({ n: i + 1, came: b.came, bought: b.bought })),
 };
-if (after.came !== 6 || after.bought !== 4 || after.yesBought !== 3 || after.noBought !== 1) fail('what the ten buyers did no longer matches the story');
+if (after.came !== 6 || after.noCard !== 4 || after.bought !== 4 || after.yesBought !== 3 || after.noBought !== 1) fail('what the ten buyers did no longer matches the story');
+if (boughtAsked.some((b) => !b.came)) fail('a buyer who is known to have bought must have shown their card');
+// The two middle prices are about two groups: the buyers who named a price, and the things that were sold and kept. Both groups
+// have seven members in the story, and they are not the same seven, so the books name each group beside its number.
+if (pays.length !== yes.length || after.kept !== 7 || buyers.yes !== 7) fail('the story has seven buyers who named a price, and seven things that were sold and kept');
 if (!(median(paid) < median(pays))) fail('the middle price paid should be lower than the middle price that buyers named');
 
 // ---------- the middle of a list, for practice ----------
