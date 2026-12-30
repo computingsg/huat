@@ -106,7 +106,8 @@
 //   a choice of answers                 becomes the question, and the answers in a row
 //   a tool that only a screen can run   becomes a note with a square code, if the card says what the tool is for
 #let skip-default = ()
-#let show-blocks(m, blocks, key: none, skip: (), level: 0) = {
+// whole: a list of plain lines with no more items than this stays on one page. 0 leaves every list free to break.
+#let show-blocks(m, blocks, key: none, skip: (), level: 0, whole: 0) = {
   let used = ()
   for b in blocks {
     let w = words-of(b)
@@ -118,8 +119,9 @@
       else { par(say(m, b.x)) }
     } else if b.t == "h" { block(above: 1.1em, below: 0.55em, sticky: true, h-display(if b.n <= 2 { 1.25em } else { 1.08em }, say(m, b.x))) }
     else if b.t == "ul" or b.t == "ol" {
-      let items = b.i.filter(i => not ("x" in i and skip.contains(plain(i.x)))).map(i => if "x" in i { say(m, i.x) } else { show-blocks(m, i.b, key: key, skip: skip, level: level + 1) })
-      if b.t == "ul" { list(..items) } else { enum(..items) }
+      let items = b.i.filter(i => not ("x" in i and skip.contains(plain(i.x)))).map(i => if "x" in i { say(m, i.x) } else { show-blocks(m, i.b, key: key, skip: skip, level: level + 1, whole: whole) })
+      let it = if b.t == "ul" { list(..items) } else { enum(..items) }
+      if whole > 0 and items.len() <= whole and b.i.all(i => "x" in i) { block(breakable: false, width: 100%, it) } else { it }
     }
     else if b.t == "table" { site-table(m, b) }
     else if b.t == "field" { block(grid(columns: (auto, 1fr), column-gutter: 0.5em, icon(LOOK.steps.at("think-first"), size: 0.95em, colour: muted), [#say(m, b.label)#if "hint" in b [ #text(fill: muted, b.hint)]])) }
@@ -137,15 +139,15 @@
       } else if b.at("k", default: "") == "do" {
         block(width: 100%, breakable: true, inset: (left: 3.4mm, y: 0.6mm), stroke: (left: 2.6pt + edge), {
           if b.title != "" { block(below: 0.5em, sticky: true, h-display(1.05em, b.title)) }
-          show-blocks(m, rest, key: key, skip: skip, level: level + 1)
+          show-blocks(m, rest, key: key, skip: skip, level: level + 1, whole: whole)
         })
       } else {
         if b.title != "" { block(above: 1em, below: 0.5em, sticky: true, h-display(1.05em, b.title)) }
-        show-blocks(m, rest, key: key, skip: skip, level: level + 1)
+        show-blocks(m, rest, key: key, skip: skip, level: level + 1, whole: whole)
       }
     }
-    else if b.t == "box" { show-blocks(m, b.b, key: key, skip: skip, level: level + 1) }
-    else if b.t == "details" { block(above: 1em, below: 0.5em, h-display(1.05em, say(m, b.summary))); show-blocks(m, b.b, key: key, skip: skip, level: level + 1) }
+    else if b.t == "box" { show-blocks(m, b.b, key: key, skip: skip, level: level + 1, whole: whole) }
+    else if b.t == "details" { block(above: 1em, below: 0.5em, sticky: true, h-display(1.05em, say(m, b.summary))); show-blocks(m, b.b, key: key, skip: skip, level: level + 1, whole: whole) }
     else if b.t == "pre" { block(fill: soft, inset: 3mm, radius: 2mm, width: 100%, raw(b.s)) }
     // stephead, hero, path, marks, parts and tools are laid out by the book, not here
   }

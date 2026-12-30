@@ -1000,7 +1000,7 @@
 // =====================================================================================================================
 #let prune(blocks, drop) = blocks.filter(b => not drop(b)).map(b => if "b" in b { let c = b; c.insert("b", prune(b.b, drop)); c } else { b })
 // A note that only the books have, beside the site's own words.
-#let in-books(body) = block(width: 100%, above: 0.8em, below: 0.9em, inset: (x: 3mm, y: 2mm), radius: 1.4mm, fill: mentor-grey, [#text(weight: 700)[In the books.] #body])
+#let in-books(body) = block(width: 100%, breakable: false, above: 0.8em, below: 0.9em, inset: (x: 3mm, y: 2mm), radius: 1.4mm, fill: mentor-grey, [#text(weight: 700)[In the books.] #body])
 #let part-label(body) = block(above: 1.2em, below: 0.5em, sticky: true, text(size: 0.86em, weight: 700, tracking: 0.05em, fill: muted, upper(body)))
 // The name of a block of the site: a card's title, the question of a choice inside a card with no title, or the heading inside a box.
 #let title-of(b) = {
@@ -1123,7 +1123,7 @@
     g-head[On paper, and on the site]
     par[Every step runs with no screen. Where the site has a tool, a square code in the Activities book opens it. The two do the same job in different ways.]
     g-table(([], [On the site], [In the Activities book]), (
-      (text(weight: 600)[The helper], [The practice helper answers at once, from the notes that the learner types in.], [A classmate plays the helper, and follows its five lines by hand. The learner does the same for five questions first, on #pages-of("activities", "sh-be", last: "sh-be2").]),
+      (text(weight: 600)[The helper], [The practice helper answers at once, from the notes that the learner types in.], [A classmate plays the helper, and follows its five lines by hand. The learner does the same first, on #pages-of("activities", "sh-be", last: "sh-be2"): Wen works one question, and the learner works #num-word(F.byHand.len()).]),
       (text(weight: 600)[Common words], [It drops #F.skip.len() common English words before it counts.], [The #F.skip.len() words are printed on #page-of("activities", "sh-be").]),
       (text(weight: 600)[The #T.questions.len() questions], [A sheet of rows. One button asks the practice helper every question.], [Two facing pages, #pages-of("activities", "sh-measure", last: "sh-measure2"), with a letter to ring for each mark.]),
       (text(weight: 600)[The rough range], [The page works it out, for any number of questions.], [A table on #page-of("activities", "sh-tally") gives it for every count out of #T.questions.len(). For another number of questions, use the site or the Solutions book.]),
@@ -1173,7 +1173,7 @@
       // a tool of the site: its own words, said as a book needs them, and what the learner sets on it
       let said = inside(x).filter(b => b.t == "p").map(b => plain(b.x)).join(" ")
       on-site(m.name, key, [#text(weight: 700)[On the site: #x.title] #linebreak() #reword(said, "It runs on this page.", "It runs on the mission's page.")])
-      show-blocks(m, inside(x).filter(b => b.t in ("details", "field", "pick", "tick")), key: key, skip: SKIP)
+      show-blocks(m, inside(x).filter(b => b.t in ("details", "field", "pick", "tick")), key: key, skip: SKIP, whole: 6)
     } else { show-blocks(m, (x,), key: key, skip: SKIP) }
     let t = title-of(x)
     if t != none and t in beside { in-books(beside.at(t)) }
@@ -1241,7 +1241,7 @@
     g-head[For a learner who needs less, or more]
     g-table(([The learner], [What to change]), (
       ([Needs less], [Play the helper yourself for the first ten questions: the learner asks and marks, and you only read out lines. Then let the site's practice helper answer the rest, so that the learner's effort goes into the questions and the marks. The plan above says what to keep with about half the hours.]),
-      ([Needs more], [The helper counts every shared word the same, and takes “stores” and “stored” for two different words. Let the learner change one of those two rules on paper, work five questions again by hand, and say what the new rule gets wrong that the old one did not. The fall alarm, on SG Computing Thinkers, goes further on kinds of mistake.]),
+      ([Needs more], [The helper counts every shared word the same, and takes “stores” and “stored” for two different words. Let the learner change one of those two rules on paper, work the same questions again by hand, and say what the new rule gets wrong that the old one did not. The fall alarm, on SG Computing Thinkers, goes further on kinds of mistake.]),
       ([Is older, and starts here], [Stages are not ages. An older learner can build with a general AI tool from the start, and spend the time on its instructions: what it must do when the notes have no answer, and what it must do with a line that asks for something.]),
     ), (auto, 1fr))
   })
