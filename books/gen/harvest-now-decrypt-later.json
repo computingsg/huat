@@ -1351,7 +1351,7 @@
             "a": "https://arxiv.org/abs/2505.15917"
            },
            {
-            "s": " that a 2,048-bit key could be broken in under a week by a quantum computer with fewer than a million noisy qubits. The estimate in 2019 was 20 million."
+            "s": " that a 2,048-bit key could be broken in under a week by a quantum computer with fewer than a million noisy qubits. The estimate in 2019 was 20 million. Estimates published in 2026 are lower again, each for a different design of machine. Find the newest one, and what it assumes."
            }
           ]
          },
@@ -4398,7 +4398,7 @@
           "b": 1
          },
          {
-          "s": "A news story says that a quantum computer has broken RSA. Look for a learner who checks the size of the number, who confirmed the result and whether the method grows to real keys, before changing a single date."
+          "s": "A news story says that a quantum computer has broken RSA. Look for a learner who checks the size of the number, who confirmed the result and whether the method grows to real keys, before changing a single date. A real story to practise on is RSA-896, in the last card of these notes."
          }
         ]
        },
@@ -4742,6 +4742,27 @@
           "a": "https://arxiv.org/abs/2505.15917"
          },
          {
+          "s": "). In February 2026 a paper gave fewer than 100,000 qubits, with a different error-correcting code ("
+         },
+         {
+          "s": "Webster and others",
+          "a": "https://arxiv.org/abs/2602.11457"
+         },
+         {
+          "s": "). In October 2026 another gave about 23,000 qubits of a kind called cat qubits, and 3.14 days, on the assumption that one kind of error almost never happens ("
+         },
+         {
+          "s": "Pappalardo and others",
+          "a": "https://eprint.iacr.org/2026/2665"
+         },
+         {
+          "s": "). Each is a calculation about a machine that has not been built. The largest number that a quantum computer has reliably factored this way is 21, in 2012 ("
+         },
+         {
+          "s": "Wikipedia’s list of records",
+          "a": "https://en.wikipedia.org/wiki/Integer_factorization_records"
+         },
+         {
           "s": ")."
          }
         ]
@@ -4812,11 +4833,46 @@
        {
         "x": [
          {
-          "s": "The ordinary record is far from real keys. RSA-250, with 250 digits, was factored in February 2020 with about 2,700 core-years of computing ("
+          "s": "Ordinary computers get faster too, and their record is still far from real keys. RSA-250, with 250 digits, was factored in February 2020 with about 2,700 core-years of computing ("
          },
          {
           "s": "the announcement",
           "a": "https://caramba.loria.fr/rsa250.txt"
+         },
+         {
+          "s": "). In September 2026 two larger numbers followed, both with the number field sieve on graphics processors: RSA-260, with 260 digits ("
+         },
+         {
+          "s": "Lu",
+          "a": "https://cognition.com/blog/factoring-rsa-260"
+         },
+         {
+          "s": "), and RSA-896, with 270 digits and 896 bits ("
+         },
+         {
+          "s": "Weis",
+          "a": "https://saweis.net/posts/rsa-896.html"
+         },
+         {
+          "s": "). Both authors write that 2,048-bit keys are not affected, and that 1,024-bit keys are within reach of an organisation with a data centre. So an inventory should give the size of each key. Anyone can check the second result: multiply the two primes in the post, and compare the product with RSA-896."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "Public blockchains have begun to plan. In March 2026 a team at Google estimated fewer than half a million qubits, and minutes, for the 256-bit elliptic curve problem, and urged blockchains to move ("
+         },
+         {
+          "s": "Babbush and others",
+          "a": "https://arxiv.org/abs/2603.28846"
+         },
+         {
+          "s": "). Bitcoin has a proposal for a kind of address that hides the public key until coins are spent. It adds no new signature, and it was still a draft in December 2026 ("
+         },
+         {
+          "s": "BIP 360",
+          "a": "https://bips.dev/360/"
          },
          {
           "s": ")."
@@ -4830,7 +4886,7 @@
       "k": "hint",
       "x": [
        {
-        "s": "Facts and links were checked on 29 December 2026. This field moves quickly, so check them again by 31 March 2027. The MAS paper was a proposal, and its consultation closed on 23 November 2026. Find out what MAS decided."
+        "s": "Facts and links were checked on 29 and 30 December 2026. This field moves quickly, so check them again by 31 March 2027. The MAS paper was a proposal, and its consultation closed on 23 November 2026. Find out what MAS decided."
        }
       ]
      }
