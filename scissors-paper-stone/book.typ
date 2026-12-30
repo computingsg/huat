@@ -511,7 +511,7 @@
         [Put a finger on box 1 of your 20 throws. Look at the box after it.],
         [In the chart, find the row for the first move and the column for the move after it. Make one mark there.],
         [Move your finger one box along. Do it again, up to the last box. Follow the arrow from box 10 to box 11.],
-        [Count the marks in each box, and write the number.])
+        [Count the marks in each box, and write the number. An empty box gets 0.])
       v(1mm)
       centre(chart-grid(W.chart, size: 18mm, blank: true))
       v(1mm)
