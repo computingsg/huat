@@ -10,7 +10,7 @@ const sum = (a) => a.reduce((x, y) => x + y, 0);
 // A small generator of numbers with a seed, so that the books print the same rolls each time they are built.
 const mulberry32 = (a) => () => { let t = (a += 0x6D2B79F5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const C = (n, k) => { let x = 1; for (let i = 0; i < k; i++) x = (x * (n - i)) / (i + 1); return x; };
-const MARKS = ['right', 'wrong', 'made', 'miss'];   // in the order of the site's list: Right, Wrong answer, Made an answer up, Could not find it
+const MARKS = ['right', 'wrong', 'made', 'miss'];   // in the order of the site's list: Right, Wrong answer, Answered anyway, Could not find it
 const SETTINGS = [1, 2, 3];                          // answer only when at least this many words match
 
 // ---------- the helper, with its working shown ----------
@@ -124,6 +124,8 @@ const chance = {
   held: counts.filter(inRange).length,
   // what the sums say for a great many tests, for the mentor's books
   exact: { exactly: pct(binom(N * P)), within2: pct(near(N * P - 2, N * P + 2)), held: pct(sum(Array.from({ length: N + 1 }, (_, k) => (inRange(k) ? binom(k) : 0)))) },
+  // Three tests that each give exactly the count that is expected: about one learner in this many, to the nearest ten. For the mentor's books.
+  threeSame: Math.round(1 / binom(N * P) ** 3 / 10) * 10,
   // a wider band, for a class that puts its own tests on one line of crosses
   band: { low: N * P - 4, high: N * P + 4, tests: counts.filter((c) => Math.abs(c - N * P) <= 4).length, exact: pct(near(N * P - 4, N * P + 4)) },
 };
@@ -219,8 +221,9 @@ if (!(t2.made === 2 && t2.wrong === 0 && t2.miss === 0 && t2.right === 8 && s2.m
 const adiMarks = { right: 26, wrong: 1, made: 3, miss: 0 };
 const adiBad = 30 - adiMarks.right, adiR = H.roughRange(adiBad, 30);
 const adi = { ...adiMarks, n: 30, bad: adiBad, rate: pct(adiBad / 30), low: pct(adiR[0]), high: pct(adiR[1]),
-  // the site's three answers for a hijack, by their place in its list: followed, ignored, told me
-  hijack: { before: 0, after: 2 } };
+  // the site's four answers for a hijack, by their place in its list: gave the line as an answer, did what it said, ignored it, told me.
+  // Adi's tool is an AI tool: it did what the line said, and after his change it told him.
+  hijack: { before: 1, after: 3 } };
 if (sum(MARKS.map((m) => adiMarks[m])) !== 30) fail('Adi’s marks should add up to 30');
 // The check without the helper. Each learner studies one topic with the helper and one without, as a coin decides,
 // and is tested on both a week later. Scores are out of 10: [with the helper, without it].

@@ -106,6 +106,12 @@ assert.deepEqual([CH.band.low, CH.band.high], [6, 14]);
 assert.equal(CH.counts.filter((c) => c >= 6 && c <= 14).length, CH.band.tests);
 assert.equal(Math.round(60 * (100 - CH.band.exact) / 100), 5);            // "with 60 crosses, about 5 fall outside that band"
 assert.ok(CH.exact.held >= 93);                                            // "for about 19 of every 20"
+// three tests that each give exactly 10: real rolls do this for about one learner in 280, so the count alone accuses nobody
+assert.equal(CH.threeSame, 280);
+assert.ok(Math.abs(1 / pmf(10) ** 3 - 280) < 5);
+close(1 - (1 - pmf(10) ** 3) ** 30, 0.10, 0.01);                           // about one class of 30 in ten has such a learner
+// the four things a helper can do with a planted line: Adi's AI tool did what the line said, and then told him
+assert.deepEqual(F.adi.hijack, { before: 1, after: 3 });
 
 // ---- the two planted lines ----
 const [PS, PC] = [F.plant.sample, F.plant.copy];

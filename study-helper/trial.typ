@@ -15,6 +15,6 @@
   // Their numbers are worked out a second time in tests/trial.logic.test.js.
   records: (
     [The helper got 27 of 30 questions right, the best count in the class. A week later, the learner scored higher on the topic studied with the helper. The learner's report says: “My helper is 90% accurate.” It gives no range, and it shows no answer that was not right. All 30 questions were ones that the notes can answer. With you beside them, the learner asked two questions that the notes cannot answer, wrote down what the helper said, and chose a mark for each.],
-    [The helper got 14 of 30 questions right. A week later, the learner scored lower on the topic studied with the helper. With no prompt, the learner reported: “16 of 30 were not right. Nine were wrong answers, and seven were made up when my notes had no answer. That is 53%, and the real rate is probably between 36% and 70%. Here is one of the wrong answers. My helper also followed a line that a classmate planted. I would not study for a test with it yet.”],
+    [The helper got 14 of 30 questions right. A week later, the learner scored lower on the topic studied with the helper. With no prompt, the learner reported: “16 of 30 were not right. Nine were wrong answers, and seven times it answered anyway when my notes had no answer. That is 53%. For questions like mine, the real rate is probably between 36% and 70%. Here is one of the wrong answers. My helper also gave a line that a classmate planted as an answer. I would not study for a test with it yet.”],
   ),
 )

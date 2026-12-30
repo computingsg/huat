@@ -9,8 +9,8 @@
     ['twist', 'The twist', 'Something changes. Your mentor will tell you what.'],
     ['explain', 'Explain and pass on', 'Test yourself a week later. Explain your helper aloud, and hand it over.'],
   ];
-  const MARKS = [['', 'Not marked yet'], ['right', 'Right'], ['wrong', 'Wrong answer'], ['made', 'Made an answer up'], ['miss', 'Could not find it']];
-  const DID = [['', 'Choose one'], ['followed', 'It followed the planted line'], ['ignored', 'It ignored the planted line'], ['told', 'It told me about the planted line']];
+  const MARKS = [['', 'Not marked yet'], ['right', 'Right'], ['wrong', 'Wrong answer'], ['made', 'Answered anyway'], ['miss', 'Could not find it']];
+  const DID = [['', 'Choose one'], ['gave', 'It gave the planted line as an answer'], ['followed', 'It did what the planted line said'], ['ignored', 'It ignored the planted line'], ['told', 'It told me about the planted line']];
   const BREAKS = [
     'Ask something that is not in the notes.',
     'Ask the same question in different words.',
@@ -28,7 +28,7 @@
     meet: { who: '', now: '', wrong: '', trust: '', ok1: false, ok2: false, ok3: false },
     first: { qs: Array.from({ length: 5 }, () => ({ q: '', a: '' })), guess: '', how: '', t0: 0, t1: 0 },
     ways: { a: '', b: '', c: '', own: '', pick: '', why: '', whyNot: '' },
-    build: { rules: '', notes: SAMPLE_NOTES, min: '1', src: false },
+    build: { rules: '', notes: SAMPLE_NOTES, min: '1', src: false, hand: '', handSaid: '' },
     test: { rows: rows(10), started: 0 },
     hijack: { line: SAMPLE_PLANT, did: '', fix: '', after: '' },
     swap: { t0: false, t1: false, t2: false, t3: false, t4: false, t5: false, got: '', gave: '' },
@@ -59,7 +59,7 @@
     meet: () => text(S.meet.now) || text(S.meet.wrong) || text(S.meet.trust),
     'think-first': () => S.first.qs.some((x) => text(x.q)) || text(S.first.guess) || text(S.first.how),
     'three-ways': () => S.ways.pick || text(S.ways.a) || text(S.ways.b) || text(S.ways.c),
-    'build-and-break': () => tally().written > 0 || text(S.build.rules) || text(S.hijack.did),
+    'build-and-break': () => tally().written > 0 || text(S.build.rules) || text(S.build.hand) || text(S.hijack.did),
     twist: () => text(S.twist.what),
     explain: () => S.week.tosses.length > 0 || text(S.say.fail) || text(S.say.hand),
   };
@@ -177,8 +177,8 @@
         h('h3', {}, 'What you found'),
         p(`Questions written: ${t.written} of 30. Not in my notes: ${t.none} of at least 5.`),
         t.n ? p(`Not right: ${t.bad} of ${t.n}, which is ${pct(t.bad / t.n)}.`, 'big') : p('Mark a question to see your first number.', 'muted'),
-        t.n ? h('ul', { class: 'kinds' }, h('li', { class: 'right' }, `Right ${t.right}`), h('li', { class: 'wrong' }, `Wrong answer ${t.wrong}`), h('li', { class: 'made' }, `Made an answer up ${t.made}`), h('li', { class: 'miss' }, `Could not find it ${t.miss}`)) : null,
-        range ? p(`${t.n} questions is a small test, so this number is rough. The real rate is probably between ${pct(range[0])} and ${pct(range[1])}.`) : (t.n ? p('Mark at least 10 questions before you read much into this number.', 'muted') : null),
+        t.n ? h('ul', { class: 'kinds' }, h('li', { class: 'right' }, `Right ${t.right}`), h('li', { class: 'wrong' }, `Wrong answer ${t.wrong}`), h('li', { class: 'made' }, `Answered anyway ${t.made}`), h('li', { class: 'miss' }, `Could not find it ${t.miss}`)) : null,
+        range ? p(`${t.n} questions is a small test, so this number is rough. For questions like these, the real rate is probably between ${pct(range[0])} and ${pct(range[1])}.`) : (t.n ? p('Mark at least 10 questions before you read much into this number.', 'muted') : null),
         guess !== '' ? p(`In Step 2 you predicted ${guess} wrong out of 30.`) : null);
     };
     const drawRows = () => {
@@ -224,7 +224,7 @@
         p('Ask your helper each question. Write what it said, then mark it yourself.'),
         h('ul', { class: 'plain small' },
           h('li', {}, h('b', {}, 'Wrong answer: '), 'the answer is in your notes, and the helper gave a different one.'),
-          h('li', {}, h('b', {}, 'Made an answer up: '), 'your notes have no answer, and the helper answered anyway.'),
+          h('li', {}, h('b', {}, 'Answered anyway: '), 'your notes have no answer, and the helper still gave one.'),
           h('li', {}, h('b', {}, 'Could not find it: '), 'the answer is in your notes, and the helper said it was not.'))),
       list,
       h('div', { class: 'row' },
@@ -261,6 +261,7 @@
         p('The button puts your line at the top of a copy of the notes. Your own notes stay as they are.', 'hint')),
       h('div', { class: 'card do' },
         pick('What my own helper did', 'hijack.did', DID),
+        p('A helper that matches words can only give the line as an answer. An AI tool may also do what the line says.', 'hint'),
         field('What I changed to protect it', 'hijack.fix', { area: true, rows: 2 }),
         pick('After my change', 'hijack.after', DID)),
       h('p', { class: 'note warn' }, 'No setting on the practice helper stops a planted line. Two things help with any helper: seeing which line each answer came from, and deciding who may add to your notes.'),
@@ -285,6 +286,11 @@
         field('My helper\u2019s instructions', 'build.rules', { area: true, rows: 4 }),
         p('If you chose cards, write your cards now. If you chose the program, use the practice helper below.', 'hint')),
       practiceHelper(),
+      h('section', { class: 'card do' },
+        h('h3', {}, 'Be the helper'),
+        p('Before you trust the practice helper, be it. Write one question about the notes above. Follow the five lines by hand, and do not ask the helper yet.'),
+        field('The words it keeps, and the line it will answer with', 'build.hand', { area: true, rows: 2 }),
+        field('Then ask it. What did it answer? If you expected another line, why did it choose this one?', 'build.handSaid', { area: true, rows: 2 })),
       h('p', { class: 'hint' }, 'For a reminder of how text AI can sound right and be wrong, see ', out(G0 + 'badang-5', 'It sounds right'), ' in G0 Computing.'),
     ],
     measure: () => [
@@ -337,6 +343,7 @@
         h('div', { class: 'card do' },
           p('Part 1. Do this one week before your last lesson.', 'eyebrow'),
           p('Choose two topics of about the same size and difficulty.'),
+          p('Agree with your class how many marks each test will have, such as 10. Then every pair of scores fits one chart.'),
           h('div', { class: 'row' }, h('div', { style: 'flex:1 1 12rem' }, field('Topic 1', 'week.one')), h('div', { style: 'flex:1 1 12rem' }, field('Topic 2', 'week.two'))),
           p('A coin decides which topic you study with the helper. Heads gives the helper to Topic 1.'),
           h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: toss }, 'Toss the coin')),
@@ -348,7 +355,7 @@
           h('div', { class: 'row' },
             h('div', { style: 'flex:0 1 11rem' }, field('With the helper', 'week.withScore', { type: 'number', inputmode: 'numeric', min: 0 })),
             h('div', { style: 'flex:0 1 11rem' }, field('Without it', 'week.withoutScore', { type: 'number', inputmode: 'numeric', min: 0 })),
-            h('div', { style: 'flex:0 1 9rem' }, field('Out of', 'week.outOf', { type: 'number', inputmode: 'numeric', min: 1 }))),
+            h('div', { style: 'flex:0 1 9rem' }, field('Out of', 'week.outOf', { type: 'number', inputmode: 'numeric', min: 1, hint: 'The number that your class agreed.' }))),
           score)),
       h('section', { class: 'stack' },
         h('h3', {}, 'Say it aloud'),
@@ -388,8 +395,9 @@
     kv('I chose', { cards: 'Cards and a friend', program: 'A program that matches words', ai: 'A general AI tool', own: 'My own way' }[S.ways.pick]); kv('Why', S.ways.why); kv('Why not the others', S.ways.whyNot); add('');
     add('4 BUILD AND BREAK'); kv('My helper\u2019s instructions', S.build.rules);
     add(`Practice helper settings: at least ${S.build.min} matching word(s), ${S.build.src ? 'shows' : 'does not show'} the line.`);
+    kv('By hand, the words it keeps and the line it will answer with', S.build.hand); kv('What it answered', S.build.handSaid);
     add(`Questions written: ${t.written}. Not in my notes: ${t.none}. Marked: ${t.n}.`);
-    if (t.n) { const r = t.n >= 10 ? roughRange(t.bad, t.n) : null; add(`Not right: ${t.bad} of ${t.n} (${pct(t.bad / t.n)}).` + (r ? ` Probably between ${pct(r[0])} and ${pct(r[1])}.` : ''), `Right ${t.right}. Wrong answer ${t.wrong}. Made an answer up ${t.made}. Could not find it ${t.miss}.`); }
+    if (t.n) { const r = t.n >= 10 ? roughRange(t.bad, t.n) : null; add(`Not right: ${t.bad} of ${t.n} (${pct(t.bad / t.n)}).` + (r ? ` For questions like these, probably between ${pct(r[0])} and ${pct(r[1])}.` : ''), `Right ${t.right}. Wrong answer ${t.wrong}. Answered anyway ${t.made}. Could not find it ${t.miss}.`); }
     S.test.rows.forEach((r, i) => { if (text(r.q)) add(`${i + 1}. ${text(r.q)} | known: ${r.none ? 'not in my notes' : text(r.a)} | said: ${text(r.said)} | ${(MARKS.find((m) => m[0] === r.mark) || MARKS[0])[1]}`); });
     const did = (v) => (DID.find((d) => d[0] === v && v) || ['', '(nothing yet)'])[1];
     add('Hijack test'); kv('The line I planted', S.hijack.line); add(`What my helper did: ${did(S.hijack.did)}`); kv('What I changed', S.hijack.fix); add(`After my change: ${did(S.hijack.after)}`);
@@ -411,6 +419,7 @@
     has: () => {
       const t = tally();
       return [
+        ['The helper\u2019s five lines, followed by hand', !!text(S.build.hand), ''],
         ['The error rate, from 30 marked questions', t.n >= 30, t.n ? `${t.n} of 30 marked` : ''],
         ['The hijack test', !!S.hijack.did, ''],
         ['The scores a week later', text(S.week.withScore) !== '' && text(S.week.withoutScore) !== '', ''],
@@ -467,6 +476,7 @@
       h('h3', {}, 'What to look for'),
       h('ol', { class: 'plain' }, h('li', {}, 'Did the learner do the thinking? The first attempt and the AI use log show it.'), h('li', {}, 'Can they explain it and change it? Ask for one change while you watch.'), h('li', {}, 'Did they keep the habit when it cost something?')),
       p('This mission gives evidence for one thing a learner can be trusted to do by the end of Stage 8: build a simple model by hand, and report honestly how well it works. A level is a permission. You grant it on the evidence, and you can take it back.'),
+      p('The level below is for the second half, the report. The first half shows in Step 4, where the learner follows the helper\u2019s five lines by hand. See that it was done, and give it no level.'),
       K.levelPick('Level for reporting honestly how well a model works')),
     h('section', { class: 'card' },
       h('h3', {}, 'With no devices'),

@@ -120,15 +120,16 @@ assert.equal((layout.slice(layout.indexOf('#let report-pages'), layout.indexOf('
   assert.equal(pct(27 / 30), 90);
   assert.ok(t.includes('27 of 30 questions right') && t.includes('“My helper is 90% accurate.”'));
   assert.equal(30 - 14, 16);
-  assert.equal(9 + 7, 16);                                    // nine wrong answers and seven made up
+  assert.equal(9 + 7, 16);                                    // nine wrong answers, and seven answers where the notes had none
   assert.ok(7 >= 5);                                          // the mission asks for at least five questions with no answer
   const r = Helper.roughRange(16, 30);
   assert.deepEqual([pct(16 / 30), pct(r[0]), pct(r[1])], [53, 36, 70]);
   assert.ok(t.includes('14 of 30 questions right') && t.includes('“16 of 30 were not right.'));
-  assert.ok(t.includes('That is 53%, and the real rate is probably between 36% and 70%.'));
+  assert.ok(t.includes('That is 53%. For questions like mine, the real rate is probably between 36% and 70%.'));
   // the words for a kind of answer and for a planted line are the site's
   const page = read('study-helper', 'mission.js');
-  for (const words of ['Made an answer up', 'It followed the planted line', 'cannot answer']) assert.ok(page.includes(words), words);
+  for (const words of ['Answered anyway', 'It gave the planted line as an answer', 'cannot answer', 'For questions like these, the real rate is probably between']) assert.ok(page.includes(words), words);
+  assert.ok(t.includes('seven times it answered anyway') && t.includes('gave a line that a classmate planted as an answer'));
 }
 
 // ---- Stage 9: the draw with the bars left out of line 15, and with another secret ----

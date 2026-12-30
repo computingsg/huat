@@ -81,7 +81,7 @@
   "address": "https://computing.sg/bettercomputing/g0/#badang-5"
  },
  "evidence/three-ways-not-right": {
-  "says": "A helper that answers can be not right in three ways: a wrong answer, a made-up answer, and an answer that it could not find.",
+  "says": "A helper can be not right in three ways: a wrong answer, an answer where the notes have none, and an answer that it could not find.",
   "home": "ai-textbook",
   "stage": 8,
   "where": "AI textbook, Part 1",
@@ -89,7 +89,7 @@
   "mark": "sh-kinds"
  },
  "models/a-setting-trades-mistakes": {
-  "says": "A stricter setting makes up fewer answers and misses more. No setting removes every mistake.",
+  "says": "A stricter setting gives fewer answers that it should not give, and misses more that it should give. No setting removes every mistake.",
   "home": "ai-textbook",
   "stage": 8,
   "where": "AI textbook, Part 1",

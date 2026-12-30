@@ -53,7 +53,7 @@
 #let MARK = SHEET-ROW.find(b => b.t == "pick").options
 #let SETTING = options("build-and-break", "Answer only when", part: "Build")
 #let HIJACK = options("build-and-break", "What my own helper did", part: "Hijack")
-#if MARK.len() != F.marks.len() or SETTING.len() != S.len() or HIJACK.len() != 3 { panic(m.name + ": the site's marks, settings or hijack answers have changed. Read book.typ again.") }
+#if MARK.len() != F.marks.len() or SETTING.len() != S.len() or HIJACK.len() != 4 { panic(m.name + ": the site's marks, settings or hijack answers have changed. Read book.typ again.") }
 #let mark-name(key) = MARK.at(F.marks.position(x => x == key))
 #let setting-name(min) = SETTING.at(min - 1)
 // What the practice helper says when no line of the notes matches. It is in mission.js, and tests/study-helper.book.logic.test.js
@@ -96,7 +96,13 @@
 #let mark-fill(key, colour) = (right: tint(colour, 60), wrong: edge, made: STRIPES, miss: white).at(key)
 #let mark-sign(key, size: 3.6mm) = context box(width: size, height: size, baseline: 18%, radius: if key == "right" { 50% } else { 0.6mm }, fill: mark-fill(key, cc()),
   stroke: if key == "miss" { (paint: edge, thickness: 0.9pt, dash: (1.6pt, 1.4pt)) } else { 0.9pt + edge })
-#let mark(key, short: false) = [#mark-sign(key) #h(0.25em) #if short { (right: "Right", wrong: "Wrong", made: "Made up", miss: "Not found").at(key) } else { mark-name(key) }]
+#let mark(key, short: false) = [#mark-sign(key) #h(0.25em) #if short { (right: "Right", wrong: "Wrong", made: "Anyway", miss: "Not found").at(key) } else { mark-name(key) }]
+// The four marks and what each means. The last three are the site's own words. A learner meets it before the first mark, and
+// again beside the sheet of 30 questions.
+#let marks-table() = l-table(([Mark], [What it means]), (
+  (mark("right"), [The helper gave the answer that is in your notes. Or your notes have no answer, and the helper said so.]),
+  ..KINDS-OF-MISTAKE.zip(F.marks.slice(1)).map(((row, k)) => (mark(k), [#cap(row.at(1))])),
+), (auto, 1fr), size: 0.9em, pad: 1.7mm)
 // The notes, with a number before each line. strong is a list of line numbers to set in bold.
 #let notes(lines, size: 0.84em, strong: (), gap: 1.5mm, planted: none) = block(width: 100%, radius: R, fill: white, stroke: 1.1pt + edge, inset: (x: 3.6mm, y: 3mm), {
   set text(size: size)
@@ -184,7 +190,7 @@
 // Choices to ring, inside a line of words.
 #let rings(options, gap: 2mm) = options.map(o => box(inset: (x: 3mm, y: 1.7mm), radius: 6mm, stroke: 1pt + rule-colour, o)).join(h(gap))
 // The four marks as letters to ring in a narrow cell, and the key that says what each letter means.
-#let LETTER = (right: "R", wrong: "W", made: "M", miss: "C")
+#let LETTER = (right: "R", wrong: "W", made: "A", miss: "C")
 #let ring-marks = stack(dir: ltr, spacing: 1.1mm, ..F.marks.map(k => box(width: 5.2mm, height: 5.2mm, radius: 50%, stroke: 0.7pt + rule-colour, align(center + horizon, text(size: 0.74em, weight: 600, fill: muted, LETTER.at(k))))))
 #let letter-key = F.marks.map(k => [#text(weight: 700, LETTER.at(k)) #mark-name(k)]).join(h(1.2em))
 // One of the questions that the learner answers as the helper would, by hand.
@@ -386,6 +392,7 @@
     block({ set enum(spacing: 0.62em); enum(..HOW.map(x => [#x])) }),
     { block(below: 1.6mm, small-label[WEN'S NOTES FOR HER SCIENCE TEST, WITH ONE FACT ON EACH LINE]); notes(T.notes, size: 0.93em, gap: 1.9mm) },
     block({ set par(leading: 0.5em); hint[#text(weight: 700)[Common words that it drops:] #F.skip.join(", ").] }),
+    { block(below: 1.6mm)[Every answer gets one of four marks.]; marks-table() },
     card(title: [Wen goes first], {
       set par(leading: 0.55em)
       set text(size: 0.94em)
@@ -413,10 +420,7 @@
   page-title(above: [Step 4, part 2 of 4])[#head-of("Measure")]
   spread(
     [#line-of("build-and-break", "Write 30 questions whose answers you know.", part: "Measure") #line-of("build-and-break", "Ask your helper each question.", part: "Measure")],
-    l-table(([Mark], [What it means]), (
-      (mark("right"), [The helper gave the answer that is in your notes. Or your notes have no answer, and the helper said so.]),
-      ..KINDS-OF-MISTAKE.zip(F.marks.slice(1)).map(((row, k)) => (mark(k), [#cap(row.at(1))])),
-    ), (auto, 1fr), size: 0.9em, pad: 1.7mm),
+    marks-table(),
     { block(below: 1.6mm, { set par(leading: 0.5em); hint[Rows 1 to 5 are your five questions from Step 2. A few words in each box are enough. Ring one letter for each mark. #linebreak() #letter-key] }); sheet(1, 12) })
   pagebreak()
 
@@ -437,7 +441,7 @@
       context block(width: 100%, inset: (x: 2.4mm, y: 2.6mm), radius: R, stroke: 1.6pt + edge, fill: tint(cc(), 30), stack(spacing: 2.4mm, text(size: 0.78em, weight: 700)[Not right, of 30], nbox(w: 16mm)))),
     { ask[Shade one square for each answer: right first, then each kind that is not right. Use four kinds of shading.]
       slots(30, per: 15, size: 9.6mm, numbers: false) },
-    { block(below: 1.6mm)[30 questions is a small test, so your number is rough. Find your count in the table. The real rate is probably inside the range beside it.]
+    { block(below: 1.6mm)[30 questions is a small test, so your number is rough. Find your count in the table. For questions like these, the real rate is probably inside the range beside it.]
       context {
         let colour = cc()
         set text(size: 0.78em, features: ())
@@ -446,7 +450,7 @@
           table.hline(stroke: 0.9pt + edge), text(weight: 700)[Not right], text(weight: 700)[Rate], text(weight: 700)[Range], table.hline(stroke: 0.9pt + edge),
           ..col.map(r => ([#r.k], [#r.rate%], [#r.low% to #r.high%])).flatten(), table.hline(stroke: 0.9pt + edge))))
       } },
-    block({ set par(leading: 1.45em); [My count: #nbox() of 30. #h(0.5em) My rate: #nbox()%. #h(0.5em) The real rate is probably between #nbox()% and #nbox()%. \ In Step 2, I predicted #nbox(). #h(0.5em) What do I make of the gap? #gap(62mm)] }),
+    block({ set par(leading: 1.45em); [My count: #nbox() of 30. #h(0.5em) My rate: #nbox()%. \ For questions like these, the real rate is probably between #nbox()% and #nbox()%. \ In Step 2, I predicted #nbox(). #h(0.5em) What do I make of the gap? #gap(62mm)] }),
     foot: read-ai("sh-ai", last: "sh-why"))
   pagebreak()
 
@@ -494,7 +498,7 @@
     boxed[#line-of("build-and-break", "Plant lines only in your own helper", part: "Hijack")],
     { ask(plain(plant-field.label)); lines(2); block(above: 1.4mm, hint[#plant-field.hint]) },
     on-site(m.name, "build-and-break", [#text(weight: 700)[On the site: the practice helper] #linebreak() One button plants your line and asks every question again. #line-of("build-and-break", "The button puts your line", part: "Hijack")], size: 20mm),
-    { ask[#plain(did.label)]; choices(did.options.map(o => [#o]), gap: 2mm) },
+    { ask[#plain(did.label)]; choices(did.options.map(o => [#o]), gap: 2mm); block(above: 2.6mm, hint[#line-of("build-and-break", "A helper that matches words can only give the line", part: "Hijack")]) },
     { ask(lab("build-and-break", "What I changed to protect it", part: "Hijack")); lines(2) },
     { ask[#plain(after.label)]; choices(after.options.map(o => [#o]), gap: 2mm) },
     foot: read-cyber("sh-cyb", last: "sh-one-text"))
@@ -574,6 +578,8 @@
     build(title: "Part 1", note: [one week before your last lesson], {
       par(told("explain", "Choose two topics of about the same size"))
       grid(columns: (1fr, 1fr), column-gutter: 6mm, wl(lab("explain", "Topic 1")), wl(lab("explain", "Topic 2")))
+      par(told("explain", "Agree with your class how many marks"))
+      block({ set par(leading: 1.45em); [Marks in each test, for everyone in our class: #nbox()] })
       par(told("explain", "A coin decides which topic"))
       block({ set par(leading: 1.45em); [My coin showed #h(0.3em) #rings(([Heads], [Tails]))] })
       wl[So I study this topic with the helper]
@@ -590,14 +596,19 @@
     build(title: "Part 2", note: [a week later], {
       par(told("explain", "Test yourself on both topics."))
       block({ set par(leading: 1.45em); [#lab("explain", "With the helper"): #nbox() #h(0.8em) #lab("explain", "Without it"): #nbox() #h(0.8em) #lab("explain", "Out of"): #nbox()] })
+      if lab-hint("explain", "Out of") != "The number that your class agreed." { panic(m.name + ": the site no longer says that the class agrees the number of marks") }
+      block(above: 0.6mm, hint[“#lab("explain", "Out of")” is the number that your class agreed, on #page-of("activities", "sh-check1").])
       wl[Who marked it (initials only)]
     }),
     { ask[What do your two scores tell you? What can they not tell you?]; lines(3) },
     { ask[Put a cross for each classmate: their score with the helper, take away their score without it.]
       let ds = W.hist.map(x => x.d)
+      // A place at each end for a larger gap, so that every learner's cross fits.
+      let signed(d) = if d > 0 { "+" + str(d) } else if d < 0 { sym.minus + str(-d) } else { "0" }
+      let ends = ([#signed(ds.first() - 1) \ or lower], [#signed(ds.last() + 1) \ or higher])
       block(width: 100%, radius: R, stroke: 1.1pt + edge, fill: white, inset: (x: 4mm, top: 30mm, bottom: 2.4mm),
-        grid(columns: (1fr,) * ds.len(), align: center, ..ds.map(d => box(width: 100%, inset: (top: 1.6mm), stroke: (top: 0.9pt + edge),
-          text(size: 0.8em, weight: 600, features: (), if d > 0 { "+" + str(d) } else if d < 0 { sym.minus + str(-d) } else { "0" })))))
+        grid(columns: (1.5fr,) + (1fr,) * ds.len() + (1.5fr,), align: center + top,
+          ..(ends.at(0), ..ds.map(signed), ends.at(1)).map(x => box(width: 100%, inset: (top: 1.6mm), stroke: (top: 0.9pt + edge), { set par(leading: 0.4em); text(size: 0.8em, weight: 600, features: (), x) }))))
       block(above: 1.4mm, grid(columns: (1fr, auto, 1fr), align: (left, center, right), hint[Lower with the helper], hint[The same], hint[Higher with the helper])) },
     { ask[What does the whole class show that your own two scores could not?]; lines(2) },
     foot: read-ai("sh-check"))
@@ -636,7 +647,7 @@
 
   // ---- 26: my evidence ----
   ref-mark("sh-kept")
-  let where = ("sh-tally", "sh-hijack", "sh-check2", "sh-think", "sh-swap", "sh-swap", "sh-log", "sh-say")
+  let where = ("sh-be2", "sh-tally", "sh-hijack", "sh-check2", "sh-think", "sh-swap", "sh-swap", "sh-log", "sh-say")
   if kept-list.len() != where.len() { panic(m.name + ": the site's list of evidence has changed. Match the pages in book.typ to it.") }
   page-title[#all-blocks(view(m, "evidence")).find(b => b.t == "stephead").title]
   spread(
@@ -755,7 +766,7 @@
       (text(weight: 700)[The answer is in the notes], [#counted(count-of(1, false, "right"), "right")[when it is the line with the answer] \ #counted(count-of(1, false, "wrong"), "wrong")[when it is another line]], counted(count-of(1, false, "miss"), "miss")[]),
       (text(weight: 700)[The notes have no answer], counted(count-of(1, true, "made"), "made")[], counted(count-of(1, true, "right"), "right")[]),
     ), (0.62fr, 1.4fr, 1fr), size: 0.9em, at: left + top, pad: 2.6mm),
-    idea-of("evidence/three-ways-not-right", "AI")[One count hides which of the three it was. They do different harm. After a wrong answer or a made-up one, you may learn something false. After “could not find”, you go back to your notes and lose some time.],
+    idea-of("evidence/three-ways-not-right", "AI")[One count hides which of the three it was. They do different harm. After a wrong answer, or an answer that the helper gave anyway, you may learn something false. After “could not find”, you go back to your notes and lose some time.],
     mebi-asks(ASK.kinds))
   pagebreak()
 
@@ -780,7 +791,7 @@
   spread(
     [Wen changed one thing: the setting named “#plain(site-find(m, "build-and-break", "pick", "Answer only when", part: "Build").label)”. Then she asked the same #first.n questions again.],
     { setting-bars; v(1.6mm); mark-key(short: false) },
-    [From 1 word to 2 words, her count did not move: #chosen.bad of #chosen.n. The kinds moved. The helper stopped making answers up, and gave #(first.wrong - chosen.wrong) fewer wrong answers. But #chosen.miss times it could not find an answer that is in her notes.
+    [From 1 word to 2 words, her count did not move: #chosen.bad of #chosen.n. The kinds moved. The helper no longer answered where her notes had no answer, and it gave #(first.wrong - chosen.wrong) fewer wrong answers. But #chosen.miss times it could not find an answer that is in her notes.
 
     At 3 words it gave no wrong answer at all. It also could not find #strict.miss answers.],
     idea-of("models/a-setting-trades-mistakes", "AI")[So choosing a setting means choosing which mistakes you would rather have.],
@@ -814,7 +825,7 @@
   page-title[A rough range]
   spread(
     [So a count from a small test needs a range beside it. The site works one out, and your Activities book lists it for every count of #first.n, on #page-of("activities", "sh-tally").],
-    boxed[Wen: #first.bad of #first.n not right. That is #pc(first.rate). The real rate is probably between #pc(first.low) and #pc(first.high).],
+    boxed[Wen: #first.bad of #first.n not right. That is #pc(first.rate). For questions like these, the real rate is probably between #pc(first.low) and #pc(first.high).],
     [“Probably” has a meaning here. A range made this way holds the real rate in about 19 tests of 20. In the #C.tests tests with a die, where the real rate was known, it held it #C.held times.
 
     More questions make the range narrower. Four times the questions give a range about half as wide.],
@@ -840,7 +851,7 @@
     recall("learning/keep-some-back", STAGE, [Wen's helper has never met Adi's notes. What does her #first.bad of #first.n say about them?]),
     adi[My Malay test on peribahasa is next week. They are proverbs. Can I use your helper for my notes?],
     [Wen's questions are about digestion, so they do not fit. And she cannot read Malay well enough to mark an answer. Adi wrote #W.questions.len() questions of his own, #num-word(W.none) of them with no answer in his notes, and marked them himself. They kept Wen's setting, “#setting-name(W.setting)”.],
-    { tally-bar(wt, width: 62%, height: 8mm); v(1.2mm); text(size: 0.9em)[On Wen's notes this setting made nothing up. On Adi's, it made up #wt.made answers of #wt.n.] },
+    { tally-bar(wt, width: 62%, height: 8mm); v(1.2mm); text(size: 0.9em)[On Wen's notes, no answer at this setting was marked “#mark-name("made")”. On Adi's, #wt.made of #wt.n were.] },
     card(inset: 3.8mm, {
       set par(leading: 0.55em, spacing: 0.7em)
       set text(size: 0.92em)
@@ -1060,7 +1071,7 @@
         text(weight: 700)[What it is], [A program that finds the line of my notes that shares the most words with my question. It answers only when #lower(setting-name(W2.min)) match.],
         text(weight: 700)[The test], [#T.questions.len() questions that I wrote and marked myself. #cap(num-word(T.none)) of them have no answer in my notes.],
         text(weight: 700)[The count], [#W2.right right and #W2.bad not right: #W2.wrong wrong answers, and #W2.miss that it could not find. It made no answer up.],
-        text(weight: 700)[How rough], [#W2.rate%, from #W2.n questions. The real rate is probably between #W2.low% and #W2.high%.],
+        text(weight: 700)[How rough], [#W2.rate%, from #W2.n questions. For questions like these, the real rate is probably between #W2.low% and #W2.high%.],
         text(weight: 700)[One failure], [A planted line that copied the words of a question took #copy2.hits of the #W2.n answers. No setting stopped it.],
         text(weight: 700)[A week later], [#WK.wen.helper of #WK.out with the helper, and #WK.wen.without without it. One pair of scores is a clue, and no more.],
         text(weight: 700)[Still unsure], [Whether it helps me remember, or only helps me find a line.])
@@ -1144,7 +1155,7 @@
     "One prediction": [The learner comes back to this number on #page-of("activities", "sh-tally"), and writes what they make of the gap. In the AI textbook, Wen predicts #F.predict.wen and counts #W1.bad.],
     "The way I choose": [All of the ways pass. A learner who chooses cards still marks #T.questions.len() questions, with a friend as the helper. In the story, Wen chooses the program and Adi chooses an AI tool that their school allows, so the pages show both.],
     "Build": [Page #page-no("activities", "sh-notes") of the Activities book is for the learner's own notes, with a number on each line. The numbers matter later, when an answer shows which line it came from.],
-    "The practice helper": [The learner plays the helper by hand first, on #pages-of("activities", "sh-be", last: "sh-be2"): Wen's #T.notes.len() notes, one question that Wen works, and #num-word(F.byHand.len()) for the learner. The Solutions book has the working for all of them. A learner who has matched words by hand can say why an answer went wrong, and not only that it did.],
+    "Be the helper": [In the Activities book this is #pages-of("activities", "sh-be", last: "sh-be2"): Wen's #T.notes.len() notes, one question that Wen works, and #num-word(F.byHand.len()) for the learner. The Solutions book has the working for all of them. A learner who has matched words by hand can say why an answer went wrong, and not only that it did.],
     "Measure it with 30 questions": [The rows are on #pages-of("activities", "sh-measure", last: "sh-measure2"). Each has the site's four boxes: #SHEET-ROW.filter(b => b.t == "field" or b.t == "pick").map(b => plain(b.label)).join(", "). The learner counts the marks on #page-of("activities", "sh-tally"), and reads the rough range from a table there. Then come two pages that the site does not have. On #page-of("activities", "sh-again") the learner changes one thing and asks the same questions again. On #page-of("activities", "sh-dice") a die stands in for a helper whose real rate is known, and the class sees how far luck moves a count of #T.questions.len().],
     "Try to hijack it": [On paper, the learner writes the planted line above line 1 of a copy of the notes, and the helper answers every question again. In the Cybersecurity textbook, Adi's first line is the site's own sample. His second copies the words of a question, and it takes an answer at every setting. A learner who thinks that a strict setting is a defence can try such a line.],
     "Swap with a classmate": [Read a few of the reports. Each has one thing that works, one thing that failed and one suggestion. A kind and exact report is part of the evidence.],
@@ -1169,7 +1180,7 @@
     if key == "twist" {
       mentor(title: "Keep the twist a secret")[The Activities book names no twist. The AI textbook tells the first one as Adi's story, on #area-pages("AI", "sh-belongs"), and that page says at its top when to read it. So give the twist yourself, and open that page together afterwards.]
       show-blocks(m, inside(mc("The twist")), key: "mentor")
-      par[For the first twist, use the language that the classmate studies. In the story it is Malay. The helper keeps its setting, and makes up #num-word(TW.made.len()) of #num-word(TW.questions.len()) answers. Its list of common words is English, so everyday Malay words such as “#TW.everyday.at(0).word” and “#TW.everyday.at(1).word” count as matches. Whatever the language, the learner's #T.questions.len() questions no longer fit, and the learner may not be able to mark the answers. That is what the twist is for.]
+      par[For the first twist, use the language that the classmate studies. In the story it is Malay. The helper keeps its setting. Of the #num-word(TW.none) questions that the notes cannot answer, it answers #num-word(TW.made.len()) anyway. Its list of common words is English, so everyday Malay words such as “#TW.everyday.at(0).word” and “#TW.everyday.at(1).word” count as matches. Whatever the language, the learner's #T.questions.len() questions no longer fit, and the learner may not be able to mark the answers. That is what the twist is for.]
       par[For the second twist, a learner may say that the practice helper is not an AI tool, and that it keeps the notes in their own browser. Both are true. Ask who decides whether the rule covers it, and how the learner would find out.]
       par[If you give the second twist, #area-pages("AI", "sh-belongs") of the AI textbook is still worth reading afterwards, as another learner's story.]
       part-label[What the learner sees]
@@ -1188,10 +1199,13 @@
 
   // ---- what the learner keeps, and what you look for ----
   step-mark(none, none, "After the six steps")
-  g-head[What the learner keeps]
-  where-line(in-activities("sh-kept"))
-  par[On the site, the record of the mission stays in the learner's own browser. In the Activities book, the learner ticks each of these when it is done, or draws a line in its box if you left that work out of your plan:]
-  list(..kept-list)
+  // the list stays with the words that lead into it
+  block(breakable: false, width: 100%, {
+    g-head[What the learner keeps]
+    where-line(in-activities("sh-kept"))
+    par[On the site, the record of the mission stays in the learner's own browser. In the Activities book, the learner ticks each of these when it is done, or draws a line in its box if you left that work out of your plan:]
+    list(..kept-list)
+  })
   for title in ("The moment that tests the habit", "What to look for") {
     let c = mc(title)
     block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title]))

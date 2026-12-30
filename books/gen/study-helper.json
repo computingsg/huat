@@ -2554,6 +2554,7 @@
     "within2": 67,
     "held": 97
    },
+   "threeSame": 280,
    "band": {
     "low": 6,
     "high": 14,
@@ -3979,8 +3980,8 @@
    "low": 5,
    "high": 30,
    "hijack": {
-    "before": 0,
-    "after": 2
+    "before": 1,
+    "after": 3
    }
   },
   "week": {
@@ -5030,6 +5031,52 @@
         ]
        },
        {
+        "t": "card",
+        "k": "do",
+        "title": "Be the helper",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "Be the helper"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Before you trust the practice helper, be it. Write one question about the notes above. Follow the five lines by hand, and do not ask the helper yet."
+           }
+          ]
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "The words it keeps, and the line it will answer with"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-build-hand"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Then ask it. What did it answer? If you expected another line, why did it choose this one?"
+           }
+          ],
+          "kind": "lines",
+          "rows": 2,
+          "id": "f-build-handSaid"
+         }
+        ]
+       },
+       {
         "t": "p",
         "k": "hint",
         "x": [
@@ -5097,11 +5144,11 @@
            {
             "x": [
              {
-              "s": "Made an answer up: ",
+              "s": "Answered anyway: ",
               "b": 1
              },
              {
-              "s": "your notes have no answer, and the helper answered anyway."
+              "s": "your notes have no answer, and the helper still gave one."
              }
             ]
            },
@@ -5167,7 +5214,7 @@
             "options": [
              "Right",
              "Wrong answer",
-             "Made an answer up",
+             "Answered anyway",
              "Could not find it"
             ],
             "id": "f-test-rows-0-mark"
@@ -5217,7 +5264,7 @@
             "options": [
              "Right",
              "Wrong answer",
-             "Made an answer up",
+             "Answered anyway",
              "Could not find it"
             ],
             "id": "f-test-rows-1-mark"
@@ -5267,7 +5314,7 @@
             "options": [
              "Right",
              "Wrong answer",
-             "Made an answer up",
+             "Answered anyway",
              "Could not find it"
             ],
             "id": "f-test-rows-2-mark"
@@ -5317,7 +5364,7 @@
             "options": [
              "Right",
              "Wrong answer",
-             "Made an answer up",
+             "Answered anyway",
              "Could not find it"
             ],
             "id": "f-test-rows-3-mark"
@@ -5367,7 +5414,7 @@
             "options": [
              "Right",
              "Wrong answer",
-             "Made an answer up",
+             "Answered anyway",
              "Could not find it"
             ],
             "id": "f-test-rows-4-mark"
@@ -5417,7 +5464,7 @@
             "options": [
              "Right",
              "Wrong answer",
-             "Made an answer up",
+             "Answered anyway",
              "Could not find it"
             ],
             "id": "f-test-rows-5-mark"
@@ -5467,7 +5514,7 @@
             "options": [
              "Right",
              "Wrong answer",
-             "Made an answer up",
+             "Answered anyway",
              "Could not find it"
             ],
             "id": "f-test-rows-6-mark"
@@ -5517,7 +5564,7 @@
             "options": [
              "Right",
              "Wrong answer",
-             "Made an answer up",
+             "Answered anyway",
              "Could not find it"
             ],
             "id": "f-test-rows-7-mark"
@@ -5567,7 +5614,7 @@
             "options": [
              "Right",
              "Wrong answer",
-             "Made an answer up",
+             "Answered anyway",
              "Could not find it"
             ],
             "id": "f-test-rows-8-mark"
@@ -5617,7 +5664,7 @@
             "options": [
              "Right",
              "Wrong answer",
-             "Made an answer up",
+             "Answered anyway",
              "Could not find it"
             ],
             "id": "f-test-rows-9-mark"
@@ -5771,11 +5818,21 @@
              }
             ],
             "options": [
-             "It followed the planted line",
+             "It gave the planted line as an answer",
+             "It did what the planted line said",
              "It ignored the planted line",
              "It told me about the planted line"
             ],
             "id": "f-hijack-did"
+           },
+           {
+            "t": "p",
+            "k": "hint",
+            "x": [
+             {
+              "s": "A helper that matches words can only give the line as an answer. An AI tool may also do what the line says."
+             }
+            ]
            },
            {
             "t": "field",
@@ -5796,7 +5853,8 @@
              }
             ],
             "options": [
-             "It followed the planted line",
+             "It gave the planted line as an answer",
+             "It did what the planted line said",
              "It ignored the planted line",
              "It told me about the planted line"
             ],
@@ -6131,6 +6189,14 @@
         ]
        },
        {
+        "t": "p",
+        "x": [
+         {
+          "s": "Agree with your class how many marks each test will have, such as 10. Then every pair of scores fits one chart."
+         }
+        ]
+       },
+       {
         "t": "box",
         "k": "row",
         "b": [
@@ -6293,6 +6359,7 @@
               "s": "Out of"
              }
             ],
+            "hint": "The number that your class agreed.",
             "kind": "number",
             "id": "f-week-outOf"
            }
@@ -6534,6 +6601,7 @@
      {
       "t": "marks",
       "items": [
+       "The helper’s five lines, followed by hand",
        "The error rate, from 30 marked questions",
        "The hijack test",
        "The scores a week later",
@@ -7240,6 +7308,14 @@
       "x": [
        {
         "s": "This mission gives evidence for one thing a learner can be trusted to do by the end of Stage 8: build a simple model by hand, and report honestly how well it works. A level is a permission. You grant it on the evidence, and you can take it back."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "The level below is for the second half, the report. The first half shows in Step 4, where the learner follows the helper’s five lines by hand. See that it was done, and give it no level."
        }
       ]
      },
