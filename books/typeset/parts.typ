@@ -84,6 +84,10 @@
   if a != none { cells.push([#icon(KINDS.activities.icon, size: 1em, colour: edge, weight: 2) #h(0.2em) Activities book, #a]) }
   grid(columns: (1fr,) * cells.len(), column-gutter: 4mm, ..cells)
 })
+// A page of a mentor's book that a trial pack points to: the plan, the habit, what to look for and what a learner may say
+// in the Teaching guide, and the levels in the Solutions book. The mark sits inside the heading, so it moves with it.
+#let g-mark(m, what) = ref-mark("g-" + what + "-" + m.name)
+#let s-mark(m, what) = ref-mark("s-" + what + "-" + m.name)
 #let g-head(body) = block(above: 1.5em, below: 0.7em, sticky: true, h-display(1.5em, body))
 #let g-sub(body) = block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, body))
 // The heading of one of the six steps, with the title that the step has on the site.
@@ -92,7 +96,7 @@
   step-mark(key, s.n, s.name)
   block(above: 1.6em, below: 0.7em, sticky: true, grid(columns: (auto, 1fr), column-gutter: 3mm, align: horizon,
     box(width: 9mm, height: 9mm, radius: 50%, fill: cc(), stroke: 1pt + edge, align(center + horizon, step-icon(key, size: 5.2mm, colour: edge))),
-    h-display(1.4em)[Step #s.n: #all-blocks(view(m, key)).find(b => b.t == "stephead").title]))
+    h-display(1.4em)[#g-mark(m, "step-" + key)Step #s.n: #all-blocks(view(m, key)).find(b => b.t == "stephead").title]))
 }
 // A table of a mentor's book: a head row and plain rows.
 #let g-table(head, rows, widths) = {

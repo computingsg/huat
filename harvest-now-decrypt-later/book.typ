@@ -1475,7 +1475,7 @@
 
   // ---- the plan ----
   step-mark(none, none, "The plan")
-  g-head(mc("A plan for the hours").title)
+  g-head[#g-mark(m, "plan")#mc("A plan for the hours").title]
   let plan = nth(inside(mc("A plan for the hours")), "table", 1)
   // For each row of the site's plan, in the same order: the page of the Activities book where that week starts, and the
   // pages of the three area textbooks to read after it. Only in the guide.
@@ -1616,7 +1616,7 @@
   list(..kept-list)
   for title in ("The moment that tests the habit", "What to look for") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, c.title))
+    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title]))
     show-blocks(m, inside(c).filter(b => b.t != "pick"), key: "mentor")
     if title == "The moment that tests the habit" { in-books[In the story this moment is Adi's. His mother reads his page and names an old phone that holds every scan, on #page-of("activities", "h11-explain"). He adds the row, and tells her that his first page was wrong.] }
     let pick = inside(c).find(b => b.t == "pick")
@@ -1629,7 +1629,7 @@
   }
 
   // ---- only in the guide: what a learner may say ----
-  g-head[What a learner may say, and what to ask back]
+  g-head[#g-mark(m, "say")What a learner may say, and what to ask back]
   block(sticky: true)[Listen for these. Answer with a question, so that the learner does the thinking. The last column names a page to read together afterwards.]
   g-table(([A learner may say], [What may be behind it], [Ask back], [Read together]), (
     ([“Quantum computers will break all encryption.”], [One kind of lock is taken for every kind.], [“Which rows of your inventory would break, and which would only be weakened?”], [Activities, #page-of("activities", "h11-kinds")]),
@@ -1675,7 +1675,7 @@
   block(sticky: true)[These notes are on the mission's page, under “Mentor notes”. Where they say “this page”, they mean that page.]
   for title in ("Answers for Step 2", "With no devices", "Safety and permission", "Lessons to draw on", "Why it is built this way") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, c.title))
+    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#if title == "Safety and permission" { g-mark(m, "safety") }#c.title]))
     show-blocks(m, inside(c), key: "mentor", skip: SKIP)
     if title == "Answers for Step 2" { par[The Solutions book has the working for these, and for every key that the books work by hand.] }
     if title == "With no devices" { par[The Activities book already works this way, with one change. Its primes stop at #EV.primes.last(), and not at 50, so that no search by hand is longer than #EV.longest.r steps.] }

@@ -1231,7 +1231,7 @@
 
   // ---- the plan ----
   step-mark(none, none, "The plan")
-  g-head(mc("A plan for the hours").title)
+  g-head[#g-mark(m, "plan")#mc("A plan for the hours").title]
   let plan = nth(inside(mc("A plan for the hours")), "table", 1)
   // The pages of the two learner's books for each row of the site's plan, in the same order. Only in the guide.
   let where = (("shs", "shs-meet"), ("shs-think", "shs-think"), ("shs-prices", "shs-prices"), ("shs-code", "shs-code"), ("shs-cheat", "shs-cheat"), ("shs-day", "shs-day"),
@@ -1325,7 +1325,7 @@
   list(..all-blocks(view(m, "evidence")).find(b => b.t == "marks").items.map(x => x.replace(regex(" \\(\\d+ of \\d+\\)$"), "")))
   for title in ("The moment that tests the habit", "What to look for") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, c.title))
+    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title]))
     show-blocks(m, inside(c).filter(b => b.t != "pick"), key: "mentor")
     let pick = inside(c).find(b => b.t == "pick")
     if pick != none {
@@ -1337,7 +1337,7 @@
   }
 
   // ---- only in the guide: what a learner may say ----
-  g-head[What a learner may say, and what to ask back]
+  g-head[#g-mark(m, "say")What a learner may say, and what to ask back]
   block(sticky: true)[Listen for these. Answer with a question, so that the learner does the thinking.]
   g-table(([A learner may say], [What may be behind it], [Ask back], [Textbook]), (
     ([“It cost #F.first.new new, so #F.first.price is cheap.”], [The learner sets a price from what the thing cost, and not from what a buyer will pay.], [“What did your ten buyers say? Who decides whether a price is right?”], page-of("textbook", "shs-value")),
@@ -1374,7 +1374,7 @@
   // ---- the rest of the site's mentor notes ----
   for title in ("With no devices", "Safety and permission", "Lessons to draw on", "Why it is built this way") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, c.title))
+    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#if title == "Safety and permission" { g-mark(m, "safety") }#c.title]))
     show-blocks(m, inside(c), key: "mentor", skip: SKIP)
     if title == "With no devices" { par[The books already do this. The rule is on #page-of("textbook", "shs-code") of the Textbook, and the record is on #page-of("activities", "shs-sales") of the Activities book.] }
     if title == "Safety and permission" { list[The Activities book asks for seller numbers. It never asks for the name, the phone number or the bank details of a seller or a buyer. The only names in it are those of the learner's own team. Where a learner asks someone at home about a market, they write who the person is to them, and not a name.] }

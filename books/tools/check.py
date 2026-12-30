@@ -95,8 +95,9 @@ def check_book(path, secrets):
     from pypdf import PdfReader
     faults, notes = [], []
     reader = PdfReader(str(path))
+    pack = re.match(r'huat-trial-(.+)\.pdf$', path.name)   # a trial pack is named after its mission
     m = re.match(r'huat-(.+)-(textbook|activities|guide|solutions)\.pdf$', path.name)
-    vol, kind = m.group(1), m.group(2)
+    vol, kind = (pack.group(1), 'trial') if pack else (m.group(1), m.group(2))
     texts = []
     for n, page in enumerate(reader.pages, 1):
         w, h = float(page.mediabox.width), float(page.mediabox.height)

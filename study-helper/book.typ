@@ -1071,7 +1071,7 @@
 
   // ---- the plan ----
   step-mark(none, none, "The plan")
-  g-head(mc("A plan for the hours").title)
+  g-head[#g-mark(m, "plan")#mc("A plan for the hours").title]
   let plan = nth(inside(mc("A plan for the hours")), "table", 1)
   // For each row of the site's plan, in the same order: the page of the Activities book where that week starts, and the
   // pages of the two area textbooks to read after it. Only in the guide.
@@ -1196,7 +1196,7 @@
   list(..kept-list)
   for title in ("The moment that tests the habit", "What to look for") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, c.title))
+    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title]))
     show-blocks(m, inside(c).filter(b => b.t != "pick"), key: "mentor")
     let pick = inside(c).find(b => b.t == "pick")
     if pick != none {
@@ -1208,7 +1208,7 @@
   }
 
   // ---- only in the guide: what a learner may say ----
-  g-head[What a learner may say, and what to ask back]
+  g-head[#g-mark(m, "say")What a learner may say, and what to ask back]
   block(sticky: true)[Listen for these. Answer with a question, so that the learner does the thinking. The last column names a page to read together afterwards.]
   g-table(([A learner may say], [What may be behind it], [Ask back], [Read together]), (
     ([“Most of its answers were right, so it works.”], [A count of right answers hides which answers were not right, and in what way.], [“Which ones were not right? In which of the three ways?”], [AI, #area-pages("AI", "sh-kinds")]),
@@ -1247,7 +1247,7 @@
   // ---- the rest of the site's mentor notes ----
   for title in ("With no devices", "Safety and permission", "Lessons to draw on", "Why it is built this way") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, c.title))
+    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#if title == "Safety and permission" { g-mark(m, "safety") }#c.title]))
     show-blocks(m, inside(c), key: "mentor", skip: SKIP)
     if title == "With no devices" { par[The Activities book already works this way. The helper's five lines and the words that it drops are on #page-of("activities", "sh-be").] }
     if title == "Safety and permission" { list[The Activities book asks for initials only. On #page-of("activities", "sh-who"), where the learner writes who wrote each line of their notes, “my teacher” or “a friend” is enough.] }

@@ -1228,7 +1228,7 @@
 
   // ---- the plan ----
   step-mark(none, none, "The plan")
-  g-head(mc("A plan for the hours").title)
+  g-head[#g-mark(m, "plan")#mc("A plan for the hours").title]
   let plan = nth(inside(mc("A plan for the hours")), "table", 1)
   // The pages of the two learner's books for each row of the site's plan, in the same order. Only in the guide.
   let where = (("rap", "rap-meet"), ("rap-ways", "rap-ways"), ("rap-again", "rap-again"), ("rap-sources", "rap-sources"), ("rap-count", "rap-count"), ("rap-break", "rap-break"),
@@ -1300,7 +1300,7 @@
   list(..all-blocks(view(m, "evidence")).find(b => b.t == "marks").items)
   for title in ("The moment that tests the habit", "What to look for") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, c.title))
+    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title]))
     show-blocks(m, inside(c).filter(b => b.t != "pick"), key: "mentor")
     let pick = inside(c).find(b => b.t == "pick")
     if pick != none {
@@ -1312,7 +1312,7 @@
   }
 
   // ---- only in the guide: what a learner may say ----
-  g-head[What a learner may say, and what to ask back]
+  g-head[#g-mark(m, "say")What a learner may say, and what to ask back]
   block(sticky: true)[Listen for these. Answer with a question, so that the learner does the thinking.]
   g-table(([A learner may say], [What may be behind it], [Ask back]), (
     ([“My list is fair. Every number came 3 or 4 times.”], [The learner takes random to mean even. From a fair die, only about 1 list in #F.luck.even.oneIn is that even.], [“Roll a real die twenty times. Did every number come 3 or 4 times?”]),
@@ -1351,7 +1351,7 @@
   // ---- the rest of the site's mentor notes ----
   for title in ("Answers", "With no devices", "Safety and permission", "Lessons to draw on", "Why it is built this way") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, c.title))
+    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#if title == "Safety and permission" { g-mark(m, "safety") }#c.title]))
     show-blocks(m, inside(c), key: "mentor", skip: SKIP)
     if title == "Answers" { par[The Solutions book has the rest, and says what to listen for in each open question.] }
     if title == "With no devices" { par[The books already do this. The whole chart is on #pages-of("activities", "rap-chart", last: "rap-chart-2") of the Activities book, and each count has its own page there.] }

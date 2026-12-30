@@ -683,7 +683,7 @@
 
   // ---- the plan ----
   step-mark(none, none, "The plan")
-  g-head(mc("A plan for the sessions").title)
+  g-head[#g-mark(m, "plan")#mc("A plan for the sessions").title]
   let plan = nth(inside(mc("A plan for the sessions")), "table", 1)
   // The pages of the two learner's books for each row of the site's plan, in the same order. Only in the guide.
   let where = (("sps", "sps-meet"), ("sps-think", "sps-think"), ("sps-ways", "sps-ways"), ("sps-tally", "sps-tally"), ("sps-chart", "sps-chart"), ("sps-test", "sps-test"),
@@ -739,7 +739,7 @@
   list(..all-blocks(view(m, "evidence")).find(b => b.t == "marks").items)
   for title in ("The moment that tests the habit", "What to look for") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, c.title))
+    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title]))
     show-blocks(m, inside(c).filter(b => b.t != "pick"), key: "mentor")
     let pick = inside(c).find(b => b.t == "pick")
     if pick != none {
@@ -749,7 +749,7 @@
   }
 
   // ---- only in the guide: what a child may say ----
-  g-head[What a child may say, and what to ask back]
+  g-head[#g-mark(m, "say")What a child may say, and what to ask back]
   par[Listen for these. Answer with a question, so that the child does the thinking.]
   g-table(([A child may say], [What may be behind it], [Ask back]), (
     ([“The die likes #NAME.at(F.die.first.favourites.at(0)).”], [After 20 rolls one move has come most. The child reads that as a favourite, as it was for a person.], [“Roll 20 more. Is it the same move?”]),
@@ -778,7 +778,7 @@
   // ---- the rest of the site's mentor notes ----
   for title in ("What the chart is", "With no devices", "Safety and permission", "Lessons to draw on", "Why it is built this way") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, c.title))
+    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#if title == "Safety and permission" { g-mark(m, "safety") }#c.title]))
     show-blocks(m, inside(c), key: "mentor", skip: SKIP)
     if title == "Safety and permission" { list[The Activities book asks for the kind of partner, and never for a name.] }
   }

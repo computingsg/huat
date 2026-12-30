@@ -122,9 +122,24 @@ The pages of the Solutions book are in `books/private/`, which is not in the rep
 
 A sum that the Solutions book prints is worked out by the mission's `book.facts.js`, and `tests/<mission>.book.logic.test.js` checks it a second way. That test also fails if the site renames a button or a sentence that the books quote.
 
+## Trial packs
+
+A trial pack is eight pages that a mentor fills in while trying one mission with learners, and sends back: a run sheet with a row for each session or week of the mission's plan, a sheet for each learner, and a mentor's report. `books/<volume>/trial-<mission>.typ` is the pack, and `books/typeset/trial.typ` lays it out. The build writes `books/out/huat-trial-<mission>.pdf` with the books of its volume, because the pack prints their page numbers.
+
+The pack takes the plan, the twists, the level and the list of evidence from the mission's own page, so none of them is written twice. `<mission>/trial.typ` holds what is written by hand: the parts of the mission for the learner's sheet, and two made-up records. Every mentor who tries the mission gives a level to the same two records, which shows whether mentors reach the same level from the same evidence. `tests/trial.logic.test.js` works out each number in the records a second time.
+
+Rules for a pack:
+
+- It asks for no name of a learner, a family or a school. Learners are A, B, C.
+- It says on the page that both records are made up. A record does not repeat the twist or the worked example of the story in the books.
+- It claims no trial. The levels that the two records were written to show are not in this repository, so that a mentor decides alone.
+- A sheet that comes back holds what learners said. It never goes into this repository.
+
+Without `books/private/`, a pack leaves out the page number of the Solutions book.
+
 ## Before a book is printed
 
-- No class has tried these pages. The rows of "What a child may say" or "What a learner may say" in the Teaching guide, and the sample answers in the Solutions book, come from the design of the mission. Replace them with what learners say, once there is a trial.
+- No class has tried these pages. The rows of "What a child may say" or "What a learner may say" in the Teaching guide, and the sample answers in the Solutions book, come from the design of the mission. Replace them with what learners say, once there is a trial. The back of a trial pack's run sheet collects those words.
 - A reader from Indonesia checks the two pages on suit. A reader from Korea checks the three pages on yut and Seollal. A reader from the Netherlands checks the three pages on King's Day.
 - For The study helper, a Malay reader checks the eight lines on peribahasa and the ten questions about them, in the AI textbook and the Solutions book. They were not written by a Malay speaker. Readers who know the old books of Egypt, of Europe, of China and Japan, and of the Malay world check the two pages of the visit in the Activities book and the page of the Cybersecurity chapter that returns to it. A book conservator checks what Ms Nour says about her work. The sources are named in the Teaching guide.
 - In The study helper the results of Adi's general AI tool, and the class's scores a week later, are made up for the story. A trial would replace them with real ones.

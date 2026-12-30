@@ -8,6 +8,7 @@
 
 The books, and where each comes from:
   books/stages-N-M/<kind>.typ   a volume for one circle of two stages: textbook, activities, guide, solutions
+  books/stages-N-M/trial-<mission>.typ   the trial pack for one mission: sheets that a mentor fills in and sends back
   books/areas/<area>.typ        a textbook for one area, for Stages 7 to 12
 
 Up to Stage 6 a volume has all four books, and its books point only to each other. From Stage 7 a volume has no
@@ -120,6 +121,10 @@ def books_of(vol, private, quiet=False):
                 print(f'{vol}: no books/private folder here, so the solutions book is skipped')
             continue
         out.append({'id': f'{vol}-{kind}', 'space': kind, 'src': src, 'out': OUT / f'huat-{vol}-{kind}.pdf'})
+    # A trial pack for one mission: the sheets that a mentor fills in. It reads the page numbers of its volume's books,
+    # and gives none of its own, so it is built last and has no marks to collect.
+    for src in sorted((BOOKS / vol).glob('trial-*.typ')):
+        out.append({'id': f'{vol}-{src.stem}', 'space': src.stem, 'src': src, 'out': OUT / f'huat-{src.stem}.pdf', 'pack': True})
     return out
 
 
@@ -214,6 +219,8 @@ def settle(name, books):
     for run in range(6):
         before = json.dumps(merged(name, books, per), sort_keys=True)
         for b in books:
+            if b.get('pack'):
+                continue
             per[b['id']] = query_refs(b['src'], inputs_for(merged(name, books, per)))
         if json.dumps(merged(name, books, per), sort_keys=True) == before:
             return merged(name, books, per)
@@ -227,7 +234,7 @@ def check_ideas(found, private):
     cache = GEN / 'ideas.json'
     known = json.loads(cache.read_text(encoding='utf-8')) if cache.exists() else {}
     known.update(found)
-    here = {b['id'] for v in volumes() for b in books_of(v, True, quiet=True)} | {area_book(a)['id'] for a in areas()}
+    here = {b['id'] for v in volumes() for b in books_of(v, True, quiet=True) if not b.get('pack')} | {area_book(a)['id'] for a in areas()}
     known = {k: v for k, v in known.items() if k in here}
     write_if_changed(cache, json.dumps(known, indent=1, sort_keys=True, ensure_ascii=False) + '\n')
     faults, notes, taught = [], [], {}
@@ -293,10 +300,12 @@ def main():
             inputs = inputs_for(refs)
             compile_one(b['src'], b['out'], inputs)
             made.append(b['out'])
+            print('Built', b['out'].relative_to(ROOT))
+            if b.get('pack'):
+                continue
             secrets[b['out'].name] = query_secrets(b['src'], inputs)
             found[b['id']] = query(b['src'], '<idea>', inputs)
             spreads += check_spreads(b['src'], inputs)
-            print('Built', b['out'].relative_to(ROOT))
     if spreads:
         # every book is built first, so that the pages can be looked at
         raise SystemExit('\n'.join(spreads))

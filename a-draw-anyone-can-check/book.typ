@@ -1370,7 +1370,7 @@
 
   // ---- the plan ----
   step-mark(none, none, "The plan")
-  g-head(mc("A plan for the hours").title)
+  g-head[#g-mark(m, "plan")#mc("A plan for the hours").title]
   let plan = nth(inside(mc("A plan for the hours")), "table", 1)
   // For each row of the site's plan, in the same order: the page of the Activities book where that week starts, and the
   // pages of the three area textbooks to read after it. Only in the guide.
@@ -1502,7 +1502,7 @@
   list(..kept-list)
   for title in ("The moment that tests the habit", "What to look for") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, c.title))
+    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title]))
     show-blocks(m, inside(c).filter(b => b.t != "pick"), key: "mentor")
     let pick = inside(c).find(b => b.t == "pick")
     if pick != none {
@@ -1514,7 +1514,7 @@
   }
 
   // ---- only in the guide: what a learner may say ----
-  g-head[What a learner may say, and what to ask back]
+  g-head[#g-mark(m, "say")What a learner may say, and what to ask back]
   block(sticky: true)[Listen for these. Answer with a question, so that the learner does the thinking. The last column names a page to read together afterwards.]
   g-table(([A learner may say], [What may be behind it], [Ask back], [Read together]), (
     ([“One family has #in-of((BAL.places, BAL.entries)), so two friends have that chance twice over.”], [The second chance is taken to be the same as the first.], [“Your friend has a place. How many places are left, and for how many entries?”], [Quantum, #area-pages("Quantum", "d9-qua")]),
@@ -1560,7 +1560,7 @@
   // ---- the rest of the site's mentor notes ----
   for title in ("Answers for Step 2", "With no devices", "Safety and permission", "Lessons to draw on", "Why it is built this way") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, c.title))
+    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#if title == "Safety and permission" { g-mark(m, "safety") }#c.title]))
     show-blocks(m, inside(c), key: "mentor", skip: SKIP)
     if title == "With no devices" { par[The Activities book already works this way, on #page-of("activities", "d9-envelope"). There the die is rolled twice, for the tens and the ones.] }
     if title == "Safety and permission" { list[The Activities book asks for roles and initials only, and for entry numbers on anything that is pinned up.] }
