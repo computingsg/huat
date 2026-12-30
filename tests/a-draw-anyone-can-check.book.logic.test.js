@@ -173,6 +173,27 @@ const SRC = F.sources;
 assert.deepEqual([SRC.fair.same1, SRC.fair.apart1], [Math.round(59 / 10 * 10) / 10, Math.round(59 * 18 / 100 * 10) / 10]);   // 18 of the 100 pairs of digits are one apart
 assert.deepEqual([SRC.die.same, SRC.die.apart], [Math.round(59 / 6), Math.round(59 * 10 / 36)]);
 assert.equal(SRC.noneSame, Math.round(1000 * Math.pow(0.9, 59)));
+// What luck gives a guesser on a fair row of 60. One guesser who is chosen beforehand is right one time in ten of the 59 guesses.
+// The best of the page's three rules is picked after the row is known, so luck gives it more. A second run, with its own
+// random numbers and its own three rules, gives the two averages again.
+assert.deepEqual([SRC.fair.one, SRC.fair.luck], [Math.round(59 / 10), 8]);
+{
+  let seed = 2027; const rnd = (n) => { seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; return Math.floor((seed / 4294967296) * n); };
+  const ROWS = 20000; let one = 0, best = 0;
+  for (let t = 0; t < ROWS; t++) {
+    const a = Array.from({ length: 60 }, () => rnd(10)), used = Array(10).fill(0); let same = 0, up = 0, least = 0;
+    used[a[0]] += 1;
+    for (let i = 1; i < a.length; i++) {
+      if (a[i] === a[i - 1]) same += 1;
+      if (a[i] === (a[i - 1] + 1) % 10) up += 1;
+      let g = 0; for (let d = 1; d < 10; d++) if (used[d] < used[g]) g = d;
+      if (a[i] === g) least += 1;
+      used[a[i]] += 1;
+    }
+    one += same; best += Math.max(same, up, least);
+  }
+  assert.ok(Math.abs(one / ROWS - 5.9) < 0.1 && Math.abs(best / ROWS - 7.93) < 0.1, `luck: one rule ${one / ROWS}, the best of three ${best / ROWS}`);
+}
 assert.deepEqual([SRC.person.same, SRC.person.apart, SRC.person.best, SRC.program.same, SRC.program.apart, SRC.program.best, SRC.start], [0, 10, 14, 3, 13, 11, 2027]);
 const neighbours = (digits) => [range(1, digits.length - 1).filter((i) => digits[i] === digits[i - 1]).length, range(1, digits.length - 1).filter((i) => Math.abs(digits[i] - digits[i - 1]) === 1).length];
 assert.deepEqual(neighbours(SRC.person.digits), [SRC.person.same, SRC.person.apart]);
@@ -209,6 +230,10 @@ assert.deepEqual(endsOfLine1(8), LD.random[1].ends);
 assert.deepEqual(ladders(4).filter((legs) => walk(legs, 1) === 5), [[1, 2, 3, 4]]);
 assert.equal(ladders(3).filter((legs) => walk(legs, 1) === 5).length, 0);
 assert.deepEqual([LD.reach.four.ways, LD.reach.four.of, LD.reach.three], [1, 256, 0]);
+// a chance that rounds to 0 is not nothing: with four legs, lot 5 has 1 ladder in 256, and the guide's table says “less than 1”
+assert.deepEqual(LD.random.map((r) => r.tiny.map(Number).join('')), ['00001', '00000', '00000', '00000']);
+assert.equal(ladders(4).filter((legs) => walk(legs, 1) === 5).length / ladders(4).length, 1 / 256);
+assert.ok(LD.random.every((r) => r.ends.every((e, i) => e > 0 || r.tiny[i])), 'no chance in the table is exactly nothing');
 // the five visitors and their host families, by the ladder
 assert.deepEqual(F.matched.map((x) => x.host), LD.ends.map((lot) => RL.second.winners[lot - 1]));
 assert.equal(F.matched[0].host, RL.late);                                    // in the story, Seoyeon's line ends at the family that joined late

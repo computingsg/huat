@@ -33,6 +33,8 @@ const assert = H.assert;
   assert.match(await p.locator('.out').nth(0).textContent(), /no more places than entries/);
   await p.fill('#f-sim-n', '41'); await p.fill('#f-sim-k', '22');
   await p.fill('#f-real-places', '10'); await p.fill('#f-real-applicants', '12');
+  // the year and the group say which ballot the two numbers belong to
+  await p.fill('#f-real-year', '2025'); await p.fill('#f-real-group', 'Singapore Citizen children who live between 1 km and 2 km from the school');
   assert.match(await p.locator('.out').nth(2).textContent(), /10 chances in 12, which is 83\.3%/);
   // Step 4: the practice draw
   await p.getByRole('button', { name: 'Next: Draw' }).click();
@@ -153,7 +155,7 @@ const assert = H.assert;
   await p.fill('#f-run-checker', 'T.W.');
   // the record
   const rec = await H.record(t);
-  for (const s of ['A DRAW ANYONE CAN CHECK. MY EVIDENCE', 'One family’s chance: 22 in 41', 'Chances: 22 places among 41 entries. Exact 53.7%.', 'A real school: (nothing yet), phase ?, 10 places in the ballot, 12 applicants in it.',
+  for (const s of ['A DRAW ANYONE CAN CHECK. MY EVIDENCE', 'One family’s chance: 22 in 41', 'Chances: 22 places among 41 entries. Exact 53.7%.', 'A real school: (nothing yet), year 2025, phase ?, 10 places in the ballot, 12 applicants in it.', 'Who the ballot was for: Singapore Citizen children who live between 1 km and 2 km from the school',
     'Commitment ' + mine.commitment, 'Winners: E09, E02, E06, E03, E08.', 'Secret revealed: teh-tarik-0915. Public number: 463251.', 'My own program agrees with the page: Yes, the same five winners.',
     'A person: 20 digits, ', `Rigged with no public number: secret number ${rig.tries} put E03 first.`, 'Shuffle A, per order: ', 'For parents (8 words):', 'The real draw: A draw with numbered slips', 'Checked by: T.W.']) assert.ok(rec.includes(s), 'record has: ' + s);
   const done = await p.locator('main li.done').allTextContents();

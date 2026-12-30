@@ -990,6 +990,7 @@
     "same": 6,
     "apart": 11,
     "luck": 8,
+    "one": 6,
     "same1": 5.9,
     "apart1": 10.6
    },
@@ -1351,6 +1352,13 @@
       14,
       4,
       0
+     ],
+     "tiny": [
+      false,
+      false,
+      false,
+      false,
+      true
      ]
     },
     {
@@ -1361,6 +1369,13 @@
       19,
       10,
       5
+     ],
+     "tiny": [
+      false,
+      false,
+      false,
+      false,
+      false
      ]
     },
     {
@@ -1371,6 +1386,13 @@
       20,
       16,
       13
+     ],
+     "tiny": [
+      false,
+      false,
+      false,
+      false,
+      false
      ]
     },
     {
@@ -1381,6 +1403,13 @@
       20,
       19,
       19
+     ],
+     "tiny": [
+      false,
+      false,
+      false,
+      false,
+      false
      ]
     }
    ],
@@ -2586,7 +2615,7 @@
             "a": "https://www.moe.gov.sg/primary/p1-registration/past-vacancies-and-balloting-data"
            },
            {
-            "s": ". Find a school near you and one phase in which a ballot was held. The page gives the places in the ballot and the applicants in it."
+            "s": ". Find a school near you and one phase in which a ballot was held. The page gives the year, who the ballot was for, the places in the ballot and the applicants in it."
            }
           ]
          },
@@ -2616,11 +2645,49 @@
               "t": "field",
               "label": [
                {
+                "s": "Year"
+               }
+              ],
+              "kind": "number",
+              "max": 2100,
+              "id": "f-real-year"
+             }
+            ]
+           },
+           {
+            "t": "box",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
                 "s": "Phase"
                }
               ],
               "kind": "line",
               "id": "f-real-phase"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "box",
+          "k": "row",
+          "b": [
+           {
+            "t": "box",
+            "b": [
+             {
+              "t": "field",
+              "label": [
+               {
+                "s": "Who the ballot was for"
+               }
+              ],
+              "hint": "For example: Singapore Citizen children who live within 1 km of the school.",
+              "kind": "line",
+              "id": "f-real-group"
              }
             ]
            }

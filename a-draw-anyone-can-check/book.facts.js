@@ -206,12 +206,14 @@ if (D.programDigits(START, 60).join('') !== program.digits) fail('the same start
 const personRow = (seed, n, gap) => { const rnd = seeded(seed), a = []; while (a.length < n) { const free = D10.filter((d) => !a.slice(-gap).includes(d)); a.push(free[rnd(free.length)]); } return a; };
 const person = checks(personRow(1, 60, 7));
 // The score that luck alone gives the best guesser, as the page works it out, with far more rows and a seed.
+// The best of three rules is picked after the row is known, so luck gives it more than it gives one guesser who is
+// chosen beforehand, such as a classmate: that one is right one time in ten. The books give both numbers.
 const luckRnd = seeded(7); let luckTotal = 0; const LUCK_ROWS = 20000;
 for (let t = 0; t < LUCK_ROWS; t++) luckTotal += L.bestGuess(Array.from({ length: 60 }, () => luckRnd(10)), D10).right;
 const fairRow = L.seqStats(D.programDigits(START, 60), D10);
 const sources = {
   start: START, program, next: { start: START + 1, digits: D.programDigits(START + 1, 60).join('') }, person,
-  fair: { same: Math.round(fairRow.expectDoubles), apart: Math.round(fairRow.expectSteps), luck: Math.round(luckTotal / LUCK_ROWS), same1: Math.round(fairRow.expectDoubles * 10) / 10, apart1: Math.round(fairRow.expectSteps * 10) / 10 },
+  fair: { same: Math.round(fairRow.expectDoubles), apart: Math.round(fairRow.expectSteps), luck: Math.round(luckTotal / LUCK_ROWS), one: Math.round(fairRow.pairs / D10.length), same1: Math.round(fairRow.expectDoubles * 10) / 10, apart1: Math.round(fairRow.expectSteps * 10) / 10 },
   guessers: L.GUESSERS.map(([id, says]) => ({ id, says })),
   // The same two counts for 60 rolls of a fair die, for a learner with no screen.
   die: (() => { const d = L.seqStats(Array.from({ length: 60 }, (_, i) => 1 + (i % 6)), [1, 2, 3, 4, 5, 6]); return { same: Math.round(d.expectDoubles), apart: Math.round(d.expectSteps) }; })(),
@@ -296,17 +298,21 @@ const openEnds = walk(LINES, OPEN);
 const WANT = { line: 1, lot: openEnds[0] + 1 };
 const extra = [1, 2, 3, 4].find((g) => walk(LINES, [...OPEN, g])[WANT.line - 1] === WANT.lot);
 // With legs drawn at random, the chance that the walker from line 1 ends under line 1. Even would be 1 in 5.
-const stays = (legs) => { let p = [1, 0, 0, 0, 0]; for (let i = 0; i < legs; i++) { const q = [0, 0, 0, 0, 0]; p.forEach((x, at) => { for (let g = 0; g < LINES - 1; g++) { const to = at === g ? g + 1 : at === g + 1 ? g : at; q[to] += x / (LINES - 1); } }); p = q; } return p.map(pct); };
+const chances = (legs) => { let p = [1, 0, 0, 0, 0]; for (let i = 0; i < legs; i++) { const q = [0, 0, 0, 0, 0]; p.forEach((x, at) => { for (let g = 0; g < LINES - 1; g++) { const to = at === g ? g + 1 : at === g + 1 ? g : at; q[to] += x / (LINES - 1); } }); p = q; } return p; };
+const stays = (legs) => chances(legs).map(pct);
+// A chance that is above nothing and rounds to 0 per cent. The guide prints it as “less than 1”, because a 0 would say that it cannot happen.
+const roundsToNothing = (legs) => chances(legs).map((x) => x > 0 && pct(x) === 0);
 const legSets = (n) => (n === 0 ? [[]] : legSets(n - 1).flatMap((s) => [1, 2, 3, 4].map((g) => [...s, g])));
 const toLast = (n) => legSets(n).filter((legs) => walk(LINES, legs)[0] === LINES);
 const ladder = {
   lines: LINES, drawn: DRAWN, added: ADDED, legs: [...DRAWN, ...ADDED], ends: walk(LINES, [...DRAWN, ...ADDED]), drawnEnds: walk(LINES, DRAWN),
   path: pathOf(1, [...DRAWN, ...ADDED]),
   open: { legs: OPEN, ends: openEnds, want: WANT, extra, after: walk(LINES, [...OPEN, extra]) },
-  random: [4, 8, 16, 32].map((n) => ({ legs: n, ends: stays(n) })), even: pct(1 / LINES),
+  random: [4, 8, 16, 32].map((n) => ({ legs: n, ends: stays(n), tiny: roundsToNothing(n) })), even: pct(1 / LINES),
   // Of all the ladders with four legs, how many take line 1 to the last lot? And with three legs?
   reach: { four: { ways: toLast(4).length, of: (LINES - 1) ** 4, legs: toLast(4)[0] }, three: toLast(3).length },
 };
+if (ladder.random.map((r) => r.tiny.map(Number).join('')).join() !== '00001,00000,00000,00000') fail('only one chance of the ladder table should round to 0 without being 0: lot 5 with four legs');
 if (ladder.reach.four.ways !== 1 || !same(ladder.reach.four.legs, [1, 2, 3, 4]) || ladder.reach.three !== 0) fail('line 1 should reach lot 5 with four legs in one way only, the staircase, and never with three');
 if (ladder.random[0].ends[LINES - 1] !== 0 || pct(ladder.reach.four.ways / ladder.reach.four.of) !== 0) fail('one ladder in 256 should round to 0 per cent');
 if (!oneToOne(ladder.ends) || !oneToOne(ladder.open.ends) || !oneToOne(ladder.open.after)) fail('a ladder should take each line to a lot of its own');

@@ -144,7 +144,7 @@
 #let SCENES = (
   board: ("stage-9/dc-board.png", [A corridor of a secondary school in Singapore. Wen, 15, pins a printed sheet to a notice board. Adi, 15, in long trousers, holds a sealed envelope in one hand and two dice in the other. Mebi sits on top of the board.]),
   ladder: ("stage-9/dc-ladder.png", [A classroom in Korea in June. Seoyeon, 15, draws a ladder of five lines on a whiteboard, and a sheet of paper covers the foot of it. Dohyun, 15, holds up a phone. Wen and Adi watch from the front desks. Mebi sits on the ledge of the board.]),
-  dice: ("stage-9/dc-dice.png", [A classroom in Singapore after school. Six dice lie in a row on a desk. A few parents and students stand round it, and one parent films the dice with a phone. Mdm Faridah holds a clipboard. Wen stands back with her hands behind her.]),
+  dice: ("stage-9/dc-dice.png", [A classroom in Singapore after school. Six dice lie in a row on a desk. A few parents and students stand round it and watch. One parent has his hand by the last die, and another rests her hands on the desk. Mdm Faridah holds a clipboard. Wen stands back with her hands behind her.]),
 )
 #let scene(key, height: 60mm) = picture(SCENES.at(key).at(0), height: height, shows: SCENES.at(key).at(1))
 // The people of the story who are not the two leads.
@@ -395,13 +395,18 @@
   ref-mark("d9-school")
   let real = site-card(m, "build-and-break", "One real school", part: "Chances")
   let fields = inside(real).filter(b => b.t == "box").map(b => b.b).flatten().filter(b => b.t == "box").map(b => b.b).flatten().filter(b => b.t == "field")
-  if fields.len() != 4 { panic(m.name + ": the card for one real school no longer has four boxes to fill") }
+  // The year and the group say which ballot the two numbers belong to, so the page asks for both.
+  let want = ("School", "Year", "Phase", "Who the ballot was for", "Places in the ballot", "Applicants in it")
+  if fields.map(f => plain(f.label)) != want { panic(m.name + ": the card for one real school no longer has these boxes to fill: " + want.join(", ")) }
   page-title(above: part-no("Chances"))[#real.title]
   spread(
     par(say(m, nth(inside(real), "p", 1).x)),
-    on-site(m.name, "build-and-break", [#text(weight: 700)[On the site: #real.title] #linebreak() The mission’s page links to MOE’s numbers, and works out the chance from the two that you type. With no screen, ask your mentor for the numbers of one school and one phase.], size: 20mm),
+    on-site(m.name, "build-and-break", [#text(weight: 700)[On the site: #real.title] #linebreak() The mission’s page links to MOE’s numbers, and works out the chance from the two that you type. With no screen, ask your mentor for one ballot from MOE’s page: the school, the year, the phase, who the ballot was for, and the two numbers.], size: 20mm),
     build(title: real.title, {
-      grid(columns: (1.6fr, 1fr), column-gutter: 5mm, row-gutter: 1mm, ..fields.map(f => wl(plain(f.label))))
+      grid(columns: (1.9fr, 0.8fr, 0.8fr), column-gutter: 5mm, ..fields.slice(0, 3).map(f => wl(plain(f.label))))
+      block(above: 1mm, wl(plain(fields.at(3).label)))
+      block(above: 1.4mm, hint[#fields.at(3).hint])
+      block(above: 1mm, grid(columns: (1.6fr, 1fr), column-gutter: 5mm, ..fields.slice(4).map(f => wl(plain(f.label)))))
       block(above: 4mm, { set par(leading: 1.3em); [One family in that ballot had #nbox(w: 14mm) chances in #nbox(w: 14mm), which is about #nbox(w: 14mm)%.] })
     }),
     { ask(plain(inside(real).filter(b => b.t == "field").last().label)); lines(3) },
@@ -541,7 +546,7 @@
       par[Write #SRC.person.n digits, as randomly as you can. Do not stop to plan.]
       digit-boxes(SRC.person.n, per: 20, size: 6.6mm)
       block(above: 3mm, { set par(leading: 1.3em); [Now count along your row. A digit is the same as the one before it #nbox(w: 12mm) times. It is one more or one less than the one before it #nbox(w: 12mm) times.] })
-      block(above: 2.4mm, hint[A classmate covers your row, uncovers one digit at a time, and guesses the next digit before they look. They were right #gap(12mm) times out of #(SRC.person.n - 1).])
+      block(above: 2.4mm, hint[A classmate covers your row, uncovers one digit at a time, and guesses the next digit before they look. They were right #gap(12mm) times out of #(SRC.person.n - 1). By luck alone, a guesser is right about #SRC.fair.one times.])
     }),
     build(title: [#program.title, by hand], {
       par[A program can make numbers that look random. Here is a small one. Start from #H.start. Each time, multiply the last number by #H.times, add #H.add and keep the last two digits.]
@@ -565,7 +570,7 @@
       par[The page runs three checks on #SRC.person.n digits from each place. Copy what it shows.]
       w-table(([From], [Neighbours the same #linebreak() #text(weight: 400)[(fair: about #SRC.fair.same)]], [Neighbours one apart #linebreak() #text(weight: 400)[(fair: about #SRC.fair.apart)]], [Best guesser, right #linebreak() #text(weight: 400)[(luck: about #SRC.fair.luck)]]), 3, (1.3fr, 1fr, 1fr, 1fr),
         cell: (r, c) => if c == 0 { ([A person: my row], [A program: the page’s], [A quantum device: the beacon]).at(r) } else { none }, h: 9mm, size: 0.86em)
-      block(above: 2mm, hint[#plain(nth(inside(three), "p", 1).x) With no screen, roll a die #SRC.person.n times for a second row. For a die, a fair row has about #SRC.die.same neighbours the same and about #SRC.die.apart one apart.])
+      block(above: 2mm, hint[#plain(nth(inside(three), "p", 1).x) Luck gives one guesser about #SRC.fair.one, and the best of three about #SRC.fair.luck, because the best is picked after the row is known. With no screen, roll a die #SRC.person.n times for a second row. For a die, a fair row has about #SRC.die.same neighbours the same and about #SRC.die.apart one apart.])
     },
     {
       par[The checks look at the digits. These two questions look at where the digits came from.]
@@ -663,7 +668,7 @@
       w-table(([The order at the end], ..SH.orders.map(o => text(features: (), o))), 2, (1.6fr,) + (1fr,) * SH.orders.len(), cell: (r, c) => if c == 0 { ([Ways of `shuffle_a`], [Ways of `shuffle_b`]).at(r) } else { none }, h: 9mm, size: 0.88em)
     },
     { ask(plain(fair-q.label)); lines(3) },
-    tick-line[On the site, I ran each shuffle #group(SH.runs) times on #start-order. The counts agree with my table.],
+    tick-line[On the site, I ran each shuffle #group(SH.runs) times on #start-order. The shares show the same pattern as my table.],
     foot: read-cyb("d9-count", last: "d9-pairs"))
   pagebreak()
 
@@ -778,7 +783,7 @@
       block(above: 2.6mm, { ask[#lab("explain", "An entrant who checked the result"), and #(lower(said.first()) + said.slice(1))]; lines(2) })
       block(above: 2.6mm, { ask(lab("explain", "If I did not run it")); lines(2) })
     }),
-    wen[Mdm Faridah chose my draw for the host families, because not every parent can come to school at four. The public number came from Adi’s dice, rolled in the classroom while a parent filmed them.],
+    wen[Mdm Faridah chose my draw for the host families, because not every parent can come to school at four. The public number came from Adi’s dice, rolled in the classroom by one parent while another watched and signed.],
     adi[So each of us was right about something. People in the room believe dice. People outside the room can check fingerprints.])
   pagebreak()
 
@@ -937,7 +942,7 @@
       ([Best guesser right, of #P.of], [#P.best], [#G.best], [#SO.fair.luck]),
     ), (1.5fr, 0.8fr, 1.1fr, 1.2fr), size: 0.9em, pad: 1.7mm),
     recall("chance/no-memory", STAGE, [Adi’s row has no digit twice in a row. What was his hand trying to do?]),
-    [Of 1,000 fair rows of #P.n digits, about #SO.noneSame have no neighbours the same. Adi also used each digit #calc.min(..P.counts) to #calc.max(..P.counts) times, as if he were keeping count. So the rule that guesses the digit used least so far was right #P.best times, where luck gives about #SO.fair.luck.],
+    [Of 1,000 fair rows of #P.n digits, about #SO.noneSame have no neighbours the same. Adi also used each digit #calc.min(..P.counts) to #calc.max(..P.counts) times, as if he were keeping count. So the rule that guesses the digit used least so far was right #P.best times. It was the best of three rules that the page tries. Luck gives the best of three about #SO.fair.luck, and one rule alone about #SO.fair.one.],
     [The program’s row came close to a fair row on all three checks. It makes each number from the one before, by a rule. So does the small program in your Activities book: multiply by #H.times, add #H.add, keep the last two digits. From #H.start its last digits go #H.units.slice(0, 10).map(str).join(", "), and then #H.units.at(10) and #H.units.at(11) again. Start from #H.start once more and the same row comes out. The page’s rule is longer, and it does the same: the starting number #SO.start gives the same #G.n digits every time.],
     idea-of("chance/a-rule-repeats", "Quantum")[],
     mebi-asks(ASK.checks),
@@ -952,7 +957,7 @@
     l-table(([A number from], [Who could know it before the draw?], [Can anyone check where it came from?]), (
       ([A person], [That person. And a person can be guessed, as Adi’s row was.], [No. It was made in a head.]),
       ([A program with a starting number], [Anyone who knows the starting number.], [Yes, by running it again. But then the checker knows the number too.]),
-      ([Dice rolled in front of everyone], [Nobody.], [The people in the room saw it. People outside the room have to believe them, or a film.]),
+      ([Dice rolled in front of everyone], [Nobody.], [The people in the room saw it. People outside the room have to believe them.]),
       ([A quantum device], [Nobody, say its makers. The next page looks at that.], [Yes, if it publishes a record with each value.]),
     ), (1.15fr, 1.5fr, 1.7fr), size: 0.9em, at: left + top, pad: 2.2mm),
     idea-of("chance/unguessable", "Quantum")[The two numbers of a draw need this in different ways.],
@@ -1133,7 +1138,7 @@
   page-title(above: [After your own twist])[The draw is run]
   spread(
     scene("dice", height: 65mm),
-    [On the Friday a parent rolled six dice on a desk, one after another, while another parent filmed them: #RL.dice.map(str).join(", "). Then Wen revealed her secret, #box(raw(RL.secret)). Python’s secrets module had made its #RL.chars characters, so nobody could have guessed it from the commitment. Anyone could now run the draw. Until then nobody could: the families had to trust that she would reveal it, whatever the dice showed.],
+    [On the Friday a parent rolled six dice on a desk, one after another, while another parent watched and signed the record: #RL.dice.map(str).join(", "). Then Wen revealed her secret, #box(raw(RL.secret)). Python’s secrets module had made its #RL.chars characters, so nobody could have guessed it from the commitment. Anyone could now run the draw. Until then nobody could: the families had to trust that she would reveal it, whatever the dice showed.],
     l-table(([The list of], [The five places go to]), (
       ([#R2.entries entries, as published on the Wednesday], text(weight: 700, and-list(R2.winners))),
       ([#R1.entries entries, if #RL.late had not joined], and-list(R1.winners)),
@@ -1374,7 +1379,7 @@
       grid(columns: (auto, 1fr), column-gutter: 5mm, row-gutter: 2.8mm,
         text(weight: 700)[The draw], [#cap(num-word(RL.places)) places as host families, for #RL.second.entries entries. Mdm Faridah is in charge. She had visited every family, and said yes. Entry numbers, no names.],
         text(weight: 700)[Published], [On the Monday, on the class board and in the class chat: the list's fingerprint and the commitment. On the Wednesday, a second notice, because one family joined: the new list, its fingerprint, and the same commitment.],
-        text(weight: 700)[The public number], [Six dice, rolled by a parent on the Friday in front of the others, and filmed: #RL.dice.map(str).join(", ").],
+        text(weight: 700)[The public number], [Six dice, rolled by a parent on the Friday in front of the others: #RL.dice.map(str).join(", "). A second parent watched and signed.],
         text(weight: 700)[Revealed], [The secret: #RL.chars characters that Python's secrets module made.],
         text(weight: 700)[The tests], [Wen's program and the mission's page gave the same five entries. So did Adi's program, once his bug was out.],
         text(weight: 700)[The review], [Adi found that an entry typed twice with a space got two chances. Wen mended it and added a test.],
@@ -1463,7 +1468,7 @@
     "A school to work out": [The three sums are on #page-of("activities", "d9-sums"). Give no help, because Step 4 comes back to this first try.],
     "The way I choose for my own draw": [All of the ways pass, when the reasons are the learner's own. In the story Adi chooses the first way and Wen the third, so the books show a draw on paper and a draw with fingerprints, and the learner tries both.],
     "Check your answers": [On #page-of("activities", "d9-cards") a pair deals cards before the site's #group(SCH.runs) ballots. In the Quantum textbook, Wen's #num-word(CD.deals) deals give #CD.wen.one, her class's #CD.all.runs give #CD.all.one, and #group(CD.big.runs) ballots give #group(CD.big.one). Those deals are made up. Your class's own count is the better lesson.],
-    "One real school": [With no screen, bring the places and the applicants of one ballot from MOE's page of numbers.],
+    "One real school": [With no screen, bring one ballot from MOE's page of numbers: the school, the year, the phase, who the ballot was for, the places and the applicants.],
     "The practice draw": [Two pages come before it in the Activities book: a fingerprint by hand on #page-of("activities", "d9-code"), and Adi's draw on paper on #page-of("activities", "d9-envelope"). On #page-of("activities", "d9-draw") the learner matches the steps of the two draws.],
     "Now write it yourself": [The lines have numbers on #page-of("activities", "d9-python"). On the next page Adi has a bug: he left out line 12, so his list stayed in the order in which the families signed up. His commitment matched Wen's, and his winners did not. The page asks for a bug of the learner's own, and how it was found.],
     "Where do the numbers come from?": [On #page-of("activities", "d9-random") the learner also runs a small program by hand. Its last digits repeat after ten steps, and the same start gives the same numbers.],
@@ -1568,9 +1573,9 @@
   par[The ladder does on a board what the mission's draw does with fingerprints. The covered lots are the commitment. The leg that each player adds is the public number, and every player has a hand in it. A ladder always takes each line to a lot of its own, so it pairs people with things, which a draw for places does not do. In the story the five visitors use one in November to draw their host families.]
   block(breakable: false, {
     par[It has one weakness to find. With few legs, a line tends to end near where it started. This table gives the chance, in per cent to the nearest whole number, that the line on the far left ends at each lot, when the legs are drawn at random between neighbouring lines. An even draw would give #LD.even to each.]
-    g-table(([Legs on the ladder], ..range(1, LD.lines + 1).map(i => [Lot #i])), LD.random.map(r => ([#r.legs], ..r.ends.map(e => [#e]))), (1.6fr,) + (1fr,) * LD.lines)
+    g-table(([Legs on the ladder], ..range(1, LD.lines + 1).map(i => [Lot #i])), LD.random.map(r => ([#r.legs], ..r.ends.enumerate().map(((i, e)) => if r.tiny.at(i) [less than 1] else [#e]))), (1.6fr,) + (1fr,) * LD.lines)
   })
-  par[So a class that wants a fair ladder draws many legs, and lets many hands draw them. The last question on #page-of("activities", "d9-ladder2") leads there: with four legs, line 1 can reach lot #LD.lines only if every leg carries it one step to the right.]
+  par[So a class that wants a fair ladder draws many legs, and lets many hands draw them. The last question on #page-of("activities", "d9-ladder2") leads there: with four legs, line 1 can reach lot #LD.lines only if every leg carries it one step to the right. That is #num-word(LD.reach.four.ways) ladder in #LD.reach.four.of, and the table shows it as less than 1.]
   par[You need no visit and no partner school. Any five jobs and a board will do. One classmate's way of playing is not a whole country's, so let a learner who knows the game from home show how their family plays it.]
   par(text(size: 0.92em, fill: muted)[The facts about the ladder game and about gawi-bawi-bo are from Wikipedia's articles “Ghost Leg” and “Rock paper scissors”. Those about the beacon are from NIST's release of 11 June 2025, and those about SHA-256 from Wikipedia's article “SHA-2”. They were checked on #CHECKED. The speed of a guesser on #area-pages("Cybersecurity", "d9-guess") of the Cybersecurity textbook is a supposition, and that page says so.])
 

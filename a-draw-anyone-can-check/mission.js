@@ -33,7 +33,7 @@
     first: { group: '', one: '', both: '', guess: '', how: '', t0: 0, t1: 0 },
     ways: { a: '', b: '', c: '', own: '', pick: '', why: '', whyNot: '' },
     sim: { n: '41', k: '22', last: null, why: '' },
-    real: { school: '', phase: '', places: '', applicants: '', missing: '' },
+    real: { school: '', year: '', phase: '', group: '', places: '', applicants: '', missing: '' },
     draw: { list: Draw.SAMPLE.list, places: '5', secret: '', pub: '', published: null, done: null, claimList: '', claimCommit: '' },
     own: { same: '', bug: '' },
     rand: { person: [], seed: '2027', quantum: '', know1: '', check1: '', know2: '', check2: '', know3: '', check3: '', secretFrom: '', pubFrom: '', why: '' },
@@ -198,10 +198,13 @@
         field('The count and the exact chance differ a little. Why?', 'sim.why', { area: true, rows: 2 })),
       h('section', { class: 'card do' },
         h('h3', {}, 'One real school'),
-        h('p', {}, 'MOE publishes the numbers for each school and each phase of a past year, on ', out(MOE_DATA, 'Vacancies and balloting data'), '. Find a school near you and one phase in which a ballot was held. The page gives the places in the ballot and the applicants in it.'),
+        h('p', {}, 'MOE publishes the numbers for each school and each phase of a past year, on ', out(MOE_DATA, 'Vacancies and balloting data'), '. Find a school near you and one phase in which a ballot was held. The page gives the year, who the ballot was for, the places in the ballot and the applicants in it.'),
         h('div', { class: 'row' },
           h('div', { style: 'flex:1 1 14rem' }, field('School', 'real.school')),
+          h('div', { style: 'flex:0 1 8rem' }, field('Year', 'real.year', { type: 'number', inputmode: 'numeric', min: 2000, max: 2100 })),
           h('div', { style: 'flex:0 1 8rem' }, field('Phase', 'real.phase'))),
+        h('div', { class: 'row' },
+          h('div', { style: 'flex:1 1 20rem' }, field('Who the ballot was for', 'real.group', { hint: 'For example: Singapore Citizen children who live within 1 km of the school.' }))),
         h('div', { class: 'row' },
           h('div', { style: 'flex:0 1 11rem' }, field('Places in the ballot', 'real.places', { type: 'number', inputmode: 'numeric', min: 1 })),
           h('div', { style: 'flex:0 1 11rem' }, field('Applicants in it', 'real.applicants', { type: 'number', inputmode: 'numeric', min: 1 }))),
@@ -512,7 +515,7 @@
     const r = S.sim.last;
     add(r && r.runs ? `Chances: ${r.k} places among ${r.n} entries. Exact ${pc1(r.k / r.n)}. In ${Lib.group(r.runs)} ballots, entry 1 got a place ${Lib.group(r.one)} times and entries 1 and 2 both did ${Lib.group(r.both)} times.` : 'Chances: the ballot has not been run yet.');
     kv('Why the count and the exact chance differ', S.sim.why);
-    add(`A real school: ${text(S.real.school) || '(nothing yet)'}, phase ${text(S.real.phase) || '?'}, ${text(S.real.places) || '?'} places in the ballot, ${text(S.real.applicants) || '?'} applicants in it.`); kv('What the numbers do not tell a family', S.real.missing);
+    add(`A real school: ${text(S.real.school) || '(nothing yet)'}, year ${text(S.real.year) || '?'}, phase ${text(S.real.phase) || '?'}, ${text(S.real.places) || '?'} places in the ballot, ${text(S.real.applicants) || '?'} applicants in it.`); kv('Who the ballot was for', S.real.group); kv('What the numbers do not tell a family', S.real.missing);
     const P = S.draw.published, d = S.draw.done;
     add(P ? `Practice draw published on ${when(P.t)}. List ${P.listPrint}. Commitment ${P.commitment}.` : 'Practice draw: nothing published yet.');
     if (d) add(`Drawn on ${when(d.t)}. ${d.ok ? 'The list and the secret matched what was published.' : d.flags.join(' ')}${d.noPub ? ' No public number.' : ''}`, `Secret revealed: ${text(S.draw.secret)}. Public number: ${text(S.draw.pub) || '(none)'}. Seed ${d.seed}.`, `Winners: ${d.order.slice(0, d.places).join(', ')}.`);
