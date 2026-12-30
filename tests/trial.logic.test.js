@@ -190,12 +190,12 @@ assert.equal((layout.slice(layout.indexOf('#let report-pages'), layout.indexOf('
   assert.equal(kindOf('AES'), 'sym');
   const guesses = [5, 15, 30];                                                               // three guesses for z: soon, in the middle and late
   const signature = Key.judge('sig', 40, 3, guesses), exchange = Key.judge('kx', 40, 3, guesses), aes = Key.judge('sym', 40, 3, guesses);
-  assert.ok(signature.harvest === false && signature.text.startsWith('A copy made today exposes nothing.'));
+  assert.ok(signature.harvest === false && signature.text.startsWith('A signature hides nothing, so copying one today gains nothing.'));
   assert.ok(exchange.harvest === true && exchange.n === 3);                                  // private for 40 years: exposed for every guess
   assert.equal(aes.n, 0);                                                                    // the first record's row with only AES-256 is not urgent
-  assert.ok(page.includes('Breaks it. From then on a signature can be forged. A copy made today exposes nothing.'));
+  assert.ok(page.includes('Breaks it. From then on a signature can be forged. A signature hides nothing, so copying one today gains nothing.'));
   assert.ok(page.includes('Breaks it. A copy of the data made today can be read then.'));
-  assert.ok(t.includes('Its signature is ECDSA') && t.includes('a copy made today exposes nothing') && t.includes('Its key is agreed with RSA'));
+  assert.ok(t.includes('Its signature is ECDSA') && t.includes('a signature hides nothing, so copying one today gains nothing') && t.includes('Its key is agreed with RSA'));
   assert.ok(t.includes('private for 40 years') && t.includes('made three guesses and did the sum for each'));
   // not the twist of the story in the books, which is the reply about AES-256
   assert.ok(read('harvest-now-decrypt-later', 'book.typ').includes('Everything in our app is encrypted with AES-256'));

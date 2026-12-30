@@ -162,19 +162,24 @@ const KEY = 'huat-harvest-now-decrypt-later-1';
   await p.locator('details summary').click();
   assert.ok((await main()).includes('Read and ask only.'));
 
-  // Plan: the sum for each row at risk, dated lines, and one question
+  // Plan: a sum for each row that takes one, dated lines, and one question
   await part(p, 'Plan');
-  assert.ok((await main()).includes('Type y and three guesses for z to see the sum for each row.'));
+  assert.ok((await main()).includes('Type y and three guesses for z to see the sums.'));
+  // the sum says what could happen, and which rows it is for, before any number is typed
+  assert.ok((await main()).includes('If x + y is more than z, a copy made today could be read while the secret still matters, and the time to worry is now.'));
+  assert.ok((await main()).includes('The sum is for rows where a classical key exchange keeps a secret. A classical signature hides nothing, so x drops out, and the change is too late only when y is more than z.') && (await main()).includes('Every other row gets no sum.'));
+  assert.ok(!(await main()).includes('will be exposed') && !(await main()).includes('exposes nothing'), 'the page no longer says that a secret will be exposed');
+  assert.ok((await main()).includes('A line that moves or deletes a record needs two checks, in this order: the copy that is kept opens, and only then is the other one cleared. You write the steps, and the keeper does them.'));
   await p.fill('#f-plan-y', '2'); await p.fill('#f-plan-z1', '5'); await p.fill('#f-plan-z2', '10'); await p.fill('#f-plan-z3', '25');
   const sums = async () => (await p.locator('ul.sums li').allInnerTexts()).map((r) => r.replace(/\s+/g, ' ').trim());
   assert.deepEqual(await sums(), [
-    '1. Family scans on a cloud drive. x + y = 40 + 2 = 42. Exposed if z = 5. Exposed if z = 10. Exposed if z = 25.',
+    '1. Family scans on a cloud drive. x + y = 40 + 2 = 42. At risk if z = 5. At risk if z = 10. At risk if z = 25.',
     '4. The app’s update signature. A signature, so only y counts: y = 2. In time if z = 5. In time if z = 10. In time if z = 25.',
     '8. A one-day chat about lunch. x + y = 1 + 2 = 3. In time if z = 5. In time if z = 10. In time if z = 25.',
   ]);
   await p.fill('#f-plan-y', '12');
   assert.equal((await sums())[1], '4. The app’s update signature. A signature, so only y counts: y = 12. Too late if z = 5. Too late if z = 10. In time if z = 25.');
-  assert.equal((await sums())[2], '8. A one-day chat about lunch. x + y = 1 + 12 = 13. Exposed if z = 5. Exposed if z = 10. In time if z = 25.');
+  assert.equal((await sums())[2], '8. A one-day chat about lunch. x + y = 1 + 12 = 13. At risk if z = 5. At risk if z = 10. In time if z = 25.');
   await p.fill('#f-plan-y', '2');
   await p.fill('#f-plan-zwhy', 'NIST’s dates and one recent estimate.');
   assert.equal(await p.locator('.irow').count(), 4);

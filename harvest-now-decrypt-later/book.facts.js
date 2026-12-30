@@ -188,7 +188,7 @@ const mosca = {
   records: [...keepers.wen.records, ...keepers.adi.records].map(([what, x]) => ({ what, x, total: x + Y, worry: zs.map((z) => H.worry(x, Y, z)), n: zs.filter((z) => H.worry(x, Y, z)).length })),
   dinner: { x: 0, total: Y, n: zs.filter((z) => H.worry(0, Y, z)).length },
 };
-if (mosca.records[0].n !== 3 || mosca.records[1].n !== 1 || mosca.dinner.n !== 0) fail('the recipes should be exposed for all three guesses, the accounts for the soonest only, and a message about dinner for none');
+if (mosca.records[0].n !== 3 || mosca.records[1].n !== 1 || mosca.dinner.n !== 0) fail('the recipes should be at risk for all three guesses, the accounts for the soonest only, and a message about dinner for none');
 
 // ---------- real keys: the records of ordinary computers ----------
 // RSA-250: the announcement of 28 February 2020 (the site links to it). RSA-260: Eric Lu's post at

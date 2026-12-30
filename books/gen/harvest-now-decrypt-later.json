@@ -1179,7 +1179,7 @@
      "worry": 0,
      "of": 3,
      "harvest": false,
-     "says": "A copy made today exposes nothing. But the signature can be forged once a large quantum computer exists, so it must be replaced before then.",
+     "says": "A signature hides nothing, so copying one today gains nothing. But the signature can be forged once a large quantum computer exists, so it must be replaced before then.",
      "sums": [
       false,
       false,
@@ -3027,7 +3027,7 @@
             {
              "x": [
               {
-               "s": "Breaks it. From then on a signature can be forged. A copy made today exposes nothing."
+               "s": "Breaks it. From then on a signature can be forged. A signature hides nothing, so copying one today gains nothing."
               }
              ]
             }
@@ -4105,7 +4105,15 @@
           "t": "p",
           "x": [
            {
-            "s": "If x + y is more than z, the secret will be exposed, and the time to worry is now. Nobody knows z, so make three guesses: soon, in the middle and late."
+            "s": "If x + y is more than z, a copy made today could be read while the secret still matters, and the time to worry is now. Nobody knows z, so make three guesses: soon, in the middle and late."
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "The sum is for rows where a classical key exchange keeps a secret. A classical signature hides nothing, so x drops out, and the change is too late only when y is more than z. A record that must be trusted for decades has to be signed again before then. Every other row gets no sum."
            }
           ]
          },
@@ -4183,7 +4191,7 @@
             "k": "out",
             "x": [
              {
-              "s": "Type y and three guesses for z to see the sum for each row."
+              "s": "Type y and three guesses for z to see the sums."
              }
             ]
            }
@@ -4505,6 +4513,15 @@
           "x": [
            {
             "s": "A line can be small. Examples: move the family’s scans to a service that states how it protects them, delete the copies that are no longer needed, turn on updates for an old phone, ask one provider a question."
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "k": "hint",
+          "x": [
+           {
+            "s": "A line that moves or deletes a record needs two checks, in this order: the copy that is kept opens, and only then is the other one cleared. You write the steps, and the keeper does them."
            }
           ]
          }
@@ -5729,7 +5746,7 @@
         {
          "x": [
           {
-           "s": "Do the sum for each row. Write dated lines. Draft one question for a provider."
+           "s": "Sort the rows and do the sums. Write dated lines. Draft one question for a provider."
           }
          ]
         }

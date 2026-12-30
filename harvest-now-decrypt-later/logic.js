@@ -112,7 +112,7 @@ const Hnd = (() => {
   // What a row of the inventory faces. zs holds the three guesses for z.
   const judge = (kind, x, y, zs) => {
     if (kind === 'kx') { const n = zs.filter((z) => worry(x, y, z)).length; return { n, of: zs.length, harvest: true, text: 'A copy made today can be read once a large quantum computer exists.' }; }
-    if (kind === 'sig') { const n = zs.filter((z) => y > z).length; return { n, of: zs.length, harvest: false, text: 'A copy made today exposes nothing. But the signature can be forged once a large quantum computer exists, so it must be replaced before then.' }; }
+    if (kind === 'sig') { const n = zs.filter((z) => y > z).length; return { n, of: zs.length, harvest: false, text: 'A signature hides nothing, so copying one today gains nothing. But the signature can be forged once a large quantum computer exists, so it must be replaced before then.' }; }
     if (kind === 'kxpq' || kind === 'sigpq') return { n: 0, of: zs.length, harvest: false, text: 'No quantum attack on it is known. The algorithms are new, which is why a hybrid keeps an older one beside them.' };
     if (kind === 'sym') return { n: 0, of: zs.length, harvest: false, text: 'A quantum computer weakens it in theory and does not break it. Check how its key is agreed or wrapped, because that part may be classical.' };
     if (kind === 'hash') return { n: 0, of: zs.length, harvest: false, text: 'A quantum computer weakens it in theory and does not break it. A weak password is the bigger risk.' };

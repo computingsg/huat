@@ -421,7 +421,7 @@
         K.table(['Kind', 'Names you may find', 'What a large quantum computer does'], [
           ['Key exchange: classical', 'RSA, Diffie-Hellman, ECDH, X25519', 'Breaks it. A copy of the data made today can be read then.'],
           ['Key exchange: hybrid or new', 'ML-KEM, X25519MLKEM768, PQ3', 'No attack is known.'],
-          ['Signature: classical', 'RSA, ECDSA, Ed25519', 'Breaks it. From then on a signature can be forged. A copy made today exposes nothing.'],
+          ['Signature: classical', 'RSA, ECDSA, Ed25519', 'Breaks it. From then on a signature can be forged. A signature hides nothing, so copying one today gains nothing.'],
           ['Signature: new', 'ML-DSA, SLH-DSA', 'No attack is known.'],
           ['Symmetric encryption', 'AES, ChaCha20', 'Weakens it in theory. It is not broken.'],
           ['Hash or password hash', 'SHA-256, Argon2', 'Weakens it in theory. It is not broken.'],
@@ -450,17 +450,16 @@
     const lines = h('ol', { class: 'irows' });
     const drawSums = () => {
       const y = whole(S.plan.y), z = zs(), f = filled();
-      if (y === null || z.some((v) => v === null)) { put(sums, h('div', { class: 'out' }, 'Type y and three guesses for z to see the sum for each row.')); return; }
+      if (y === null || z.some((v) => v === null)) { put(sums, h('div', { class: 'out' }, 'Type y and three guesses for z to see the sums.')); return; }
       const at = f.filter((r) => r.kind === 'kx' || r.kind === 'sig');
       if (!at.length) { put(sums, h('div', { class: 'out' }, f.length ? 'No row of your inventory uses a classical key exchange or a classical signature yet.' : 'Fill in the Inventory part first.')); return; }
       const cell = (bad, late, v) => [' ', h('span', { class: bad ? 'flag' : 'fine' }, bad ? late : 'In time'), ` if z = ${v}.`];
       put(sums, h('ul', { class: 'plain sums' }, at.map((r) => {
         const x = whole(r.years) || 0;
         return h('li', {}, h('b', {}, `${r.i + 1}. ${text(r.what)}. `), r.kind === 'kx'
-          ? [`x + y = ${x} + ${y} = ${x + y}.`, z.map((v) => cell(Hnd.worry(x, y, v), 'Exposed', v))]
+          ? [`x + y = ${x} + ${y} = ${x + y}.`, z.map((v) => cell(Hnd.worry(x, y, v), 'At risk', v))]
           : [`A signature, so only y counts: y = ${y}.`, z.map((v) => cell(y > v, 'Too late', v))]);
-      })),
-      p('For a key exchange, the secret is exposed when x + y is more than z. For a signature, a copy made today exposes nothing, so the change is too late only when y is more than z. A record that must be trusted for decades has to be signed again before then.', 'hint'));
+      })));
     };
     const drawLines = () => put(lines, S.plan.lines.map((x, i) => h('li', { class: 'irow' },
       h('span', { class: 'n' }, 'Line ' + (i + 1)),
@@ -479,7 +478,8 @@
           h('li', {}, h('b', {}, 'x'), ' is how long the secret must stay private. You wrote it for each row.'),
           h('li', {}, h('b', {}, 'y'), ' is how long it takes to change the system.'),
           h('li', {}, h('b', {}, 'z'), ' is how long until a quantum computer can break the key.')),
-        p('If x + y is more than z, the secret will be exposed, and the time to worry is now. Nobody knows z, so make three guesses: soon, in the middle and late.'),
+        p('If x + y is more than z, a copy made today could be read while the secret still matters, and the time to worry is now. Nobody knows z, so make three guesses: soon, in the middle and late.'),
+        p('The sum is for rows where a classical key exchange keeps a secret. A classical signature hides nothing, so x drops out, and the change is too late only when y is more than z. A record that must be trusted for decades has to be signed again before then. Every other row gets no sum.'),
         h('div', { class: 'row' },
           h('div', { style: 'flex:0 1 9rem' }, field('y, in years', 'plan.y', { inputmode: 'numeric' })),
           h('div', { style: 'flex:0 1 9rem' }, field('z, soon', 'plan.z1', { inputmode: 'numeric' })),
@@ -493,7 +493,8 @@
         p('MAS proposed an order for financial institutions: an inventory, then a plan by 31 December 2027, the critical systems by 31 December 2030, and everything else by 31 December 2034. It was a proposal for consultation, not a rule. Write your own plan in the same form. Put first the rows where a copy made today can be read later.'),
         lines,
         h('div', { class: 'row' }, h('button', { class: 'btn quiet', type: 'button', onclick: () => { if (S.plan.lines.length >= 12) return; S.plan.lines.push(line()); changed('plan.add'); drawLines(); } }, 'Add a line')),
-        p('A line can be small. Examples: move the family’s scans to a service that states how it protects them, delete the copies that are no longer needed, turn on updates for an old phone, ask one provider a question.', 'hint')),
+        p('A line can be small. Examples: move the family’s scans to a service that states how it protects them, delete the copies that are no longer needed, turn on updates for an old phone, ask one provider a question.', 'hint'),
+        p('A line that moves or deletes a record needs two checks, in this order: the copy that is kept opens, and only then is the other one cleared. You write the steps, and the keeper does them.', 'hint')),
       h('section', { class: 'card do' },
         h('h3', {}, 'One question for a provider'),
         p('Choose the row that matters most among those you could not find out. Write one short, polite question to the provider. Send it only if your mentor agrees, and send it once. Write as yourself, not for a school or an organisation.'),
@@ -695,7 +696,7 @@
         ['1', 'Meet, Think first', '2.5', 'Interview the keeper. Break two tiny keys by hand. Record a classmate’s message with the first card of the Maths part, so that it can wait for four weeks.'],
         ['2', 'Three ways, Maths', '3', 'Sketch three ways. Check the hand working, count the search and simulate a measurement.'],
         ['3', 'Inventory', '3', 'List at least eight places where cryptography is used, with where each fact was found.'],
-        ['4', 'Plan', '2.5', 'Do the sum for each row. Write dated lines. Draft one question for a provider.'],
+        ['4', 'Plan', '2.5', 'Sort the rows and do the sums. Write dated lines. Draft one question for a provider.'],
         ['5', 'Break', '2', 'Break the recorded key and read the message. Swap plans with a classmate.'],
         ['6', 'The twist', '1', 'Give the twist. Learners change the plan.'],
         ['7', 'Explain and pass on', '2', 'One page for the keeper, read by the keeper. Explain from the mathematics.'],

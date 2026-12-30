@@ -604,6 +604,14 @@
   let worry = site-card(m, "build-and-break", "When to worry", part: "Plan")
   let wf = all-blocks(inside(worry)).filter(b => b.t == "field").map(f => plain(f.label))
   if wf != ("y, in years", "z, soon", "z, middle", "z, late", "Why I chose these three guesses for z") { panic(m.name + ": the site's card for the sum has other boxes now") }
+  // The site works a sum only for a classical key exchange (x + y) and for a classical signature (y alone), and says so
+  // in a paragraph. On paper the learner sorts each row first, so the same rule stands beside the table, with the
+  // names of the two kinds as the inventory's own page prints them.
+  let which = plain(nth(inside(worry), "p", 3).x)
+  if not which.starts-with("The sum is for rows where a classical key exchange keeps a secret.") or not which.ends-with("Every other row gets no sum.") { panic(m.name + ": the site no longer says which rows get a sum") }
+  let kind-s = picks.at(0).options.find(o => o.starts-with("Key exchange: classical"))
+  let kind-p = picks.at(0).options.find(o => o.starts-with("Signature: classical"))
+  if kind-s == none or kind-p == none { panic(m.name + ": the site's inventory no longer names a classical key exchange and a classical signature") }
   page-title(above: part-no("Plan"))[#worry.title]
   spread(
     card(title: [Three numbers of years], {
@@ -614,7 +622,12 @@
     }),
     build(title: "My sums", {
       block(below: 3mm, { set par(leading: 1.2em); [#wf.at(0): #sbox() #h(4mm) #wf.at(1): #sbox() #h(4mm) #wf.at(2): #sbox() #h(4mm) #wf.at(3): #sbox()] })
-      w-table(([Row of my inventory], [x], [x + y], [More than z, soon?], [More than z, middle?], [More than z, late?]), inv-rows.len(), (1.6fr, 0.5fr, 0.6fr, 1fr, 1fr, 1fr), cell: (r, c) => if c == 0 { num(r + 1) } else { none }, h: 7.4mm)
+      block(below: 2.6mm, { set text(size: 0.9em); set par(leading: 0.55em)
+        [Sort each row first, by its kind on #page-of("activities", "h11-list"). #linebreak()
+         #text(weight: 700)[S] for “#kind-s”: it keeps a secret. Write x and x + y. #linebreak()
+         #text(weight: 700)[P] for “#kind-p”: it proves who signed and hides nothing, so x drops out. Write y alone. #linebreak()
+         #text(weight: 700)[A line] through every other row, which gets no sum. If it says “#picks.at(0).options.last()”, it gets a question in your plan.] })
+      w-table(([Row of my inventory], [S, P or a line], [x], [x + y, or y], [More than z, soon?], [More than z, middle?], [More than z, late?]), inv-rows.len(), (1.25fr, 0.75fr, 0.45fr, 0.7fr, 0.95fr, 0.95fr, 0.95fr), cell: (r, c) => if c == 0 { num(r + 1) } else { none }, h: 7.4mm)
     }),
     hint[#say(m, kind-of(worry, "note").x)],
     { ask(wf.at(4)); lines(3) },
@@ -654,7 +667,9 @@
         [Which of the keeper’s records could a person copy with no codebreaking at all? Who?])
       w-table(([What the letters make me ask], [My answer]), qs.len(), (1fr, 1.25fr), cell: (r, c) => if c == 0 { qs.at(r) } else { none }, h: 19mm, size: 0.9em)
     }),
-    { ask[What does your own family or community keep closed? For how long, and who decided?]; lines(2) },
+    { ask[What does your own family or community keep closed? For how long, and who decided?]
+      block(below: 1mm, hint[You may leave this empty, keep what you write to yourself, or answer for Wen’s family in the story.])
+      lines(2) },
     foot: read-cyb("h11-quiet"))
   pagebreak()
 
@@ -665,13 +680,13 @@
   let plan-rows = rows-of(build-part("Plan"), "irows")
   let plan-labels = row-labels(plan-rows.first())
   if plan-labels != ("What will change", "By when", "Who acts", "How we will know that it is done") { panic(m.name + ": a line of the site's plan has other boxes now") }
-  let wens-line = ([Move the photographs of the notebook out of the family chat, into one drive that says how it protects them], [#WEN-DATE], [My aunt, with me], [The chat holds no photograph of the notebook])
+  let wens-line = ([Move the photographs of the notebook out of the family chat, into one drive that says how it protects them], [#WEN-DATE], [My aunt. I write the steps], [She opens one photograph from the drive. After that, the chat holds none])
   page-title(above: part-no("Plan"))[A dated plan]
   spread(
     par(told("build-and-break", "MAS proposed an order", part: "Plan")),
     [Write the plan for your keeper. The mission asks for at least three lines with dates. The first line here is Wen’s.],
     w-table(plan-labels.map(l => [#l]), 6, (1.6fr, 0.72fr, 0.8fr, 1.3fr), cell: (r, c) => if r == 0 { text(style: "italic", wens-line.at(c)) } else { none }, h: 21mm, size: 0.82em),
-    hint[#line-of("build-and-break", "A line can be small.", part: "Plan")],
+    hint[#line-of("build-and-break", "A line can be small.", part: "Plan") #line-of("build-and-break", "A line that moves or deletes a record", part: "Plan")],
     foot: read-cyb("h11-first", last: "h11-both"))
   pagebreak()
 
@@ -874,7 +889,7 @@
   shown: [A signature was real when it was made. Later, anyone can make one like it. Is the old one still proof?],
   who: [No owner means that nobody can order the change. Who is responsible if it comes too late?],
   lost: [Adi and Wen each say that a promise is broken. Can both be right?],
-  home: [The agreement is no secret, and it still needs protecting. From what?],
+  home: [A signature keeps nothing secret, and it still needs protecting. From what?],
 )
 
 // =====================================================================================================================
@@ -1143,14 +1158,14 @@
   let soon-only = MO.records.filter(r => r.worry == (true, false, false))
   if MO.records.len() != 6 or all3 != 4 or MO.dinner.n != 0 or MO.y != INV.y or MO.zs != INV.zs or soon-only.len() != 1 or not soon-only.first().what.contains("accounts") or MO.records.filter(r => r.n == 3).any(r => r.x < 30) { panic(m.name + ": the sums of years no longer come out as the Cybersecurity page tells") }
   let mosca-card = site-card(m, "build-and-break", "When to worry", part: "Plan")
-  if not plain(nth(inside(mosca-card), "p", 2).x).starts-with("If x + y is more than z, the secret will be exposed") { panic(m.name + ": the site no longer states the sum of years in these words") }
+  if not plain(nth(inside(mosca-card), "p", 2).x).starts-with("If x + y is more than z, a copy made today could be read while the secret still matters") { panic(m.name + ": the site no longer states the sum of years in these words") }
   spread(
-    [The sum on your page uses three numbers of years. x is how long the secret must stay private. y is how long it takes to change the system. z is how long until a quantum computer can break the key. If x + y is more than z, the secret will be exposed.],
-    [Nobody knows z. Wen and Adi wrote y = #MO.y, and guessed z three times: #and-list(MO.zs) years, for #INV.guesses.soon, #INV.guesses.middle and #INV.guesses.late. Here are the records of their two keepers, and one message more.],
+    [The sum on your page uses three numbers of years. x is how long the secret must stay private. y is how long it takes to change the system. z is how long until a quantum computer can break the key. If x + y is more than z, a copy made today could be read while the secret still matters.],
+    [Nobody knows z. Wen and Adi wrote y = #MO.y, and guessed z three times: #and-list(MO.zs) years, for #INV.guesses.soon, #INV.guesses.middle and #INV.guesses.late. Here are the records of their two keepers, and one message more, as if each were sent under a classical key exchange.],
     l-table(([The record], [x], [x + y], ..MO.zs.map(z => [More than #z?])),
       MO.records.map(r => ([#r.what], [#r.x], [#r.total], ..r.worry.map(yes-no))) + (([A message about Friday’s dinner], [#MO.dinner.x], [#MO.dinner.total], ..MO.zs.map(z => yes-no(MO.dinner.total > z))),),
       (2.6fr, 0.4fr, 0.6fr, 1fr, 1fr, 1fr), size: 0.9em, pad: 1.6mm),
-    [#cap(num-word(all3)) of the six records are exposed under all three guesses. So for a record that must stay private for 30 years or more, the answer does not wait for a good guess of z. The stall’s accounts are exposed only under the soonest guess, and the message about dinner under none.],
+    [#cap(num-word(all3)) of the six records are at risk under all three guesses. So for a record that must stay private for 30 years or more, the answer does not wait for a good guess of z. The stall’s accounts are at risk only under the soonest guess, and the message about dinner under none. At risk means that a copy could be read in time to matter. It does not mean that anyone has made a copy.],
     recall("value/worth-depends-on-who", STAGE, [Who would still want Ah Ma’s recipes in 30 years? Who would want the accounts of #INV.year?]),
     idea-of("value/a-secret-has-a-lifetime", "Cybersecurity")[So sort the records by x first. The long-lived ones lead the plan, whatever anyone believes about quantum computers.],
     mebi-asks(ASK.life),
@@ -1368,13 +1383,13 @@
   // ---- signatures at home ----
   ref-mark("h11-home")
   page-title[Signatures at home]
-  if sig.kind != "sig" or sig.sums != (false, false, false) or not sig.what.contains("tenancy agreement") or not sig.says.contains("A copy made today exposes nothing") or INV.y >= INV.zs.first() { panic(m.name + ": the signed agreement in the sample inventory is no longer as the Web3 page tells") }
+  if sig.kind != "sig" or sig.sums != (false, false, false) or not sig.what.contains("tenancy agreement") or not sig.says.contains("A signature hides nothing, so copying one today gains nothing") or INV.y >= INV.zs.first() { panic(m.name + ": the signed agreement in the sample inventory is no longer as the Web3 page tells") }
   lean("proof/a-signature-can-expire", STAGE)
   let until = INV.year + sig.x
   spread(
     [One row of Wen’s inventory is a signature: the tenancy agreement of the stall, a PDF that both sides signed. Its signature panel says “#sig.found”. Her aunt needs the agreement for #sig.x years, until #until.],
-    [A copy of this PDF exposes nothing, because both sides know what it says. The risk is another one. After a break, someone could make a second agreement with other terms, and its signature would check.],
-    [So the sum of years changes for a signature. A copy that is made today does no harm, and x drops out. What matters is whether the signature can be replaced before the break: is y more than z? Wen’s y is #INV.y years, and her soonest guess for z is #INV.zs.first(). So there is time, and it has an end.],
+    [A signature hides nothing. It shows who signed, and that the words have not changed. Anyone who holds a copy of this PDF can read its terms already, so keeping the terms private is the work of another row. The risk to the signature is another one. After a break, someone could make a second agreement with other terms, and its signature would check.],
+    [So the sum of years changes for a signature. Copying it today gains nothing, and x drops out. What matters is whether the signature can be replaced before the break: is y more than z? Wen’s y is #INV.y years, and her soonest guess for z is #INV.zs.first(). So there is time, and it has an end.],
     l-table(([What protects a signature that must last], [How]), (
       ([Sign again], [Both sides sign a fresh copy with a new algorithm, before the old one falls.]),
       ([Keep evidence of the date], [A fingerprint of the signed file, lodged with someone else today, shows later that this agreement existed before the break.]),
@@ -1401,7 +1416,7 @@
 } else if b.t == "radios" and b.options.any(o => plain(o).len() > 40) {
   // A legend that is already a whole sentence takes no colon.
   let colon = if plain(b.legend).ends-with(".") or plain(b.legend).ends-with("?") { () } else { ((s: ":"),) }
-  ((t: "p", x: (if type(b.legend) == str { ((s: b.legend),) } else { b.legend }) + colon), (t: "ul", k: "plain", i: b.options.map(o => (x: if type(o) == str { ((s: o),) } else { o }))))
+  ((t: "p", k: "with-next", x: (if type(b.legend) == str { ((s: b.legend),) } else { b.legend }) + colon), (t: "ul", k: "plain", i: b.options.map(o => (x: if type(o) == str { ((s: o),) } else { o }))))
 } else if "b" in b { let c = b; c.insert("b", for-print(b.b)); (c,) } else { (b,) }).join() }
 #let guide() = {
   let mc(title) = site-card(m, "mentor", title)
@@ -1539,7 +1554,7 @@
       (text(weight: 600)[Checking], [A tool does the four steps of Step 2 for any small N.], [On #page-of("activities", "h11-check"): N = #W.check.n with a = #W.check.a, and N = #W.fail33.n with a = #W.fail33.a and then with a = #W.ok33.a. The first choice for #W.fail33.n gives nothing, and the second gives the two primes.]),
       (text(weight: 600)[How the search grows], [The page counts the multiplications for #num-word(L.len()) keys, from #L.first().bits bits to #L.last().bits. From the first to the last, each extra bit multiplies the count by about #dec2(F.growth.perBit).], [On #page-of("activities", "h11-grow"): the learner counts the powers of #W.check.a for #and-list(BH.map(k => k.n)), and gets #and-list(BH.map(k => k.r)). Those counts grow by #dec1(BH.at(1).r / BH.at(0).r) times and then by #dec1(BH.at(2).r / BH.at(1).r) times, for one more bit each. Three small keys show that the search grows, and they cannot fix the rate. Read the table of #num-word(L.len()) keys in the Quantum textbook with a learner who had no screen.]),
       (text(weight: 600)[A measurement], [The page draws the chance of each of #MC.Q results for N = #MC.n, or of #MD.Q for N = #MD.n, and measures once at each press.], [On #pages-of("activities", "h11-measure", last: "h11-measure2"): four arrows for a machine of #A.Q results, two coins for its four likely results, and a die for the six likely results of N = #MD.n. A die makes the six equally likely and leaves the others out. On the site, one measurement for N = #MD.n gives the period about #pc(pct(MD.chance)) of the time.]),
-      (text(weight: 600)[The inventory and the plan], [The page keeps the rows, and works out the sum for each row.], [Tables on #page-of("activities", "h11-list") and #page-of("activities", "h11-plan"). The learner does each sum by hand, on #page-of("activities", "h11-worry").]),
+      (text(weight: 600)[The inventory and the plan], [The page keeps the rows, and works out a sum for each row that takes one.], [Tables on #page-of("activities", "h11-list") and #page-of("activities", "h11-plan"). The learner sorts the rows and does each sum by hand, on #page-of("activities", "h11-worry").]),
       (text(weight: 600)[Reading the message], [The page searches for the period, makes the private key, and shows the message.], [On #page-of("activities", "h11-read"): the learner finds the two primes of the N on the envelope, shows them to the classmate who sealed it, and opens it.]),
     ), (auto, 1fr, 1.5fr))
   }
@@ -1578,11 +1593,11 @@
     "What a quantum computer would measure": [Two pages of the Activities book stand for this tool. The learner draws four arrows for each result and adds them, tosses two coins, and rolls a die. The arrows are a simplified picture. The Quantum textbook says so on #area-pages("Quantum", "h11-arrows"), and names what they stand for.],
     "List every place": [The table of kinds and the list of where to look are on #page-of("activities", "h11-kinds"). The rule at the foot of that page comes first: read and ask only.],
     "My inventory": [The table is on #page-of("activities", "h11-list"), with one row of Wen's filled in. “Could not find out” is a kind. A row that says so is complete when it also says where the learner looked.],
-    "When to worry": [The learner writes y and three guesses for z, and does the sum for each row by hand. In the story Wen and Adi write y = #INV.y, and guess #and-list(INV.zs) years, for #and-list((INV.guesses.soon, INV.guesses.middle, INV.guesses.late)). Those guesses are made up. Ask where each of the learner's own comes from.],
+    "When to worry": [The learner writes y and three guesses for z, marks each row S, P or a line, and does a sum by hand for the rows marked S or P. In the story Wen and Adi write y = #INV.y, and guess #and-list(INV.zs) years, for #and-list((INV.guesses.soon, INV.guesses.middle, INV.guesses.late)). Those guesses are made up. Ask where each of the learner's own comes from.],
     "A dated plan": [Page #page-no("activities", "h11-plan") of the Activities book has room for six lines, and the first is Wen's. Look for the four parts of a line: what will change, by when, who acts, and how anyone will know that it is done. The two pages on the letters come just before it.],
-    "One question for a provider": [The question goes out only with your yes, once, and in the learner's own name. Page #page-no("activities", "h11-provider") of the Activities book has four endings, and each counts: no row left unknown, a draft, your no, or a question sent once.],
+    "One question for a provider": [The question goes out only with your yes, once, and in the learner's own name. Page #page-no("activities", "h11-provider") of the Activities book has four endings, and each counts: no row left unknown, a draft, your no, or a question sent.],
     "Read the message you recorded": [By hand the learner opens the envelope of week 1. With a = 2, #EV.works of the #EV.count products that the row of primes can give show their two primes. For the other #num-word(EV.count - EV.works) the learner has to choose another a, as in Step 2. The longest search with a = 2 is for #EV.longest.n, whose period is #EV.longest.r, so a pair may share it, or find the primes by trying them and say which way was quicker. The Solutions book lists every product.],
-    "Swap with a classmate": [The classmate reads the inventory and the plan only, as the keeper agreed in Step 1. Read a few of the reports. Each has one thing that is sound, one thing that is missing and one suggestion. In the Cybersecurity textbook, Adi asks where the #KW.records.at(2).at(1) years for the helpers' pay records came from, and Wen finds that she never asked.],
+    "Swap with a classmate": [The classmate reads the inventory and the plan only, as the keeper agreed in Step 1. Read a few of the reports yourself. In the Cybersecurity textbook, Adi asks where the #KW.records.at(2).at(1) years for the helpers' pay records came from, and Wen finds that she never asked.],
     "What a plan cannot fix": [For a copy that is already made, no line of the plan helps. Listen for what can still be done: change what the record gives access to where that is possible, tell the people whom it names, and keep less from now on.],
     "Each time you used AI": [The log is on #page-of("activities", "h11-cannot"), and its first entry is Wen's. A learner who used no AI tool writes that there, and it counts as an answer.],
     "One page for the keeper": [The page is written on #page-of("activities", "h11-page"), in under 300 words. The keeper reads it, and the learner writes what happened on #page-of("activities", "h11-explain"). That reading is the moment that tests the habit, which the site's note describes below.],
@@ -1636,7 +1651,7 @@
   for title in ("The moment that tests the habit", "What to look for") {
     let c = mc(title)
     block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title]))
-    show-blocks(m, inside(c).filter(b => b.t != "pick"), key: "mentor")
+    show-blocks(m, inside(c).filter(b => b.t != "pick"), key: "mentor", whole: 3)
     if title == "The moment that tests the habit" { in-books[In the story this moment is Adi's. His mother reads his page and names an old phone that holds every scan, on #page-of("activities", "h11-explain"). He adds the row, and tells her that his first page was wrong.] }
     let pick = inside(c).find(b => b.t == "pick")
     if pick != none {
@@ -1652,19 +1667,19 @@
   block(sticky: true)[Listen for these. Answer with a question, so that the learner does the thinking. The last column names a page to read together afterwards.]
   g-table(([A learner may say], [What may be behind it], [Ask back], [Read together]), (
     ([“Quantum computers will break all encryption.”], [One kind of lock is taken for every kind.], [“Which rows of your inventory would break, and which would only be weakened?”], [Activities, #page-of("activities", "h11-kinds")]),
-    ([“It says AES-256, so it is safe.”], [The lock on the data is taken for the whole of the protection.], [“How do the two sides agree on that key?”], [Cybersecurity, #area-pages("Cybersecurity", "h11-locks")]),
+    ([“It says AES-256, so it is safe.”], [The data's lock is taken for the whole protection.], [“How do the two sides agree on that key?”], [Cybersecurity, #area-pages("Cybersecurity", "h11-locks")]),
     ([“No such computer exists, so there is no hurry.”], [The day of the break is taken for the day of the attack.], [“When was the copy made? How long must the record stay private?”], [Cybersecurity, #area-pages("Cybersecurity", "h11-cyb")]),
     ([“I factored #W.site.n by hand, so I can break a key.”], [A small case is taken to show the large one.], [“What did one more bit do to your count?”], [Quantum, #area-pages("Quantum", "h11-growth")]),
     ([“A quantum computer tries every answer at once.”], [A common picture stands in for what a measurement gives.], [“You get one number out. Which numbers are likely, and why those?”], [Quantum, #area-pages("Quantum", "h11-arrows")]),
-    ([“One measurement gives the period.”], [A clue is taken for an answer.], [“What did you do when the coins gave #A.peaks.at(0)? And when they gave #A.peaks.at(2)?”], [Quantum, #area-pages("Quantum", "h11-clue")]),
+    ([“One measurement gives the period.”], [A clue is taken for an answer.], [“What did you do when the coins gave #A.peaks.at(0)? And #A.peaks.at(2)?”], [Quantum, #area-pages("Quantum", "h11-clue")]),
     ([“The newest paper needs far fewer qubits, so it is nearly here.”], [An estimate is read as a forecast.], [“What does that paper assume? Has such a machine been built?”], [Quantum, #area-pages("Quantum", "h11-stands")]),
-    ([“The new algorithms are quantum-proof.”], [“No attack is known” is taken for a proof.], [“What happened to SIKE? What does a hybrid keep, and why?”], [Cybersecurity, #area-pages("Cybersecurity", "h11-both")]),
+    ([“The new algorithms are quantum-proof.”], [“No attack is known” is taken for a proof.], [“What happened to SIKE? Why keep a hybrid?”], [Cybersecurity, #area-pages("Cybersecurity", "h11-both")]),
     ([“I could not find out, so I left the row out.”], [A gap is taken for a failure.], [“Who could tell you? What would you ask them?”], [Cybersecurity, #area-pages("Cybersecurity", "h11-first")]),
     ([“If someone had broken it, we would have heard.”], [Silence is taken as evidence.], [“Who gains by telling? Who gains by keeping quiet?”], [Cybersecurity, #area-pages("Cybersecurity", "h11-quiet")]),
-    ([“Keep everything, to be safe.”], [Keeping is taken to cost nothing.], [“For how many years must each copy be guarded, and by whom?”], [Cybersecurity, #area-pages("Cybersecurity", "h11-less")]),
+    ([“Keep everything, to be safe.”], [Keeping is taken to cost nothing.], [“For how long must each copy be guarded, and by whom?”], [Cybersecurity, #area-pages("Cybersecurity", "h11-less")]),
     ([“Nobody can change a blockchain, so it is safe for good.”], [A strength is not yet seen as a cost.], [“Who changes its signatures, when they have to change?”], [Web3, #area-pages("Web3", "h11-who")]),
     ([“They should just freeze the old coins.”], [One side of a hard choice is left out.], [“Who loses under your choice? What would you say to them?”], [Web3, #area-pages("Web3", "h11-lost")]),
-    ([“The AI said that the app is safe.”], [An answer with no source is taken as a finding.], [“Where did it get that? Where could you read it yourself?”], [Activities, #page-of("activities", "h11-cannot")]),
+    ([“The AI said that the app is safe.”], [An answer with no source is taken as a fact.], [“Where did it get that? Where could you read it yourself?”], [Activities, #page-of("activities", "h11-cannot")]),
   ), (1fr, 0.9fr, 1.1fr, 0.62fr))
 
   // ---- only in the guide: less, and more ----

@@ -116,6 +116,8 @@
       let k = b.at("k", default: "")
       if k == "hint" { block(text(fill: muted, size: 0.95em, say(m, b.x))) }
       else if k == "out" { block(inset: (left: 3mm, y: 1.6mm, right: 3mm), stroke: (left: 2.4pt + edge), fill: soft, radius: (right: 2mm), say(m, b.x)) }
+      // a book may mark a line that must stay on the page of the block after it, such as a question above its answers
+      else if k == "with-next" { context block(sticky: true, above: par.spacing, below: par.spacing, say(m, b.x)) }
       else { par(say(m, b.x)) }
     } else if b.t == "h" { block(above: 1.1em, below: 0.55em, sticky: true, h-display(if b.n <= 2 { 1.25em } else { 1.08em }, say(m, b.x))) }
     else if b.t == "ul" or b.t == "ol" {
