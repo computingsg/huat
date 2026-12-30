@@ -1,13 +1,16 @@
 #!/bin/sh
-# Fetches the two typefaces of the books into books/typeset/fonts, which is not kept in the repository.
-# They are the site's own typefaces, as TTF files, because Typst cannot read the site's WOFF2 copies.
+# Fetches the three typefaces of the books into books/typeset/fonts, which is not kept in the repository.
+# Two are the site's own typefaces, as TTF files, because Typst cannot read the site's WOFF2 copies.
+# The third, Source Code Pro, is for code and fingerprints, which the site shows in the device's own monospace face.
 # Each file is named by the full commit of its maker's repository and checked against a SHA-256 sum,
-# so nobody can change what is fetched. Both typefaces are under the SIL Open Font License 1.1 (shared/fonts/ has the texts).
+# so nobody can change what is fetched. All three are under the SIL Open Font License 1.1 (shared/fonts/ has its text).
+# Source Code Pro is copyright 2023 Adobe, with Reserved Font Name 'Source', as Source Sans 3 is.
 set -eu
 cd "$(dirname "$0")/../typeset"
 mkdir -p fonts
 SANS=https://raw.githubusercontent.com/adobe-fonts/source-sans/6ff242b93a9b863cbe55a27630e0d2d26bcc11de/TTF
 BRIC=https://raw.githubusercontent.com/ateliertriay/bricolage/84745e5b96261ae5f8c6c856e262fe78d1d6efdd/fonts/ttf
+CODE=https://raw.githubusercontent.com/adobe-fonts/source-code-pro/d3f1a5962cde503f9409c21e58527611d4a19ef1/TTF
 get() { # address, file, sum
   if [ -f "fonts/$2" ] && echo "$3  fonts/$2" | sha256sum -c - >/dev/null 2>&1; then return 0; fi
   curl -fsSL --retry 3 -o "fonts/$2.part" "$1/$2"
@@ -24,4 +27,6 @@ get "$BRIC" BricolageGrotesque-Medium.ttf 1dd2a3b41e0ce8eff2d9000ce8e79e8a5d9d2f
 get "$BRIC" BricolageGrotesque-SemiBold.ttf 25534ff95de6305903a3f74b237f07d9e32adefec13d0f0a0d99a4b820c6a8cf
 get "$BRIC" BricolageGrotesque-Bold.ttf f83cb3f1ddb91bdb02868eeddb4f817b326aef993f96fe6f8a3b40b0f31c689b
 get "$BRIC" BricolageGrotesque-ExtraBold.ttf 20ca28c496aef07993031176c1a02da6959682abbc4cbf73776f83e63ef80c00
+get "$CODE" SourceCodePro-Regular.ttf 74bd80d3e42a08517cd7e1108ba3d86f2da29ac0f3065be95e0357956ab9db37
+get "$CODE" SourceCodePro-Semibold.ttf 014a0fdf42504ee1faf719a96eab5f9ffdade793f1d5c5729ad4606f2aedc765
 echo "The fonts are in books/typeset/fonts."

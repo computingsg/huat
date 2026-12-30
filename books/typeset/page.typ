@@ -18,6 +18,8 @@
 #let book-kind = state("huat-kind", "textbook")
 #let learner-kind(kind) = kind in ("textbook", "activities")
 // The body size grows smaller as the stage grows: about 50 words on a textbook page in Stages 1 and 2, about 300 from Stage 9.
+// Code and fingerprints. Typst sets raw text at 0.8 of the words around it, and this is a share of that: 0.9 in all.
+#let CODE-SIZE = 1.13em
 #let SIZES = (
   textbook: (19.5pt, 15pt, 13pt, 12pt, 11pt, 11pt),
   activities: (17pt, 14pt, 12.5pt, 11.5pt, 11pt, 11pt),
@@ -85,6 +87,7 @@
   set list(marker: text(fill: edge, sym.bullet), indent: 0.2em, body-indent: 0.55em)
   set enum(indent: 0.2em, body-indent: 0.55em)
   show link: it => it
+  show raw: set text(font: code-font, size: CODE-SIZE, features: ())
   circle-no.update(circle)
   book-kind.update(kind)
   body
@@ -106,6 +109,8 @@
   let part = latest(<part>)
   if chapter == none or part == none { return }
   if query(<chapter>).any(m => m.location().page() == here().page()) { return }
+  // The page that opens a part has its own band, and the chapter before it has ended.
+  if query(<part>).any(m => m.location().page() == here().page()) { return }
   let c = part-circle(part.n)
   let odd = calc.odd(here().page())
   let name = text(size: 9pt, fill: muted, weight: 600, chapter.title)
@@ -142,12 +147,15 @@
   set list(marker: text(fill: edge, sym.bullet), indent: 0.2em, body-indent: 0.55em)
   set enum(indent: 0.2em, body-indent: 0.55em)
   show link: it => it
+  show raw: set text(font: code-font, size: CODE-SIZE, features: ())
   circle-no.update(4)
   book-kind.update("textbook")
   body
 }
-// One part of an area textbook: the pages for one circle of two stages. It starts on the page where it is called.
+// One part of an area textbook: the pages for one circle of two stages. It starts on a new page, so that the page before
+// keeps the colour and the running head of its own part.
 #let part(n, body) = {
+  pagebreak(weak: true)
   circle-no.update(n + 3)
   set text(size: SIZES.textbook.at(n + 2))
   part-mark(n)
@@ -201,8 +209,10 @@
   })
 }
 
+// The typefaces, named on the page behind the cover. A book that prints code or fingerprints names the third one.
+#let SET-IN(code) = if code [Set in Bricolage Grotesque, Source Sans 3 and Source Code Pro, which are under the SIL Open Font License 1.1.] else [Set in Bricolage Grotesque and Source Sans 3, which are under the SIL Open Font License 1.1.]
 // The page behind the cover: what the book is, who may copy it, and where the site is.
-#let imprint(kind, circle, lines: ()) = {
+#let imprint(kind, circle, lines: (), code: false) = {
   let c = circle-of(circle)
   bare(fill: white, margin: (x: 24mm, top: 30mm, bottom: 24mm), {
     set text(size: 10.5pt, features: ())
@@ -215,7 +225,7 @@
     v(1fr)
     par[HUAT is the working title of this series. It takes its name from the missions site, #link("https://computing.sg/huat/")[computing.sg/huat].]
     par[© 2026 ComputingSG. Free to share and adapt for non-commercial use, with credit, under #link("https://creativecommons.org/licenses/by-nc-sa/4.0/")[CC BY-NC-SA 4.0]. Suggested credit: “HUAT by ComputingSG, https://computing.sg/huat/, CC BY-NC-SA 4.0”. For commercial use, ask first: hello\@computing.sg. The code that builds the books is under the MIT licence.]
-    par[Set in Bricolage Grotesque and Source Sans 3, which are under the SIL Open Font License 1.1.]
+    par(SET-IN(code))
   })
 }
 
@@ -253,7 +263,7 @@
     }))))
   })
 }
-#let area-imprint(area, lines: ()) = {
+#let area-imprint(area, lines: (), code: false) = {
   let a = area-of(area)
   bare(fill: white, margin: (x: 24mm, top: 30mm, bottom: 24mm), {
     set text(size: 10.5pt, features: ())
@@ -266,6 +276,6 @@
     v(1fr)
     par[HUAT is the working title of this series. It takes its name from the missions site, #link("https://computing.sg/huat/")[computing.sg/huat].]
     par[© 2026 ComputingSG. Free to share and adapt for non-commercial use, with credit, under #link("https://creativecommons.org/licenses/by-nc-sa/4.0/")[CC BY-NC-SA 4.0]. Suggested credit: “HUAT by ComputingSG, https://computing.sg/huat/, CC BY-NC-SA 4.0”. For commercial use, ask first: hello\@computing.sg. The code that builds the books is under the MIT licence.]
-    par[Set in Bricolage Grotesque and Source Sans 3, which are under the SIL Open Font License 1.1.]
+    par(SET-IN(code))
   })
 }

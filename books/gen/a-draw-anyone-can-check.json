@@ -2,7 +2,1612 @@
  "mission": "a-draw-anyone-can-check",
  "circle": 5,
  "address": "https://computing.sg/huat/a-draw-anyone-can-check/",
- "facts": {},
+ "facts": {
+  "school": {
+   "places": 60,
+   "applicants": 104,
+   "groups": [
+    38,
+    41,
+    15,
+    10
+   ],
+   "taken": 38,
+   "ballot": {
+    "group": 2,
+    "entries": 41,
+    "places": 22,
+    "without": 19
+   },
+   "one": {
+    "pct": 54,
+    "pct1": 53.7
+   },
+   "both": {
+    "second": [
+     21,
+     40
+    ],
+    "top": 462,
+    "bottom": 1640,
+    "lowest": [
+     231,
+     820
+    ],
+    "pct": 28,
+    "pct1": 28.2
+   },
+   "either": {
+    "pct": 79
+   },
+   "neither": {
+    "top": 342,
+    "bottom": 1640,
+    "pct": 21
+   },
+   "runs": 10000,
+   "expected": 5366,
+   "expectedBoth": 2817,
+   "usual": {
+    "one": {
+     "low": 5270,
+     "high": 5460,
+     "in100": 94
+    },
+    "both": {
+     "low": 2730,
+     "high": 2910,
+     "in100": 96
+    }
+   },
+   "slips": {
+    "everyApplicant": {
+     "top": 22,
+     "bottom": 104,
+     "pct": 21,
+     "count": 2115
+    },
+    "wholeSchool": {
+     "top": 60,
+     "bottom": 104,
+     "pct": 58,
+     "count": 5769
+    },
+    "sameTwice": {
+     "pct1": 28.8,
+     "count": 2879
+    }
+   }
+  },
+  "tiny": {
+   "entries": 3,
+   "places": 2,
+   "sets": [
+    "AB",
+    "AC",
+    "BC"
+   ],
+   "count": 3,
+   "withA": 2,
+   "withBoth": 1,
+   "one": [
+    2,
+    3
+   ],
+   "second": [
+    1,
+    2
+   ],
+   "both": [
+    1,
+    3
+   ],
+   "sameTwice": [
+    4,
+    9
+   ]
+  },
+  "yours": {
+   "entries": 5,
+   "places": 2,
+   "sets": [
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "BC",
+    "BD",
+    "BE",
+    "CD",
+    "CE",
+    "DE"
+   ],
+   "count": 10,
+   "withA": 4,
+   "withBoth": 1,
+   "one": [
+    2,
+    5
+   ],
+   "second": [
+    1,
+    4
+   ],
+   "both": [
+    1,
+    10
+   ],
+   "sameTwice": [
+    4,
+    25
+   ]
+  },
+  "cards": {
+   "pack": 41,
+   "dealt": 22,
+   "deals": 10,
+   "pairs": 16,
+   "learners": 32,
+   "wen": {
+    "got": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true
+    ],
+    "runs": 10,
+    "one": 8,
+    "both": 4,
+    "pct1": 80,
+    "bothPct1": 40,
+    "range": [
+     49,
+     94.3
+    ]
+   },
+   "each": [
+    8,
+    4,
+    4,
+    5,
+    3,
+    5,
+    6,
+    7,
+    5,
+    6,
+    5,
+    4,
+    6,
+    7,
+    6,
+    3
+   ],
+   "all": {
+    "runs": 160,
+    "one": 84,
+    "both": 36,
+    "pct1": 52.5,
+    "bothPct1": 22.5,
+    "range": [
+     44.8,
+     60.1
+    ]
+   },
+   "big": {
+    "runs": 10000,
+    "one": 5396,
+    "both": 2804,
+    "pct1": 54,
+    "bothPct1": 28,
+    "range": [
+     53,
+     54.9
+    ]
+   },
+   "least": 3,
+   "most": 8,
+   "missed": 0,
+   "usual": {
+    "one": {
+     "low": 3,
+     "high": 8,
+     "in100": 95
+    },
+    "both": {
+     "low": 1,
+     "high": 5,
+     "in100": 93
+    }
+   }
+  },
+  "sample": {
+   "entries": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12"
+   ],
+   "places": 5,
+   "secret": "teh-tarik-0915",
+   "pub": "463251",
+   "listPrint": "dc4c99cdc3932de4a7c2fd11ccf4fdbd9be19e701afa9c3c29402470be5113e3",
+   "commitment": "023592f59730c57d84077944c8d860246ad67a23ede04e5ad8dd7ae41819c7c4",
+   "seed": "534aaec498163615c9ec3e3f79738ab661b441aa410f4007a7bc56b2c771f8ba",
+   "order": [
+    {
+     "entry": "E09",
+     "score": "1ddc20cfc8d21be05cd2ca73183e2e53360c56f2a392976fce176d2f5fd3bc71"
+    },
+    {
+     "entry": "E02",
+     "score": "20c8aeda312a77f7cf982d11548a20292150df95fe4504d4b29e878046f181e7"
+    },
+    {
+     "entry": "E06",
+     "score": "24604908735e86caadc9f5f0a98bde48879a551a04d6cbd9f31b7d87abccd0b2"
+    },
+    {
+     "entry": "E03",
+     "score": "34d57af117890432799f2a5616329b6409ddc481266c46c328497ca8868512fd"
+    },
+    {
+     "entry": "E08",
+     "score": "34d892e891d7dcf2f78025d28ab26b7e5579ed60e2ed56f49e1f1094d18f4692"
+    },
+    {
+     "entry": "E11",
+     "score": "6cba88f1365492e5d5210c29c555687182ed651d89f6cd002dc70d9f1a0de669"
+    },
+    {
+     "entry": "E10",
+     "score": "8876f21a841ecf8bee48cb130a48ebbf7f3e76be86c5695aa9482ec8795c8455"
+    },
+    {
+     "entry": "E05",
+     "score": "93b96eee66b3eb381386daa9ca9eb72b8a677cfcd40336fe52882ccbf489fcdc"
+    },
+    {
+     "entry": "E04",
+     "score": "e9f9397a4ed6924e869126203f2155ccd114c445516ed64bf13d0c8950b2e76b"
+    },
+    {
+     "entry": "E12",
+     "score": "ea9859cb40d3d93d604acea87b55c2a69ac9621aa17954ad19d944e1ab7e1fca"
+    },
+    {
+     "entry": "E01",
+     "score": "edfc406cd3fa3f8e608674a1e0748ab611362c90aa65b059bd893623e1add92c"
+    },
+    {
+     "entry": "E07",
+     "score": "f1968e841653bac3b52690b1f73d37c24245360dbb23661c562101c2ee0749aa"
+    }
+   ],
+   "winners": [
+    "E09",
+    "E02",
+    "E06",
+    "E03",
+    "E08"
+   ],
+   "python": "import hashlib\n\ndef fingerprint(text):\n    return hashlib.sha256(text.encode(\"utf-8\")).hexdigest()\n\nentries = [\"E01\", \"E02\", \"E03\", \"E04\", \"E05\", \"E06\",\n           \"E07\", \"E08\", \"E09\", \"E10\", \"E11\", \"E12\"]\nplaces = 5\nsecret = \"teh-tarik-0915\"\npublic = \"463251\"\n\nentries.sort()\nlist_print = fingerprint(\"\\n\".join(entries))\ncommitment = fingerprint(secret)\nseed = fingerprint(secret + \"|\" + public + \"|\" + list_print)\n\nscores = []\nfor entry in entries:\n    scores.append([fingerprint(seed + \"|\" + entry), entry])\nscores.sort()\n\nprint(\"List:\", list_print)\nprint(\"Commitment:\", commitment)\nfor i in range(places):\n    print(i + 1, scores[i][1])",
+   "lines": 25,
+   "changed": {
+    "from": "E12",
+    "to": "E13",
+    "listPrint": "a314839d4292647b521ce0e5c5de5f4d34097b356d861da7c4d43e7433c187c0",
+    "differ": 58,
+    "winners": [
+     "E02",
+     "E03",
+     "E09",
+     "E08",
+     "E05"
+    ],
+    "shared": 4,
+    "prints": [
+     true,
+     false,
+     true
+    ]
+   },
+   "otherSecret": {
+    "secret": "teh-tarik-0916",
+    "commitment": "59c26e96b9933c3c751489b2ddca3f16508e2859c6aa41c080d1cab82a94ed8c",
+    "differ": 60,
+    "winners": [
+     "E08",
+     "E09",
+     "E12",
+     "E06",
+     "E11"
+    ],
+    "shared": 3,
+    "prints": [
+     false,
+     true,
+     true
+    ]
+   },
+   "otherPub": {
+    "pub": "463252",
+    "winners": [
+     "E05",
+     "E03",
+     "E11",
+     "E10",
+     "E12"
+    ],
+    "shared": 1,
+    "prints": [
+     false,
+     false,
+     true
+    ]
+   },
+   "again": true
+  },
+  "bug": {
+   "typed": [
+    "E03",
+    "E11",
+    "E01",
+    "E07",
+    "E12",
+    "E05",
+    "E09",
+    "E02",
+    "E10",
+    "E06",
+    "E04",
+    "E08"
+   ],
+   "listPrint": "9e21ee7076f1b040cc5c7dea57f18f8e276cd36e2f08899c55c8097c75e5cbc3",
+   "commitment": "023592f59730c57d84077944c8d860246ad67a23ede04e5ad8dd7ae41819c7c4",
+   "winners": [
+    "E11",
+    "E03",
+    "E04",
+    "E08",
+    "E02"
+   ],
+   "shared": 3
+  },
+  "rig": {
+   "friend": "E07",
+   "secret": "secret-8",
+   "tries": 8,
+   "triesEach": [
+    4,
+    31,
+    18,
+    3,
+    19,
+    1,
+    8,
+    6,
+    13,
+    10,
+    7,
+    2
+   ],
+   "most": 31,
+   "mean": 10,
+   "pub": "463251",
+   "place": 11,
+   "dice": 4,
+   "rolls": 1296,
+   "first": 112,
+   "fair": 108,
+   "winning": 545,
+   "fairWinning": 540,
+   "guessed": 8
+  },
+  "shuffles": {
+   "names": [
+    "A",
+    "B",
+    "C"
+   ],
+   "orders": [
+    "ABC",
+    "ACB",
+    "BAC",
+    "BCA",
+    "CAB",
+    "CBA"
+   ],
+   "a": {
+    "ways": 27,
+    "share": [
+     4,
+     5,
+     5,
+     5,
+     4,
+     4
+    ],
+    "rows": [
+     {
+      "js": [
+       0,
+       0,
+       0
+      ],
+      "order": "CAB",
+      "after": [
+       "ABC",
+       "BAC",
+       "CAB"
+      ]
+     },
+     {
+      "js": [
+       0,
+       0,
+       1
+      ],
+      "order": "BCA",
+      "after": [
+       "ABC",
+       "BAC",
+       "BCA"
+      ]
+     },
+     {
+      "js": [
+       0,
+       0,
+       2
+      ],
+      "order": "BAC",
+      "after": [
+       "ABC",
+       "BAC",
+       "BAC"
+      ]
+     },
+     {
+      "js": [
+       0,
+       1,
+       0
+      ],
+      "order": "CBA",
+      "after": [
+       "ABC",
+       "ABC",
+       "CBA"
+      ]
+     },
+     {
+      "js": [
+       0,
+       1,
+       1
+      ],
+      "order": "ACB",
+      "after": [
+       "ABC",
+       "ABC",
+       "ACB"
+      ]
+     },
+     {
+      "js": [
+       0,
+       1,
+       2
+      ],
+      "order": "ABC",
+      "after": [
+       "ABC",
+       "ABC",
+       "ABC"
+      ]
+     },
+     {
+      "js": [
+       0,
+       2,
+       0
+      ],
+      "order": "BCA",
+      "after": [
+       "ABC",
+       "ACB",
+       "BCA"
+      ]
+     },
+     {
+      "js": [
+       0,
+       2,
+       1
+      ],
+      "order": "ABC",
+      "after": [
+       "ABC",
+       "ACB",
+       "ABC"
+      ]
+     },
+     {
+      "js": [
+       0,
+       2,
+       2
+      ],
+      "order": "ACB",
+      "after": [
+       "ABC",
+       "ACB",
+       "ACB"
+      ]
+     },
+     {
+      "js": [
+       1,
+       0,
+       0
+      ],
+      "order": "CBA",
+      "after": [
+       "BAC",
+       "ABC",
+       "CBA"
+      ]
+     },
+     {
+      "js": [
+       1,
+       0,
+       1
+      ],
+      "order": "ACB",
+      "after": [
+       "BAC",
+       "ABC",
+       "ACB"
+      ]
+     },
+     {
+      "js": [
+       1,
+       0,
+       2
+      ],
+      "order": "ABC",
+      "after": [
+       "BAC",
+       "ABC",
+       "ABC"
+      ]
+     },
+     {
+      "js": [
+       1,
+       1,
+       0
+      ],
+      "order": "CAB",
+      "after": [
+       "BAC",
+       "BAC",
+       "CAB"
+      ]
+     },
+     {
+      "js": [
+       1,
+       1,
+       1
+      ],
+      "order": "BCA",
+      "after": [
+       "BAC",
+       "BAC",
+       "BCA"
+      ]
+     },
+     {
+      "js": [
+       1,
+       1,
+       2
+      ],
+      "order": "BAC",
+      "after": [
+       "BAC",
+       "BAC",
+       "BAC"
+      ]
+     },
+     {
+      "js": [
+       1,
+       2,
+       0
+      ],
+      "order": "ACB",
+      "after": [
+       "BAC",
+       "BCA",
+       "ACB"
+      ]
+     },
+     {
+      "js": [
+       1,
+       2,
+       1
+      ],
+      "order": "BAC",
+      "after": [
+       "BAC",
+       "BCA",
+       "BAC"
+      ]
+     },
+     {
+      "js": [
+       1,
+       2,
+       2
+      ],
+      "order": "BCA",
+      "after": [
+       "BAC",
+       "BCA",
+       "BCA"
+      ]
+     },
+     {
+      "js": [
+       2,
+       0,
+       0
+      ],
+      "order": "ACB",
+      "after": [
+       "CBA",
+       "BCA",
+       "ACB"
+      ]
+     },
+     {
+      "js": [
+       2,
+       0,
+       1
+      ],
+      "order": "BAC",
+      "after": [
+       "CBA",
+       "BCA",
+       "BAC"
+      ]
+     },
+     {
+      "js": [
+       2,
+       0,
+       2
+      ],
+      "order": "BCA",
+      "after": [
+       "CBA",
+       "BCA",
+       "BCA"
+      ]
+     },
+     {
+      "js": [
+       2,
+       1,
+       0
+      ],
+      "order": "ABC",
+      "after": [
+       "CBA",
+       "CBA",
+       "ABC"
+      ]
+     },
+     {
+      "js": [
+       2,
+       1,
+       1
+      ],
+      "order": "CAB",
+      "after": [
+       "CBA",
+       "CBA",
+       "CAB"
+      ]
+     },
+     {
+      "js": [
+       2,
+       1,
+       2
+      ],
+      "order": "CBA",
+      "after": [
+       "CBA",
+       "CBA",
+       "CBA"
+      ]
+     },
+     {
+      "js": [
+       2,
+       2,
+       0
+      ],
+      "order": "BAC",
+      "after": [
+       "CBA",
+       "CAB",
+       "BAC"
+      ]
+     },
+     {
+      "js": [
+       2,
+       2,
+       1
+      ],
+      "order": "CBA",
+      "after": [
+       "CBA",
+       "CAB",
+       "CBA"
+      ]
+     },
+     {
+      "js": [
+       2,
+       2,
+       2
+      ],
+      "order": "CAB",
+      "after": [
+       "CBA",
+       "CAB",
+       "CAB"
+      ]
+     }
+    ]
+   },
+   "b": {
+    "ways": 6,
+    "share": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rows": [
+     {
+      "js": [
+       0,
+       0
+      ],
+      "order": "BCA",
+      "after": [
+       "CBA",
+       "BCA"
+      ]
+     },
+     {
+      "js": [
+       0,
+       1
+      ],
+      "order": "CBA",
+      "after": [
+       "CBA",
+       "CBA"
+      ]
+     },
+     {
+      "js": [
+       1,
+       0
+      ],
+      "order": "CAB",
+      "after": [
+       "ACB",
+       "CAB"
+      ]
+     },
+     {
+      "js": [
+       1,
+       1
+      ],
+      "order": "ACB",
+      "after": [
+       "ACB",
+       "ACB"
+      ]
+     },
+     {
+      "js": [
+       2,
+       0
+      ],
+      "order": "BAC",
+      "after": [
+       "ABC",
+       "BAC"
+      ]
+     },
+     {
+      "js": [
+       2,
+       1
+      ],
+      "order": "ABC",
+      "after": [
+       "ABC",
+       "ABC"
+      ]
+     }
+    ]
+   },
+   "runs": 60000,
+   "fair": 10000,
+   "ranA": [
+    8814,
+    11192,
+    11299,
+    11107,
+    8730,
+    8858
+   ],
+   "ranB": [
+    10067,
+    9918,
+    9938,
+    10139,
+    10051,
+    9887
+   ],
+   "expectA": [
+    8889,
+    11111,
+    11111,
+    11111,
+    8889,
+    8889
+   ],
+   "sizes": [
+    {
+     "names": 2,
+     "ways": 4,
+     "orders": 2,
+     "equal": true
+    },
+    {
+     "names": 3,
+     "ways": 27,
+     "orders": 6,
+     "equal": false
+    },
+    {
+     "names": 4,
+     "ways": 256,
+     "orders": 24,
+     "equal": false
+    },
+    {
+     "names": 5,
+     "ways": 3125,
+     "orders": 120,
+     "equal": false
+    }
+   ]
+  },
+  "sources": {
+   "start": 2027,
+   "program": {
+    "digits": "045106311864784780725012390902785296574806855330452764309523",
+    "n": 60,
+    "same": 3,
+    "apart": 13,
+    "best": 11,
+    "of": 59,
+    "by": "up",
+    "guessers": {
+     "least": 8,
+     "same": 3,
+     "up": 11
+    },
+    "counts": [
+     9,
+     4,
+     6,
+     6,
+     6,
+     8,
+     5,
+     6,
+     6,
+     4
+    ]
+   },
+   "next": {
+    "start": 2028,
+    "digits": "051098854560360260428409292895638734239960430142733920034913"
+   },
+   "person": {
+    "digits": "605982473615082473690125783461907584261073594210783964157839",
+    "n": 60,
+    "same": 0,
+    "apart": 10,
+    "best": 14,
+    "of": 59,
+    "by": "least",
+    "guessers": {
+     "least": 14,
+     "same": 0,
+     "up": 8
+    },
+    "counts": [
+     6,
+     6,
+     5,
+     6,
+     6,
+     6,
+     6,
+     7,
+     6,
+     6
+    ]
+   },
+   "fair": {
+    "same": 6,
+    "apart": 11,
+    "luck": 8,
+    "same1": 5.9,
+    "apart1": 10.6
+   },
+   "guessers": [
+    {
+     "id": "least",
+     "says": "It guesses the number you have used least so far."
+    },
+    {
+     "id": "same",
+     "says": "It guesses the same number again."
+    },
+    {
+     "id": "up",
+     "says": "It guesses one more than the last number."
+    }
+   ],
+   "die": {
+    "same": 10,
+    "apart": 16
+   },
+   "noneSame": 2
+  },
+  "hand": {
+   "times": 21,
+   "add": 7,
+   "keep": 100,
+   "start": 27,
+   "values": [
+    74,
+    61,
+    88,
+    55,
+    62,
+    9,
+    96,
+    23,
+    90,
+    97,
+    44,
+    31
+   ],
+   "tens": [
+    7,
+    6,
+    8,
+    5,
+    6,
+    0,
+    9,
+    2,
+    9,
+    9,
+    4,
+    3
+   ],
+   "units": [
+    4,
+    1,
+    8,
+    5,
+    2,
+    9,
+    6,
+    3,
+    0,
+    7,
+    4,
+    1
+   ],
+   "repeatsAfter": 100,
+   "otherStart": {
+    "start": 28,
+    "values": [
+     95,
+     2,
+     49,
+     36
+    ]
+   }
+  },
+  "code": {
+   "start": 1,
+   "times": 3,
+   "keep": 1000,
+   "list": [
+    3,
+    8,
+    14,
+    20,
+    27
+   ],
+   "steps": [
+    6,
+    26,
+    92,
+    296,
+    915
+   ],
+   "code": 915,
+   "changed": {
+    "list": [
+     3,
+     8,
+     14,
+     20,
+     28
+    ],
+    "code": 916
+   },
+   "forged": {
+    "list": [
+     3,
+     8,
+     14,
+     21,
+     24
+    ],
+    "steps": [
+     6,
+     26,
+     92,
+     297,
+     915
+    ],
+    "code": 915
+   },
+   "twins": 13,
+   "upTo": 40
+  },
+  "envelope": {
+   "entries": 12,
+   "places": 5,
+   "secret": 37,
+   "dice": [
+    4,
+    2
+   ],
+   "pub": 42,
+   "total": 79,
+   "rounds": 6,
+   "stop": 7,
+   "winners": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "upTo": 100,
+   "rolls": 36,
+   "starts": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "evenSizes": [
+    2,
+    3,
+    4,
+    6,
+    12
+   ],
+   "ten": {
+    "entries": 10,
+    "starts": [
+     6,
+     6,
+     6,
+     0,
+     0,
+     0,
+     0,
+     6,
+     6,
+     6
+    ],
+    "never": 4
+   },
+   "each": [
+    5,
+    12
+   ],
+   "pairs": [
+    {
+     "apart": 1,
+     "both": 4
+    },
+    {
+     "apart": 2,
+     "both": 3
+    },
+    {
+     "apart": 3,
+     "both": 2
+    },
+    {
+     "apart": 4,
+     "both": 1
+    },
+    {
+     "apart": 5,
+     "both": 0
+    },
+    {
+     "apart": 6,
+     "both": 0
+    }
+   ],
+   "pairScore": {
+    "lowest": [
+     5,
+     33
+    ],
+    "pct": 15
+   },
+   "late": {
+    "friend": 3,
+    "first": [
+     9,
+     21,
+     33,
+     45,
+     57,
+     69,
+     81,
+     93
+    ],
+    "winning": 40
+   },
+   "alone": [
+    3,
+    15,
+    27,
+    39,
+    51,
+    63,
+    75,
+    87,
+    99
+   ],
+   "sealedFirst": {
+    "secret": 9,
+    "rolls": [
+     42,
+     54,
+     66
+    ]
+   },
+   "own": {
+    "entry": 7,
+    "first": [
+     1,
+     13,
+     25,
+     37,
+     49,
+     61,
+     73,
+     85,
+     97
+    ]
+   }
+  },
+  "ladder": {
+   "lines": 5,
+   "drawn": [
+    1,
+    3,
+    2,
+    4
+   ],
+   "added": [
+    1,
+    3,
+    4,
+    2,
+    4
+   ],
+   "legs": [
+    1,
+    3,
+    2,
+    4,
+    1,
+    3,
+    4,
+    2,
+    4
+   ],
+   "ends": [
+    4,
+    3,
+    5,
+    1,
+    2
+   ],
+   "drawnEnds": [
+    3,
+    1,
+    5,
+    2,
+    4
+   ],
+   "path": [
+    1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    5,
+    5,
+    4
+   ],
+   "open": {
+    "legs": [
+     2,
+     4,
+     1,
+     3
+    ],
+    "ends": [
+     2,
+     4,
+     1,
+     5,
+     3
+    ],
+    "want": {
+     "line": 1,
+     "lot": 3
+    },
+    "extra": 2,
+    "after": [
+     3,
+     4,
+     1,
+     5,
+     2
+    ]
+   },
+   "random": [
+    {
+     "legs": 4,
+     "ends": [
+      49,
+      33,
+      14,
+      4,
+      0
+     ]
+    },
+    {
+     "legs": 8,
+     "ends": [
+      37,
+      30,
+      19,
+      10,
+      5
+     ]
+    },
+    {
+     "legs": 16,
+     "ends": [
+      27,
+      24,
+      20,
+      16,
+      13
+     ]
+    },
+    {
+     "legs": 32,
+     "ends": [
+      21,
+      21,
+      20,
+      19,
+      19
+     ]
+    }
+   ],
+   "even": 20,
+   "reach": {
+    "four": {
+     "ways": 1,
+     "of": 256,
+     "legs": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "three": 0
+   }
+  },
+  "real": {
+   "secret": "560e2b8c43aeb1203ccd04a3dbcf45de",
+   "chars": 32,
+   "madeBy": "secrets.token_hex(16)",
+   "dice": [
+    2,
+    6,
+    1,
+    6,
+    3,
+    4
+   ],
+   "pub": "261634",
+   "places": 5,
+   "late": "E13",
+   "commitment": "e7115d409a45f2c00b577231372ccca4b9737749bab4693a3fe9d5f1dd4869e0",
+   "first": {
+    "entries": 12,
+    "listPrint": "dc4c99cdc3932de4a7c2fd11ccf4fdbd9be19e701afa9c3c29402470be5113e3",
+    "winners": [
+     "E09",
+     "E11",
+     "E01",
+     "E06",
+     "E05"
+    ]
+   },
+   "second": {
+    "entries": 13,
+    "listPrint": "499f83ba438e6aca14ee090f45a3e72d1911ac3899a28c1c2bf613962e25cd4a",
+    "order": [
+     {
+      "entry": "E10",
+      "score": "1d010fcb61db0cb7ac9b77c9949b205d0bfee14a645122f40b2678335781ed1f"
+     },
+     {
+      "entry": "E07",
+      "score": "22e103dce7a5e0dbb2878c8ba9aaf02743aa38f9054fd3c63e966326a42f25de"
+     },
+     {
+      "entry": "E03",
+      "score": "3237cf5eb4b0a07cfd36302a19e449dc1c4ea974e84e848ad16bad53bcb3f4ee"
+     },
+     {
+      "entry": "E13",
+      "score": "3f9eefd10d9541de33a5ca7f77e20fe348144e31a3e0fa7a4ec7337a6afc3c0d"
+     },
+     {
+      "entry": "E08",
+      "score": "552d9747e633119ee36739745fadee4593af29cd805e5f19d534ee4bc3c7bf19"
+     },
+     {
+      "entry": "E09",
+      "score": "6d32b04c72a161bd2afb85b6790005ca1de78ea0471bd0cfa5330120adbe428c"
+     },
+     {
+      "entry": "E04",
+      "score": "7e0cc1cbcb52506985c43b0091cd2ed044efdf1592c509617f6a4a96e2f3c40d"
+     },
+     {
+      "entry": "E05",
+      "score": "8c2249019aea14d1ea46bcbf26ad20beae70c477a1ad118221091bd5bcd2ac9a"
+     },
+     {
+      "entry": "E11",
+      "score": "a3067b4fd6ac20d089588d1161484f8d52b45e5960bb0ef36996aa8d1ae6a9bf"
+     },
+     {
+      "entry": "E01",
+      "score": "d4228393a4b0a387ec30c46f1c6eaf042e6df1b55cc070fde9fababe8d4ad5de"
+     },
+     {
+      "entry": "E12",
+      "score": "dd562f17b71b6e09ee40fb5d574c9b37e62ec4ff43e8f71af8a96e7a79fb4852"
+     },
+     {
+      "entry": "E06",
+      "score": "eb5eb3a0b83c526140ab6326d879839e81ca57907c2cdb568e50a8e6fe634d06"
+     },
+     {
+      "entry": "E02",
+      "score": "f4a458a1536af360c3975f1e6241d0388d1d8c024dc296474e9eaa6507cefede"
+     }
+    ],
+    "winners": [
+     "E10",
+     "E07",
+     "E03",
+     "E13",
+     "E08"
+    ],
+    "differ": 57
+   },
+   "latePlace": 4,
+   "shared": 0,
+   "one": [
+    5,
+    13
+   ],
+   "onePct": 38,
+   "before": [
+    5,
+    12
+   ],
+   "beforePct": 42
+  },
+  "matched": [
+   {
+    "visitor": "V1",
+    "lot": 4,
+    "host": "E13"
+   },
+   {
+    "visitor": "V2",
+    "lot": 3,
+    "host": "E03"
+   },
+   {
+    "visitor": "V3",
+    "lot": 5,
+    "host": "E08"
+   },
+   {
+    "visitor": "V4",
+    "lot": 1,
+    "host": "E10"
+   },
+   {
+    "visitor": "V5",
+    "lot": 2,
+    "host": "E07"
+   }
+  ],
+  "sortTrap": {
+   "typed": [
+    "E1",
+    "E2",
+    "E10",
+    "E100"
+   ],
+   "sorted": [
+    "E1",
+    "E10",
+    "E100",
+    "E2"
+   ],
+   "padded": [
+    "E001",
+    "E002",
+    "E010",
+    "E100"
+   ]
+  },
+  "review": {
+   "entry": "E07",
+   "rolls": 1296,
+   "fair": 540,
+   "once": 532,
+   "oncePct": 41,
+   "spaced": 831,
+   "spacedPct": 64,
+   "both": 158,
+   "pageFlags": [
+    "E07"
+   ],
+   "twiceRows": 2,
+   "twiceTogether": true
+  },
+  "guess": {
+   "drinks": 50,
+   "numbers": 10000,
+   "tries": 500000,
+   "digits": 4,
+   "secret": "teh-tarik-0915",
+   "rate": 1000000,
+   "seconds": 0.5,
+   "chart": {
+    "words": 4,
+    "size": 216,
+    "count": 2176782336,
+    "minutes": 36,
+    "fastSays": "a trillion",
+    "fast": "less than a second"
+   },
+   "hex": {
+    "chars": 32,
+    "digits": 39,
+    "slowYearsDigits": 26,
+    "fastYearsDigits": 20
+   }
+  },
+  "beacon": {
+   "opened": "June 2025",
+   "perSecond": 250000,
+   "bits": 512,
+   "days": 40,
+   "tries": 7454,
+   "made": 7434,
+   "none": 20,
+   "pct1": 99.7
+  },
+  "sha": {
+   "name": "SHA-256",
+   "published": 2001,
+   "characters": 64,
+   "older": "SHA-1",
+   "olderShown": 2017
+  }
+ },
  "views": {
   "start": [
    {
@@ -3460,7 +5065,7 @@
       "t": "p",
       "x": [
        {
-        "s": "A sealed envelope does the work of the fingerprint. The organiser writes a secret number from 1 to 100, seals it and signs across the flap. The envelope is pinned up where all can see. The entrants roll dice for the public number. Then the envelope is opened. Add the two numbers, count that many places round the numbered list, and carry on round for each further place. Learners can still try to cheat, and can still work out the chances by hand."
+        "s": "A sealed envelope does the work of the fingerprint. The organiser writes a secret number from 1 to 100, seals it and signs across the flap. The envelope is pinned up where all can see. The entrants roll dice for the public number. Then the envelope is opened. Add the two numbers and count that many places round the numbered list. The entry where the count stops gets the first place, and the entries after it on the list get the other places. Learners can still try to cheat, and can still work out the chances by hand."
        }
       ]
      }

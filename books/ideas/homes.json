@@ -143,5 +143,133 @@
   "where": "Cybersecurity textbook, Part 1",
   "space": "cybersecurity",
   "mark": "sh-source"
+ },
+ "chance/both-of-two": {
+  "says": "When one entry gets a place, one place fewer is left for one entry fewer. So work out the second chance again before you multiply.",
+  "home": "quantum-textbook",
+  "stage": 9,
+  "where": "Quantum textbook, Part 2",
+  "space": "quantum",
+  "mark": "d9-qua"
+ },
+ "evidence/two-ways-agree": {
+  "says": "A sum and a count that were reached in two different ways, and agree, are stronger evidence than either. They can still share a mistake.",
+  "home": "quantum-textbook",
+  "stage": 9,
+  "where": "Quantum textbook, Part 2",
+  "space": "quantum",
+  "mark": "d9-run"
+ },
+ "chance/a-rule-repeats": {
+  "says": "A program makes its numbers by a rule. The same start gives the same numbers, so whoever knows the start knows them all.",
+  "home": "quantum-textbook",
+  "stage": 9,
+  "where": "Quantum textbook, Part 2",
+  "space": "quantum",
+  "mark": "d9-three"
+ },
+ "chance/unguessable": {
+  "says": "A draw needs a number that nobody could have known before it was made. A row of digits that looks random can still be known to someone.",
+  "home": "quantum-textbook",
+  "stage": 9,
+  "where": "Quantum textbook, Part 2",
+  "space": "quantum",
+  "mark": "d9-who"
+ },
+ "evidence/it-says-when-it-fails": {
+  "says": "A real device does not work every time. A source worth trusting says how often it failed.",
+  "home": "quantum-textbook",
+  "stage": 9,
+  "where": "Quantum textbook, Part 2",
+  "space": "quantum",
+  "mark": "d9-light"
+ },
+ "proof/a-fingerprint": {
+  "says": "A fingerprint is a short code worked out from a whole text. Change one character and the code changes, so a published fingerprint fixes the text.",
+  "home": "web3-textbook",
+  "stage": 9,
+  "where": "Web3 textbook, Part 2",
+  "space": "web3",
+  "mark": "d9-print"
+ },
+ "agreement/commit-first": {
+  "says": "A commitment is the fingerprint of a secret, published first. It fixes the secret and shows nothing of it.",
+  "home": "web3-textbook",
+  "stage": 9,
+  "where": "Web3 textbook, Part 2",
+  "space": "web3",
+  "mark": "d9-commit"
+ },
+ "proof/anyone-can-repeat": {
+  "says": "A result can be checked when anyone with the published values can work it out again and get the same answer.",
+  "home": "web3-textbook",
+  "stage": 9,
+  "where": "Web3 textbook, Part 2",
+  "space": "web3",
+  "mark": "d9-repeat"
+ },
+ "proof/a-public-record": {
+  "says": "A record is public when many people hold a copy from a known time. Then no one person can change it quietly.",
+  "home": "web3-textbook",
+  "stage": 9,
+  "where": "Web3 textbook, Part 2",
+  "space": "web3",
+  "mark": "d9-record"
+ },
+ "agreement/change-in-public": {
+  "says": "A rule or a list may change before a draw, if the change is published before anyone can know what it will do.",
+  "home": "web3-textbook",
+  "stage": 9,
+  "where": "Web3 textbook, Part 2",
+  "space": "web3",
+  "mark": "d9-late"
+ },
+ "adversaries/the-insider": {
+  "says": "The person who runs a system can attack it too. Build it so that this person has no choice left that matters.",
+  "home": "cybersecurity-textbook",
+  "stage": 9,
+  "where": "Cybersecurity textbook, Part 2",
+  "space": "cybersecurity",
+  "mark": "d9-cyb"
+ },
+ "adversaries/try-until-it-fits": {
+  "says": "An attacker who can try in private tries until one try fits. The guard is a step that the attacker cannot choose, made after the attacker has committed.",
+  "home": "cybersecurity-textbook",
+  "stage": 9,
+  "where": "Cybersecurity textbook, Part 2",
+  "space": "cybersecurity",
+  "mark": "d9-fit"
+ },
+ "adversaries/guess-in-private": {
+  "says": "A published fingerprint lets anyone test a guess in private, as fast as a machine can. So the secret behind it must be far too long to guess.",
+  "home": "cybersecurity-textbook",
+  "stage": 9,
+  "where": "Cybersecurity textbook, Part 2",
+  "space": "cybersecurity",
+  "mark": "d9-guess"
+ },
+ "steps/count-the-ways": {
+  "says": "To tell if a shuffle is fair, count the ways it can run and the orders it can give. If the ways cannot be shared out equally, it is unfair.",
+  "home": "cybersecurity-textbook",
+  "stage": 9,
+  "where": "Cybersecurity textbook, Part 2",
+  "space": "cybersecurity",
+  "mark": "d9-count"
+ },
+ "chance/fair-to-each-not-to-pairs": {
+  "says": "A draw can give every entry the same chance and still treat pairs of entries differently.",
+  "home": "cybersecurity-textbook",
+  "stage": 9,
+  "where": "Cybersecurity textbook, Part 2",
+  "space": "cybersecurity",
+  "mark": "d9-pairs"
+ },
+ "evidence/tests-and-a-review": {
+  "says": "A test shows that a program does what you meant. A review by someone else finds what you did not think of.",
+  "home": "cybersecurity-textbook",
+  "stage": 9,
+  "where": "Cybersecurity textbook, Part 2",
+  "space": "cybersecurity",
+  "mark": "d9-review"
  }
 }

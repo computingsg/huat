@@ -9,7 +9,8 @@
 #let part-stages(n) = (2 * n + 5, 2 * n + 6)
 
 // ---------- Start here ----------
-#let area-start(area) = {
+// opens is the first part that the book holds. The two leads are 13 and 14 in Part 1, and two years older in each part after it.
+#let area-start(area, opens: 1) = {
   page-title(above: [Start here])[How this book works]
   spread(
     [This book follows one area, #area, from Stage 7 to Stage 12. It has three parts. Each part is for two stages, and takes the colour of its circle.],
@@ -27,7 +28,7 @@
     [#text(weight: 700)[You do not start here.] Each chapter goes with a mission. You try the mission first, in your Activities book: you build, measure and test. A dashed box at the foot of a page there tells you when to read a page here. Read with your own results beside you.],
     grid(columns: (auto, 1fr), column-gutter: 5mm, align: (left + horizon, left + horizon),
       stack(dir: ltr, spacing: 3mm, lead("wen", size: 24mm), lead("adi", size: 24mm)),
-      [#text(weight: 700)[Wen and Adi did the same missions.] They are neighbours and classmates, and in Part 1 they are 13 and 14. Each chapter shows what they found, and gives a name to something that you have just seen for yourself.]),
+      [#text(weight: 700)[Wen and Adi did the same missions.] They are neighbours and classmates, and in Part #opens they are #(2 * opens + 11) and #(2 * opens + 12). Each chapter shows what they found, and gives a name to something that you have just seen for yourself.]),
     mebi-asks[I ask, and I never tell. What will you do with a question that has no answer on the page?],
     [#text(weight: 700)[Some pages have a box named “You have met this”.] It gives an idea from an earlier stage, or from another course, in one sentence, and says where its home is. If you have not met the idea before, that sentence is enough to go on.])
   pagebreak()
@@ -36,7 +37,7 @@
 // ---------- What this book leans on ----------
 #let area-leans() = {
   page-title(above: [Start here])[What this book leans on]
-  [Each idea in these books has one home: the page that teaches it. A later page leans on the idea, and does not teach it again. These are the earlier ideas that this book leans on, with the home of each.]
+  [Each idea in these books has one home: the page that teaches it. A later page leans on the idea, and does not teach it again. These are the ideas from earlier stages and from other books that this book leans on, with the home of each.]
   v(3mm)
   leans-table()
   pagebreak()

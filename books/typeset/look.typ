@@ -17,6 +17,7 @@
 #let mentor-grey = rgb(LOOK.css.mentor)
 #let display = "Bricolage Grotesque"
 #let body-font = "Source Sans 3"
+#let code-font = "Source Code Pro"   // for code and fingerprints only
 
 // A circle: its number from 1 to 6, its name, its stages and its colour. A tint is the colour mixed with white.
 #let circle-of(n) = { let c = LOOK.circles.at(n - 1); (n: n, name: c.name, stages: c.stages, ages: c.ages, colour: rgb(c.colour)) }

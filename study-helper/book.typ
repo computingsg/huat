@@ -998,19 +998,6 @@
 // is only in the guide: how the three books go together, a finished report, where paper and the site differ, what a
 // learner may say, and the visit for the open hours.
 // =====================================================================================================================
-#let prune(blocks, drop) = blocks.filter(b => not drop(b)).map(b => if "b" in b { let c = b; c.insert("b", prune(b.b, drop)); c } else { b })
-// A note that only the books have, beside the site's own words.
-#let in-books(body) = block(width: 100%, breakable: false, above: 0.8em, below: 0.9em, inset: (x: 3mm, y: 2mm), radius: 1.4mm, fill: mentor-grey, [#text(weight: 700)[In the books.] #body])
-#let part-label(body) = block(above: 1.2em, below: 0.5em, sticky: true, text(size: 0.86em, weight: 700, tracking: 0.05em, fill: muted, upper(body)))
-// The name of a block of the site: a card's title, the question of a choice inside a card with no title, or the heading inside a box.
-#let title-of(b) = {
-  if b.t == "card" and b.title != "" { b.title }
-  else if "b" in b {
-    let head = b.b.find(x => x.t == "h")
-    let choice = b.b.find(x => x.t == "radios")
-    if head != none { plain(head.x) } else if choice != none { plain(choice.legend) } else { none }
-  } else { none }
-}
 // The visit of the open hours is in the books alone. The facts were read at these sources on this day.
 #let VISIT-CHECKED = "30 December 2026"
 

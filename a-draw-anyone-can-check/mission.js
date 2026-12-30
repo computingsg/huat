@@ -600,7 +600,7 @@
       K.levelPick('Level for shipping software with tests and a review from someone else')),
     h('section', { class: 'card' },
       h('h3', {}, 'With no devices'),
-      p('A sealed envelope does the work of the fingerprint. The organiser writes a secret number from 1 to 100, seals it and signs across the flap. The envelope is pinned up where all can see. The entrants roll dice for the public number. Then the envelope is opened. Add the two numbers, count that many places round the numbered list, and carry on round for each further place. Learners can still try to cheat, and can still work out the chances by hand.')),
+      p('A sealed envelope does the work of the fingerprint. The organiser writes a secret number from 1 to 100, seals it and signs across the flap. The envelope is pinned up where all can see. The entrants roll dice for the public number. Then the envelope is opened. Add the two numbers and count that many places round the numbered list. The entry where the count stops gets the first place, and the entries after it on the list get the other places. Learners can still try to cheat, and can still work out the chances by hand.')),
     h('section', { class: 'card' },
       h('h3', {}, 'Safety and permission'),
       h('ul', { class: 'plain' },
