@@ -387,7 +387,7 @@
         field('What do you notice?', 'brk.notice', { area: true, rows: 2 })),
       h('section', { class: 'card do' },
         h('h3', {}, 'Look for weak spots'),
-        p('Tell a classmate exactly how you would make and keep a passphrase. Their job is to find a weak spot. Talk about each of these.'),
+        p('Make up a way to make and keep a passphrase, and tell a classmate exactly how it goes. Their job is to find a weak spot. Do not say where a real passphrase is kept. Talk about each of these.'),
         h('div', { class: 'stack' }, WEAK.map((w, i) => tick(w, 'brk.t' + i))),
         field('The weak spot my classmate found', 'brk.got', { area: true, rows: 2 }),
         field('What I told my classmate about theirs', 'brk.gave', { area: true, rows: 2, hint: 'Be kind and useful.' })),
