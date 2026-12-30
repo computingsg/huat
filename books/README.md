@@ -151,7 +151,7 @@ Rules for a pack:
 - It says on the page that both records are made up. A record does not repeat the twist or the worked example of the story in the books, and it does nothing that the books tell a learner not to do.
 - It claims no trial. The levels that the two records were written to show are not in this repository, so that a mentor decides alone.
 - A sheet that comes back holds what learners said. It never goes into this repository.
-- Every page carries the edition, `EDITION` in `books/typeset/trial.typ`. One edition covers all six packs, so change it whenever a page of any pack changes. A pack prints page numbers of its books, so a change to a book can change a pack. The first packs, of 30 December 2026, had eight pages and no edition. Edition 2 has nine pages. Edition 3 changed the Stage 1 pack only: its shorter plan, and the page numbers that follow its books.
+- Every page carries the edition, `EDITION` in `books/typeset/trial.typ`. One edition covers all six packs, so change it whenever a page of any pack changes. A pack prints page numbers of its books, so a change to a book can change a pack. The first packs, of 30 December 2026, had eight pages and no edition. Edition 2 has nine pages. Edition 3 changed the Stage 1 pack only: its shorter plan, and the page numbers that follow its books. Edition 4 changed the Stage 4 and Stage 11 packs: the names of the work that changed on the missions' pages, the two Stage 4 records, in which nobody now reports an adult's real choice, the first part named on the Stage 11 learner's sheet, and one page number of the Stage 11 guide.
 
 Without `books/private/`, a pack leaves out the page number of the Solutions book.
 

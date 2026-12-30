@@ -11,15 +11,33 @@ const KEY = 'huat-harvest-now-decrypt-later-1';
   assert.equal(await p.locator('h1').textContent(), 'Harvest now, decrypt later');
   assert.equal(await p.locator('.path a').count(), 6);
 
-  // Step 1: the keeper
+  // Step 1: the yes comes before the questions, and a made-up keeper counts in full
   await p.click('.steps a[href="#meet"]');
   assert.equal(await p.locator('h2').textContent(), 'Meet the keeper');
+  assert.deepEqual(await p.locator('main section.card h3').allTextContents(), ['Ask first', 'Or use the made-up keeper', 'A keeper of records']);
+  const meetText = await main();
+  assert.ok(meetText.includes('Get their yes before you ask a single question.') && meetText.includes('and to one classmate checking my work.'), meetText);
+  assert.ok(meetText.includes('It counts in full.') && meetText.includes('She says 30 years for the photographs of a recipe notebook, 5 for the stall’s accounts and 40 for the helpers’ pay records.'), meetText);
+  assert.ok(meetText.includes('In Step 4, choose a chat app and a cloud drive that you know to stand for hers.'), meetText);
   await p.fill('#f-meet-who', 'My aunt, who keeps the family papers');
   const recs = [['Scans of identity documents', '40'], ['A will', '30'], ['Backups of family chats', '15']];
   for (let i = 0; i < 3; i++) { await p.fill(`#f-meet-recs-${i}-what`, recs[i][0]); await p.fill(`#f-meet-recs-${i}-years`, recs[i][1]); }
   await p.fill('#f-meet-where', 'A cloud drive and a messaging app');
   await p.fill('#f-meet-worry', 'Losing the phone');
-  for (const k of ['ok1', 'ok2', 'ok3']) await p.check(`#f-meet-${k}`);
+  // the kinds of record alone are not evidence: the keeper's yes, or the made-up keeper, is needed
+  const KEEPER = 'The keeper’s kinds of record, with a yes if the keeper is real';
+  const line = async (name) => { await go(p, 'evidence'); const c = await p.locator('main li', { hasText: name }).first().getAttribute('class'); return c; };
+  assert.ok(/todo/.test(await line(KEEPER)), 'no yes yet');
+  await go(p, 'meet');
+  await p.check('#f-meet-story'); await p.check('#f-meet-ok2'); await p.check('#f-meet-ok3');
+  assert.ok(/done/.test(await line(KEEPER)), 'the made-up keeper counts in full');
+  assert.ok((await H.record(t)).includes('The made-up keeper. Ask first: 2 of 2 checks ticked'));
+  await go(p, 'meet');
+  await p.uncheck('#f-meet-story');
+  assert.ok(/todo/.test(await line(KEEPER)), 'without the made-up keeper the yes is needed again');
+  await go(p, 'meet');
+  await p.check('#f-meet-ok1');
+  assert.ok(/done/.test(await line(KEEPER)), 'a real keeper with a yes');
 
   // Step 2: by hand, with one prediction, and the time is stamped
   await go(p, 'think-first');
@@ -162,7 +180,27 @@ const KEY = 'huat-harvest-now-decrypt-later-1';
   assert.equal(await p.locator('.irow').count(), 4);
   const lines = [['Move the scans to a service that states its key exchange', '2027-06-30', 'My aunt and I', 'The provider’s page names a hybrid'], ['Delete copies that are no longer needed', '2027-03-31', 'My aunt', 'The folder is empty'], ['Ask the video call service', '2027-02-28', 'Me', 'A reply, or a second try']];
   for (let i = 0; i < lines.length; i++) { await p.fill(`#f-plan-lines-${i}-what`, lines[i][0]); await p.fill(`#f-plan-lines-${i}-by`, lines[i][1]); await p.fill(`#f-plan-lines-${i}-who`, lines[i][2]); await p.fill(`#f-plan-lines-${i}-done`, lines[i][3]); }
-  await p.fill('#f-plan-ask', 'Which key exchange protects my calls?'); await p.fill('#f-plan-sent', 'The help form, 12 January'); await p.fill('#f-plan-reply', 'None yet');
+  // the question for a provider has four endings, and each counts
+  const ASK = 'One question for a provider, or why there is none';
+  const ends = await p.locator('fieldset', { hasText: 'What happened? Each of these counts.' }).locator('label').allTextContents();
+  assert.deepEqual(ends.map((x) => x.trim()), ['No row was left unknown, so I have no question.', 'I wrote it, and did not send it.', 'My mentor said no, so I did not send it.', 'My mentor agreed first, and I sent it once.']);
+  assert.ok((await main()).includes('If you wrote it and did not send it, add a line to your plan: read again what the provider has published, with a date.'));
+  assert.ok(/todo/.test(await line(ASK)), 'nothing yet');
+  await go(p, 'build-and-break'); await part(p, 'Plan');
+  await p.check('#f-plan-end-0');
+  assert.ok(/done/.test(await line(ASK)), 'no open row counts, with no question written');
+  await go(p, 'build-and-break'); await part(p, 'Plan');
+  await p.check('#f-plan-end-1');
+  assert.ok(/todo/.test(await line(ASK)), 'a draft needs its words');
+  await go(p, 'build-and-break'); await part(p, 'Plan');
+  await p.fill('#f-plan-ask', 'Which key exchange protects my calls?');
+  assert.ok(/done/.test(await line(ASK)), 'a draft counts');
+  assert.ok((await H.record(t)).includes('What happened: I wrote it, and did not send it.'));
+  await go(p, 'build-and-break'); await part(p, 'Plan');
+  await p.check('#f-plan-end-2');
+  assert.ok(/done/.test(await line(ASK)), 'a no from the mentor counts');
+  await go(p, 'build-and-break'); await part(p, 'Plan');
+  await p.check('#f-plan-end-3'); await p.fill('#f-plan-sent', 'The help form, 12 January'); await p.fill('#f-plan-reply', 'None yet');
 
   // Break: the recorded message is read by finding a period, and nothing else was needed
   await part(p, 'Break');
@@ -201,6 +239,7 @@ const KEY = 'huat-harvest-now-decrypt-later-1';
     'HARVEST NOW, DECRYPT LATER. MY EVIDENCE',
     '  Record 1: Scans of identity documents, private for 40 years',
     'Ask first: 3 of 3 checks ticked',
+    'What happened: My mentor agreed first, and I sent it once.',
     'My prediction, times for each extra bit: 2',
     'I chose: Use both together',
     'Multiplications to find the period of 2: 8 bits 110, 12 bits 1,334, 16 bits 29,606, 20 bits 426,542, 24 bits 4,297,862, 26 bits 17,238,014.',
@@ -239,6 +278,21 @@ const KEY = 'huat-harvest-now-decrypt-later-1';
   assert.ok(s.toy.broken === null && s.toy.rec.t >= firstRec.t && s.toy.rec.c.length === 2);
   await part(p, 'Break');
   assert.ok(!(await main()).includes('The message was'));
+
+  // answers saved before the four endings existed: a question with where it went opens as sent, and a question alone as a draft
+  const oldSave = async (change) => {
+    await p.goto(t.base);
+    await p.evaluate(([k, v, c]) => { const o = JSON.parse(v); delete o.plan.end; delete o.meet.story; delete o.meet.wide; if (c === 'draft') o.plan.sent = ''; localStorage.setItem(k, JSON.stringify(o)); }, [KEY, store, change]);
+    await p.goto(t.url);
+    await go(p, 'build-and-break'); await part(p, 'Plan');
+  };
+  await oldSave('sent');
+  assert.ok(await p.isChecked('#f-plan-end-3'), 'an old question that was sent opens as sent');
+  await oldSave('draft');
+  assert.ok(await p.isChecked('#f-plan-end-1'), 'an old question that was not sent opens as a draft');
+  await go(p, 'meet');
+  assert.ok(!(await p.isChecked('#f-meet-ok1')) && (await p.isChecked('#f-meet-ok2')) && !(await p.isChecked('#f-meet-story')), 'an old yes did not cover the classmate, so the page asks for it again');
+  assert.ok(/todo/.test(await line(KEEPER)), 'and the line of evidence waits for it');
 
   // every view on a computer and on a phone, with the finished work loaded on the phone
   await t.m.context().addInitScript(([k, v]) => { if (!localStorage.getItem(k)) localStorage.setItem(k, v); }, [KEY, store]);

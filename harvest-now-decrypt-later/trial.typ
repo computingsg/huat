@@ -5,7 +5,7 @@
   kept: "h11-kept",        // the mark of What I kept, in the Activities book
   small: [Start small: two to four learners, so that each has a classmate to swap plans with. A class can come later.],
   // the parts of the mission, in a learner's words, for the learner's sheet
-  parts: ([Interviewing the keeper], [Breaking two keys by hand], [The Maths part], [The inventory], [The plan], [Breaking the recorded key], [The swap], [The page for the keeper]),
+  parts: ([Meeting the keeper], [Breaking two keys by hand], [The Maths part], [The inventory], [The plan], [Breaking the recorded key], [The swap], [The page for the keeper]),
   // the chapters of the area textbooks that this mission sends a learner to: the area, and its first and last marks
   chapters: (("Quantum", "h11-qua", "h11-stands"), ("Cybersecurity", "h11-cyb", "h11-reply"), ("Web3", "h11-web", "h11-home")),
   // What the mission's shorter plan does to the list of what is kept, by the first words of a line: out is work that it

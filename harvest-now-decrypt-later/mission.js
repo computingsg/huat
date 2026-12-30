@@ -43,6 +43,11 @@
     'Find a row where the better answer is to keep less.',
     'Ask what the plan does about data that was copied before today.',
   ];
+  // A made-up keeper, for a learner who has no keeper to ask, or whose keeper says no. It counts in full.
+  // The books’ story has the same keeper: tests/harvest-now-decrypt-later.book.logic.test.js holds the two together.
+  const MADE_UP = 'An aunt keeps the records of her family’s noodle stall. She says 30 years for the photographs of a recipe notebook, 5 for the stall’s accounts and 40 for the helpers’ pay records. They are on her phone, in the family chat and on a cloud drive. If the notebook is lost, the photographs are all that the family has. If the photographs get out, anyone can cook the noodles.';
+  // How the question for a provider can end. Each of the four counts.
+  const ASKED = [['none', 'No row was left unknown, so I have no question.'], ['draft', 'I wrote it, and did not send it.'], ['no', 'My mentor said no, so I did not send it.'], ['sent', 'My mentor agreed first, and I sent it once.']];
   const row = () => ({ what: '', kind: '', alg: '', years: '', who: '', src: '' });
   const line = () => ({ what: '', by: '', who: '', done: '' });
   const many = (n, make) => Array.from({ length: n }, make);
@@ -51,7 +56,7 @@
   const blank = () => ({
     v: 1,
     part: 'maths',
-    meet: { who: '', recs: many(3, () => ({ what: '', years: '' })), where: '', worry: '', ok1: false, ok2: false, ok3: false },
+    meet: { who: '', recs: many(3, () => ({ what: '', years: '' })), where: '', worry: '', ok1: false, ok2: false, ok3: false, story: false, wide: false },
     first: { p21: '', f21: '', bad: '', guess: '', why: '', t0: 0, t1: 0 },
     ways: { a: '', b: '', c: '', own: '', pick: '', why: '', whyNot: '', chain: '' },
     pow: { n: '21', a: '2' },
@@ -59,7 +64,7 @@
     shor: { n: '15', a: '7', last: -1, tries: 0, hits: 0, note: '' },
     toy: { rec: null, broken: null, note: '' },
     inv: { rows: many(8, row) },
-    plan: { y: '', z1: '', z2: '', z3: '', zwhy: '', lines: many(4, line), ask: '', sent: '', reply: '' },
+    plan: { y: '', z1: '', z2: '', z3: '', zwhy: '', lines: many(4, line), ask: '', end: '', sent: '', reply: '' },
     attack: { t0: false, t1: false, t2: false, t3: false, t4: false, got: '', gave: '', cannot: '' },
     log: [{ ask: '', kept: '', threw: '' }],
     twist: { what: '', keep: '', change: '', why: '' },
@@ -74,6 +79,11 @@
       while (s.inv.rows.length < 8) s.inv.rows.push(row());
       while (s.plan.lines.length < 4) s.plan.lines.push(line());
       while (s.meet.recs.length < 3) s.meet.recs.push({ what: '', years: '' });
+      // The keeper's yes once covered the questions and the plan only. It now covers a classmate's check too, so a
+      // yes that was ticked before then is asked for again.
+      if (!s.meet.wide) { s.meet.ok1 = false; s.meet.wide = true; }
+      // A question saved before the four endings: one with a place and a day was sent, and any other is a draft.
+      if (!s.plan.end && String(s.plan.ask || '').trim()) s.plan.end = String(s.plan.sent || '').trim() ? 'sent' : 'draft';
     },
   });
   const { S, h, put, p, out, when, text, field, tick, pick, radios, changed, stepHead, nextRow, CT, CYBER } = K;
@@ -120,9 +130,22 @@
   V.meet = () => [
     ...stepHead('meet'),
     p('Some secrets must last for decades. Someone near you keeps a few of them.'),
+    h('section', { class: 'card' },
+      h('h3', {}, 'Ask first'),
+      p('Find one person who keeps records that must stay private for many years. It could be the person in your family who keeps the family’s documents. It could be the person who keeps the records of a club, a charity or a small business. Get their yes before you ask a single question.'),
+      tick('The keeper said yes to these questions, to a one-page plan from me, and to one classmate checking my work.', 'meet.ok1'),
+      tick('I will write kinds of record only. No names, account numbers or contents.', 'meet.ok2'),
+      tick('I will only ask and read. I will not log in to, scan or test anything that is theirs.', 'meet.ok3'),
+      p('All three must be true before you go on. If the keeper says no, thank them.', 'hint')),
+    h('section', { class: 'card' },
+      h('h3', {}, 'Or use the made-up keeper'),
+      p('It counts in full. Use it if you have no keeper to ask, if your keeper says no, or if your mentor chooses it for the group.'),
+      p(MADE_UP),
+      tick('I am using the made-up keeper. The first box above stays empty.', 'meet.story'),
+      p('In Step 4, choose a chat app and a cloud drive that you know to stand for hers.', 'hint')),
     h('section', { class: 'card do' },
       h('h3', {}, 'A keeper of records'),
-      p('Find one person who keeps records that must stay private for many years. It could be the person in your family who keeps the family’s documents. It could be the person who keeps the records of a club, a charity or a small business. Ask the questions below and write what they say.'),
+      p('Ask the questions below and write what the keeper says. For the made-up keeper, write what the card above says.'),
       field('The keeper (their role, not their name)', 'meet.who'),
       h('ol', { class: 'lrows' }, S.meet.recs.map((x, i) => h('li', { class: 'lrow two-up' },
         h('span', { class: 'n' }, i + 1),
@@ -131,11 +154,6 @@
       p('Kinds of record that last: scans of identity documents, a will, the results of a DNA test, backups of family chats, a club’s list of members, a small firm’s contracts with customers.', 'hint'),
       field('Where the records are kept, and how they are sent', 'meet.where', { area: true, rows: 2, hint: 'For example: a phone, a cloud drive, email, a messaging app, a paper file.' }),
       field('What the keeper worries about most', 'meet.worry', { area: true, rows: 2 })),
-    h('section', { class: 'card' },
-      h('h3', {}, 'Ask first'),
-      tick('The keeper said yes to these questions, and to a one-page plan from me.', 'meet.ok1'),
-      tick('I will write kinds of record only. No names, account numbers or contents.', 'meet.ok2'),
-      tick('I will only ask and read. I will not log in to, scan or test anything that is theirs.', 'meet.ok3')),
     nextRow('meet'),
   ];
 
@@ -480,6 +498,8 @@
         h('h3', {}, 'One question for a provider'),
         p('Choose the row that matters most among those you could not find out. Write one short, polite question to the provider. Send it only if your mentor agrees, and send it once. Write as yourself, not for a school or an organisation.'),
         field('My question', 'plan.ask', { area: true, rows: 3, hint: 'For example: which key exchange protects my data on its way to you, and when do you plan to move to a post-quantum one?' }),
+        radios('What happened? Each of these counts.', 'plan.end', ASKED),
+        p('If you wrote it and did not send it, add a line to your plan: read again what the provider has published, with a date.', 'hint'),
         field('Where I sent it, and when', 'plan.sent'),
         field('The reply, or that there was none', 'plan.reply', { area: true, rows: 2 })),
     ];
@@ -529,6 +549,7 @@
       h('section', { class: 'stack' },
         h('h3', {}, 'Swap with a classmate'),
         p('Give your inventory and your plan to a classmate for fifteen minutes. Their job is to find what is missing or wrong. Then do the same for theirs.'),
+        p('Your keeper agreed to this in Step 1. Show these two parts only, and check first that neither says who your keeper is.'),
         h('div', { class: 'card' }, h('fieldset', {}, h('legend', {}, 'Things to try'), ATTACKS.map((b, i) => tick(b, `attack.t${i}`)))),
         h('div', { class: 'card do' },
           field('What my classmate found in mine', 'attack.got', { area: true }),
@@ -561,7 +582,7 @@
       ...stepHead('explain'),
       h('section', { class: 'stack' },
         h('h3', {}, 'One page for the keeper'),
-        p('Write for the keeper you met in Step 1. When they finish reading, they should know what to do first and what to ask. Explain every name of an algorithm that you use, or leave it out.'),
+        p('Write for the keeper you met in Step 1. When they finish reading, they should know what to do first and what to ask. Explain every name of an algorithm that you use, or leave it out. For the made-up keeper, an adult or a classmate reads it as the keeper would.'),
         h('div', { class: 'card do' },
           field('My page', 'page.text', { area: true, rows: 10 }),
           count,
@@ -601,7 +622,7 @@
     add('HARVEST NOW, DECRYPT LATER. MY EVIDENCE', `Copied on ${when(Date.now())}`, '');
     add('1 MEET'); kv('The keeper', S.meet.who);
     S.meet.recs.filter((r) => text(r.what)).forEach((r, i) => add(`  Record ${i + 1}: ${text(r.what)}, private for ${text(r.years) || '?'} years`));
-    kv('Kept and sent', S.meet.where); kv('What the keeper worries about', S.meet.worry); add(`Ask first: ${[S.meet.ok1, S.meet.ok2, S.meet.ok3].filter(Boolean).length} of 3 checks ticked`, '');
+    kv('Kept and sent', S.meet.where); kv('What the keeper worries about', S.meet.worry); add(S.meet.story ? `The made-up keeper. Ask first: ${[S.meet.ok2, S.meet.ok3].filter(Boolean).length} of 2 checks ticked` : `Ask first: ${[S.meet.ok1, S.meet.ok2, S.meet.ok3].filter(Boolean).length} of 3 checks ticked`, '');
     add('2 THINK FIRST', S.first.t0 ? `First written on ${when(S.first.t0)}. Last changed on ${when(S.first.t1)}.` : 'Not written yet.');
     kv('Powers of 2 for N = 21', S.first.p21); kv('Period and primes', S.first.f21); kv('N = 15 with a = 14', S.first.bad); kv('My prediction, times for each extra bit', S.first.guess); kv('Why', S.first.why); add('');
     add('3 THREE WAYS'); kv('Wait could go wrong', S.ways.a); kv('Replace could go wrong', S.ways.b); kv('Both together could go wrong', S.ways.c);
@@ -622,7 +643,7 @@
     const pl = S.plan.lines.filter((l) => text(l.what));
     add(`Plan: ${count(pl.length, 'line')}, ${dated().length} with a date.`);
     pl.forEach((l, i) => add(`  ${i + 1}. ${text(l.what)} | by ${day(l.by) || '(no date)'} | ${text(l.who) || '(no owner)'} | done when: ${text(l.done) || '(not said)'}`));
-    kv('My question for a provider', S.plan.ask); kv('Sent', S.plan.sent); kv('The reply', S.plan.reply);
+    kv('My question for a provider', S.plan.ask); kv('What happened', Object.fromEntries(ASKED)[S.plan.end]); kv('Sent', S.plan.sent); kv('The reply', S.plan.reply);
     add(`Swap: tried ${ATTACKS.filter((x, i) => S.attack['t' + i]).length} of ${ATTACKS.length} ways to attack a plan.`); kv('What my classmate found', S.attack.got); kv('My report on theirs', S.attack.gave); kv('What the plan cannot fix', S.attack.cannot);
     K.logLines(add); add('');
     add('5 THE TWIST'); kv('What changed', S.twist.what); kv('Keep', S.twist.keep); kv('Change', S.twist.change); kv('Why', S.twist.why); add('');
@@ -635,7 +656,7 @@
   V.evidence = K.evidenceView({
     record,
     has: () => [
-      ['The keeper’s kinds of record, asked for with their yes', S.meet.recs.some((x) => text(x.what)) && S.meet.ok1, ''],
+      ['The keeper’s kinds of record, with a yes if the keeper is real', S.meet.recs.some((x) => text(x.what)) && (S.meet.ok1 || S.meet.story), ''],
       ['Two keys worked by hand', !!text(S.first.p21) && !!text(S.first.bad), ''],
       ['My prediction, made before any help', !!S.first.t0 && !!text(S.first.guess), ''],
       ['The search counted on six keys', S.ladder.done.length === Hnd.LADDER.length, ''],
@@ -643,7 +664,7 @@
       ['A message recorded, and read later by breaking its key', !!S.toy.broken, ''],
       ['An inventory of at least 8 rows', filled().length >= 8, `${filled().length} so far`],
       ['A plan of at least 3 dated lines', dated().length >= 3, `${dated().length} so far`],
-      ['One question for a provider', !!text(S.plan.ask), ''],
+      ['One question for a provider, or why there is none', S.plan.end === 'none' || (!!text(S.plan.ask) && !!S.plan.end), ''],
       ['A review given and a review received', !!text(S.attack.got) && !!text(S.attack.gave), ''],
       ['Each use of AI', S.log.some((x) => text(x.ask)), ''],
       ['One page for the keeper, read by the keeper', !!text(S.page.text) && !!text(S.page.tried), ''],
@@ -710,11 +731,13 @@
     h('section', { class: 'card' },
       h('h3', {}, 'Safety and permission'),
       h('ul', { class: 'plain' },
+        h('li', {}, 'The keeper says yes before any question is asked. The yes covers the questions, the one-page plan and one classmate who checks the work. A keeper may say no.'),
+        h('li', {}, 'The made-up keeper counts in full. Choose it for the whole group if you wish. Then no family or business is asked anything.'),
         h('li', {}, 'Learners ask and read. Nobody logs in to, scans or tests a system that belongs to someone else. The only key that is broken is the one on this page.'),
         h('li', {}, 'No names, account numbers or contents of records go on the page. Kinds of record only.'),
         h('li', {}, 'The recorded message is harmless and made for the task. The page keeps the ciphertext, and after the break it keeps the two primes.'),
         h('li', {}, 'A learner’s page for the keeper is a list of first steps and questions. It is not professional advice, and it says so.'),
-        h('li', {}, 'A question goes to a provider only if you agree, once, and in the learner’s own name.'))),
+        h('li', {}, 'A question goes to a provider only if you agree, once, and in the learner’s own name. A draft, your no, or no row left unknown each counts as much as a question that was sent.'))),
     h('section', { class: 'card' },
       h('h3', {}, 'Lessons to draw on'),
       h('ul', { class: 'plain' },

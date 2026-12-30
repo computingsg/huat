@@ -256,35 +256,51 @@
     }))
   pagebreak()
 
-  // ---- 3: meet the keeper ----
-  ref-mark("h11-keeper")
-  let keeper = site-card(m, "meet", "A keeper of records")
-  let rec-labels = row-labels(rows-of(inside(keeper), "lrows").first())
-  if rec-labels != ("A kind of record", "Years it must stay private") { panic(m.name + ": the site asks for the keeper's records in another way now") }
+  // ---- 3: meet the keeper. The yes comes before the questions, and the keeper of the story counts in full. ----
+  ref-mark("h11-ask")
+  let ask-first = site-card(m, "meet", "Ask first")
+  let made-up = site-card(m, "meet", "Or use the made-up keeper")
+  let asks = all-blocks(inside(ask-first)).filter(b => b.t == "tick")
+  if asks.len() != 3 or all-blocks(inside(made-up)).filter(b => b.t == "tick").len() != 1 { panic(m.name + ": the ticks of Step 1 have changed. Read these two pages again.") }
+  // The site's made-up keeper is the keeper of the story. If her years change there, these pages are read again.
+  let made = plain(nth(inside(made-up), "p", 2).x)
+  if not KW.records.all(r => made.contains(str(r.at(1)))) { panic(m.name + ": the site's made-up keeper no longer has the years of Wen's aunt") }
   page-title(above: [Step 1])[#stephead("meet")]
   spread(
     told("meet", "Some secrets must last for decades."),
     scene("keeper", height: 76mm),
-    boxed[#plain(nth(inside(keeper), "p", 1).x)],
+    boxed[#plain(nth(inside(ask-first), "p", 1).x)],
+    card(title: [#ask-first.title], {
+      for t in asks { tick-line(say(m, t.x)); v(1.6mm) }
+      hint[#plain(kind-of(ask-first, "hint").x)]
+    }),
+    card(title: [Or use the keeper of the story], {
+      par[#plain(nth(inside(made-up), "p", 1).x) She is Wen’s aunt, and her answers are on #page-of("activities", "h11-keeper").]
+      v(1mm)
+      tick-line[I am using the keeper of the story. The first box above stays empty.]
+      v(0.6mm)
+      hint[#plain(kind-of(made-up, "hint").x)]
+    }))
+  pagebreak()
+
+  // ---- 4: what the keeper says ----
+  ref-mark("h11-keeper")
+  let keeper = site-card(m, "meet", "A keeper of records")
+  let rec-labels = row-labels(rows-of(inside(keeper), "lrows").first())
+  if rec-labels != ("A kind of record", "Years it must stay private") { panic(m.name + ": the site asks for the keeper's records in another way now") }
+  let where-f = site-find(m, "meet", "field", "Where the records are kept")
+  page-title(above: [Step 1])[#keeper.title]
+  spread(
+    [Ask the questions below and write what the keeper says. For the keeper of the story, write what Wen and her aunt say on this page.],
     wl(lab("meet", "The keeper (their role")),
     { w-table(([], ..rec-labels.map(l => [#l])), rows-of(inside(keeper), "lrows").len(), (auto, 1fr, 0.5fr), cell: (r, c) => if c == 0 { num(r + 1) } else { none }, h: 10mm)
       block(above: 2mm, hint[#plain(kind-of(keeper, "hint").x)]) },
     wen[My keeper is my aunt. She said #KW.records.at(0).at(1) years for the photographs of Ah Ma’s recipe notebook, #KW.records.at(1).at(1) for the stall’s accounts, and #KW.records.at(2).at(1) for the helpers’ pay records.],
-    adi[My keeper is my mother. She said #KA.records.at(0).at(1) years for the scans of our identity cards and passports. “For as long as we live,” she said.])
-  pagebreak()
-
-  // ---- 4: where, and ask first ----
-  ref-mark("h11-ask")
-  let ask-first = site-card(m, "meet", "Ask first")
-  let where-f = site-find(m, "meet", "field", "Where the records are kept")
-  page-title(above: [Step 1])[Where the records are kept]
-  spread(
-    { ask[How are they kept, and how are they sent?]; block(below: 1mm, hint[#where-f.hint]); lines(3) },
-    { ask(lab("meet", "What the keeper worries about most")); lines(3) },
+    adi[My keeper is my mother. She said #KA.records.at(0).at(1) years for the scans of our identity cards and passports. “For as long as we live,” she said.],
+    { ask[How are they kept, and how are they sent?]; block(below: 1mm, hint[#where-f.hint]); lines(2) },
+    { ask(lab("meet", "What the keeper worries about most")); lines(2) },
     aunt[If the notebook is lost, the photographs are all that we have. If the photographs get out, anyone can cook our noodles.],
-    wen(face: "thinking")[So she wants many copies, and she wants no copy to leave the family. I wrote down both.],
-    card(title: [#ask-first.title], { for t in all-blocks(inside(ask-first)).filter(b => b.t == "tick") { tick-line(say(m, t.x)); v(1.6mm) } }),
-    hint[All three must be true before you go on. If the keeper says no, thank them and ask someone else.])
+    wen(face: "thinking")[The photographs are on her phone, in the family chat and on a cloud drive. So she wants many copies, and she wants no copy to leave the family. I wrote down both.])
   pagebreak()
 
   // ---- 5: think first ----
@@ -663,16 +679,18 @@
   ref-mark("h11-provider")
   let prov = site-card(m, "build-and-break", "One question for a provider", part: "Plan")
   let pvf = inside(prov).filter(b => b.t == "field")
-  if pvf.len() != 3 { panic(m.name + ": the site's card for the provider has other boxes now") }
+  let ends = site-find(m, "build-and-break", "radios", "What happened?", part: "Plan")
+  if pvf.len() != 3 or ends.options.len() != 4 { panic(m.name + ": the site's card for the provider has other boxes now") }
   page-title(above: part-no("Plan"))[#prov.title]
   spread(
     boxed[#plain(nth(inside(prov), "p", 1).x)],
-    { ask(plain(pvf.at(0).label)); block(below: 1mm, hint[#pvf.at(0).hint]); lines(5) },
-    tick-line[My mentor agreed before I sent it, and I sent it once.],
+    { ask(plain(pvf.at(0).label)); block(below: 1mm, hint[#pvf.at(0).hint]); lines(4) },
+    { ask[What happened? Tick one. Each of the four counts.]
+      stack(spacing: 2.2mm, ..ends.options.map(o => tick-line(plain(o)))) },
     { ask(plain(pvf.at(1).label)); lines(1) },
-    { ask(plain(pvf.at(2).label)); lines(3) },
-    wen[I asked the maker of our family chat which key exchange protects a photograph on its way, and when they plan to change it.],
-    yeo(side: "right")[Write down the day that you sent it. If no reply comes, that is a finding too, and it goes in your plan.])
+    { ask(plain(pvf.at(2).label)); lines(2) },
+    wen[Ms Yeo agreed. I asked the maker of our family chat which key exchange protects a photograph on its way, and when they plan to change it.],
+    yeo(side: "right")[If you sent yours, write down the day. No reply is a finding too. If you wrote it and did not send it, put a date in your plan to read again what the maker has published.])
   pagebreak()
 
   // ---- 23: read the message you recorded ----
@@ -706,7 +724,7 @@
   if not break-heads.contains("Swap with a classmate") or not break-heads.contains("Each time you used AI") { panic(m.name + ": the Break part no longer has the swap and the log of AI use") }
   page-title(above: part-no("Break"))[Swap with a classmate]
   spread(
-    par(told("build-and-break", "Give your inventory and your plan to a classmate", part: "Break")),
+    [#told("build-and-break", "Give your inventory and your plan to a classmate", part: "Break") Your keeper agreed to this in Step 1. Open your book at the inventory, on #page-of("activities", "h11-list"), and at the plan, on #page-of("activities", "h11-plan"). Show those pages only, and check first that they do not say who your keeper is.],
     card(title: [#plain(tries.legend)], { set block(spacing: 2.2mm); for o in tries.options { tick-line[#plain(o)] } }),
     { ask(lab("build-and-break", "What my classmate found in mine", part: "Break")); lines(4) },
     { ask(plain(report.label)); block(below: 1mm, hint[#report.hint]); lines(4) },
@@ -751,7 +769,7 @@
   if not aim.contains("Aim for under 300.") { panic(m.name + ": the site no longer asks for a page of under 300 words") }
   page-title(above: [Step 6])[#hs.at(0)]
   spread(
-    told("explain", "Write for the keeper you met in Step 1"),
+    [#reword(line-of("explain", "Write for the keeper you met in Step 1"), "For the made-up keeper", "For the keeper of the story")],
     { ask(lab("explain", "My page")); block(below: 1mm, hint[Aim for under 300 words.]); lines(19) },
     boxed[#line-of("explain", "Say on the page that it comes from a student")])
   pagebreak()
@@ -1213,7 +1231,7 @@
   let pay = KW.records.at(2)
   if not pay.at(0).contains("pay records") or pay.at(1) != 40 { panic(m.name + ": Wen's keeper no longer keeps pay records for 40 years") }
   spread(
-    [One of the things to try in the swap was this: “#less” Adi read Wen’s inventory and her plan. He found two such rows in hers, and then one in his own.],
+    [One of the things to try in the swap was this: “#less” Adi read Wen’s inventory and her plan, as her aunt had agreed in Step 1. He found two such rows in hers, and then one in his own.],
     adi[Your aunt said #pay.at(1) years for the helpers’ pay records. Does she have to keep them for that long?],
     wen(face: "surprised")[I wrote down her number. I never asked where it came from.],
     l-table(([The record], [Kept now], [Kept less]), (
@@ -1381,7 +1399,9 @@
   let word = if plain(b.i.first().b.first().x).starts-with("Line") { "line" } else { "row" }
   ((t: "p", k: "hint", x: ((s: "The site starts with " + num-word(b.i.len()) + " " + word + "s. Each " + word + " has these boxes: " + row-labels(b.i.first()).join("; ") + "."),)),)
 } else if b.t == "radios" and b.options.any(o => plain(o).len() > 40) {
-  ((t: "p", x: if type(b.legend) == str { ((s: b.legend + ":"),) } else { b.legend + ((s: ":"),) }), (t: "ul", k: "plain", i: b.options.map(o => (x: if type(o) == str { ((s: o),) } else { o }))))
+  // A legend that is already a whole sentence takes no colon.
+  let colon = if plain(b.legend).ends-with(".") or plain(b.legend).ends-with("?") { () } else { ((s: ":"),) }
+  ((t: "p", x: (if type(b.legend) == str { ((s: b.legend),) } else { b.legend }) + colon), (t: "ul", k: "plain", i: b.options.map(o => (x: if type(o) == str { ((s: o),) } else { o }))))
 } else if "b" in b { let c = b; c.insert("b", for-print(b.b)); (c,) } else { (b,) }).join() }
 #let guide() = {
   let mc(title) = site-card(m, "mentor", title)
@@ -1462,7 +1482,7 @@
         text(weight: 700)[Recorded], [A message that Isla typed in week 1, locked with a key of #RC.bits bits. Wen's page read it #num-word(RC.weeks) weeks later, after #group(RC.steps) multiplications: “#RC.read”.],
         text(weight: 700)[The inventory], [#cap(num-word(IR.len())) rows, each with where the answer was found. In one row, a copy that is made today can be read later. One row is a signature, and #num-word(INV.unknown) say “could not find out”.],
         text(weight: 700)[The plan], [Lines with dates. The first moves the photographs of the recipe notebook out of the family chat by #WEN-DATE. Another asks both sides to sign the stall's tenancy agreement again by #(INV.guesses.soon - 1).],
-        text(weight: 700)[The question], [One, to the maker of the family chat, sent once, with the day written down.],
+        text(weight: 700)[The question], [One, to the maker of the family chat. Ms Yeo agreed first, and Wen sent it once, with the day written down. A draft, or no open row, counts as much.],
         text(weight: 700)[The review], [Adi asked where the #KW.records.at(2).at(1) years for the helpers' pay records came from. Wen had never asked.],
         text(weight: 700)[Read by a keeper], [Adi's mother read his page, and named an old phone that holds every scan. He added a row, and told her that his first page had been wrong.],
         text(weight: 700)[Looks again], [Wen and Isla set the same date. Each will tell her keeper what changed.])
@@ -1504,7 +1524,7 @@
   par[The last four columns are pages. “Activities” is where that week starts in the Activities book. The other three are the pages of those textbooks to read after the week's work.]
   show-blocks(m, inside(mc("A plan for the hours")).filter(b => b.t == "p"), key: "mentor")
   list(
-    [Ask for the keeper's yes in week 1. Look at the three ticks on #page-of("activities", "h11-ask") before a learner writes down any kind of record.],
+    [Ask for the keeper's yes in week 1, or choose the keeper of the story for the group. Look at the ticks on #page-of("activities", "h11-ask") before a learner asks a single question.],
     [The message of week 1 is recorded on #page-of("activities", "h11-record"), and it waits until week 5. With no screen, a classmate seals an envelope on that page. If it is left until later, nothing has waited when the Break part comes.],
     [Keep the answers for Step 2 to yourself until the learner has checked them in week 2. They are near the end of this guide, and the Solutions book has the working.],
     [The plan has no hour for the two pages on the letters, #pages-of("activities", "h11-thread", last: "h11-thread2") of the Activities book. Take it from the open hours, and keep the pages in week 4, between the sums and the plan. The Cybersecurity page that follows them starts from the letters.],
@@ -1530,7 +1550,7 @@
     par[Each step below is the mission's own page on the site, with the pages of the learner's books beside it. The site speaks to the learner, so “you” is the learner, and “this page” is the mission's page. Where the site has a tool, a square code opens it. A line that starts with a pencil is something that the learner writes. A line that starts with “In the books” is not on the site.]
   })
   let steps = (
-    ("meet", (in-activities("h11-meet", last: "h11-ask"),)),
+    ("meet", (in-activities("h11-meet", last: "h11-keeper"),)),
     ("think-first", (in-activities("h11-think", last: "h11-predict"),)),
     ("three-ways", (in-activities("h11-ways", last: "h11-chain"), in-area("Cybersecurity", "h11-cyb"), in-area("Web3", "h11-web", last: "h11-lost"))),
     ("build-and-break", (in-activities("h11-record", last: "h11-cannot"),)),
@@ -1545,7 +1565,8 @@
   // What the books do where the site has a card. Only in the guide.
   let beside = (
     "A keeper of records": [The learner writes the keeper's role, and never a name, on #page-of("activities", "h11-keeper"). In the story Wen's keeper is her aunt, who keeps the records of the family's noodle stall. Adi's is his mother, who keeps the family's documents.],
-    "Ask first": [All three ticks must be true before the learner writes down a kind of record. They are on #page-of("activities", "h11-ask"). If the keeper says no, the learner thanks them and asks someone else.],
+    "Ask first": [All three ticks must be true before the learner asks a question. They are on #page-of("activities", "h11-ask"), one page before the questions. The yes also covers the classmate who checks the work in week 5. If the keeper says no, the learner thanks them, and asks someone else or takes the keeper of the story.],
+    "Or use the made-up keeper": [In the books the made-up keeper is Wen's aunt, and her answers are on #page-of("activities", "h11-keeper"). This way counts in full. For the inventory, the learner chooses a chat app and a cloud drive to stand for hers, and reads what their makers say.],
     "A key, broken by finding a pattern": [Page #page-no("activities", "h11-think") of the Activities book has the four steps, and the worked example as a row of powers. A learner who has not met remainders or highest common factors needs them first.],
     "Your turn": [The two keys are on #page-of("activities", "h11-turn"), each with a row of boxes for the powers. Give no help, because Step 4 comes back to this first try.],
     "One prediction": [Page #page-no("activities", "h11-predict") of the Activities book first shows how the length of a key is counted in bits. Ask for a number, written before any help. In the story Ms Yeo, the teacher, says why: a number can be wrong, so it can teach.],
@@ -1559,9 +1580,9 @@
     "My inventory": [The table is on #page-of("activities", "h11-list"), with one row of Wen's filled in. “Could not find out” is a kind. A row that says so is complete when it also says where the learner looked.],
     "When to worry": [The learner writes y and three guesses for z, and does the sum for each row by hand. In the story Wen and Adi write y = #INV.y, and guess #and-list(INV.zs) years, for #and-list((INV.guesses.soon, INV.guesses.middle, INV.guesses.late)). Those guesses are made up. Ask where each of the learner's own comes from.],
     "A dated plan": [Page #page-no("activities", "h11-plan") of the Activities book has room for six lines, and the first is Wen's. Look for the four parts of a line: what will change, by when, who acts, and how anyone will know that it is done. The two pages on the letters come just before it.],
-    "One question for a provider": [The question goes out only with your yes, once, and in the learner's own name. Page #page-no("activities", "h11-provider") of the Activities book has a tick for that, and a line for the day on which it was sent.],
+    "One question for a provider": [The question goes out only with your yes, once, and in the learner's own name. Page #page-no("activities", "h11-provider") of the Activities book has four endings, and each counts: no row left unknown, a draft, your no, or a question sent once.],
     "Read the message you recorded": [By hand the learner opens the envelope of week 1. With a = 2, #EV.works of the #EV.count products that the row of primes can give show their two primes. For the other #num-word(EV.count - EV.works) the learner has to choose another a, as in Step 2. The longest search with a = 2 is for #EV.longest.n, whose period is #EV.longest.r, so a pair may share it, or find the primes by trying them and say which way was quicker. The Solutions book lists every product.],
-    "Swap with a classmate": [Read a few of the reports. Each has one thing that is sound, one thing that is missing and one suggestion. In the Cybersecurity textbook, Adi asks where the #KW.records.at(2).at(1) years for the helpers' pay records came from, and Wen finds that she never asked.],
+    "Swap with a classmate": [The classmate reads the inventory and the plan only, as the keeper agreed in Step 1. Read a few of the reports. Each has one thing that is sound, one thing that is missing and one suggestion. In the Cybersecurity textbook, Adi asks where the #KW.records.at(2).at(1) years for the helpers' pay records came from, and Wen finds that she never asked.],
     "What a plan cannot fix": [For a copy that is already made, no line of the plan helps. Listen for what can still be done: change what the record gives access to where that is possible, tell the people whom it names, and keep less from now on.],
     "Each time you used AI": [The log is on #page-of("activities", "h11-cannot"), and its first entry is Wen's. A learner who used no AI tool writes that there, and it counts as an answer.],
     "One page for the keeper": [The page is written on #page-of("activities", "h11-page"), in under 300 words. The keeper reads it, and the learner writes what happened on #page-of("activities", "h11-explain"). That reading is the moment that tests the habit, which the site's note describes below.],

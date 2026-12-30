@@ -1600,6 +1600,114 @@
    },
    {
     "t": "card",
+    "title": "Ask first",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Ask first"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Find one person who keeps records that must stay private for many years. It could be the person in your family who keeps the family’s documents. It could be the person who keeps the records of a club, a charity or a small business. Get their yes before you ask a single question."
+       }
+      ]
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "The keeper said yes to these questions, to a one-page plan from me, and to one classmate checking my work."
+       }
+      ],
+      "id": "f-meet-ok1"
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "I will write kinds of record only. No names, account numbers or contents."
+       }
+      ],
+      "id": "f-meet-ok2"
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "I will only ask and read. I will not log in to, scan or test anything that is theirs."
+       }
+      ],
+      "id": "f-meet-ok3"
+     },
+     {
+      "t": "p",
+      "k": "hint",
+      "x": [
+       {
+        "s": "All three must be true before you go on. If the keeper says no, thank them."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
+    "title": "Or use the made-up keeper",
+    "b": [
+     {
+      "t": "h",
+      "n": 3,
+      "x": [
+       {
+        "s": "Or use the made-up keeper"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "It counts in full. Use it if you have no keeper to ask, if your keeper says no, or if your mentor chooses it for the group."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "An aunt keeps the records of her family’s noodle stall. She says 30 years for the photographs of a recipe notebook, 5 for the stall’s accounts and 40 for the helpers’ pay records. They are on her phone, in the family chat and on a cloud drive. If the notebook is lost, the photographs are all that the family has. If the photographs get out, anyone can cook the noodles."
+       }
+      ]
+     },
+     {
+      "t": "tick",
+      "x": [
+       {
+        "s": "I am using the made-up keeper. The first box above stays empty."
+       }
+      ],
+      "id": "f-meet-story"
+     },
+     {
+      "t": "p",
+      "k": "hint",
+      "x": [
+       {
+        "s": "In Step 4, choose a chat app and a cloud drive that you know to stand for hers."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "card",
     "k": "do",
     "title": "A keeper of records",
     "b": [
@@ -1616,7 +1724,7 @@
       "t": "p",
       "x": [
        {
-        "s": "Find one person who keeps records that must stay private for many years. It could be the person in your family who keeps the family’s documents. It could be the person who keeps the records of a club, a charity or a small business. Ask the questions below and write what they say."
+        "s": "Ask the questions below and write what the keeper says. For the made-up keeper, write what the card above says."
        }
       ]
      },
@@ -1769,48 +1877,6 @@
       "kind": "lines",
       "rows": 2,
       "id": "f-meet-worry"
-     }
-    ]
-   },
-   {
-    "t": "card",
-    "title": "Ask first",
-    "b": [
-     {
-      "t": "h",
-      "n": 3,
-      "x": [
-       {
-        "s": "Ask first"
-       }
-      ]
-     },
-     {
-      "t": "tick",
-      "x": [
-       {
-        "s": "The keeper said yes to these questions, and to a one-page plan from me."
-       }
-      ],
-      "id": "f-meet-ok1"
-     },
-     {
-      "t": "tick",
-      "x": [
-       {
-        "s": "I will write kinds of record only. No names, account numbers or contents."
-       }
-      ],
-      "id": "f-meet-ok2"
-     },
-     {
-      "t": "tick",
-      "x": [
-       {
-        "s": "I will only ask and read. I will not log in to, scan or test anything that is theirs."
-       }
-      ],
-      "id": "f-meet-ok3"
      }
     ]
    }
@@ -4479,6 +4545,46 @@
           "id": "f-plan-ask"
          },
          {
+          "t": "radios",
+          "legend": [
+           {
+            "s": "What happened? Each of these counts."
+           }
+          ],
+          "options": [
+           [
+            {
+             "s": "No row was left unknown, so I have no question."
+            }
+           ],
+           [
+            {
+             "s": "I wrote it, and did not send it."
+            }
+           ],
+           [
+            {
+             "s": "My mentor said no, so I did not send it."
+            }
+           ],
+           [
+            {
+             "s": "My mentor agreed first, and I sent it once."
+            }
+           ]
+          ],
+          "id": "f-plan-end"
+         },
+         {
+          "t": "p",
+          "k": "hint",
+          "x": [
+           {
+            "s": "If you wrote it and did not send it, add a line to your plan: read again what the provider has published, with a date."
+           }
+          ]
+         },
+         {
           "t": "field",
           "label": [
            {
@@ -4587,6 +4693,14 @@
           "x": [
            {
             "s": "Give your inventory and your plan to a classmate for fifteen minutes. Their job is to find what is missing or wrong. Then do the same for theirs."
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "Your keeper agreed to this in Step 1. Show these two parts only, and check first that neither says who your keeper is."
            }
           ]
          },
@@ -4884,7 +4998,7 @@
       "t": "p",
       "x": [
        {
-        "s": "Write for the keeper you met in Step 1. When they finish reading, they should know what to do first and what to ask. Explain every name of an algorithm that you use, or leave it out."
+        "s": "Write for the keeper you met in Step 1. When they finish reading, they should know what to do first and what to ask. Explain every name of an algorithm that you use, or leave it out. For the made-up keeper, an adult or a classmate reads it as the keeper would."
        }
       ]
      },
@@ -5162,7 +5276,7 @@
      {
       "t": "marks",
       "items": [
-       "The keeper’s kinds of record, asked for with their yes",
+       "The keeper’s kinds of record, with a yes if the keeper is real",
        "Two keys worked by hand",
        "My prediction, made before any help",
        "The search counted on six keys",
@@ -5170,7 +5284,7 @@
        "A message recorded, and read later by breaking its key",
        "An inventory of at least 8 rows (0 so far)",
        "A plan of at least 3 dated lines (0 so far)",
-       "One question for a provider",
+       "One question for a provider, or why there is none",
        "A review given and a review received",
        "Each use of AI",
        "One page for the keeper, read by the keeper",
@@ -6020,6 +6134,20 @@
        {
         "x": [
          {
+          "s": "The keeper says yes before any question is asked. The yes covers the questions, the one-page plan and one classmate who checks the work. A keeper may say no."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "The made-up keeper counts in full. Choose it for the whole group if you wish. Then no family or business is asked anything."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
           "s": "Learners ask and read. Nobody logs in to, scans or tests a system that belongs to someone else. The only key that is broken is the one on this page."
          }
         ]
@@ -6048,7 +6176,7 @@
        {
         "x": [
          {
-          "s": "A question goes to a provider only if you agree, once, and in the learner’s own name."
+          "s": "A question goes to a provider only if you agree, once, and in the learner’s own name. A draft, your no, or no row left unknown each counts as much as a question that was sent."
          }
         ]
        }

@@ -204,6 +204,20 @@ for (const words of [
   'A 2,048-bit key has 617 digits.',
   'The key has only 25 or 26 bits.',
 ]) assert.ok(page.includes(words), 'the site no longer says: ' + words);
+// the site's made-up keeper is the keeper of the story: the same three kinds of record and the same years, in the same order
+const madeUp = /const MADE_UP = '([^']+)';/.exec(page);
+assert.ok(madeUp, 'the site has a made-up keeper');
+assert.deepEqual(F.keepers.wen.records.map((r) => r[1]), [30, 5, 40]);
+assert.ok(new RegExp(`She says ${F.keepers.wen.records[0][1]} years for the photographs of a recipe notebook, ${F.keepers.wen.records[1][1]} for the stall’s accounts and ${F.keepers.wen.records[2][1]} for the helpers’ pay records\\.`).test(madeUp[1]), madeUp[1]);
+assert.ok(/noodle stall/.test(madeUp[1]) && /noodle stall/.test(F.keepers.wen.role), 'the made-up keeper and the story name the same stall');
+// the keeper's yes comes before the questions, and it covers the classmate who checks the work
+assert.ok(page.indexOf("h('h3', {}, 'Ask first')") < page.indexOf("h('h3', {}, 'A keeper of records')"), 'the ticks come before the questions');
+for (const words of [
+  'Get their yes before you ask a single question.',
+  'The keeper said yes to these questions, to a one-page plan from me, and to one classmate checking my work.',
+  'Your keeper agreed to this in Step 1. Show these two parts only, and check first that neither says who your keeper is.',
+  'A draft, your no, or no row left unknown each counts as much as a question that was sent.',
+]) assert.ok(page.includes(words), 'the site no longer says: ' + words);
 assert.equal(F.estimates.length, 4);
 assert.deepEqual(F.estimates.map((e) => e.year), [2019, 2025, 2026, 2026]);
 assert.deepEqual([F.chain.hide.status, F.chain.sunset.status, F.chain.sunset.shown], ['Draft', 'Draft', 34]);
