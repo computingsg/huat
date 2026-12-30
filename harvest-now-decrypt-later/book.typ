@@ -161,7 +161,7 @@
 // Pictures of the story. Each says what it shows, and a frame with these words stands in where a picture file is missing.
 #let SCENES = (
   stall: ("stage-11/hn-stall.png", [A hawker stall in Singapore after closing, with its shutter half down. Wen’s aunt holds a phone over an open notebook on the counter and photographs a page. Wen, 17, watches beside her. Mebi sits beside a stack of bowls.]),
-  cipher: ("stage-11/hn-cipher.png", [A classroom of a junior college in Singapore. Isla, 17, an exchange student from Scotland, holds up a printed page that is covered in rows of small symbols. Wen and Adi, both 17, lean in to look. Mebi sits at Isla’s shoulder.]),
+  cipher: ("stage-11/hn-cipher.png", [A classroom of a junior college in Singapore. Isla, 17, an exchange student from Scotland, holds up a printed page that is covered in rows of small symbols. Wen and Adi, both 17, lean in to look, and so does Ms Yeo, their teacher. Mebi sits at Isla’s shoulder.]),
   keeper: ("stage-11/hn-keeper.png", [A dining table at home in the evening. Adi, 17, sits across from his mother with an open notebook, and asks her his questions. A closed folder of documents lies on the table between them, and Mebi sits on the folder.]),
 )
 #let scene(key, height: 60mm) = picture(SCENES.at(key).at(0), height: height, shows: SCENES.at(key).at(1))
@@ -212,7 +212,7 @@
   secret-mark(m.title, SECRET, "h11-meet", "h11-kept")
   mission-title-write(m)
   spread(
-    scene("stall", height: 60mm),
+    scene("stall", height: 74mm),
     par(m.lede),
     wen[My aunt keeps the records of our family’s noodle stall. She photographs every page of Ah Ma’s recipe notebook. The photographs go into the family chat and onto a cloud drive.],
     adi[My father works on a container ship and is away for months. So my mother scans our passports, and sends the scans by email when a form asks for them.],
@@ -264,7 +264,7 @@
   page-title(above: [Step 1])[#stephead("meet")]
   spread(
     told("meet", "Some secrets must last for decades."),
-    scene("keeper", height: 52mm),
+    scene("keeper", height: 76mm),
     boxed[#plain(nth(inside(keeper), "p", 1).x)],
     wl(lab("meet", "The keeper (their role")),
     { w-table(([], ..rec-labels.map(l => [#l])), rows-of(inside(keeper), "lrows").len(), (auto, 1fr, 0.5fr), cell: (r, c) => if c == 0 { num(r + 1) } else { none }, h: 10mm)
@@ -611,8 +611,10 @@
   let CS = F.census
   page-title(above: [A visitor’s story])[Letters that waited #MY.waited years]
   spread(
-    scene("cipher", height: 52mm),
-    [Isla brought a printout to class. It showed one page of a letter in cipher. Mary, Queen of Scots wrote it while her cousin, Elizabeth I of England, held her captive.],
+    // The picture is a close-up of four people and a page, so it stands at its own shape with the opening words beside it.
+    grid(columns: (110mm, 1fr), column-gutter: 5mm, align: horizon,
+      scene("cipher", height: 64.5mm),
+      [Isla brought a printout to class. It showed one page of a letter in cipher. Mary, Queen of Scots wrote it while her cousin, Elizabeth I of England, held her captive.]),
     isla[She wrote #MY.letters of these between #MY.from and #MY.to, mostly to the French ambassador in London. They ended up in France’s national library, listed among Italian papers, and nobody knew what they were. In #MY.readIn three people read them: a computer scientist, a pianist and an astrophysicist.],
     adi(face: "surprised")[So her cipher held for #MY.waited years.],
     isla[For most of the letters. But a mole in the embassy was passing copies to Elizabeth’s spymaster in #MY.leaked.at(0) and #MY.leaked.at(1). So #num-word(MY.known) of the #MY.letters reached him at the time, with no codebreaking at all.],
