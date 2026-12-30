@@ -8,6 +8,9 @@
   parts: ([Interviewing a classmate], [My first attempt, alone], [Building the helper], [Marking 30 questions], [Planting a line], [The swap], [The check a week later], [Explaining aloud]),
   // the chapters of the area textbooks that this mission sends a learner to: the area, and its first and last marks
   chapters: (("AI", "sh-ai", "sh-check"), ("Cybersecurity", "sh-cyb", "sh-source")),
+  // What the mission's shorter plan does to the list of what is kept, by the first words of a line: out is work that it
+  // leaves out, and less is work that it cuts down, with what it asks for. The report's page marks these lines.
+  short: (out: ("The hijack test", "The scores a week later", "What my classmate said", "A review given and a review received"), less: ()),
   // Two made-up records, the same for every mentor. Each is the evidence of one made-up learner, with no level given.
   // Their numbers are worked out a second time in tests/trial.logic.test.js.
   records: (

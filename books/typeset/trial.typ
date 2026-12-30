@@ -4,11 +4,13 @@
 // the mission's own page (books/gen/<mission>.json), and the page numbers from the books of its volume. So a pack cannot
 // keep an old copy of them.
 //
-// A pack has eight pages, to print on one side:
-//   1      How the trial works       the mentor keeps it
-//   2, 3   Run sheet                 a row for each session, then what was said and the pages that went wrong
-//   4      Learner's sheet           one copy for each learner
+// A pack has nine pages. Printed on one side or on both, each sheet comes out whole:
+//   1, 2   How the trial works       the mentor keeps them: what to do, then what stays private and what comes back
+//   3, 4   Run sheet                 a row for each session, then what was said and the pages that went wrong
 //   5 to 8 Mentor's report           the run, what happened, a level for each learner, and two made-up records
+//   9      Learner's sheet           one copy for each learner, so it is the last page and has no back
+// A mentor may follow the mission's shorter plan. So the report asks, for each piece of work, how many learners it was
+// set for and how many finished it, and T.short marks the lines that the shorter plan leaves out or cuts down.
 // The two made-up records are the same for every mentor who tries the mission. They test whether two mentors reach the
 // same level from the same evidence, which is the first thing that the plan asks of a trial.
 #import "look.typ": *
@@ -18,6 +20,9 @@
 #import "parts.typ": *
 
 // ---------- the pack as a document ----------
+// The edition is in the foot of every page, because the sheets of a pack are separated. Change it whenever a page of the
+// pack changes. The first packs, of 30 December 2026, carry no edition: a sheet without one is from edition 1.
+#let EDITION = [Edition 2, 30 December 2026]
 #let sheet-name = state("huat-trial-sheet", none)
 #let trial-book(m, body) = {
   set document(title: "HUAT, trial pack, " + m.title, author: "computing.sg")
@@ -25,7 +30,7 @@
     footer: context {
       let s = sheet-name.get()
       grid(columns: (1fr, auto), align: (left + horizon, right + horizon),
-        text(size: 8pt, fill: muted)[HUAT #sym.dot.c Trial pack #sym.dot.c #m.title#if s != none [ #sym.dot.c #s]],
+        text(size: 8pt, fill: muted)[HUAT #sym.dot.c Trial pack #sym.dot.c #m.title#if s != none [ #sym.dot.c #s] #sym.dot.c #EDITION],
         text(size: 8pt, fill: muted, weight: 600)[Page #counter(page).get().first() of #counter(page).final().first()])
     })
   set text(font: body-font, size: 10.5pt, fill: ink, lang: "en", region: "gb", hyphenate: false, number-type: "lining")
@@ -48,7 +53,9 @@
       [#text(size: 0.74em, weight: 700, tracking: 0.06em, upper[Trial pack #sym.dot.c Stage #m.stage mission]) #h(0.9em) #text(font: display, weight: 700, size: 1.05em, m.title)],
       box(inset: (x: 2.8mm, y: 1.2mm), radius: 4mm, fill: if back { edge } else { white }, stroke: 0.9pt + edge,
         text(size: 0.8em, weight: 700, fill: if back { white } else { edge }, if back [Send this page back] else [Keep this page]))))
-  block(below: if sub == none { 1.3em } else { 1.15em }, h-display(1.9em, name))
+  block(below: if sub == none { 1.3em } else { 1.15em }, grid(columns: (1fr, auto), align: (left + bottom, right + bottom),
+    h-display(1.9em, name),
+    if back { box(baseline: 30%, [#text(size: 0.86em, weight: 600)[Run code]#h(2mm)#box(width: 24mm, height: 8mm, radius: 1.4mm, stroke: 1pt + edge, fill: white, baseline: 30%)]) }))
   if sub != none { block(below: 1.1em, sub) }
 }
 #let t-sub(body) = block(above: 1.25em, below: 0.55em, sticky: true, h-display(1.2em, body))
@@ -111,55 +118,94 @@
 #let has-page(kind, key) = REFS.at(kind, default: (:)).at(key, default: none) != none
 #let g-page(m, what) = page-of("guide", "g-" + what + "-" + m.name)
 
-// ---------- page 1: how the trial works ----------
+// ---------- pages 1 and 2: how the trial works, and what stays private ----------
 #let how-page(m, T) = {
   let aloud = m.circle == 1
+  let who = if aloud { "child" } else { "learner" }
   let unit = lower(plan-of(m).head.first())   // a session or a week, as the mission's plan counts
   sheet-head(m, [How the trial works], back: false,
-    sub: [This pack is for a mentor who tries the mission with learners. It asks you to run the mission as its pages say, to write down what happens, and to send three sheets back.])
+    sub: [This pack is for a mentor who tries the mission with learners. It asks you to run the mission as its pages say, to write down what happens, and to send the sheets back.])
   t-sub[What it is for]
-  [We write these missions. We want to find where this one fails, so that it can be mended before more missions are written in the same shape. The most useful thing you can tell us is where a learner got stuck, and on which page. Nothing in this pack marks a learner or a mentor.]
+  [We write these missions. We want to find where this one fails, so that it can be mended before more missions are written in the same shape. The most useful thing you can tell us is where a learner got stuck, and on which page. Nothing in this pack marks a learner or a mentor. A few learners can show where a page fails. They cannot show that a mission works, or that one mission is better than another.]
   t-sub[The sheets]
   {
     set table.cell(breakable: false)
     table(columns: (auto, auto, 1fr, auto), stroke: 0.6pt + rule-colour, inset: (x: 2.4mm, y: 1.7mm), align: left + horizon,
       fill: (x, y) => if y == 0 { soft } else { white },
       ..([Sheet], [Pages], [Who writes on it], [When]).map(h => text(weight: 600, size: 0.9em, h)),
-      text(weight: 600)[Run sheet], [2 and 3], [You], [After each #unit],
-      text(weight: 600)[Learner's sheet], [4], if aloud [You, on one copy for each child] else [Each learner, on a copy of their own], [After the last #unit],
-      text(weight: 600)[Mentor's report], [5 to 8], [You], [After the last #unit])
+      text(weight: 600)[How the trial works], [1 and 2], [Nobody. They are yours to keep.], [],
+      text(weight: 600)[Run sheet], [3 and 4], [You], [After each #unit],
+      text(weight: 600)[Mentor's report], [5 to 8], [You], [After the last #unit],
+      text(weight: 600)[Learner's sheet], [9], if aloud [You, on one copy for each child] else [Each learner, on a copy of their own], [After the last #unit])
   }
+  block(above: 0.8em)[Print pages 1 to 8 once, on one side of the paper or on both. Print page 9 once for each #who.]
   t-sub[Before you start]
   enum(
     [Read the Teaching guide. The plan is on #g-page(m, "plan"), the twist on #g-page(m, "step-twist"), what to look for on #g-page(m, "look"), and the notes on safety and permission on #g-page(m, "safety").],
     T.small,
-    [Choose the full plan, or the shorter one that is given below it.],
+    [Choose the full plan, or the shorter one that is printed under the run sheet. The report asks which work you set, so work that you leave out counts against nobody.],
     [Keep the mission's two rules. In Think first the learner tries alone, before any help. The twist stays a secret until its #unit.],
-    [If you are not the learner's parent, follow the rules of your school or group on permission.])
+    [Read page 2, and tell each #who what it asks you to tell them. If you are not the #who's parent, follow the rules of your school or group on permission too.])
   t-sub[While it runs]
   list(
     [After each #unit, fill in one row of the run sheet.],
-    [When a learner says something that shows how they are thinking, write it on the back of the run sheet, word for word.],
+    [When a learner says something that shows how they are thinking, write it on page 4.],
     [When a page goes wrong, write the book and the page there too.])
   t-sub[At the end]
   list(
     if aloud [Copy the learner's sheet once for each child. Ask its questions aloud, and write the answers.] else [Copy the learner's sheet once for each learner. Each learner fills one in alone.],
     [Write the mentor's report. On its last two pages you give each of your learners a level, and you give a level to two made-up records.])
-  v(1.5mm)
-  mentor(title: "What stays private")[
-    - Write no name of a learner, a family or a school. Call your learners A, B, C on every sheet.
-    - Send no photographs of learners. A photograph of a page of work is welcome if no name and no face is on it.
-  ]
   v(1fr)
-  grid(columns: (1fr, 1fr), column-gutter: 5mm,
-    card(title: [What to send back])[The run sheet, the learners' sheets and the mentor's report, to the person who gave you this pack. If you can send only one, send the run sheet.],
-    block(width: 100%, breakable: false, radius: R, stroke: 0.9pt + hair, inset: 3.4mm,
-      grid(columns: (auto, 1fr), column-gutter: 3.4mm, align: horizon,
-        box(fill: white, image("/books/gen/codes/" + m.name + "--start.svg", width: 20mm)),
-        [#block(below: 0.5em, h-display(1.05em)[What you need]) The books for this mission, or its page on the site: #link(m.address)[#m.address.replace("https://", "")]. The Teaching guide lists the rest on #page-of("guide", T.key).])))
+  block(width: 100%, breakable: false, radius: R, stroke: 0.9pt + hair, inset: 3.4mm,
+    grid(columns: (auto, 1fr), column-gutter: 3.4mm, align: horizon,
+      box(fill: white, image("/books/gen/codes/" + m.name + "--start.svg", width: 20mm)),
+      [#block(below: 0.5em, h-display(1.05em)[What you need]) The books for this mission, or its page on the site: #link(m.address)[#m.address.replace("https://", "")]. The Teaching guide lists the rest on #page-of("guide", T.key).]))
 }
 
-// ---------- pages 2 and 3: the run sheet ----------
+// What a mentor tells a learner first, what never goes on a sheet, and who reads the sheets. The person who gives the pack
+// writes the last part by hand, because the pack cannot know it: where the sheets go, who reads them and when they are
+// destroyed. The run code ties a mentor's sheets together with no name on them.
+#let private-page(m, T) = {
+  let aloud = m.circle == 1
+  let who = if aloud { "child" } else { "learner" }
+  let unit = lower(plan-of(m).head.first())
+  sheet-head(m, [What stays private], sheet: [How the trial works], back: false,
+    sub: [The sheets that you send back are about the pages of the mission, and not about a #who. This page says what to tell a #who first, what never goes on a sheet, and who reads the sheets.])
+  t-sub[Tell each #who first]
+  [Before the first #unit, tell each #who three things. Tell a parent too, if you are not one.]
+  enum(
+    [You will write down some of what they do and say, so that the pages can be mended.],
+    [No name goes on any sheet.],
+    [They may say no to the sheets and still do the mission.])
+  [If a #who or a parent says no, run the mission with them all the same, and leave that #who off every sheet.]
+  t-sub[What never goes on a sheet]
+  list(
+    [The name of a learner, a family or a school. Call your learners A, B, C on every sheet.],
+    [Anything that shows who a learner is, such as where they live or what happened in their family.],
+    [A real password or passphrase, a detail of a bank account, or a list of the apps and records that a real person keeps.])
+  t-sub[Photographs]
+  list(
+    [Send no photograph of a learner.],
+    [A photograph of a page of work is welcome if the #who says yes, and if it shows no name, no face and nothing from the list above.],
+    [Send no photograph of a screen that shows an account, a real person's records or a chat with an AI tool.])
+  t-sub[What a learner said]
+  [On page 4 you write what your learners said. Their own words are the most useful. If you write a line in your own words, put (m) after it. We read these lines to find what to mend. A learner's words are printed in a book only after they are put into other words, or after the learner and a parent have said yes.]
+  v(1fr)
+  mentor(title: "From the person who gave you this pack")[
+    #block(below: 0.9em)[They fill in these four lines before you start. If a line is empty, ask them.]
+    #grid(columns: (auto, auto, 1fr), column-gutter: 3mm, align: horizon,
+      text(weight: 600)[Run code], box(width: 24mm, height: 8mm, radius: 1.4mm, stroke: 1pt + edge, fill: white),
+      [Copy it to the top of every sheet that you send back. It ties your sheets together without a name.])
+    #v(1mm)
+    #wline(label: text(weight: 600)[Send the sheets to:], height: 9mm)
+    #wline(label: text(weight: 600)[Who reads them:], height: 9mm)
+    #wline(label: text(weight: 600)[They are destroyed by:], height: 9mm)
+  ]
+  v(2mm)
+  card(title: [What to send back])[The run sheet, the mentor's report and one learner's sheet for each #who. If you can send only one, send the run sheet. Pages 1 and 2 are yours to keep.]
+}
+
+// ---------- pages 3 and 4: the run sheet ----------
 #let run-pages(m, T) = {
   let plan = plan-of(m)
   let n = plan.rows.len()
@@ -185,9 +231,9 @@
   if plan.short != none { block(above: 0.9em, text(fill: muted)[The shorter plan: #plan.short]) }
   pagebreak()
 
-  sheet-head(m, [As it happens], sheet: [Run sheet], sub: [This is the back of the run sheet. Write on it during a session, or straight after, while you still have the words.])
+  sheet-head(m, [As it happens], sheet: [Run sheet], sub: [This is the second page of the run sheet. Write on it during a session, or straight after, while you still have the words.])
   t-sub[What a learner said]
-  [Word for word, with the learner's letter. The rows on #g-page(m, "say") of the Teaching guide were written from the design of the mission. What your learners say will replace them.]
+  [The learner's own words if you can, with the learner's letter. Put (m) after a line that is in your words, and leave out anything that shows who the learner is. The rows on #g-page(m, "say") of the Teaching guide were written from the design of the mission. What learners say will take their place, once it is reworded.]
   v(1.5mm)
   form-table((plan.head.first(), [Learner], [The words]), (17mm, 17mm, 1fr), 7, height: 12.4mm)
   t-sub[A page that went wrong]
@@ -196,7 +242,7 @@
   form-table(([Book], [Page], [What went wrong]), (40mm, 17mm, 1fr), 7, height: 12.4mm)
 }
 
-// ---------- page 4: the learner's sheet ----------
+// ---------- page 9: the learner's sheet ----------
 #let learner-page(m, T) = {
   let c = m.circle
   let aloud = c == 1
@@ -254,14 +300,32 @@
       ..([Book], [How much you used it. Ring one.], [Pages that you left out]).map(h => text(weight: 600, size: 0.9em, h)),
       ..books.map(b => (b, ring([A lot], [A little], [Not opened]), [])).flatten())
   }
-  t-sub[What your learners finished]
-  [Write how many of your learners finished each one. The list is the one on #page-of("activities", T.kept) of the Activities book.]
+  t-sub[What you set, and what your learners finished]
+  [For each piece of work, write how many learners you set it for, and how many of them finished it. If you did not set it, write a dash under Set. It is the same work as on #page-of("activities", T.kept) of the Activities book.]
   v(1.5mm)
   {
+    // T.short names, by their first words, the lines that the shorter plan leaves out (out) and those that it cuts down
+    // (less, with what it asks for). Every one must find its line, so that a change to the mission's list cannot lose a mark.
+    let short = T.at("short", default: (out: (), less: ()))
+    for x in short.out + short.less.map(l => l.at(0)) {
+      if kept.filter(k => k.starts-with(x)).len() != 1 { panic(m.name + ": not one line of what is kept starts \"" + x + "\"") }
+    }
+    let note-of(k) = {
+      if short.out.any(x => k.starts-with(x)) { return [Not in the shorter plan] }
+      let l = short.less.find(x => k.starts-with(x.at(0)))
+      if l != none { return [The shorter plan: #l.at(1)] }
+      none
+    }
     let half = calc.ceil(kept.len() / 2)
-    let col(items) = stack(spacing: 1.7mm, ..items.map(k => grid(columns: (auto, 1fr), column-gutter: 2.4mm, align: (left + horizon, left + horizon), small-box(width: 9mm, height: 6.6mm), text(size: 0.95em, k))))
+    let two(a, b) = grid(columns: (12mm, 12mm), column-gutter: 1.6mm, align: center + horizon, a, b)
+    let label(x) = text(size: 0.72em, weight: 600, x)
+    let row(k) = block(width: 100%, breakable: false, grid(columns: (auto, 1fr), column-gutter: 2.4mm, align: (left + horizon, left + horizon),
+      two(small-box(width: 12mm, height: 6.6mm), small-box(width: 12mm, height: 6.6mm)),
+      { set par(leading: 0.45em); text(size: 0.95em, k); let n = note-of(k); if n != none { linebreak(); text(size: 0.8em, fill: muted, n) } }))
+    let col(items) = stack(spacing: 2.8mm, grid(columns: (auto, 1fr), column-gutter: 2.4mm, two(label[Set], label[Finished]), []), ..items.map(row))
     grid(columns: (1fr, 1fr), column-gutter: 6mm, col(kept.slice(0, half)), col(kept.slice(half)))
   }
+  block(above: 0.9em, below: 0mm, wline(label: text(weight: 600)[If fewer finished than you set, the main reason:], height: 8.6mm))
   pagebreak()
 
   // ---- what happened ----
@@ -269,19 +333,19 @@
   q([1. Where did the mission fail, or nearly fail? Name the one thing to mend first.], lines(3))
   q([2. What did you have to explain that the pages did not?], lines(2))
   q([3. Think first. Did your learners try alone before any help? Ring one.], { ring([All of them], [Some of them], [None of them]); v(1mm); wline(label: [What made it hard?], height: 8.6mm) })
-  q([4. The twist.#if twists.len() > 0 [ Ring the one that you gave.]], { if twists.len() > 0 { ring(..twists); v(1mm) }; wline(label: [What did your learners do?], height: 8.6mm); lines(1) })
+  q([4. The twist.#if twists.len() > 0 [ Ring the one that you gave.] else [ Ring one.]], { if twists.len() > 0 { ring(..twists, [None]) } else { ring([I gave it], [I gave none]) }; v(1mm); wline(label: [What did your learners do? If you gave none, why?], height: 8.6mm); lines(1) })
   q([5. The moment that tests the habit. Did it come up? Ring one.], { ring([Yes], [No]); v(1mm); wline(label: [What did you see?], height: 8.6mm); lines(1) })
-  q([6. Explain and pass on. Did the work reach the person it was for? Ring one.], { ring([Yes], [No]); v(1mm); wline(label: [The kind of person, such as a parent or a classmate, and no name:], height: 8.6mm) })
+  q([6. Explain and pass on. Did the work reach the person it was for? Ring one.], { ring([Yes], [No], [We left this step out]); v(1mm); wline(label: [The kind of person, such as a parent or a classmate, and no name:], height: 8.6mm) })
   q([7. Did any moment worry you, for safety or for permission?], lines(1))
   q([8. Would you run this mission again? Ring one.], ring([Yes, as it is], [Yes, with changes], [No]))
   pagebreak()
 
   // ---- levels ----
   sheet-head(m, [Levels], sheet: sheet,
-    sub: [On #g-page(m, "look") of the Teaching guide you give each #who a level for one thing: #text(weight: 600, level.thing). Write it here, with the one piece of evidence that decided it. If a second mentor worked with the same learners, each of you fills in a copy alone, before you compare.])
+    sub: [On #g-page(m, "level") of the Teaching guide you give each #who a level for one thing: #text(weight: 600, level.thing). Write it here, with the one piece of evidence that decided it. If you saw too little to decide, write a question mark. That is a fair answer. If a second mentor worked with the same learners, each of you fills in a copy alone, before you compare.])
   levels(level.options)
   v(3mm)
-  form-table(([Learner], [Age], [Level], [The evidence that decided it]), (17mm, 14mm, 14mm, 1fr), 6, height: 15mm, first: r => text(weight: 600, "ABCDEF".at(r)))
+  form-table(([Learner], [Age], [Level, or ?], [The evidence that decided it], [The help that you gave first, if any]), (17mm, 12mm, 15mm, 1fr, 52mm), 6, height: 15mm, first: r => text(weight: 600, "ABCDEF".at(r)))
   q([The Solutions book has a table, What each level may sound like#if has-page("solutions", "s-levels-" + m.name) [, on #page-of("solutions", "s-levels-" + m.name)]. Did it help you to decide? Ring one.], ring([Yes], [No], [I did not use it]))
   q([Which level was hard to decide, and why?], lines(3))
   pagebreak()
@@ -306,9 +370,11 @@
 #let trial-pack(m, T) = {
   how-page(m, T)
   pagebreak()
+  private-page(m, T)
+  pagebreak()
   run-pages(m, T)
   pagebreak()
-  learner-page(m, T)
-  pagebreak()
   report-pages(m, T)
+  pagebreak()
+  learner-page(m, T)
 }

@@ -513,7 +513,7 @@
         ['8', 'Explain and pass on', '1', 'Learners have helped their person at home. They say what they tested and what broke.'],
         ['Any', 'Open', '2', 'Something from this term, such as a news story about stolen passwords.'],
       ], [0, 2]),
-      p('With about 5 hours, keep the two lists of twenty, the second try, the chart, the count for two words and the help for one person. Leave the game and the program for another term.')),
+      p('With about 5 hours, keep the two lists of twenty, the second try, the chart, the count for two words and the help for one person. Leave the attacker and the game for another term.')),
     h('section', { class: 'card' },
       h('h3', {}, 'Answers'),
       p('Two words: 216 × 216 = 46,656. Each extra word multiplies the count by 216. The Count part shows the rest.'),

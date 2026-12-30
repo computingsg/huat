@@ -2,7 +2,9 @@
 // those cannot go out of date. What is written by hand is in <mission>/trial.typ: the parts of the mission for the
 // learner's sheet, and two made-up records that every mentor gives a level to. The checks below work out each number
 // in those records a second time, with the mission's own logic, and hold the pack to what it promises a mentor: it asks
-// for no name, and its records are not the worked examples that the learner's pages already print.
+// for no name, and its records are not the worked examples that the learner's pages already print. They also hold the
+// pack to what a mentor on the shorter plan needs: a way to say that work was not set, that no twist was given, and that
+// there was too little to decide a level.
 const assert = require('assert');
 const crypto = require('crypto');
 const fs = require('fs');
@@ -23,7 +25,20 @@ for (const [volume, m] of packs) {
   const pack = read('books', volume, `trial-${m}.typ`);
   assert.ok(pack.includes(`#import "/${m}/book.typ": m`) && pack.includes(`#import "/${m}/trial.typ": TRIAL`), m);
   const t = trial[m] = read(m, 'trial.typ');
-  for (const key of ['key:', 'kept:', 'small:', 'parts:', 'chapters:', 'records:']) assert.ok(t.includes(key), `${m}: ${key}`);
+  for (const key of ['key:', 'kept:', 'small:', 'parts:', 'chapters:', 'short:', 'records:']) assert.ok(t.includes(key), `${m}: ${key}`);
+  // each line that the shorter plan leaves out or cuts down is the start of one line of what the mission keeps
+  const kept = (function marks(o) {
+    if (Array.isArray(o)) { for (const x of o) { const r = marks(x); if (r) return r; } return null; }
+    if (o && typeof o === 'object') { if (o.t === 'marks') return o.items; for (const k of Object.keys(o)) { const r = marks(o[k]); if (r) return r; } }
+    return null;
+  })(JSON.parse(read('books', 'gen', `${m}.json`)).views.evidence);
+  const short = t.slice(t.indexOf('short:'), t.indexOf('records:'));
+  const out = short.slice(short.indexOf('out:'), short.indexOf('less:')).match(/"[^"]+"/g) || [];
+  const less = (short.slice(short.indexOf('less:')).match(/\(\("[^"]+"|, \("[^"]+"/g) || []).map((x) => x.match(/"[^"]+"/)[0]);
+  assert.ok(out.length >= 1, `${m}: the shorter plan leaves something out`);
+  for (const q of out.concat(less)) assert.equal(kept.filter((k) => k.startsWith(q.slice(1, -1))).length, 1, `${m}: ${q}`);
+  // the plan's own sentence about a shorter plan is still there, since the marks are read from it by hand
+  assert.ok(/With about \d+ hours, /.test(read(m, 'mission.js')), `${m}: the shorter plan`);
   const records = t.slice(t.indexOf('records:'));
   assert.equal((records.match(/^    \[/gm) || []).length, 2, `${m}: two records`);
   // each record says how much help the learner had, which is what a level turns on
@@ -37,13 +52,32 @@ for (const [volume, m] of packs) {
 // ---- what the pack promises: no name of a learner, a family or a school is asked for ----
 const layout = read('books', 'typeset', 'trial.typ');
 assert.ok(layout.includes('My letter, not my name'));
-assert.ok(layout.includes('Write no name of a learner, a family or a school.'));
+assert.ok(layout.includes('The name of a learner, a family or a school. Call your learners A, B, C on every sheet.'));
 assert.ok(layout.includes('and no name'));
 for (const word of ['Your name', 'My name', 'Name of', 'School:', 'Email', 'Phone', 'Address', 'Date of birth']) {
   assert.ok(!layout.includes(word), `the pack asks for: ${word}`);
 }
 // the pack says that both records are made up, on the page that holds them
 assert.ok(layout.includes('Both are made up, and no learner wrote them.'));
+// a learner may say no to the sheets, and a learner's words are not printed as they stand without a yes
+assert.ok(layout.includes('They may say no to the sheets and still do the mission.'));
+assert.ok(layout.includes("A learner's words are printed in a book only after they are put into other words, or after the learner and a parent have said yes."));
+// the person who gives the pack says where the sheets go, who reads them and when they are destroyed
+for (const line of ['Send the sheets to:', 'Who reads them:', 'They are destroyed by:']) assert.ok(layout.includes(line), line);
+
+// ---- what a mentor on the shorter plan needs ----
+assert.ok(layout.includes('If you did not set it, write a dash under Set.'));          // work that was not set is not work that failed
+assert.ok(layout.includes('ring(..twists, [None])') && layout.includes('[I gave none]'));   // no twist was given
+assert.ok(layout.includes('[We left this step out]'));
+assert.ok(layout.includes('If you saw too little to decide, write a question mark.'));
+// the sheets of a pack are separated, so every page carries the edition, and every page that comes back has a run code
+assert.ok(/#let EDITION = \[Edition \d+, \d+ [A-Z][a-z]+ \d{4}\]/.test(layout) && layout.includes('#sym.dot.c #EDITION]'));
+assert.ok(layout.includes('[Run code]'));
+// printed on both sides, each sheet comes out whole: two kept pages, the run sheet, four pages of report, and the
+// learner's sheet last, with no back
+const order = layout.slice(layout.indexOf('#let trial-pack(m, T) = {')).match(/[a-z-]+\(m, T\)/g);
+assert.deepEqual(order, ['trial-pack(m, T)', 'how-page(m, T)', 'private-page(m, T)', 'run-pages(m, T)', 'report-pages(m, T)', 'learner-page(m, T)']);
+assert.equal((layout.slice(layout.indexOf('#let report-pages'), layout.indexOf('#let trial-pack')).match(/^  pagebreak\(\)$/gm) || []).length, 3);   // the report has four pages
 
 // ---- Stage 1: the sizes of the tally and of the tests are the mission's own ----
 {
@@ -68,6 +102,9 @@ assert.ok(layout.includes('Both are made up, and no learner wrote them.'));
   const t = trial['second-hand-sale'];
   assert.ok(t.includes('31 of its 34 things') && t.includes("Nine of the team's 34 things"));
   assert.ok(t.includes('\\$2.00 short') && !t.includes('does not work'));   // not the toy that comes back, as in the books
+  // the learner reports the gap and adds no line for a cause that nobody saw, as the books ask
+  assert.ok(t.includes('I added no line.') && !t.includes('as a new line'));
+  assert.ok(read('second-hand-sale', 'mission.js').includes('Do not make them match.'));
 }
 
 // ---- Stage 8: the rates and the rough range, with the mission's own rule ----

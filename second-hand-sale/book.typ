@@ -1330,7 +1330,7 @@
     let pick = inside(c).find(b => b.t == "pick")
     if pick != none {
       block(breakable: false, {
-        par(text(weight: 600, say(m, pick.label) + [:]))
+        par(text(weight: 600, [#g-mark(m, "level")] + say(m, pick.label) + [:]))
         levels(pick.options)
       })
     }

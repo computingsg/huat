@@ -8,6 +8,9 @@
   parts: ([Interviewing the keeper], [Breaking two keys by hand], [The Maths part], [The inventory], [The plan], [Breaking the recorded key], [The swap], [The page for the keeper]),
   // the chapters of the area textbooks that this mission sends a learner to: the area, and its first and last marks
   chapters: (("Quantum", "h11-qua", "h11-stands"), ("Cybersecurity", "h11-cyb", "h11-reply"), ("Web3", "h11-web", "h11-home")),
+  // What the mission's shorter plan does to the list of what is kept, by the first words of a line: out is work that it
+  // leaves out, and less is work that it cuts down, with what it asks for. The report's page marks these lines.
+  short: (out: ("A simulated measurement", "One question for a provider"), less: (("An inventory of at least 8 rows", [5 rows]),)),
   // Two made-up records, the same for every mentor. Each is the evidence of one made-up learner, with no level given.
   // Neither repeats the twist of the story in the books, which is the reply about AES-256. The sum for N = 35 is worked
   // out a second time in tests/trial.logic.test.js, and the kinds follow the table in the mission's Inventory part.

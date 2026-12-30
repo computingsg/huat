@@ -8,6 +8,9 @@
   parts: ([Interviewing a parent], [The chances by hand], [The practice draw], [Writing the program], [Comparing random numbers], [Rigging the draw], [The swap], [The real draw], [The page for parents]),
   // the chapters of the area textbooks that this mission sends a learner to: the area, and its first and last marks
   chapters: (("Quantum", "d9-qua", "d9-light"), ("Web3", "d9-web", "d9-drawn"), ("Cybersecurity", "d9-cyb", "d9-review")),
+  // What the mission's shorter plan does to the list of what is kept, by the first words of a line: out is work that it
+  // leaves out, and less is work that it cuts down, with what it asks for. The report's page marks these lines.
+  short: (out: ("My own program,", "Three sources of random numbers"), less: ()),
   // Two made-up records, the same for every mentor. Each is the evidence of one made-up learner, with no level given.
   // The bug in the second is not the one in the books' story, which is the missing line 12. tests/trial.logic.test.js
   // runs the draw with that bug, and with another secret.

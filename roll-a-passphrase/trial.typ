@@ -7,6 +7,9 @@
   // the parts of the mission, in a learner's words, for the learner's sheet
   parts: ([Twenty numbers from my head], [Spotting the die], [The chatbot test], [Rolling a passphrase], [Counting the passphrases], [Playing the attacker], [The choose or roll game], [Helping my person]),
   chapters: (),
+  // What the mission's shorter plan does to the list of what is kept, by the first words of a line: out is work that it
+  // leaves out, and less is work that it cuts down, with what it asks for. The report's page marks these lines.
+  short: (out: ("The attacker,", "The choose or roll game"), less: ()),
   // Two made-up records, the same for every mentor. Each is the evidence of one made-up learner, with no level given.
   // Neither repeats the twist of the story in the books, which is the passphrase that is too long.
   records: (

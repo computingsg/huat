@@ -743,14 +743,14 @@
     show-blocks(m, inside(c).filter(b => b.t != "pick"), key: "mentor")
     let pick = inside(c).find(b => b.t == "pick")
     if pick != none {
-      par(text(weight: 600, say(m, pick.label) + [:]))
+      par(text(weight: 600, [#g-mark(m, "level")] + say(m, pick.label) + [:]))
       levels(pick.options)
     }
   }
 
   // ---- only in the guide: what a child may say ----
   g-head[#g-mark(m, "say")What a child may say, and what to ask back]
-  par[Listen for these. Answer with a question, so that the child does the thinking.]
+  block(sticky: true)[Listen for these. Answer with a question, so that the child does the thinking.]
   g-table(([A child may say], [What may be behind it], [Ask back]), (
     ([“The die likes #NAME.at(F.die.first.favourites.at(0)).”], [After 20 rolls one move has come most. The child reads that as a favourite, as it was for a person.], [“Roll 20 more. Is it the same move?”]),
     ([“It was stone three times, so it will not be stone now.”], [The child thinks that the die remembers.], [“Does the die know what it rolled last? How could we check?” Then tally what came after stone.]),

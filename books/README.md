@@ -124,22 +124,37 @@ A sum that the Solutions book prints is worked out by the mission's `book.facts.
 
 ## Trial packs
 
-A trial pack is eight pages that a mentor fills in while trying one mission with learners, and sends back: a run sheet with a row for each session or week of the mission's plan, a sheet for each learner, and a mentor's report. `books/<volume>/trial-<mission>.typ` is the pack, and `books/typeset/trial.typ` lays it out. The build writes `books/out/huat-trial-<mission>.pdf` with the books of its volume, because the pack prints their page numbers.
+A trial pack is nine pages that a mentor fills in while trying one mission with learners, and sends back: a run sheet with a row for each session or week of the mission's plan, a mentor's report, and a sheet for each learner. `books/<volume>/trial-<mission>.typ` is the pack, and `books/typeset/trial.typ` lays it out. The build writes `books/out/huat-trial-<mission>.pdf` with the books of its volume, because the pack prints their page numbers.
 
-The pack takes the plan, the twists, the level and the list of evidence from the mission's own page, so none of them is written twice. `<mission>/trial.typ` holds what is written by hand: the parts of the mission for the learner's sheet, and two made-up records. Every mentor who tries the mission gives a level to the same two records, which shows whether mentors reach the same level from the same evidence. `tests/trial.logic.test.js` works out each number in the records a second time.
+| Pages | Sheet | Who keeps it |
+|---|---|---|
+| 1 and 2 | How the trial works, and What stays private | The mentor |
+| 3 and 4 | Run sheet | It comes back |
+| 5 to 8 | Mentor's report: the run, what happened, levels, two made-up records | It comes back |
+| 9 | Learner's sheet, copied once for each learner | It comes back |
+
+Printed on one side or on both, each sheet comes out whole. The learner's sheet is the last page, so it has no back.
+
+The pack takes the plan, the twists, the level and the list of evidence from the mission's own page, so none of them is written twice. `<mission>/trial.typ` holds what is written by hand: the parts of the mission for the learner's sheet, what the shorter plan leaves out, and two made-up records. Every mentor who tries the mission gives a level to the same two records, which shows whether mentors reach the same level from the same evidence. `tests/trial.logic.test.js` works out each number in the records a second time.
+
+A mentor may follow the shorter plan of a mission. So the report asks, for each piece of work, how many learners it was set for and how many finished it, and a dash means that it was not set. `short` in `<mission>/trial.typ` names the lines that the shorter plan leaves out or cuts down, and the page marks them. The twist has the answer "None", and a level may be a question mark.
 
 Rules for a pack:
 
-- It asks for no name of a learner, a family or a school. Learners are A, B, C.
-- It says on the page that both records are made up. A record does not repeat the twist or the worked example of the story in the books.
+- It asks for no name of a learner, a family or a school. Learners are A, B, C. A run code, written by the person who gives the pack, ties a mentor's sheets together.
+- It tells the mentor what to tell a learner first. A learner may say no to the sheets and still do the mission.
+- The person who gives the pack writes on page 2 where the sheets go, who reads them and when they are destroyed. The pack cannot know these, so it leaves lines for them.
+- A learner's words are printed in a book only after they are reworded, or after the learner and a parent have said yes.
+- It says on the page that both records are made up. A record does not repeat the twist or the worked example of the story in the books, and it does nothing that the books tell a learner not to do.
 - It claims no trial. The levels that the two records were written to show are not in this repository, so that a mentor decides alone.
 - A sheet that comes back holds what learners said. It never goes into this repository.
+- Every page carries the edition, `EDITION` in `books/typeset/trial.typ`. Change it whenever a page of the pack changes. The first packs, of 30 December 2026, had eight pages and no edition.
 
 Without `books/private/`, a pack leaves out the page number of the Solutions book.
 
 ## Before a book is printed
 
-- No class has tried these pages. The rows of "What a child may say" or "What a learner may say" in the Teaching guide, and the sample answers in the Solutions book, come from the design of the mission. Replace them with what learners say, once there is a trial. The back of a trial pack's run sheet collects those words.
+- No class has tried these pages. The rows of "What a child may say" or "What a learner may say" in the Teaching guide, and the sample answers in the Solutions book, come from the design of the mission. Replace them with what learners say, once there is a trial. The second page of a trial pack's run sheet collects those words.
 - A reader from Indonesia checks the two pages on suit. A reader from Korea checks the three pages on yut and Seollal. A reader from the Netherlands checks the three pages on King's Day.
 - For The study helper, a Malay reader checks the eight lines on peribahasa and the ten questions about them, in the AI textbook and the Solutions book. They were not written by a Malay speaker. Readers who know the old books of Egypt, of Europe, of China and Japan, and of the Malay world check the two pages of the visit in the Activities book and the page of the Cybersecurity chapter that returns to it. A book conservator checks what Ms Nour says about her work. The sources are named in the Teaching guide.
 - In The study helper the results of Adi's general AI tool, and the class's scores a week later, are made up for the story. A trial would replace them with real ones.
