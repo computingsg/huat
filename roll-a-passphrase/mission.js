@@ -532,7 +532,7 @@
       h('h3', {}, 'The twist'),
       p('Give it in session 7. Do not announce it earlier. Choose one.'),
       h('ul', { class: 'plain' },
-        h('li', {}, h('b', {}, 'Too long. '), 'Their person says that six words are too many to type on a phone. Look for an answer that matches the risk: fewer words where a login locks after a few wrong tries, and the full length for the one passphrase that guards the others.'),
+        h('li', {}, h('b', {}, 'Too long. '), 'Their person says that six words are too many to type on a phone. Look for an answer that matches the risk: fewer words where a login locks after a few wrong tries, and the full length for the one passphrase that guards the others. Fewer words lean on that lock, and a learner must not test it on a real account. Where they are not sure that a login locks, the advice stays at six words.'),
         h('li', {}, h('b', {}, 'Another language. '), 'Their person does not read English easily. Look for a chart of 216 words in the family’s language, or of pictures, read with the same three rolls.'),
         h('li', {}, h('b', {}, 'The site says no. '), 'A site demands a capital letter and a number, or allows only 16 characters. Look for a rule that keeps the dice in charge, such as rolling for the number too.')),
       p('What to keep: the advice before, the advice after, and the reasons.')),

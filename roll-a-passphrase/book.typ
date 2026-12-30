@@ -638,7 +638,7 @@
       (text(weight: 700, fields.at(2)), [#cap(num-word(T.words)) words are enough for a login that locks after #T.tries wrong tries.]),
       (text(weight: 700, fields.at(3)), [The lock gives an attacker only #T.tries tries. #cap(num-word(T.words)) words from the big list give #T.count passphrases.]),
     ), (auto, 1fr), size: 0.9em, at: left + top),
-    par[Wen kept the dice, and matched each answer to its risk.],
+    par[Wen kept the dice, and matched each answer to its risk. The three words lean on the lock. Where Wen is not sure that a login locks, she keeps six.],
     card(title: [Two more changes to think about], {
       set list(spacing: 0.9em)
       list([Your person reads another language more easily than English.], [A site demands a capital letter and a number, or allows only #F.twist.fit16.limit characters.])

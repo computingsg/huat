@@ -138,6 +138,8 @@ const line = (n, size) => {
 const counts = { small: D6.map((n) => line(n, Pass.SIZE)), big: D6.map((n) => line(n, Pass.BIG)), fastSays: 'a trillion' };
 if (Pass.count(2) !== 46656n || counts.small[1].count !== '46,656') fail('two words no longer give 46,656');
 if (Pass.count(3, Pass.BIG) !== Pass.count(5, Pass.SIZE)) fail('three words of the big list and five of the small chart should be the same count: fifteen rolls');
+// The Solutions book says that the fast attacker of the Count part tries every passphrase of three words in less than a second.
+if (Pass.count(3, Pass.BIG) >= Pass.SPEEDS.fast) fail('three words of the big list should be fewer than the trillion tries that the fast attacker makes in a second');
 // each roll multiplies the count by 6
 const byRolls = [1, 2, 3, 5, 15, 30].map((r) => ({ rolls: r, count: Lib.group(6n ** BigInt(r)), say: Pass.say(6n ** BigInt(r)) }));
 
