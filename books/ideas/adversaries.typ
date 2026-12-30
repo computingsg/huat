@@ -7,6 +7,7 @@
 // habits is a list of three (what an attacker does, an example from the mission). The mission writes the examples,
 // because they come from its story: a lucky number, a well-known trick, a count of tries.
 #let stage-4(habits: (), so: none, asks: none) = idea-page("Adversaries", areas: ("Cybersecurity",), {
+  teach("adversaries/think-like-the-attacker", 4)
   page-title[Think like the attacker]
   par[An attacker is someone who wants to get in. To test a secret, think the way they do.]
   v(1fr)

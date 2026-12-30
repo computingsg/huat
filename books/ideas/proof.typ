@@ -7,6 +7,7 @@
 // shown is the mission's drawing of the keeper's record beside a seller's paper. why is a list of three
 // (what is done, what follows from it).
 #let stage-5(shown: none, why: (), so: none, asks: none) = idea-page("Proof", areas: ("Web3", "Informatics"), {
+  teach("proof/check-it-yourself", 5)
   page-title[Check it yourself]
   par[A proof is something that you can check for yourself. You do not have to trust the person who shows it to you.]
   v(1fr)

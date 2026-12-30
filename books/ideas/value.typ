@@ -7,6 +7,7 @@
 // numbers is a list of three (a price, what it is), from the mission's story: what the thing cost new, one learner's
 // first price, and the middle of what buyers named.
 #let stage-5(numbers: (), asks: none) = idea-page("Value", areas: ("Financial literacy",), {
+  teach("value/worth-depends-on-who", 5)
   page-title[What is a thing worth?]
   par[One storybook, and three numbers for it.]
   v(1fr)

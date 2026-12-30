@@ -1,19 +1,30 @@
 #!/usr/bin/env python3
 """Builds the books as PDF files, from the mission folders and books/typeset.
 
-    python3 books/tools/build.py                 build every book of every volume into books/out/
-    python3 books/tools/build.py stages-1-2      build one volume
+    python3 books/tools/build.py                 build every book into books/out/
+    python3 books/tools/build.py stages-1-2      build one volume of Stages 1 to 6
+    python3 books/tools/build.py upper           build every book for Stages 7 to 12
     python3 books/tools/build.py --check         build, then check every page (see books/tools/check.py)
+
+The books, and where each comes from:
+  books/stages-N-M/<kind>.typ   a volume for one circle of two stages: textbook, activities, guide, solutions
+  books/areas/<area>.typ        a textbook for one area, for Stages 7 to 12
+
+Up to Stage 6 a volume has all four books, and its books point only to each other. From Stage 7 a volume has no
+textbook of its own: its Activities book, Teaching guide and Solutions book point into the area textbooks, and the area
+textbooks point back. So the books for Stages 7 to 12 are built as one group, and naming any one of them builds them all.
 
 What it reads:
   books/gen/<mission>.json   what each mission page says and the numbers its sums give (written by books/tools/outline.js)
   shared/look.js             the colour code, the same list that the site uses
   <mission>/book.typ         the pages that only the books have
-  books/private/             the solutions, which are not in the repository; a volume's solutions book is skipped without them
+  books/ideas/homes.json     the one page that teaches each idea (see books/typeset/ideas.typ)
+  books/private/             the solutions, which are not in the repository; a solutions book is skipped without them
   books/pictures/            the pictures; a page draws a labelled frame for one that is not here
 
 It needs Typst 0.15 (the typst command, or the Python package of that name), segno for the square codes, and the fonts
-that books/tools/get-fonts.sh fetches. Page numbers in one book that point into another are filled in by building twice.
+that books/tools/get-fonts.sh fetches. Page numbers in one book that point into another are filled in by building again
+until none of them moves.
 """
 import json
 import re
@@ -83,7 +94,50 @@ def inputs_for(refs):
 
 
 def volumes():
-    return sorted(p.name for p in BOOKS.iterdir() if p.is_dir() and (p / 'textbook.typ').exists())
+    """The volumes that go by circle: a folder named after its two stages, with at least one book in it."""
+    found = [p.name for p in BOOKS.iterdir() if p.is_dir() and re.fullmatch(r'stages-\d+-\d+', p.name) and any((p / f'{k}.typ').exists() for k in KINDS)]
+    return sorted(found, key=lambda v: int(v.split('-')[1]))
+
+
+def areas():
+    """The textbooks that go by area, for Stages 7 to 12: books/areas/<area>.typ."""
+    return sorted(p.stem for p in (BOOKS / 'areas').glob('*.typ')) if (BOOKS / 'areas').is_dir() else []
+
+
+def is_upper(vol):
+    return int(vol.split('-')[1]) >= 7
+
+
+def books_of(vol, private, quiet=False):
+    """The books of one volume. A book's id names it everywhere; its space is the name that its page numbers are kept under."""
+    out = []
+    for kind in KINDS:
+        src = BOOKS / vol / f'{kind}.typ'
+        if not src.exists():
+            continue
+        if kind == 'solutions' and not private:
+            if not quiet:
+                print(f'{vol}: no books/private folder here, so the solutions book is skipped')
+            continue
+        out.append({'id': f'{vol}-{kind}', 'space': kind, 'src': src, 'out': OUT / f'huat-{vol}-{kind}.pdf'})
+    return out
+
+
+def area_book(name):
+    return {'id': f'{name}-textbook', 'space': name, 'src': BOOKS / 'areas' / f'{name}.typ', 'out': OUT / f'huat-{name}-textbook.pdf'}
+
+
+def groups(args, private):
+    """The books to build, in groups whose page numbers point to each other."""
+    lower = [v for v in volumes() if not is_upper(v)]
+    upper = [v for v in volumes() if is_upper(v)]
+    unknown = [a for a in args if a != 'upper' and a not in lower + upper + areas()]
+    if unknown:
+        raise SystemExit('No such volume or area textbook: ' + ', '.join(unknown))
+    out = [(v, books_of(v, private)) for v in lower if not args or v in args]
+    if (upper or areas()) and (not args or any(a not in lower for a in args)):
+        out.append(('Stages 7 to 12', [b for v in upper for b in books_of(v, private)] + [area_book(a) for a in areas()]))
+    return out
 
 
 def have_cli():
@@ -136,30 +190,90 @@ def query_secrets(src, inputs):
     return out
 
 
-def build_volume(vol, private, secrets):
-    made = []
-    kinds = [k for k in KINDS if (BOOKS / vol / f'{k}.typ').exists()]
-    if not private and 'solutions' in kinds:
-        kinds.remove('solutions')
-        print(f'{vol}: no books/private folder here, so the solutions book is skipped')
-    refs = {}
-    # Twice, or three times if a page number moved: the first run finds the pages, the next ones print them.
-    for run in range(3):
-        before = json.dumps(refs, sort_keys=True)
-        for kind in kinds:
-            src = BOOKS / vol / f'{kind}.typ'
-            refs[kind] = query_refs(src, inputs_for(refs))
-        if json.dumps(refs, sort_keys=True) == before:
-            break
-    else:
-        raise SystemExit(f'{vol}: the page numbers that the books give each other did not settle')
-    for kind in kinds:
-        out = OUT / f'huat-{vol}-{kind}.pdf'
-        compile_one(BOOKS / vol / f'{kind}.typ', out, inputs_for(refs))
-        made.append(out)
-        secrets[out.name] = query_secrets(BOOKS / vol / f'{kind}.typ', inputs_for(refs))
-        print('Built', out.relative_to(ROOT))
-    return made
+def check_spreads(src, inputs):
+    """A pair of pages that face each other starts on a left-hand page, which has an even number."""
+    return [f'{src.relative_to(ROOT)}: "{v["what"]}" must start on a left-hand page, and it is on page {v["page"]}. Add or take away a page before it.'
+            for v in query(src, '<left>', inputs) if v['page'] % 2]
+
+
+def merged(name, books, per):
+    """The page numbers of a group, as {space: {key: page}}. Two books can share a space, so each mark needs its own name."""
+    refs, owner = {}, {}
+    for b in books:
+        for key, page in per.get(b['id'], {}).items():
+            if key in refs.setdefault(b['space'], {}):
+                raise SystemExit(f'{name}: the page mark {key} is in two books, {owner[b["space"], key]} and {b["id"]}. Give each mark its own name.')
+            refs[b['space']][key] = page
+            owner[b['space'], key] = b['id']
+    return refs
+
+
+def settle(name, books):
+    """Builds a group until no page number moves: the first run finds the pages, and the next ones print them."""
+    per = {}
+    for run in range(6):
+        before = json.dumps(merged(name, books, per), sort_keys=True)
+        for b in books:
+            per[b['id']] = query_refs(b['src'], inputs_for(merged(name, books, per)))
+        if json.dumps(merged(name, books, per), sort_keys=True) == before:
+            return merged(name, books, per)
+    raise SystemExit(f'{name}: the page numbers that the books give each other did not settle')
+
+
+def check_ideas(found, private):
+    """One home for each idea. found is {book id: its idea marks, in page order} for the books built now.
+    The marks of the other books are remembered in books/gen/ideas.json, so that one volume can be built alone."""
+    homes = json.loads((BOOKS / 'ideas' / 'homes.json').read_text(encoding='utf-8'))
+    cache = GEN / 'ideas.json'
+    known = json.loads(cache.read_text(encoding='utf-8')) if cache.exists() else {}
+    known.update(found)
+    here = {b['id'] for v in volumes() for b in books_of(v, True, quiet=True)} | {area_book(a)['id'] for a in areas()}
+    known = {k: v for k, v in known.items() if k in here}
+    write_if_changed(cache, json.dumps(known, indent=1, sort_keys=True, ensure_ascii=False) + '\n')
+    faults, notes, taught = [], [], {}
+    for book in sorted(known):
+        for i, mark in enumerate(known[book]):
+            if mark['kind'] != 'teach':
+                continue
+            key, h = mark['idea'], homes.get(mark['idea'])
+            if h is None:
+                faults.append(f'{book}, sheet {mark["at"]}: teaches {key}, which books/ideas/homes.json does not list')
+            elif key in taught:
+                faults.append(f'{key} is taught twice: in {taught[key][0]} and in {book} (sheet {mark["at"]}). An idea has one home, and a later page leans on it.')
+            elif h['home'] != book:
+                faults.append(f'{book}, sheet {mark["at"]}: teaches {key}, and homes.json says that its home is {h["home"]}')
+            elif h['stage'] != mark['stage']:
+                faults.append(f'{book}, sheet {mark["at"]}: teaches {key} at Stage {mark["stage"]}, and homes.json says Stage {h["stage"]}')
+            taught.setdefault(key, (book, i))
+    for key, h in homes.items():
+        if h['home'] == 'outside' or key in taught:
+            continue
+        if h['home'] in known:
+            faults.append(f'homes.json says that {key} is taught in {h["home"]}, and no page of that book has its mark')
+        elif h['home'] in here:
+            notes.append(f'{key}: its home, {h["home"]}, has not been built here yet, so it was not checked')
+        else:
+            faults.append(f'homes.json gives {key} the home {h["home"]}, and there is no such book')
+    for book in sorted(found):
+        for i, mark in enumerate(found[book]):
+            if mark['kind'] != 'lean':
+                continue
+            key, h = mark['idea'], homes.get(mark['idea'])
+            if h is None:
+                faults.append(f'{book}, sheet {mark["at"]}: leans on {key}, which books/ideas/homes.json does not list')
+            elif h['stage'] > mark['stage']:
+                faults.append(f'{book}, sheet {mark["at"]}: leans at Stage {mark["stage"]} on {key}, which is first taught at Stage {h["stage"]}')
+            elif h['home'] == book and (key not in taught or taught[key][1] > i):
+                faults.append(f'{book}, sheet {mark["at"]}: leans on {key} before the page of this book that teaches it')
+    for n in notes:
+        print('  note  ' + n)
+    if faults:
+        for f in faults:
+            print('  FAULT ' + f)
+        raise SystemExit(1)
+    teaches = sum(1 for marks in found.values() for mk in marks if mk['kind'] == 'teach')
+    leans = sum(1 for marks in found.values() for mk in marks if mk['kind'] == 'lean')
+    print(f'Ideas: {teaches} taught and {leans} leaned on in the books built now. Each has one home.')
 
 
 def main():
@@ -172,9 +286,21 @@ def main():
     write_look()
     write_codes()
     private = (BOOKS / 'private').is_dir()
-    made, secrets = [], {}
-    for vol in (args or volumes()):
-        made += build_volume(vol, private, secrets)
+    made, secrets, found, spreads = [], {}, {}, []
+    for name, books in groups(args, private):
+        refs = settle(name, books)
+        for b in books:
+            inputs = inputs_for(refs)
+            compile_one(b['src'], b['out'], inputs)
+            made.append(b['out'])
+            secrets[b['out'].name] = query_secrets(b['src'], inputs)
+            found[b['id']] = query(b['src'], '<idea>', inputs)
+            spreads += check_spreads(b['src'], inputs)
+            print('Built', b['out'].relative_to(ROOT))
+    if spreads:
+        # every book is built first, so that the pages can be looked at
+        raise SystemExit('\n'.join(spreads))
+    check_ideas(found, private)
     if '--check' in sys.argv:
         import check
         check.run(made, secrets)

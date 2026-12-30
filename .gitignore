@@ -14,6 +14,7 @@ books/out/
 books/typeset/fonts/
 books/gen/look.json
 books/gen/codes/
+books/gen/ideas.json
 books/private/
 # Pictures of the two leads, until the first sample of the books has been looked at
 books/pictures/

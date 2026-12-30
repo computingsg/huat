@@ -9,6 +9,8 @@
 // A mission's twist is a secret on the learner's pages. These words must not be on any page from the one marked `first`
 // to the one marked `last`. books/tools/check.py reads the built book and stops the build if one is there.
 #let secret-mark(mission, words, first, last) = [#metadata((mission: mission, words: words, first: first, last: last)) <secret>]
+// A page that must be a left-hand page, because it faces the page after it. The build stops if it is not.
+#let left-mark(what) = context [#metadata((what: what, page: counter(page).get().first(), at: here().page())) <left>]
 #let page-of(kind, key) = { let p = REFS.at(kind, default: (:)).at(key, default: none); if p == none [page ?] else [page #p] }
 
 // ---------- what the page knows about where it is ----------
@@ -91,6 +93,67 @@
 // A page with no running head or page number, such as a cover.
 #let bare(fill: none, margin: 0mm, body) = page(header: none, footer: none, margin: margin, fill: fill, body)
 
+// ---------- an area textbook, for Stages 7 to 12 ----------
+// From Stage 7 a textbook follows one area through three parts, one for each circle: Part 1 is Stages 7 and 8.
+// Its cover takes the area's colour. Inside, each part takes its circle's colour: on the page number, on the blocks,
+// and on a tab at the outer edge of the page, which sits lower for each later part. A chapter is the pages for one mission.
+#let area-of(name) = { let a = LOOK.areas.at(name); (name: name, colour: rgb(a.colour), icon: a.icon) }
+#let part-mark(n) = [#metadata((n: n)) <part>]
+#let part-circle(n) = circle-of(n + 3)
+#let area-line(a) = [HUAT #sym.dot.c #a.name #sym.dot.c Stages 7 to 12 #sym.dot.c #KINDS.textbook.name]
+#let area-head(a) = context {
+  let chapter = latest(<chapter>)
+  let part = latest(<part>)
+  if chapter == none or part == none { return }
+  if query(<chapter>).any(m => m.location().page() == here().page()) { return }
+  let c = part-circle(part.n)
+  let odd = calc.odd(here().page())
+  let name = text(size: 9pt, fill: muted, weight: 600, chapter.title)
+  let where = box(inset: (x: 2.6mm, y: 1.3mm), radius: 4mm, fill: c.colour, stroke: 0.9pt + edge,
+    text(size: 9pt, weight: 700, fill: edge, font: display, [Part #part.n #sym.dot.c #c.stages]))
+  grid(columns: (1fr, auto), align: (left + horizon, right + horizon),
+    ..if odd { (name, where) } else { (where, align(right, name)) })
+}
+#let area-foot(a) = context {
+  let part = latest(<part>)
+  let p = counter(page).get().first()
+  let odd = calc.odd(here().page())
+  let no = box(width: 9.5mm, height: 9.5mm, radius: 50%, fill: if part == none { white } else { part-circle(part.n).colour }, stroke: 0.9pt + edge,
+    align(center + horizon, text(size: 10.5pt, weight: 700, font: display, fill: edge, str(p))))
+  let line = text(size: 8pt, fill: muted, area-line(a))
+  grid(columns: (1fr, auto), align: (left + horizon, right + horizon),
+    ..if odd { (line, no) } else { (no, align(right, line)) })
+}
+#let area-tab = context {
+  let part = latest(<part>)
+  if part == none { return }
+  let odd = calc.odd(here().page())
+  place(if odd { top + right } else { top + left }, dy: 34mm + (part.n - 1) * 64mm,
+    box(width: 6.5mm, height: 58mm, fill: part-circle(part.n).colour, stroke: 0.9pt + edge, radius: if odd { (left: 2mm) } else { (right: 2mm) },
+      align(center + horizon, rotate(if odd { 90deg } else { -90deg }, reflow: true, text(size: 7.5pt, weight: 700, font: display, fill: edge, [Part #part.n])))))
+}
+#let area-book(area: "AI", body) = {
+  let a = area-of(area)
+  set document(title: "HUAT, " + a.name + ", Stages 7 to 12, " + KINDS.textbook.name, author: "computing.sg")
+  set page(paper: "a4", margin: (inside: 20mm, outside: 18mm, top: 25mm, bottom: 24mm),
+    header: area-head(a), header-ascent: 7mm, footer: area-foot(a), footer-descent: 8mm, background: area-tab)
+  set text(font: body-font, size: SIZES.textbook.at(3), fill: ink, lang: "en", region: "gb", hyphenate: false, number-type: "lining")
+  set par(leading: 0.72em, spacing: 1.05em, justify: false)
+  set list(marker: text(fill: edge, sym.bullet), indent: 0.2em, body-indent: 0.55em)
+  set enum(indent: 0.2em, body-indent: 0.55em)
+  show link: it => it
+  circle-no.update(4)
+  book-kind.update("textbook")
+  body
+}
+// One part of an area textbook: the pages for one circle of two stages. It starts on the page where it is called.
+#let part(n, body) = {
+  circle-no.update(n + 3)
+  set text(size: SIZES.textbook.at(n + 2))
+  part-mark(n)
+  body
+}
+
 // ---------- headings ----------
 #let h-display(size, body, fill: edge, weight: 700) = text(font: display, size: size, weight: weight, fill: fill, body)
 // The title of a page, with an optional line above it.
@@ -147,6 +210,57 @@
     h-display(16pt, [HUAT, #c.stages, #c.name])
     linebreak()
     h-display(12pt, KINDS.at(kind).name, weight: 600)
+    v(4mm)
+    for l in lines { par(l) }
+    v(1fr)
+    par[HUAT is the working title of this series. It takes its name from the missions site, #link("https://computing.sg/huat/")[computing.sg/huat].]
+    par[© 2026 ComputingSG. Free to share and adapt for non-commercial use, with credit, under #link("https://creativecommons.org/licenses/by-nc-sa/4.0/")[CC BY-NC-SA 4.0]. Suggested credit: “HUAT by ComputingSG, https://computing.sg/huat/, CC BY-NC-SA 4.0”. For commercial use, ask first: hello\@computing.sg. The code that builds the books is under the MIT licence.]
+    par[Set in Bricolage Grotesque and Source Sans 3, which are under the SIL Open Font License 1.1.]
+  })
+}
+
+
+// ---------- the cover of an area textbook ----------
+// It says the series, the area, the stages and the kind of book, in the area's colour. The three bands at its foot
+// are the book's three parts, each in the colour of its circle.
+#let area-cover(area, note: none) = {
+  let a = area-of(area)
+  bare(fill: a.colour, {
+    place(dx: 24mm, dy: 26mm, block(width: 162mm, {
+      text(font: display, weight: 700, size: 15pt, tracking: 0.22em, fill: white, "HUAT")
+      block(above: 13mm, below: 10mm, box(width: 30mm, height: 30mm, radius: 50%, fill: white, align(center + horizon, icon(a.icon, size: 19mm, colour: a.colour, weight: 2))))
+      block(below: 10mm, {
+        set text(font: display, weight: 800, size: 62pt, fill: white)
+        set par(leading: 0.34em)
+        a.name
+      })
+      text(font: body-font, weight: 600, size: 22pt, fill: white, [Stages 7 to 12])
+    }))
+    place(center, dy: 168mm, box(width: 150mm, inset: (x: 8mm, y: 5.5mm), radius: 6mm, fill: white, stroke: 1.6pt + edge,
+      align(left, text(font: display, weight: 700, size: 26pt, fill: edge, [#icon(KINDS.textbook.icon, size: 0.95em, colour: edge, weight: 2) #h(0.3em) #KINDS.textbook.name]))))
+    place(center, dy: 200mm, text(size: 12pt, weight: 700, tracking: 0.1em, fill: white, upper(KINDS.textbook.who)))
+    if note != none { place(center, dy: 213mm, box(inset: (x: 4mm, y: 2mm), radius: 5mm, fill: white, text(size: 11pt, weight: 600, fill: edge, note))) }
+    place(dx: 18mm, dy: 240mm, block(width: 174mm, grid(columns: (1fr, 1fr, 1fr), column-gutter: 3mm, ..(1, 2, 3).map(n => {
+      let c = part-circle(n)
+      block(width: 100%, inset: (x: 4mm, y: 3.6mm), radius: 3mm, fill: c.colour, stroke: 1.4pt + edge, {
+        set par(leading: 0.5em)
+        text(font: display, weight: 700, size: 13pt, fill: edge)[Part #n]
+        linebreak()
+        text(size: 10.5pt, weight: 600, fill: edge, c.stages)
+        linebreak()
+        text(size: 9.5pt, fill: edge, c.name)
+      })
+    }))))
+  })
+}
+#let area-imprint(area, lines: ()) = {
+  let a = area-of(area)
+  bare(fill: white, margin: (x: 24mm, top: 30mm, bottom: 24mm), {
+    set text(size: 10.5pt, features: ())
+    set par(leading: 0.62em, spacing: 0.9em)
+    h-display(16pt, [HUAT, #a.name, Stages 7 to 12])
+    linebreak()
+    h-display(12pt, KINDS.textbook.name, weight: 600)
     v(4mm)
     for l in lines { par(l) }
     v(1fr)

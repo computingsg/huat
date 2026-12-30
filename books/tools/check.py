@@ -19,7 +19,10 @@ from pathlib import Path
 A4 = (595.28, 841.89)                      # points
 FAMILIES = ('SourceSans3', 'BricolageGrotesque')
 # How many words a textbook page may hold: (what to aim for, the most before a note). Later volumes get their own line.
-WORDS = {'stages-1-2': (50, 80), 'stages-3-4': (100, 140), 'stages-5-6': (150, 200)}
+WORDS = {'stages-1-2': (50, 80), 'stages-3-4': (100, 140), 'stages-5-6': (150, 200),
+         # An area textbook, for Stages 7 to 12. So far each holds Part 1, for Stages 7 and 8. Parts 2 and 3 are set smaller
+         # and will hold more words on a page, so they will need a line of their own here.
+         'ai': (220, 300), 'cybersecurity': (220, 300)}
 HEAD, FOOT = 68, 62                        # points from the top and from the bottom that hold the running head and foot
 FAULTS = [
     (re.compile('[\u2014\u2013]'), 'a long dash'),

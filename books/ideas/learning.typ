@@ -6,6 +6,7 @@
 
 // Stage 1, in Scissors paper stone. The first visit: a chart is made from examples, and what it learned can be wrong.
 #let stage-1(examples: none, learned: none, guess: none, asks: none) = idea-page("Learning", areas: ("AI",), {
+  teach("learning/from-examples", 1)
   page-title[A chart that learns]
   par[Wen's 20 throws are examples. Adi's chart is made from them. That is learning from examples.]
   v(1fr)

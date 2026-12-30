@@ -1,6 +1,6 @@
 # The books
 
-Each circle of two stages has four books. They are built from the same mission folders as the site.
+Up to Stage 6, each circle of two stages has four books. From Stage 7 a circle has three, and its textbook pages are in textbooks that go by area. All of them are built from the same mission folders as the site.
 
 | Book | Who holds it | What it has for each mission |
 | --- | --- | --- |
@@ -9,7 +9,28 @@ Each circle of two stages has four books. They are built from the same mission f
 | Teaching guide | The mentor | The plan, each step with its pages, the twist, what to look for, and what a learner may say |
 | Solutions book | The mentor, on request | The answers, checks for a learner's own work, and what each of five levels may sound like |
 
-So far there are three volumes, with one mission each. `stages-1-2` holds Scissors paper stone, for Stage 1, `stages-3-4` holds Roll a passphrase, for Stage 4, and `stages-5-6` holds The second-hand sale, for Stage 5. They are the working samples for the rest.
+So far there are four volumes, with one mission each, and two area textbooks with one chapter each. They are the working samples for the rest.
+
+| Folder or file | Mission | Books |
+| --- | --- | --- |
+| `stages-1-2` | Scissors paper stone, for Stage 1 | All four |
+| `stages-3-4` | Roll a passphrase, for Stage 4 | All four |
+| `stages-5-6` | The second-hand sale, for Stage 5 | All four |
+| `stages-7-8` | The study helper, for Stage 8 | Activities book, Teaching guide, Solutions book |
+| `areas/ai.typ` | The study helper | A chapter of the AI textbook, Part 1 |
+| `areas/cybersecurity.typ` | The study helper | A chapter of the Cybersecurity textbook, Part 1 |
+
+## From Stage 7: textbooks by area
+
+Five areas have a textbook for Stages 7 to 12: AI, Cybersecurity, Web3, Quantum and Financial literacy. Each has three parts, one for each circle of two stages. Informatics has no new textbook, because the G0, G3 and H2 courses on computing.sg already teach it in order. A page that needs an idea from another computing.sg course points to its lesson, and does not teach it again.
+
+Three things change from Stage 7.
+
+- The order turns round. The learner tries a thing first, in the Activities book, and reads about it afterwards in an area textbook. A dashed box at the foot of an Activities page names the textbook pages to read, and a textbook page points back.
+- The Activities book carries the story of Wen and Adi. A textbook chapter starts from what they found, and gives it a name.
+- A mission brings a chapter to the textbook of each area that it joins and that has one. The study helper joins AI, Informatics and Cybersecurity. It brings eight pages to the AI textbook and five to the Cybersecurity textbook, and it points to three lessons of G0 Computing.
+
+The Teaching guide and the Solutions book stay with the circle, because a mission mixes areas.
 
 ## What a mission gives the books
 
@@ -17,9 +38,10 @@ A mission is written once, in its own folder.
 
 - `logic.js` holds the sums. `book.facts.js` runs them on the story's throws and rolls. So a book never states a count by hand.
 - `mission.js` holds the page. `node books/tools/outline.js` reads each page as the site builds it, and writes what it says to `books/gen/<mission>.json`. A sentence that the site and a book share is pulled from there by name. If the site's sentence is renamed or removed, the build stops and says which one.
-- `book.typ` holds the pages that only the books have: `textbook()`, `activities()` and `guide()`.
-- An idea, such as learning, evidence or chance, has its own file in `books/ideas/`, with one function for each visit. A mission passes it the drawings and numbers.
-- `books/<volume>/<book>.typ` is a book: its cover, its first pages, and one line for each mission.
+- `book.typ` holds the pages that only the books have: `textbook()`, `activities()` and `guide()`. From Stage 7 it has no `textbook()`. It has a function for each area's chapter, such as `ai()` and `cybersecurity()`.
+- An idea, such as learning, evidence or chance, has its own file in `books/ideas/`, with one function for each visit. A mission passes it the drawings and numbers. From Stage 7 a chapter writes its own idea pages.
+- `books/ideas/homes.json` lists the one page that teaches each idea: what the page says in one sentence, its book and its stage. See "One home for each idea" below.
+- `books/<volume>/<book>.typ` is a book: its cover, its first pages, and one line for each mission. `books/areas/<area>.typ` is an area textbook: its first pages, and one line for each chapter. `books/typeset/areas.typ` holds the first pages that every area textbook shares.
 - `books/typeset/` is the look: the page, the shapes of the blocks, the leads and their speech bubbles. It reads the colour code from `shared/look.js`, as the site does. The parts that every mission's pages share, such as the line of page numbers in a mentor's book and the table of answers, are in `books/typeset/parts.typ`.
 
 ## Build
@@ -27,13 +49,24 @@ A mission is written once, in its own folder.
 ```
 sh books/tools/get-fonts.sh                        once: fetches the two typefaces, each checked against a sum
 node books/tools/outline.js                        after a mission page changes (needs Playwright)
-python3 books/tools/build.py                       every book of every volume, into books/out/
-python3 books/tools/build.py stages-3-4 --check    one volume, then a check of every page
+python3 books/tools/build.py                       every book, into books/out/
+python3 books/tools/build.py stages-3-4 --check    one volume of Stages 1 to 6, then a check of every page
+python3 books/tools/build.py upper --check         every book for Stages 7 to 12, then a check of every page
 ```
 
 It needs Typst 0.15 (the `typst` command, or the Python package of that name) and the Python packages `segno`, for the square codes, and `pypdf`, for the check. `sh tests/run.sh` runs `node books/tools/outline.js --check`, so a page that changed without its copy fails the tests.
 
-A page number in one book that points into another is filled in by building until the numbers settle.
+A page number in one book that points into another is filled in by building until the numbers settle. Up to Stage 6 the books of a volume point only to each other. From Stage 7 the books of a circle point into the area textbooks, and the area textbooks point back. So the books for Stages 7 to 12 are built as one group, and naming any one of them builds them all.
+
+## One home for each idea
+
+Nine ideas come back at stage after stage: steps, models, learning, evidence, adversaries, proof, agreement, chance and value. Each visit teaches one new thing about its idea. The page that teaches it is that thing's home, and `books/ideas/homes.json` lists every home. A home can also be a lesson of another computing.sg course.
+
+- `teach(key, stage)` marks the page that is the home.
+- `lean(key, stage)` marks a page that uses the thing without teaching it again.
+- `recall(key, stage, ask)` is a lean that the reader sees: a box named "You have met this", with the one sentence, where its home is, and a question.
+
+The build reads the marks of every book. It stops when something is taught twice, when a home has no page, or when a page leans on something that comes at a later stage. This is what lets a later book return to an idea without a second copy of it. Each area textbook opens with a table of the earlier ideas that it leans on, made from its own marks.
 
 ## What the check looks for
 
@@ -41,8 +74,13 @@ A page number in one book that points into another is filled in by building unti
 
 - Every page is A4 and has words on it. Every font is embedded, and is one of the two families.
 - No long dash, no "Grade" before a number, and no page number left as a question mark.
-- The twist stays a secret. A mission names the words of its twist and the learner's pages that must not say them. For Scissors paper stone, no page of the Activities book says "die", and no page of the Textbook says it before the page that tells the twist. For Roll a passphrase and The second-hand sale the mentor chooses one of three twists, so no page of the Activities book names any of them, and the Textbook names none before the page that tells the team's.
-- It notes each picture that is still to draw, and each textbook page with more words than its stage allows. For Stages 1 and 2 the aim is about 50 words of main text on a page, and no more than 80. For Stages 3 and 4 it is about 100, and no more than 140. For Stages 5 and 6 it is about 150, and no more than 200. Labels inside a drawing are not counted.
+- The twist stays a secret. A mission names the words of its twist and the learner's pages that must not say them. For Scissors paper stone, no page of the Activities book says "die", and no page of the Textbook says it before the page that tells the twist. For Roll a passphrase and The second-hand sale the mentor chooses one of three twists, so no page of the Activities book names any of them, and the Textbook names none before the page that tells the team's. For The study helper the mentor chooses one of two. No page of the Activities book names either. The AI chapter names none before its page that tells the story's, and the Cybersecurity chapter names none at all.
+- It notes each picture that is still to draw, and each textbook page with more words than its stage allows. For Stages 1 and 2 the aim is about 50 words of main text on a page, and no more than 80. For Stages 3 and 4 it is about 100, and no more than 140. For Stages 5 and 6 it is about 150, and no more than 200. For Part 1 of an area textbook, which is for Stages 7 and 8, it is about 220, and no more than 300. Labels inside a drawing are not counted.
+
+The build itself checks two more things, before the check of the pages.
+
+- Two pages that are meant to face each other do. A source marks the first of them with `left-mark`, and the build stops if that page has an odd number. The Activities book for Stages 7 and 8 has three such pairs: Wen's notes face the four questions that the learner answers as the helper would, the sheet for 30 questions runs over two pages, and the visit to the library faces the page of work that follows it.
+- Each idea has one home. See above.
 
 ## Rules for a page
 
@@ -51,8 +89,11 @@ A page number in one book that points into another is filled in by building unti
 - Each kind of block keeps its shape from the site: a dashed edge at Think first, a bar at the side at Build and break, a folded corner at The twist, a speech bubble at Explain and pass on, a shadow at What I keep, and a double edge on grey for the mentor.
 - Mebi asks and never tells. Each of its questions is written once, and the Solutions book says what to listen for.
 - The learner's books do not tell the twist before the learner has met it. The Teaching guide and the Solutions book do.
-- A cultural thread changes the task, and the exchange runs both ways. In Scissors paper stone the children meet suit in Batam, and the old chart cannot guess a game with other moves. In Roll a passphrase a family from Korea shows them yut at the New Year, and four sticks turn out to be fair for a game and not for a secret. Then the children show the family how to roll a practice passphrase. In The second-hand sale a classmate from the Netherlands shows her blanket of old toys on King's Day, where a buyer may bargain and no record is kept. The class holds that beside its own marked prices and its record, and then shows her Share-A-Textbook, where used books are given and not sold.
-- A page of the Activities book runs with paper, a pencil and what a home has: one die, four ice-cream sticks or coins. Where the site has a tool, the book has a way to do the same by hand, and the mentor's books give its square code.
+- A cultural thread changes the task, and the exchange runs both ways. In Scissors paper stone the children meet suit in Batam, and the old chart cannot guess a game with other moves. In Roll a passphrase a family from Korea shows them yut at the New Year, and four sticks turn out to be fair for a game and not for a secret. Then the children show the family how to roll a practice passphrase. In The second-hand sale a classmate from the Netherlands shows her blanket of old toys on King's Day, where a buyer may bargain and no record is kept. The class holds that beside its own marked prices and its record, and then shows her Share-A-Textbook, where used books are given and not sold. In The study helper a book conservator from Cairo, who is working at the National Library for a month, shows the class three ways to see whose words are whose: headings in red on a papyrus from Egypt, notes in small double lines in an old Chinese book, and the scribe's name and date at the end of a Malay manuscript. The class shows her their shared notes, where every comment has a name. Then they find that the names are gone once the notes are pasted into a helper, so each learner asks who wrote each line of their own notes, and tries a way to keep the source with the line.
+- A page of the Activities book runs with paper, a pencil and what a home has: one die, four ice-cream sticks or coins. Where the site has a tool, the book has a way to do the same by hand, and the mentor's books give its square code. In The study helper a classmate plays the helper, as the site's mentor notes say, and the learner works four questions by hand before measuring 30.
+- From Stage 7 the learner tries first and reads after. An Activities page ends with the textbook pages to read, and a textbook page starts from what Wen and Adi found.
+- From Stage 7 the Solutions book follows the pages of the Activities book, in their order, and names the pages of each learner's book at the head of every part.
+- A number that is made up for the story is said to be so on its page. In The study helper those are the results of Adi's general AI tool, which is never named, and the class's scores a week later.
 - Where the site works something out that a learner cannot do by hand, the books use a way that they can. The site's sale record has a check code of five characters. The books' record has a code of up to three digits: three times the code before, plus the price in cents, and the last three digits of that. The site's mentor notes give the same rule for a sale with no devices. The Teaching guide sets the two codes side by side, and the Solutions book works out what the short one misses.
 - In a mentor's book a row of a table stays whole. It moves to the next page before it breaks across two.
 - Nothing decorates. A picture, a drawing or a colour says something that the words beside it also say.
@@ -63,7 +104,7 @@ A page number in one book that points into another is filled in by building unti
 
 The leads grow, so each circle has its own pictures of them. Those for Stages 1 and 2 are in `books/pictures/leads/`, and those of a later circle in a folder named after its stages, such as `leads/stages-3-4/`. Another person who speaks, such as a grandmother, is `people-<name>.png` in the same folder: a round portrait cut from a scene. A person may have a second portrait for another mood, such as `people-ah-ma-puzzled.png`.
 
-A scene is drawn at 3:2, with its subject in the middle band, and the band is cut to the page's frame. The scenes of a mission are in a folder named after its stage, such as `stage-4/`. A picture is checked at full size against the page it serves. Where a detail was wrong, the correction is drawn over it and the first version is kept beside it: one hand of suit for Stage 1, and the flat sides of two yut sticks for Stage 4.
+A scene is drawn at 3:2, with its subject in the middle band, and the band is cut to the page's frame. The scenes of a mission are in a folder named after its stage, such as `stage-4/`. No picture for Stage 8 is drawn yet: the leads at 13 and 14, and three scenes, are frames for now. A picture is checked at full size against the page it serves. Where a detail was wrong, the correction is drawn over it and the first version is kept beside it: one hand of suit for Stage 1, and the flat sides of two yut sticks for Stage 4.
 
 Mebi is drawn in code, by `tools/mascot.py`, as on the site.
 
@@ -71,10 +112,14 @@ Mebi is drawn in code, by `tools/mascot.py`, as on the site.
 
 The pages of the Solutions book are in `books/private/`, which is not in the repository. Without that folder, the build skips that book. `books/<volume>/solutions.typ` is here, and holds only the cover and the first pages.
 
+A sum that the Solutions book prints is worked out by the mission's `book.facts.js`, and `tests/<mission>.book.logic.test.js` checks it a second way. That test also fails if the site renames a button or a sentence that the books quote.
+
 ## Before a book is printed
 
 - No class has tried these pages. The rows of "What a child may say" or "What a learner may say" in the Teaching guide, and the sample answers in the Solutions book, come from the design of the mission. Replace them with what learners say, once there is a trial.
 - A reader from Indonesia checks the two pages on suit. A reader from Korea checks the three pages on yut and Seollal. A reader from the Netherlands checks the three pages on King's Day.
+- For The study helper, a Malay reader checks the eight lines on peribahasa and the ten questions about them, in the AI textbook and the Solutions book. They were not written by a Malay speaker. Readers who know the old books of Egypt, of Europe, of China and Japan, and of the Malay world check the two pages of the visit in the Activities book and the page of the Cybersecurity chapter that returns to it. A book conservator checks what Ms Nour says about her work. The sources are named in the Teaching guide.
+- In The study helper the results of Adi's general AI tool, and the class's scores a week later, are made up for the story. A trial would replace them with real ones.
 - Speakers of Hokkien, Mandarin, Malay and Tamil say the name Mebi aloud. An illustrator checks Mebi against known characters.
 - A Malay Singaporean reader checks the name Adi.
 - Each mission's facts and links have a date to check them again. It is in the mission's mentor notes, and in the Teaching guide.

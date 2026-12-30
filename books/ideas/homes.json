@@ -1,0 +1,147 @@
+{
+ "learning/from-examples": {
+  "says": "A chart can be made from examples. What it learns can be wrong, so we test it.",
+  "home": "stages-1-2-textbook",
+  "stage": 1,
+  "where": "Stage 1, Scissors paper stone"
+ },
+ "evidence/one-good-score": {
+  "says": "One good score is a clue, not proof. Luck can give a good score too.",
+  "home": "stages-1-2-textbook",
+  "stage": 1,
+  "where": "Stage 1, Scissors paper stone"
+ },
+ "chance/no-favourite": {
+  "says": "A die has no favourite. In a few rolls one side still comes up most, by luck. With many rolls the counts even out.",
+  "home": "stages-1-2-textbook",
+  "stage": 1,
+  "where": "Stage 1, Scissors paper stone"
+ },
+ "chance/no-memory": {
+  "says": "A die has no memory, so the same number can come twice in a row. A list with no repeats is rare.",
+  "home": "stages-3-4-textbook",
+  "stage": 4,
+  "where": "Stage 4, Roll a passphrase"
+ },
+ "evidence/check-is-not-proof": {
+  "says": "A check can catch a fake. Passing the check does not prove that the thing is true.",
+  "home": "stages-3-4-textbook",
+  "stage": 4,
+  "where": "Stage 4, Roll a passphrase"
+ },
+ "adversaries/think-like-the-attacker": {
+  "says": "To test a secret, think the way the person who wants to break it thinks.",
+  "home": "stages-3-4-textbook",
+  "stage": 4,
+  "where": "Stage 4, Roll a passphrase"
+ },
+ "value/worth-depends-on-who": {
+  "says": "A price is a number on a sticker. What a thing is worth depends on who holds it.",
+  "home": "stages-5-6-textbook",
+  "stage": 5,
+  "where": "Stage 5, The second-hand sale"
+ },
+ "agreement/before-not-after": {
+  "says": "An agreement is a promise that both sides make before anything happens.",
+  "home": "stages-5-6-textbook",
+  "stage": 5,
+  "where": "Stage 5, The second-hand sale"
+ },
+ "proof/check-it-yourself": {
+  "says": "A proof is something that you can check for yourself. You do not have to trust the person who shows it.",
+  "home": "stages-5-6-textbook",
+  "stage": 5,
+  "where": "Stage 5, The second-hand sale"
+ },
+ "evidence/say-and-do": {
+  "says": "What people say they will do is a clue. What they do is stronger evidence.",
+  "home": "stages-5-6-textbook",
+  "stage": 5,
+  "where": "Stage 5, The second-hand sale"
+ },
+ "evidence/count-the-mistakes": {
+  "says": "Count a tool's mistakes, and look at which cases it fails on.",
+  "home": "outside",
+  "stage": 7,
+  "where": "G0 Computing, Unit 7: Fourteen names",
+  "address": "https://computing.sg/bettercomputing/g0/#name-1"
+ },
+ "learning/keep-some-back": {
+  "says": "Test a model on examples that it has not seen.",
+  "home": "outside",
+  "stage": 7,
+  "where": "G0 Computing, Unit 7: Keep some back",
+  "address": "https://computing.sg/bettercomputing/g0/#name-3"
+ },
+ "learning/it-sounds-right": {
+  "says": "A language model writes one likely word after another. Its text can read well and still be false.",
+  "home": "outside",
+  "stage": 7,
+  "where": "G0 Computing, Unit 5: It sounds right",
+  "address": "https://computing.sg/bettercomputing/g0/#badang-5"
+ },
+ "evidence/three-ways-not-right": {
+  "says": "A helper that answers can be not right in three ways: a wrong answer, a made-up answer, and an answer that it could not find.",
+  "home": "ai-textbook",
+  "stage": 8,
+  "where": "AI textbook, Part 1",
+  "space": "ai",
+  "mark": "sh-kinds"
+ },
+ "models/a-setting-trades-mistakes": {
+  "says": "A stricter setting makes up fewer answers and misses more. No setting removes every mistake.",
+  "home": "ai-textbook",
+  "stage": 8,
+  "where": "AI textbook, Part 1",
+  "space": "ai",
+  "mark": "sh-setting"
+ },
+ "chance/rough-range": {
+  "says": "A rate from a small test is rough. Give the range that the real rate is probably in.",
+  "home": "ai-textbook",
+  "stage": 8,
+  "where": "AI textbook, Part 1",
+  "space": "ai",
+  "mark": "sh-range"
+ },
+ "evidence/a-number-belongs-to-its-test": {
+  "says": "A measured rate belongs to its test: these notes, these questions and this setting.",
+  "home": "ai-textbook",
+  "stage": 8,
+  "where": "AI textbook, Part 1",
+  "space": "ai",
+  "mark": "sh-belongs"
+ },
+ "evidence/a-fair-check": {
+  "says": "A fair check changes one thing, lets chance choose who gets it, and tests later without the tool.",
+  "home": "ai-textbook",
+  "stage": 8,
+  "where": "AI textbook, Part 1",
+  "space": "ai",
+  "mark": "sh-check"
+ },
+ "adversaries/a-planted-line": {
+  "says": "A helper that reads text can be steered by a line that someone else put into the text.",
+  "home": "cybersecurity-textbook",
+  "stage": 8,
+  "where": "Cybersecurity textbook, Part 1",
+  "space": "cybersecurity",
+  "mark": "sh-plant"
+ },
+ "adversaries/one-text": {
+  "says": "A general AI tool gets its instructions and your notes as one text. So a line in the notes can act as an instruction.",
+  "home": "cybersecurity-textbook",
+  "stage": 8,
+  "where": "Cybersecurity textbook, Part 1",
+  "space": "cybersecurity",
+  "mark": "sh-one-text"
+ },
+ "proof/show-the-source": {
+  "says": "An answer that shows where it came from can be checked by the person who reads it.",
+  "home": "cybersecurity-textbook",
+  "stage": 8,
+  "where": "Cybersecurity textbook, Part 1",
+  "space": "cybersecurity",
+  "mark": "sh-source"
+ }
+}

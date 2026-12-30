@@ -6,6 +6,7 @@
 // Stage 1, in Scissors paper stone. The first visit: one good score is a clue, and luck can give one too.
 // luck comes from the mission's sums: five games of pure guessing from a seeded generator, and how often luck gives 5 or more.
 #let stage-1(luck, asks: none) = idea-page("Evidence", areas: ("AI",), {
+  teach("evidence/one-good-score", 1)
   page-title[Is one good score enough?]
   par[A computer played five games of ten rounds. It had no chart. It just guessed.]
   v(1fr)
@@ -26,6 +27,7 @@
 // Stage 1 said that one good score is a clue. Here three lists pass the same three checks, and only one of them is hard to predict.
 // checks is the mission's table of the three lists and their checks; made is a list of (who made it, how, and who can predict it).
 #let stage-4(checks: none, made: (), asks: none) = idea-page("Evidence", areas: ("AI", "Cybersecurity"), {
+  teach("evidence/check-is-not-proof", 4)
   page-title[Passing a check is not proof]
   par[Three lists of twenty numbers. All three pass the three checks.]
   v(1fr)
@@ -48,6 +50,7 @@
 // Stage 1 said that one good score is a clue. Stage 4 said that passing a check is not proof. Here the evidence is about people.
 // said and did are the numbers of buyers who said that they would buy and who bought; named and paid are the middle prices.
 #let stage-5(said: 0, did: 0, named: none, paid: none, guesses: (), asks: none) = idea-page("Evidence", areas: ("Financial literacy", "Informatics"), {
+  teach("evidence/say-and-do", 5)
   page-title[What people say, and what they do]
   par[Before the sale, #said buyers said that they would buy something. On the day, #did of them did.]
   v(1fr)

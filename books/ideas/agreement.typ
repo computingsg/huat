@@ -6,6 +6,7 @@
 // Stage 5, in The second-hand sale. An agreement is a promise that both sides make before anything happens.
 // promises is a list of three (the promise, who it is made to and what it says), written by the mission from its story.
 #let stage-5(promises: (), so: none, asks: none) = idea-page("Agreement", areas: ("Financial literacy", "Web3"), {
+  teach("agreement/before-not-after", 5)
   page-title[Agree before, not after]
   par[An agreement is a promise that both sides make before anything happens. This sale holds three.]
   v(1fr)

@@ -139,3 +139,30 @@
   v(1.6mm)
   body
 })
+
+// ---------- from Stage 7: the textbooks go by area ----------
+// A learner at Stage 7 or later has one Activities book for the circle, and a textbook for each area. The order turns round:
+// the learner tries first, in the Activities book, and reads afterwards, in the area textbook. These are the pointers.
+// The name of each area textbook's file in books/areas, which is also the name its page numbers are kept under.
+#let AREA-BOOKS = ("Informatics": "informatics", "AI": "ai", "Cybersecurity": "cybersecurity", "Web3": "web3", "Quantum": "quantum", "Financial literacy": "financial-literacy")
+#let area-pages(area, first, last: none) = pages-of(AREA-BOOKS.at(area), first, last: last)
+// In the Activities book, at the foot of a page: where to read about what the learner has just tried.
+#let read-after(area, first, last: none) = block(width: 100%, inset: (x: 3.4mm, y: 2.2mm), radius: R, stroke: (paint: edge, thickness: 0.9pt, dash: (4pt, 3pt)),
+  grid(columns: (auto, 1fr), column-gutter: 0.6em, align: (left + horizon, left + horizon),
+    chip(area, size: 0.7em), text(size: 0.86em, weight: 600)[Read after you have tried: #area textbook, #area-pages(area, first, last: last).]))
+// In an area textbook, at the foot of a page: back to the learner's own page.
+#let back-to(first, last: none, body: [Back to your own work]) = context go-to[#icon(KINDS.activities.icon, size: 1em, colour: edge, weight: 2) #h(0.3em) #body: Activities book for #circle-of(circle-no.get()).stages, #pages-of("activities", first, last: last).]
+// In a mentor's book: where a part of the mission is in the learner's books, as a line of cells. A cell that is none is left out.
+#let in-activities(first, last: none) = [#icon(KINDS.activities.icon, size: 1em, colour: edge, weight: 2) #h(0.2em) Activities book, #pages-of("activities", first, last: last)]
+#let in-area(area, first, last: none) = [#icon(LOOK.areas.at(area).icon, size: 1em, colour: edge, weight: 2) #h(0.2em) #area textbook, #area-pages(area, first, last: last)]
+#let where-line(..cells) = block(width: 100%, sticky: true, inset: (x: 3mm, y: 2mm), radius: 1.4mm, fill: mentor-grey, stroke: 0.8pt + muted, {
+  set text(size: 0.92em, weight: 600)
+  let c = cells.pos().filter(x => x != none)
+  grid(columns: (1fr,) * c.len(), column-gutter: 4mm, ..c)
+})
+// The heading of a part of the mission in the Solutions book, with its pages in the learner's books as cells.
+#let s-head-at(m, key, title, ..cells) = {
+  if key != none { let s = step-of(m, key); step-mark(key, s.n, s.name) }
+  g-head(title)
+  where-line(..cells)
+}

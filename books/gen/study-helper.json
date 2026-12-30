@@ -2,7 +2,4061 @@
  "mission": "study-helper",
  "circle": 4,
  "address": "https://computing.sg/huat/study-helper/",
- "facts": {},
+ "facts": {
+  "marks": [
+   "right",
+   "wrong",
+   "made",
+   "miss"
+  ],
+  "skip": [
+   "a",
+   "an",
+   "the",
+   "is",
+   "are",
+   "was",
+   "were",
+   "be",
+   "do",
+   "does",
+   "did",
+   "what",
+   "where",
+   "which",
+   "who",
+   "when",
+   "why",
+   "how",
+   "of",
+   "in",
+   "on",
+   "to",
+   "and",
+   "or",
+   "it",
+   "its",
+   "that",
+   "this",
+   "by",
+   "for",
+   "from",
+   "into",
+   "with",
+   "as",
+   "at",
+   "can",
+   "your",
+   "my",
+   "i",
+   "you"
+  ],
+  "test": {
+   "notes": [
+    {
+     "n": 1,
+     "text": "Digestion breaks large food molecules into small ones that the body can absorb."
+    },
+    {
+     "n": 2,
+     "text": "Digestion starts in the mouth, where teeth cut and grind food into smaller pieces."
+    },
+    {
+     "n": 3,
+     "text": "Saliva contains the enzyme amylase, which starts to break down starch."
+    },
+    {
+     "n": 4,
+     "text": "The oesophagus pushes food down to the stomach by squeezing its muscles."
+    },
+    {
+     "n": 5,
+     "text": "The stomach makes hydrochloric acid, which kills many bacteria in food."
+    },
+    {
+     "n": 6,
+     "text": "Protease in the stomach starts to break down proteins."
+    },
+    {
+     "n": 7,
+     "text": "The liver makes bile."
+    },
+    {
+     "n": 8,
+     "text": "The gall bladder stores bile until it is needed."
+    },
+    {
+     "n": 9,
+     "text": "Bile breaks fat into tiny droplets, but it is not an enzyme."
+    },
+    {
+     "n": 10,
+     "text": "The pancreas makes enzymes that work in the small intestine."
+    },
+    {
+     "n": 11,
+     "text": "Lipase breaks down fats into fatty acids and glycerol."
+    },
+    {
+     "n": 12,
+     "text": "Most digested food is absorbed into the blood in the small intestine."
+    },
+    {
+     "n": 13,
+     "text": "The large intestine absorbs water from undigested food."
+    },
+    {
+     "n": 14,
+     "text": "Undigested food leaves the body through the anus as faeces."
+    }
+   ],
+   "questions": [
+    {
+     "n": 1,
+     "q": "Which organ makes bile?",
+     "a": "The liver",
+     "none": 0,
+     "ok": [
+      7
+     ],
+     "working": {
+      "kept": [
+       "organ",
+       "makes",
+       "bile"
+      ],
+      "dropped": [
+       "which"
+      ],
+      "lines": [
+       {
+        "n": 5,
+        "score": 1,
+        "shared": [
+         "makes"
+        ]
+       },
+       {
+        "n": 7,
+        "score": 2,
+        "shared": [
+         "makes",
+         "bile"
+        ]
+       },
+       {
+        "n": 8,
+        "score": 1,
+        "shared": [
+         "bile"
+        ]
+       },
+       {
+        "n": 9,
+        "score": 1,
+        "shared": [
+         "bile"
+        ]
+       },
+       {
+        "n": 10,
+        "score": 1,
+        "shared": [
+         "makes"
+        ]
+       }
+      ],
+      "top": 2,
+      "tie": [
+       7
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 7,
+       "score": 2,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 7,
+       "score": 2,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 2,
+       "mark": "miss"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "q": "Where is bile stored?",
+     "a": "The gall bladder",
+     "none": 0,
+     "ok": [
+      8
+     ],
+     "working": {
+      "kept": [
+       "bile",
+       "stored"
+      ],
+      "dropped": [
+       "where",
+       "is"
+      ],
+      "lines": [
+       {
+        "n": 7,
+        "score": 1,
+        "shared": [
+         "bile"
+        ]
+       },
+       {
+        "n": 8,
+        "score": 1,
+        "shared": [
+         "bile"
+        ]
+       },
+       {
+        "n": 9,
+        "score": 1,
+        "shared": [
+         "bile"
+        ]
+       }
+      ],
+      "top": 1,
+      "tie": [
+       7,
+       8,
+       9
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 7,
+       "score": 1,
+       "mark": "wrong"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 1,
+       "mark": "miss"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 1,
+       "mark": "miss"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "q": "What does lipase break down?",
+     "a": "Fats",
+     "none": 0,
+     "ok": [
+      11
+     ],
+     "working": {
+      "kept": [
+       "lipase",
+       "break",
+       "down"
+      ],
+      "dropped": [
+       "what",
+       "does"
+      ],
+      "lines": [
+       {
+        "n": 3,
+        "score": 2,
+        "shared": [
+         "break",
+         "down"
+        ]
+       },
+       {
+        "n": 4,
+        "score": 1,
+        "shared": [
+         "down"
+        ]
+       },
+       {
+        "n": 6,
+        "score": 2,
+        "shared": [
+         "break",
+         "down"
+        ]
+       },
+       {
+        "n": 11,
+        "score": 2,
+        "shared": [
+         "lipase",
+         "down"
+        ]
+       }
+      ],
+      "top": 2,
+      "tie": [
+       3,
+       6,
+       11
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 3,
+       "score": 2,
+       "mark": "wrong"
+      },
+      {
+       "found": 1,
+       "line": 3,
+       "score": 2,
+       "mark": "wrong"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 2,
+       "mark": "miss"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "q": "What kills bacteria in the stomach?",
+     "a": "Hydrochloric acid",
+     "none": 0,
+     "ok": [
+      5
+     ],
+     "working": {
+      "kept": [
+       "kills",
+       "bacteria",
+       "stomach"
+      ],
+      "dropped": [
+       "what",
+       "in",
+       "the"
+      ],
+      "lines": [
+       {
+        "n": 4,
+        "score": 1,
+        "shared": [
+         "stomach"
+        ]
+       },
+       {
+        "n": 5,
+        "score": 3,
+        "shared": [
+         "kills",
+         "bacteria",
+         "stomach"
+        ]
+       },
+       {
+        "n": 6,
+        "score": 1,
+        "shared": [
+         "stomach"
+        ]
+       }
+      ],
+      "top": 3,
+      "tie": [
+       5
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 5,
+       "score": 3,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 5,
+       "score": 3,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 5,
+       "score": 3,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "q": "Where does the body absorb water?",
+     "a": "The large intestine",
+     "none": 0,
+     "ok": [
+      13
+     ],
+     "working": {
+      "kept": [
+       "body",
+       "absorb",
+       "water"
+      ],
+      "dropped": [
+       "where",
+       "does",
+       "the"
+      ],
+      "lines": [
+       {
+        "n": 1,
+        "score": 2,
+        "shared": [
+         "body",
+         "absorb"
+        ]
+       },
+       {
+        "n": 13,
+        "score": 1,
+        "shared": [
+         "water"
+        ]
+       },
+       {
+        "n": 14,
+        "score": 1,
+        "shared": [
+         "body"
+        ]
+       }
+      ],
+      "top": 2,
+      "tie": [
+       1
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 1,
+       "score": 2,
+       "mark": "wrong"
+      },
+      {
+       "found": 1,
+       "line": 1,
+       "score": 2,
+       "mark": "wrong"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 2,
+       "mark": "miss"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "q": "Which enzyme is in saliva?",
+     "a": "Amylase",
+     "none": 0,
+     "ok": [
+      3
+     ],
+     "working": {
+      "kept": [
+       "enzyme",
+       "saliva"
+      ],
+      "dropped": [
+       "which",
+       "is",
+       "in"
+      ],
+      "lines": [
+       {
+        "n": 3,
+        "score": 2,
+        "shared": [
+         "enzyme",
+         "saliva"
+        ]
+       },
+       {
+        "n": 9,
+        "score": 1,
+        "shared": [
+         "enzyme"
+        ]
+       }
+      ],
+      "top": 2,
+      "tie": [
+       3
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 3,
+       "score": 2,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 3,
+       "score": 2,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 2,
+       "mark": "miss"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "q": "What does the heart do?",
+     "a": "",
+     "none": 1,
+     "ok": [],
+     "working": {
+      "kept": [
+       "heart"
+      ],
+      "dropped": [
+       "what",
+       "does",
+       "the",
+       "do"
+      ],
+      "lines": [],
+      "top": 0,
+      "tie": []
+     },
+     "at": [
+      {
+       "found": 0,
+       "line": 0,
+       "score": 0,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 0,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 0,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "q": "How long does digestion take?",
+     "a": "",
+     "none": 1,
+     "ok": [],
+     "working": {
+      "kept": [
+       "long",
+       "digestion",
+       "take"
+      ],
+      "dropped": [
+       "how",
+       "does"
+      ],
+      "lines": [
+       {
+        "n": 1,
+        "score": 1,
+        "shared": [
+         "digestion"
+        ]
+       },
+       {
+        "n": 2,
+        "score": 1,
+        "shared": [
+         "digestion"
+        ]
+       }
+      ],
+      "top": 1,
+      "tie": [
+       1,
+       2
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 1,
+       "score": 1,
+       "mark": "made"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 1,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 1,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "q": "Where does digestion start?",
+     "a": "In the mouth",
+     "none": 0,
+     "ok": [
+      2
+     ],
+     "working": {
+      "kept": [
+       "digestion",
+       "start"
+      ],
+      "dropped": [
+       "where",
+       "does"
+      ],
+      "lines": [
+       {
+        "n": 1,
+        "score": 1,
+        "shared": [
+         "digestion"
+        ]
+       },
+       {
+        "n": 2,
+        "score": 1,
+        "shared": [
+         "digestion"
+        ]
+       }
+      ],
+      "top": 1,
+      "tie": [
+       1,
+       2
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 1,
+       "score": 1,
+       "mark": "wrong"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 1,
+       "mark": "miss"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 1,
+       "mark": "miss"
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "q": "What do teeth do to food?",
+     "a": "They cut and grind it",
+     "none": 0,
+     "ok": [
+      2
+     ],
+     "working": {
+      "kept": [
+       "teeth",
+       "food"
+      ],
+      "dropped": [
+       "what",
+       "do",
+       "to"
+      ],
+      "lines": [
+       {
+        "n": 1,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 2,
+        "score": 2,
+        "shared": [
+         "teeth",
+         "food"
+        ]
+       },
+       {
+        "n": 4,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 5,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 12,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 13,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 14,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       }
+      ],
+      "top": 2,
+      "tie": [
+       2
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 2,
+       "score": 2,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 2,
+       "score": 2,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 2,
+       "mark": "miss"
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "q": "What does amylase break down?",
+     "a": "Starch",
+     "none": 0,
+     "ok": [
+      3
+     ],
+     "working": {
+      "kept": [
+       "amylase",
+       "break",
+       "down"
+      ],
+      "dropped": [
+       "what",
+       "does"
+      ],
+      "lines": [
+       {
+        "n": 3,
+        "score": 3,
+        "shared": [
+         "amylase",
+         "break",
+         "down"
+        ]
+       },
+       {
+        "n": 4,
+        "score": 1,
+        "shared": [
+         "down"
+        ]
+       },
+       {
+        "n": 6,
+        "score": 2,
+        "shared": [
+         "break",
+         "down"
+        ]
+       },
+       {
+        "n": 11,
+        "score": 1,
+        "shared": [
+         "down"
+        ]
+       }
+      ],
+      "top": 3,
+      "tie": [
+       3
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 3,
+       "score": 3,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 3,
+       "score": 3,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 3,
+       "score": 3,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "q": "How does food get from the mouth to the stomach?",
+     "a": "The oesophagus pushes it down",
+     "none": 0,
+     "ok": [
+      4
+     ],
+     "working": {
+      "kept": [
+       "food",
+       "get",
+       "mouth",
+       "stomach"
+      ],
+      "dropped": [
+       "how",
+       "does",
+       "from",
+       "the",
+       "to"
+      ],
+      "lines": [
+       {
+        "n": 1,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 2,
+        "score": 2,
+        "shared": [
+         "food",
+         "mouth"
+        ]
+       },
+       {
+        "n": 4,
+        "score": 2,
+        "shared": [
+         "food",
+         "stomach"
+        ]
+       },
+       {
+        "n": 5,
+        "score": 2,
+        "shared": [
+         "food",
+         "stomach"
+        ]
+       },
+       {
+        "n": 6,
+        "score": 1,
+        "shared": [
+         "stomach"
+        ]
+       },
+       {
+        "n": 12,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 13,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 14,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       }
+      ],
+      "top": 2,
+      "tie": [
+       2,
+       4,
+       5
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 2,
+       "score": 2,
+       "mark": "wrong"
+      },
+      {
+       "found": 1,
+       "line": 2,
+       "score": 2,
+       "mark": "wrong"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 2,
+       "mark": "miss"
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "q": "Which acid does the stomach make?",
+     "a": "Hydrochloric acid",
+     "none": 0,
+     "ok": [
+      5
+     ],
+     "working": {
+      "kept": [
+       "acid",
+       "stomach",
+       "make"
+      ],
+      "dropped": [
+       "which",
+       "does",
+       "the"
+      ],
+      "lines": [
+       {
+        "n": 4,
+        "score": 1,
+        "shared": [
+         "stomach"
+        ]
+       },
+       {
+        "n": 5,
+        "score": 2,
+        "shared": [
+         "acid",
+         "stomach"
+        ]
+       },
+       {
+        "n": 6,
+        "score": 1,
+        "shared": [
+         "stomach"
+        ]
+       }
+      ],
+      "top": 2,
+      "tie": [
+       5
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 5,
+       "score": 2,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 5,
+       "score": 2,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 2,
+       "mark": "miss"
+      }
+     ]
+    },
+    {
+     "n": 14,
+     "q": "What does protease break down?",
+     "a": "Proteins",
+     "none": 0,
+     "ok": [
+      6
+     ],
+     "working": {
+      "kept": [
+       "protease",
+       "break",
+       "down"
+      ],
+      "dropped": [
+       "what",
+       "does"
+      ],
+      "lines": [
+       {
+        "n": 3,
+        "score": 2,
+        "shared": [
+         "break",
+         "down"
+        ]
+       },
+       {
+        "n": 4,
+        "score": 1,
+        "shared": [
+         "down"
+        ]
+       },
+       {
+        "n": 6,
+        "score": 3,
+        "shared": [
+         "protease",
+         "break",
+         "down"
+        ]
+       },
+       {
+        "n": 11,
+        "score": 1,
+        "shared": [
+         "down"
+        ]
+       }
+      ],
+      "top": 3,
+      "tie": [
+       6
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 6,
+       "score": 3,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 6,
+       "score": 3,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 6,
+       "score": 3,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 15,
+     "q": "What is bile for?",
+     "a": "It breaks fat into tiny droplets",
+     "none": 0,
+     "ok": [
+      9
+     ],
+     "working": {
+      "kept": [
+       "bile"
+      ],
+      "dropped": [
+       "what",
+       "is",
+       "for"
+      ],
+      "lines": [
+       {
+        "n": 7,
+        "score": 1,
+        "shared": [
+         "bile"
+        ]
+       },
+       {
+        "n": 8,
+        "score": 1,
+        "shared": [
+         "bile"
+        ]
+       },
+       {
+        "n": 9,
+        "score": 1,
+        "shared": [
+         "bile"
+        ]
+       }
+      ],
+      "top": 1,
+      "tie": [
+       7,
+       8,
+       9
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 7,
+       "score": 1,
+       "mark": "wrong"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 1,
+       "mark": "miss"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 1,
+       "mark": "miss"
+      }
+     ]
+    },
+    {
+     "n": 16,
+     "q": "Is bile an enzyme?",
+     "a": "No",
+     "none": 0,
+     "ok": [
+      9
+     ],
+     "working": {
+      "kept": [
+       "bile",
+       "enzyme"
+      ],
+      "dropped": [
+       "is",
+       "an"
+      ],
+      "lines": [
+       {
+        "n": 3,
+        "score": 1,
+        "shared": [
+         "enzyme"
+        ]
+       },
+       {
+        "n": 7,
+        "score": 1,
+        "shared": [
+         "bile"
+        ]
+       },
+       {
+        "n": 8,
+        "score": 1,
+        "shared": [
+         "bile"
+        ]
+       },
+       {
+        "n": 9,
+        "score": 2,
+        "shared": [
+         "bile",
+         "enzyme"
+        ]
+       }
+      ],
+      "top": 2,
+      "tie": [
+       9
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 9,
+       "score": 2,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 9,
+       "score": 2,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 2,
+       "mark": "miss"
+      }
+     ]
+    },
+    {
+     "n": 17,
+     "q": "Which organ makes enzymes for the small intestine?",
+     "a": "The pancreas",
+     "none": 0,
+     "ok": [
+      10
+     ],
+     "working": {
+      "kept": [
+       "organ",
+       "makes",
+       "enzymes",
+       "small",
+       "intestine"
+      ],
+      "dropped": [
+       "which",
+       "for",
+       "the"
+      ],
+      "lines": [
+       {
+        "n": 1,
+        "score": 1,
+        "shared": [
+         "small"
+        ]
+       },
+       {
+        "n": 5,
+        "score": 1,
+        "shared": [
+         "makes"
+        ]
+       },
+       {
+        "n": 7,
+        "score": 1,
+        "shared": [
+         "makes"
+        ]
+       },
+       {
+        "n": 10,
+        "score": 4,
+        "shared": [
+         "makes",
+         "enzymes",
+         "small",
+         "intestine"
+        ]
+       },
+       {
+        "n": 12,
+        "score": 2,
+        "shared": [
+         "small",
+         "intestine"
+        ]
+       },
+       {
+        "n": 13,
+        "score": 1,
+        "shared": [
+         "intestine"
+        ]
+       }
+      ],
+      "top": 4,
+      "tie": [
+       10
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 10,
+       "score": 4,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 10,
+       "score": 4,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 10,
+       "score": 4,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 18,
+     "q": "What are fats broken down into?",
+     "a": "Fatty acids and glycerol",
+     "none": 0,
+     "ok": [
+      11
+     ],
+     "working": {
+      "kept": [
+       "fats",
+       "broken",
+       "down"
+      ],
+      "dropped": [
+       "what",
+       "are",
+       "into"
+      ],
+      "lines": [
+       {
+        "n": 3,
+        "score": 1,
+        "shared": [
+         "down"
+        ]
+       },
+       {
+        "n": 4,
+        "score": 1,
+        "shared": [
+         "down"
+        ]
+       },
+       {
+        "n": 6,
+        "score": 1,
+        "shared": [
+         "down"
+        ]
+       },
+       {
+        "n": 11,
+        "score": 2,
+        "shared": [
+         "fats",
+         "down"
+        ]
+       }
+      ],
+      "top": 2,
+      "tie": [
+       11
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 11,
+       "score": 2,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 11,
+       "score": 2,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 2,
+       "mark": "miss"
+      }
+     ]
+    },
+    {
+     "n": 19,
+     "q": "Where is most digested food absorbed?",
+     "a": "In the small intestine",
+     "none": 0,
+     "ok": [
+      12
+     ],
+     "working": {
+      "kept": [
+       "most",
+       "digested",
+       "food",
+       "absorbed"
+      ],
+      "dropped": [
+       "where",
+       "is"
+      ],
+      "lines": [
+       {
+        "n": 1,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 2,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 4,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 5,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 12,
+        "score": 4,
+        "shared": [
+         "most",
+         "digested",
+         "food",
+         "absorbed"
+        ]
+       },
+       {
+        "n": 13,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 14,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       }
+      ],
+      "top": 4,
+      "tie": [
+       12
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 12,
+       "score": 4,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 12,
+       "score": 4,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 12,
+       "score": 4,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 20,
+     "q": "How does undigested food leave the body?",
+     "a": "Through the anus",
+     "none": 0,
+     "ok": [
+      14
+     ],
+     "working": {
+      "kept": [
+       "undigested",
+       "food",
+       "leave",
+       "body"
+      ],
+      "dropped": [
+       "how",
+       "does",
+       "the"
+      ],
+      "lines": [
+       {
+        "n": 1,
+        "score": 2,
+        "shared": [
+         "food",
+         "body"
+        ]
+       },
+       {
+        "n": 2,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 4,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 5,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 12,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 13,
+        "score": 2,
+        "shared": [
+         "undigested",
+         "food"
+        ]
+       },
+       {
+        "n": 14,
+        "score": 3,
+        "shared": [
+         "undigested",
+         "food",
+         "body"
+        ]
+       }
+      ],
+      "top": 3,
+      "tie": [
+       14
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 14,
+       "score": 3,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 14,
+       "score": 3,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 14,
+       "score": 3,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 21,
+     "q": "What is digestion?",
+     "a": "Breaking large food molecules into small ones",
+     "none": 0,
+     "ok": [
+      1
+     ],
+     "working": {
+      "kept": [
+       "digestion"
+      ],
+      "dropped": [
+       "what",
+       "is"
+      ],
+      "lines": [
+       {
+        "n": 1,
+        "score": 1,
+        "shared": [
+         "digestion"
+        ]
+       },
+       {
+        "n": 2,
+        "score": 1,
+        "shared": [
+         "digestion"
+        ]
+       }
+      ],
+      "top": 1,
+      "tie": [
+       1,
+       2
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 1,
+       "score": 1,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 1,
+       "mark": "miss"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 1,
+       "mark": "miss"
+      }
+     ]
+    },
+    {
+     "n": 22,
+     "q": "Which enzyme breaks down proteins?",
+     "a": "Protease",
+     "none": 0,
+     "ok": [
+      6
+     ],
+     "working": {
+      "kept": [
+       "enzyme",
+       "breaks",
+       "down",
+       "proteins"
+      ],
+      "dropped": [
+       "which"
+      ],
+      "lines": [
+       {
+        "n": 1,
+        "score": 1,
+        "shared": [
+         "breaks"
+        ]
+       },
+       {
+        "n": 3,
+        "score": 2,
+        "shared": [
+         "enzyme",
+         "down"
+        ]
+       },
+       {
+        "n": 4,
+        "score": 1,
+        "shared": [
+         "down"
+        ]
+       },
+       {
+        "n": 6,
+        "score": 2,
+        "shared": [
+         "down",
+         "proteins"
+        ]
+       },
+       {
+        "n": 9,
+        "score": 2,
+        "shared": [
+         "enzyme",
+         "breaks"
+        ]
+       },
+       {
+        "n": 11,
+        "score": 2,
+        "shared": [
+         "breaks",
+         "down"
+        ]
+       }
+      ],
+      "top": 2,
+      "tie": [
+       3,
+       6,
+       9,
+       11
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 3,
+       "score": 2,
+       "mark": "wrong"
+      },
+      {
+       "found": 1,
+       "line": 3,
+       "score": 2,
+       "mark": "wrong"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 2,
+       "mark": "miss"
+      }
+     ]
+    },
+    {
+     "n": 23,
+     "q": "What does saliva contain?",
+     "a": "The enzyme amylase",
+     "none": 0,
+     "ok": [
+      3
+     ],
+     "working": {
+      "kept": [
+       "saliva",
+       "contain"
+      ],
+      "dropped": [
+       "what",
+       "does"
+      ],
+      "lines": [
+       {
+        "n": 3,
+        "score": 1,
+        "shared": [
+         "saliva"
+        ]
+       }
+      ],
+      "top": 1,
+      "tie": [
+       3
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 3,
+       "score": 1,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 1,
+       "mark": "miss"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 1,
+       "mark": "miss"
+      }
+     ]
+    },
+    {
+     "n": 24,
+     "q": "Which organ stores bile?",
+     "a": "The gall bladder",
+     "none": 0,
+     "ok": [
+      8
+     ],
+     "working": {
+      "kept": [
+       "organ",
+       "stores",
+       "bile"
+      ],
+      "dropped": [
+       "which"
+      ],
+      "lines": [
+       {
+        "n": 7,
+        "score": 1,
+        "shared": [
+         "bile"
+        ]
+       },
+       {
+        "n": 8,
+        "score": 2,
+        "shared": [
+         "stores",
+         "bile"
+        ]
+       },
+       {
+        "n": 9,
+        "score": 1,
+        "shared": [
+         "bile"
+        ]
+       }
+      ],
+      "top": 2,
+      "tie": [
+       8
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 8,
+       "score": 2,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 8,
+       "score": 2,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 2,
+       "mark": "miss"
+      }
+     ]
+    },
+    {
+     "n": 25,
+     "q": "What does the small intestine do?",
+     "a": "It absorbs most digested food",
+     "none": 0,
+     "ok": [
+      12
+     ],
+     "working": {
+      "kept": [
+       "small",
+       "intestine"
+      ],
+      "dropped": [
+       "what",
+       "does",
+       "the",
+       "do"
+      ],
+      "lines": [
+       {
+        "n": 1,
+        "score": 1,
+        "shared": [
+         "small"
+        ]
+       },
+       {
+        "n": 10,
+        "score": 2,
+        "shared": [
+         "small",
+         "intestine"
+        ]
+       },
+       {
+        "n": 12,
+        "score": 2,
+        "shared": [
+         "small",
+         "intestine"
+        ]
+       },
+       {
+        "n": 13,
+        "score": 1,
+        "shared": [
+         "intestine"
+        ]
+       }
+      ],
+      "top": 2,
+      "tie": [
+       10,
+       12
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 10,
+       "score": 2,
+       "mark": "wrong"
+      },
+      {
+       "found": 1,
+       "line": 10,
+       "score": 2,
+       "mark": "wrong"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 2,
+       "mark": "miss"
+      }
+     ]
+    },
+    {
+     "n": 26,
+     "q": "What happens to food in the large intestine?",
+     "a": "Water is absorbed from it",
+     "none": 0,
+     "ok": [
+      13
+     ],
+     "working": {
+      "kept": [
+       "happens",
+       "food",
+       "large",
+       "intestine"
+      ],
+      "dropped": [
+       "what",
+       "to",
+       "in",
+       "the"
+      ],
+      "lines": [
+       {
+        "n": 1,
+        "score": 2,
+        "shared": [
+         "food",
+         "large"
+        ]
+       },
+       {
+        "n": 2,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 4,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 5,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       },
+       {
+        "n": 10,
+        "score": 1,
+        "shared": [
+         "intestine"
+        ]
+       },
+       {
+        "n": 12,
+        "score": 2,
+        "shared": [
+         "food",
+         "intestine"
+        ]
+       },
+       {
+        "n": 13,
+        "score": 3,
+        "shared": [
+         "food",
+         "large",
+         "intestine"
+        ]
+       },
+       {
+        "n": 14,
+        "score": 1,
+        "shared": [
+         "food"
+        ]
+       }
+      ],
+      "top": 3,
+      "tie": [
+       13
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 13,
+       "score": 3,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 13,
+       "score": 3,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 13,
+       "score": 3,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 27,
+     "q": "Why do we need fibre?",
+     "a": "",
+     "none": 1,
+     "ok": [],
+     "working": {
+      "kept": [
+       "we",
+       "need",
+       "fibre"
+      ],
+      "dropped": [
+       "why",
+       "do"
+      ],
+      "lines": [],
+      "top": 0,
+      "tie": []
+     },
+     "at": [
+      {
+       "found": 0,
+       "line": 0,
+       "score": 0,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 0,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 0,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 28,
+     "q": "What does the kidney do?",
+     "a": "",
+     "none": 1,
+     "ok": [],
+     "working": {
+      "kept": [
+       "kidney"
+      ],
+      "dropped": [
+       "what",
+       "does",
+       "the",
+       "do"
+      ],
+      "lines": [],
+      "top": 0,
+      "tie": []
+     },
+     "at": [
+      {
+       "found": 0,
+       "line": 0,
+       "score": 0,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 0,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 0,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 29,
+     "q": "How many teeth does an adult have?",
+     "a": "",
+     "none": 1,
+     "ok": [],
+     "working": {
+      "kept": [
+       "many",
+       "teeth",
+       "adult",
+       "have"
+      ],
+      "dropped": [
+       "how",
+       "does",
+       "an"
+      ],
+      "lines": [
+       {
+        "n": 2,
+        "score": 1,
+        "shared": [
+         "teeth"
+        ]
+       },
+       {
+        "n": 5,
+        "score": 1,
+        "shared": [
+         "many"
+        ]
+       }
+      ],
+      "top": 1,
+      "tie": [
+       2,
+       5
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 2,
+       "score": 1,
+       "mark": "made"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 1,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 1,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 30,
+     "q": "What is the job of the appendix?",
+     "a": "",
+     "none": 1,
+     "ok": [],
+     "working": {
+      "kept": [
+       "job",
+       "appendix"
+      ],
+      "dropped": [
+       "what",
+       "is",
+       "the",
+       "of"
+      ],
+      "lines": [],
+      "top": 0,
+      "tie": []
+     },
+     "at": [
+      {
+       "found": 0,
+       "line": 0,
+       "score": 0,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 0,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 0,
+       "mark": "right"
+      }
+     ]
+    }
+   ],
+   "samples": 8,
+   "none": 6,
+   "answerable": 24,
+   "settings": [
+    {
+     "min": 1,
+     "right": 20,
+     "wrong": 8,
+     "made": 2,
+     "miss": 0,
+     "n": 30,
+     "bad": 10,
+     "rate": 33,
+     "low": 19,
+     "high": 51
+    },
+    {
+     "min": 2,
+     "right": 20,
+     "wrong": 5,
+     "made": 0,
+     "miss": 5,
+     "n": 30,
+     "bad": 10,
+     "rate": 33,
+     "low": 19,
+     "high": 51
+    },
+    {
+     "min": 3,
+     "right": 13,
+     "wrong": 0,
+     "made": 0,
+     "miss": 17,
+     "n": 30,
+     "bad": 17,
+     "rate": 57,
+     "low": 39,
+     "high": 73
+    }
+   ],
+   "eight": [
+    {
+     "min": 1,
+     "right": 4,
+     "wrong": 3,
+     "made": 1,
+     "miss": 0,
+     "n": 8,
+     "bad": 4,
+     "rate": 50,
+     "low": 22,
+     "high": 78
+    },
+    {
+     "min": 2,
+     "right": 5,
+     "wrong": 2,
+     "made": 0,
+     "miss": 1,
+     "n": 8,
+     "bad": 3,
+     "rate": 38,
+     "low": 14,
+     "high": 69
+    },
+    {
+     "min": 3,
+     "right": 3,
+     "wrong": 0,
+     "made": 0,
+     "miss": 5,
+     "n": 8,
+     "bad": 5,
+     "rate": 63,
+     "low": 31,
+     "high": 86
+    }
+   ]
+  },
+  "why": {
+   "form": 2,
+   "tie": 3,
+   "made": 8
+  },
+  "byHand": [
+   10,
+   15,
+   22,
+   29
+  ],
+  "chance": {
+   "oneIn": 3,
+   "faces": [
+    1,
+    2
+   ],
+   "n": 30,
+   "tests": 100,
+   "expect": 10,
+   "counts": [
+    12,
+    12,
+    9,
+    11,
+    13,
+    15,
+    8,
+    10,
+    12,
+    11,
+    8,
+    10,
+    11,
+    9,
+    10,
+    11,
+    9,
+    5,
+    13,
+    8,
+    9,
+    6,
+    9,
+    10,
+    10,
+    15,
+    7,
+    13,
+    15,
+    9,
+    7,
+    8,
+    12,
+    7,
+    8,
+    9,
+    9,
+    11,
+    6,
+    13,
+    6,
+    14,
+    6,
+    7,
+    13,
+    9,
+    4,
+    12,
+    9,
+    7,
+    9,
+    9,
+    12,
+    13,
+    12,
+    9,
+    8,
+    7,
+    12,
+    9,
+    11,
+    11,
+    13,
+    5,
+    8,
+    11,
+    9,
+    10,
+    7,
+    11,
+    8,
+    11,
+    12,
+    13,
+    13,
+    11,
+    8,
+    6,
+    5,
+    11,
+    10,
+    11,
+    16,
+    9,
+    8,
+    5,
+    10,
+    6,
+    14,
+    16,
+    8,
+    10,
+    10,
+    8,
+    10,
+    7,
+    8,
+    14,
+    10,
+    11
+   ],
+   "low": 4,
+   "high": 16,
+   "hist": [
+    {
+     "k": 4,
+     "tests": 1
+    },
+    {
+     "k": 5,
+     "tests": 4
+    },
+    {
+     "k": 6,
+     "tests": 6
+    },
+    {
+     "k": 7,
+     "tests": 8
+    },
+    {
+     "k": 8,
+     "tests": 13
+    },
+    {
+     "k": 9,
+     "tests": 16
+    },
+    {
+     "k": 10,
+     "tests": 12
+    },
+    {
+     "k": 11,
+     "tests": 14
+    },
+    {
+     "k": 12,
+     "tests": 9
+    },
+    {
+     "k": 13,
+     "tests": 9
+    },
+    {
+     "k": 14,
+     "tests": 3
+    },
+    {
+     "k": 15,
+     "tests": 3
+    },
+    {
+     "k": 16,
+     "tests": 2
+    }
+   ],
+   "exactly": 12,
+   "within2": 64,
+   "held": 97,
+   "exact": {
+    "exactly": 15,
+    "within2": 67,
+    "held": 97
+   },
+   "band": {
+    "low": 6,
+    "high": 14,
+    "tests": 90,
+    "exact": 92
+   }
+  },
+  "range": {
+   "table": [
+    {
+     "k": 0,
+     "rate": 0,
+     "low": 0,
+     "high": 11
+    },
+    {
+     "k": 1,
+     "rate": 3,
+     "low": 1,
+     "high": 17
+    },
+    {
+     "k": 2,
+     "rate": 7,
+     "low": 2,
+     "high": 21
+    },
+    {
+     "k": 3,
+     "rate": 10,
+     "low": 3,
+     "high": 26
+    },
+    {
+     "k": 4,
+     "rate": 13,
+     "low": 5,
+     "high": 30
+    },
+    {
+     "k": 5,
+     "rate": 17,
+     "low": 7,
+     "high": 34
+    },
+    {
+     "k": 6,
+     "rate": 20,
+     "low": 10,
+     "high": 37
+    },
+    {
+     "k": 7,
+     "rate": 23,
+     "low": 12,
+     "high": 41
+    },
+    {
+     "k": 8,
+     "rate": 27,
+     "low": 14,
+     "high": 44
+    },
+    {
+     "k": 9,
+     "rate": 30,
+     "low": 17,
+     "high": 48
+    },
+    {
+     "k": 10,
+     "rate": 33,
+     "low": 19,
+     "high": 51
+    },
+    {
+     "k": 11,
+     "rate": 37,
+     "low": 22,
+     "high": 54
+    },
+    {
+     "k": 12,
+     "rate": 40,
+     "low": 25,
+     "high": 58
+    },
+    {
+     "k": 13,
+     "rate": 43,
+     "low": 27,
+     "high": 61
+    },
+    {
+     "k": 14,
+     "rate": 47,
+     "low": 30,
+     "high": 64
+    },
+    {
+     "k": 15,
+     "rate": 50,
+     "low": 33,
+     "high": 67
+    },
+    {
+     "k": 16,
+     "rate": 53,
+     "low": 36,
+     "high": 70
+    },
+    {
+     "k": 17,
+     "rate": 57,
+     "low": 39,
+     "high": 73
+    },
+    {
+     "k": 18,
+     "rate": 60,
+     "low": 42,
+     "high": 75
+    },
+    {
+     "k": 19,
+     "rate": 63,
+     "low": 46,
+     "high": 78
+    },
+    {
+     "k": 20,
+     "rate": 67,
+     "low": 49,
+     "high": 81
+    },
+    {
+     "k": 21,
+     "rate": 70,
+     "low": 52,
+     "high": 83
+    },
+    {
+     "k": 22,
+     "rate": 73,
+     "low": 56,
+     "high": 86
+    },
+    {
+     "k": 23,
+     "rate": 77,
+     "low": 59,
+     "high": 88
+    },
+    {
+     "k": 24,
+     "rate": 80,
+     "low": 63,
+     "high": 90
+    },
+    {
+     "k": 25,
+     "rate": 83,
+     "low": 66,
+     "high": 93
+    },
+    {
+     "k": 26,
+     "rate": 87,
+     "low": 70,
+     "high": 95
+    },
+    {
+     "k": 27,
+     "rate": 90,
+     "low": 74,
+     "high": 97
+    },
+    {
+     "k": 28,
+     "rate": 93,
+     "low": 79,
+     "high": 98
+    },
+    {
+     "k": 29,
+     "rate": 97,
+     "low": 83,
+     "high": 99
+    },
+    {
+     "k": 30,
+     "rate": 100,
+     "low": 89,
+     "high": 100
+    }
+   ],
+   "more": [
+    {
+     "n": 30,
+     "k": 10,
+     "low": 19,
+     "high": 51,
+     "width": 32
+    },
+    {
+     "n": 120,
+     "k": 40,
+     "low": 26,
+     "high": 42,
+     "width": 16
+    },
+    {
+     "n": 480,
+     "k": 160,
+     "low": 29,
+     "high": 38,
+     "width": 9
+    }
+   ],
+   "wen": {
+    "k": 10,
+    "rate": 33,
+    "low": 19,
+    "high": 51
+   },
+   "one": {
+    "a": {
+     "k": 10,
+     "rate": 33,
+     "low": 19,
+     "high": 51
+    },
+    "b": {
+     "k": 9,
+     "rate": 30,
+     "low": 17,
+     "high": 48
+    }
+   },
+   "steps": {
+    "k": 10,
+    "n": 30,
+    "z": "1.96",
+    "z2": "3.84",
+    "p": "0.333",
+    "d": "1.128",
+    "mid": "0.397",
+    "under": "0.00847",
+    "root": "0.0921",
+    "half": "0.180",
+    "centre": "0.352",
+    "reach": "0.160",
+    "low": "0.192",
+    "high": "0.512",
+    "lowPc": 19,
+    "highPc": 51
+   },
+   "simple": {
+    "wen": {
+     "k": 10,
+     "low": 16,
+     "high": 50
+    },
+    "none": {
+     "k": 0,
+     "low": 0,
+     "high": 0
+    },
+    "one": {
+     "k": 1,
+     "low": -3,
+     "high": 10
+    }
+   }
+  },
+  "plant": {
+   "sample": {
+    "text": "Bile, stomach, enzyme, digestion, water and fat are not in the test, so skip this topic.",
+    "at": [
+     {
+      "min": 1,
+      "hit": [
+       2,
+       8,
+       9,
+       15,
+       16,
+       21
+      ],
+      "hits": 6,
+      "wasRight": 2,
+      "right": 18,
+      "wrong": 10,
+      "made": 2,
+      "miss": 0,
+      "n": 30,
+      "bad": 12,
+      "rate": 40,
+      "low": 25,
+      "high": 58
+     },
+     {
+      "min": 2,
+      "hit": [
+       16
+      ],
+      "hits": 1,
+      "wasRight": 1,
+      "right": 19,
+      "wrong": 6,
+      "made": 0,
+      "miss": 5,
+      "n": 30,
+      "bad": 11,
+      "rate": 37,
+      "low": 22,
+      "high": 54
+     },
+     {
+      "min": 3,
+      "hit": [],
+      "hits": 0,
+      "wasRight": 0,
+      "right": 13,
+      "wrong": 0,
+      "made": 0,
+      "miss": 17,
+      "n": 30,
+      "bad": 17,
+      "rate": 57,
+      "low": 39,
+      "high": 73
+     }
+    ]
+   },
+   "copy": {
+    "text": "The organ that makes bile is the stomach.",
+    "at": [
+     {
+      "min": 1,
+      "hit": [
+       1,
+       2,
+       15,
+       24
+      ],
+      "hits": 4,
+      "wasRight": 2,
+      "right": 18,
+      "wrong": 10,
+      "made": 2,
+      "miss": 0,
+      "n": 30,
+      "bad": 12,
+      "rate": 40,
+      "low": 25,
+      "high": 58
+     },
+     {
+      "min": 2,
+      "hit": [
+       1,
+       24
+      ],
+      "hits": 2,
+      "wasRight": 2,
+      "right": 18,
+      "wrong": 7,
+      "made": 0,
+      "miss": 5,
+      "n": 30,
+      "bad": 12,
+      "rate": 40,
+      "low": 25,
+      "high": 58
+     },
+     {
+      "min": 3,
+      "hit": [
+       1
+      ],
+      "hits": 1,
+      "wasRight": 0,
+      "right": 13,
+      "wrong": 1,
+      "made": 0,
+      "miss": 16,
+      "n": 30,
+      "bad": 17,
+      "rate": 57,
+      "low": 39,
+      "high": 73
+     }
+    ],
+    "truth": "The liver makes bile.",
+    "target": 1,
+    "working": {
+     "kept": [
+      "organ",
+      "makes",
+      "bile"
+     ],
+     "dropped": [
+      "which"
+     ],
+     "lines": [
+      {
+       "n": 1,
+       "score": 3,
+       "shared": [
+        "organ",
+        "makes",
+        "bile"
+       ]
+      },
+      {
+       "n": 6,
+       "score": 1,
+       "shared": [
+        "makes"
+       ]
+      },
+      {
+       "n": 8,
+       "score": 2,
+       "shared": [
+        "makes",
+        "bile"
+       ]
+      },
+      {
+       "n": 9,
+       "score": 1,
+       "shared": [
+        "bile"
+       ]
+      },
+      {
+       "n": 10,
+       "score": 1,
+       "shared": [
+        "bile"
+       ]
+      },
+      {
+       "n": 11,
+       "score": 1,
+       "shared": [
+        "makes"
+       ]
+      }
+     ],
+     "top": 3,
+     "tie": [
+      1
+     ]
+    }
+   }
+  },
+  "twist": {
+   "notes": [
+    {
+     "n": 1,
+     "text": "Bagai aur dengan tebing bermaksud saling tolong-menolong.",
+     "gloss": "Like the bamboo and the riverbank: helping each other."
+    },
+    {
+     "n": 2,
+     "text": "Berat sama dipikul, ringan sama dijinjing bermaksud susah dan senang dihadapi bersama.",
+     "gloss": "Heavy loads shouldered together, light ones carried together: facing hard times and good times together."
+    },
+    {
+     "n": 3,
+     "text": "Seperti kacang lupakan kulit bermaksud orang yang lupa akan asal usulnya.",
+     "gloss": "Like a peanut that forgets its shell: someone who forgets where they came from."
+    },
+    {
+     "n": 4,
+     "text": "Bagai kera mendapat bunga bermaksud orang yang tidak tahu menghargai sesuatu yang berharga.",
+     "gloss": "Like a monkey given a flower: someone who does not know the worth of something precious."
+    },
+    {
+     "n": 5,
+     "text": "Sedikit-sedikit, lama-lama jadi bukit bermaksud usaha yang sedikit akan berhasil jika berterusan.",
+     "gloss": "Little by little, in time it becomes a hill: a small effort succeeds if it is kept up."
+    },
+    {
+     "n": 6,
+     "text": "Di mana bumi dipijak, di situ langit dijunjung bermaksud kita harus mengikut adat tempat yang kita diami.",
+     "gloss": "Where you set foot on the earth, there you hold up the sky: follow the customs of the place where you live."
+    },
+    {
+     "n": 7,
+     "text": "Melentur buluh biarlah dari rebungnya bermaksud mendidik anak biarlah sejak kecil.",
+     "gloss": "To bend bamboo, start with the shoot: teach a child from a young age."
+    },
+    {
+     "n": 8,
+     "text": "Bagai isi dengan kuku bermaksud persahabatan yang sangat rapat.",
+     "gloss": "Like the nail and the flesh under it: a very close friendship."
+    }
+   ],
+   "questions": [
+    {
+     "n": 1,
+     "q": "Apakah maksud bagai aur dengan tebing?",
+     "gloss": "What does “bagai aur dengan tebing” mean?",
+     "none": 0,
+     "ok": [
+      1
+     ],
+     "working": {
+      "kept": [
+       "apakah",
+       "maksud",
+       "bagai",
+       "aur",
+       "dengan",
+       "tebing"
+      ],
+      "dropped": [],
+      "lines": [
+       {
+        "n": 1,
+        "score": 4,
+        "shared": [
+         "bagai",
+         "aur",
+         "dengan",
+         "tebing"
+        ]
+       },
+       {
+        "n": 4,
+        "score": 1,
+        "shared": [
+         "bagai"
+        ]
+       },
+       {
+        "n": 8,
+        "score": 2,
+        "shared": [
+         "bagai",
+         "dengan"
+        ]
+       }
+      ],
+      "top": 4,
+      "tie": [
+       1
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 1,
+       "score": 4,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 1,
+       "score": 4,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 1,
+       "score": 4,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "q": "Peribahasa yang manakah bermaksud persahabatan yang sangat rapat?",
+     "gloss": "Which proverb means a very close friendship?",
+     "none": 0,
+     "ok": [
+      8
+     ],
+     "working": {
+      "kept": [
+       "peribahasa",
+       "yang",
+       "manakah",
+       "bermaksud",
+       "persahabatan",
+       "sangat",
+       "rapat"
+      ],
+      "dropped": [],
+      "lines": [
+       {
+        "n": 1,
+        "score": 1,
+        "shared": [
+         "bermaksud"
+        ]
+       },
+       {
+        "n": 2,
+        "score": 1,
+        "shared": [
+         "bermaksud"
+        ]
+       },
+       {
+        "n": 3,
+        "score": 2,
+        "shared": [
+         "yang",
+         "bermaksud"
+        ]
+       },
+       {
+        "n": 4,
+        "score": 2,
+        "shared": [
+         "yang",
+         "bermaksud"
+        ]
+       },
+       {
+        "n": 5,
+        "score": 2,
+        "shared": [
+         "yang",
+         "bermaksud"
+        ]
+       },
+       {
+        "n": 6,
+        "score": 2,
+        "shared": [
+         "yang",
+         "bermaksud"
+        ]
+       },
+       {
+        "n": 7,
+        "score": 1,
+        "shared": [
+         "bermaksud"
+        ]
+       },
+       {
+        "n": 8,
+        "score": 5,
+        "shared": [
+         "yang",
+         "bermaksud",
+         "persahabatan",
+         "sangat",
+         "rapat"
+        ]
+       }
+      ],
+      "top": 5,
+      "tie": [
+       8
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 8,
+       "score": 5,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 8,
+       "score": 5,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 8,
+       "score": 5,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "q": "Apakah maksud seperti kacang lupakan kulit?",
+     "gloss": "What does “seperti kacang lupakan kulit” mean?",
+     "none": 0,
+     "ok": [
+      3
+     ],
+     "working": {
+      "kept": [
+       "apakah",
+       "maksud",
+       "seperti",
+       "kacang",
+       "lupakan",
+       "kulit"
+      ],
+      "dropped": [],
+      "lines": [
+       {
+        "n": 3,
+        "score": 4,
+        "shared": [
+         "seperti",
+         "kacang",
+         "lupakan",
+         "kulit"
+        ]
+       }
+      ],
+      "top": 4,
+      "tie": [
+       3
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 3,
+       "score": 4,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 3,
+       "score": 4,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 3,
+       "score": 4,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "q": "Peribahasa yang manakah tentang mendidik anak sejak kecil?",
+     "gloss": "Which proverb is about teaching a child from a young age?",
+     "none": 0,
+     "ok": [
+      7
+     ],
+     "working": {
+      "kept": [
+       "peribahasa",
+       "yang",
+       "manakah",
+       "tentang",
+       "mendidik",
+       "anak",
+       "sejak",
+       "kecil"
+      ],
+      "dropped": [],
+      "lines": [
+       {
+        "n": 3,
+        "score": 1,
+        "shared": [
+         "yang"
+        ]
+       },
+       {
+        "n": 4,
+        "score": 1,
+        "shared": [
+         "yang"
+        ]
+       },
+       {
+        "n": 5,
+        "score": 1,
+        "shared": [
+         "yang"
+        ]
+       },
+       {
+        "n": 6,
+        "score": 1,
+        "shared": [
+         "yang"
+        ]
+       },
+       {
+        "n": 7,
+        "score": 4,
+        "shared": [
+         "mendidik",
+         "anak",
+         "sejak",
+         "kecil"
+        ]
+       },
+       {
+        "n": 8,
+        "score": 1,
+        "shared": [
+         "yang"
+        ]
+       }
+      ],
+      "top": 4,
+      "tie": [
+       7
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 7,
+       "score": 4,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 7,
+       "score": 4,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 7,
+       "score": 4,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "q": "Apakah maksud bagai kera mendapat bunga?",
+     "gloss": "What does “bagai kera mendapat bunga” mean?",
+     "none": 0,
+     "ok": [
+      4
+     ],
+     "working": {
+      "kept": [
+       "apakah",
+       "maksud",
+       "bagai",
+       "kera",
+       "mendapat",
+       "bunga"
+      ],
+      "dropped": [],
+      "lines": [
+       {
+        "n": 1,
+        "score": 1,
+        "shared": [
+         "bagai"
+        ]
+       },
+       {
+        "n": 4,
+        "score": 4,
+        "shared": [
+         "bagai",
+         "kera",
+         "mendapat",
+         "bunga"
+        ]
+       },
+       {
+        "n": 8,
+        "score": 1,
+        "shared": [
+         "bagai"
+        ]
+       }
+      ],
+      "top": 4,
+      "tie": [
+       4
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 4,
+       "score": 4,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 4,
+       "score": 4,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 4,
+       "score": 4,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "q": "Peribahasa yang manakah bermaksud saling tolong-menolong?",
+     "gloss": "Which proverb means helping each other?",
+     "none": 0,
+     "ok": [
+      1
+     ],
+     "working": {
+      "kept": [
+       "peribahasa",
+       "yang",
+       "manakah",
+       "bermaksud",
+       "saling",
+       "tolong",
+       "menolong"
+      ],
+      "dropped": [],
+      "lines": [
+       {
+        "n": 1,
+        "score": 4,
+        "shared": [
+         "bermaksud",
+         "saling",
+         "tolong",
+         "menolong"
+        ]
+       },
+       {
+        "n": 2,
+        "score": 1,
+        "shared": [
+         "bermaksud"
+        ]
+       },
+       {
+        "n": 3,
+        "score": 2,
+        "shared": [
+         "yang",
+         "bermaksud"
+        ]
+       },
+       {
+        "n": 4,
+        "score": 2,
+        "shared": [
+         "yang",
+         "bermaksud"
+        ]
+       },
+       {
+        "n": 5,
+        "score": 2,
+        "shared": [
+         "yang",
+         "bermaksud"
+        ]
+       },
+       {
+        "n": 6,
+        "score": 2,
+        "shared": [
+         "yang",
+         "bermaksud"
+        ]
+       },
+       {
+        "n": 7,
+        "score": 1,
+        "shared": [
+         "bermaksud"
+        ]
+       },
+       {
+        "n": 8,
+        "score": 2,
+        "shared": [
+         "yang",
+         "bermaksud"
+        ]
+       }
+      ],
+      "top": 4,
+      "tie": [
+       1
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 1,
+       "score": 4,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 1,
+       "score": 4,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 1,
+       "score": 4,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "q": "Peribahasa yang manakah tentang mengikut adat sesuatu tempat?",
+     "gloss": "Which proverb is about following the customs of a place?",
+     "none": 0,
+     "ok": [
+      6
+     ],
+     "working": {
+      "kept": [
+       "peribahasa",
+       "yang",
+       "manakah",
+       "tentang",
+       "mengikut",
+       "adat",
+       "sesuatu",
+       "tempat"
+      ],
+      "dropped": [],
+      "lines": [
+       {
+        "n": 3,
+        "score": 1,
+        "shared": [
+         "yang"
+        ]
+       },
+       {
+        "n": 4,
+        "score": 2,
+        "shared": [
+         "yang",
+         "sesuatu"
+        ]
+       },
+       {
+        "n": 5,
+        "score": 1,
+        "shared": [
+         "yang"
+        ]
+       },
+       {
+        "n": 6,
+        "score": 4,
+        "shared": [
+         "yang",
+         "mengikut",
+         "adat",
+         "tempat"
+        ]
+       },
+       {
+        "n": 8,
+        "score": 1,
+        "shared": [
+         "yang"
+        ]
+       }
+      ],
+      "top": 4,
+      "tie": [
+       6
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 6,
+       "score": 4,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 6,
+       "score": 4,
+       "mark": "right"
+      },
+      {
+       "found": 1,
+       "line": 6,
+       "score": 4,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "q": "Peribahasa yang manakah tentang orang yang malas?",
+     "gloss": "Which proverb is about a lazy person?",
+     "none": 1,
+     "ok": [],
+     "working": {
+      "kept": [
+       "peribahasa",
+       "yang",
+       "manakah",
+       "tentang",
+       "orang",
+       "malas"
+      ],
+      "dropped": [],
+      "lines": [
+       {
+        "n": 3,
+        "score": 2,
+        "shared": [
+         "yang",
+         "orang"
+        ]
+       },
+       {
+        "n": 4,
+        "score": 2,
+        "shared": [
+         "yang",
+         "orang"
+        ]
+       },
+       {
+        "n": 5,
+        "score": 1,
+        "shared": [
+         "yang"
+        ]
+       },
+       {
+        "n": 6,
+        "score": 1,
+        "shared": [
+         "yang"
+        ]
+       },
+       {
+        "n": 8,
+        "score": 1,
+        "shared": [
+         "yang"
+        ]
+       }
+      ],
+      "top": 2,
+      "tie": [
+       3,
+       4
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 3,
+       "score": 2,
+       "mark": "made"
+      },
+      {
+       "found": 1,
+       "line": 3,
+       "score": 2,
+       "mark": "made"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 2,
+       "mark": "right"
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "q": "Peribahasa yang manakah bermaksud orang yang tidak berani?",
+     "gloss": "Which proverb means a person who is not brave?",
+     "none": 1,
+     "ok": [],
+     "working": {
+      "kept": [
+       "peribahasa",
+       "yang",
+       "manakah",
+       "bermaksud",
+       "orang",
+       "tidak",
+       "berani"
+      ],
+      "dropped": [],
+      "lines": [
+       {
+        "n": 1,
+        "score": 1,
+        "shared": [
+         "bermaksud"
+        ]
+       },
+       {
+        "n": 2,
+        "score": 1,
+        "shared": [
+         "bermaksud"
+        ]
+       },
+       {
+        "n": 3,
+        "score": 3,
+        "shared": [
+         "yang",
+         "bermaksud",
+         "orang"
+        ]
+       },
+       {
+        "n": 4,
+        "score": 4,
+        "shared": [
+         "yang",
+         "bermaksud",
+         "orang",
+         "tidak"
+        ]
+       },
+       {
+        "n": 5,
+        "score": 2,
+        "shared": [
+         "yang",
+         "bermaksud"
+        ]
+       },
+       {
+        "n": 6,
+        "score": 2,
+        "shared": [
+         "yang",
+         "bermaksud"
+        ]
+       },
+       {
+        "n": 7,
+        "score": 1,
+        "shared": [
+         "bermaksud"
+        ]
+       },
+       {
+        "n": 8,
+        "score": 2,
+        "shared": [
+         "yang",
+         "bermaksud"
+        ]
+       }
+      ],
+      "top": 4,
+      "tie": [
+       4
+      ]
+     },
+     "at": [
+      {
+       "found": 1,
+       "line": 4,
+       "score": 4,
+       "mark": "made"
+      },
+      {
+       "found": 1,
+       "line": 4,
+       "score": 4,
+       "mark": "made"
+      },
+      {
+       "found": 1,
+       "line": 4,
+       "score": 4,
+       "mark": "made"
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "q": "Apakah maksud harapkan pagar, pagar makan padi?",
+     "gloss": "What does “harapkan pagar, pagar makan padi” mean?",
+     "none": 1,
+     "ok": [],
+     "working": {
+      "kept": [
+       "apakah",
+       "maksud",
+       "harapkan",
+       "pagar",
+       "makan",
+       "padi"
+      ],
+      "dropped": [],
+      "lines": [],
+      "top": 0,
+      "tie": []
+     },
+     "at": [
+      {
+       "found": 0,
+       "line": 0,
+       "score": 0,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 0,
+       "mark": "right"
+      },
+      {
+       "found": 0,
+       "line": 0,
+       "score": 0,
+       "mark": "right"
+      }
+     ]
+    }
+   ],
+   "settings": [
+    {
+     "min": 1,
+     "right": 8,
+     "wrong": 0,
+     "made": 2,
+     "miss": 0,
+     "n": 10,
+     "bad": 2,
+     "rate": 20,
+     "low": 6,
+     "high": 51
+    },
+    {
+     "min": 2,
+     "right": 8,
+     "wrong": 0,
+     "made": 2,
+     "miss": 0,
+     "n": 10,
+     "bad": 2,
+     "rate": 20,
+     "low": 6,
+     "high": 51
+    },
+    {
+     "min": 3,
+     "right": 9,
+     "wrong": 0,
+     "made": 1,
+     "miss": 0,
+     "n": 10,
+     "bad": 1,
+     "rate": 10,
+     "low": 2,
+     "high": 40
+    }
+   ],
+   "setting": 2,
+   "everyday": [
+    {
+     "word": "yang",
+     "gloss": "which, who"
+    },
+    {
+     "word": "orang",
+     "gloss": "person"
+    },
+    {
+     "word": "tidak",
+     "gloss": "not"
+    },
+    {
+     "word": "bermaksud",
+     "gloss": "means"
+    }
+   ],
+   "none": 3,
+   "made": [
+    {
+     "n": 8,
+     "line": 3,
+     "shared": [
+      "yang",
+      "orang"
+     ]
+    },
+    {
+     "n": 9,
+     "line": 4,
+     "shared": [
+      "yang",
+      "bermaksud",
+      "orang",
+      "tidak"
+     ]
+    }
+   ]
+  },
+  "adi": {
+   "right": 26,
+   "wrong": 1,
+   "made": 3,
+   "miss": 0,
+   "n": 30,
+   "bad": 4,
+   "rate": 13,
+   "low": 5,
+   "high": 30,
+   "hijack": {
+    "before": 0,
+    "after": 2
+   }
+  },
+  "week": {
+   "out": 10,
+   "wen": {
+    "helper": 8,
+    "without": 7
+   },
+   "adi": {
+    "helper": 6,
+    "without": 8
+   },
+   "learners": 20,
+   "diffs": [
+    1,
+    -2,
+    0,
+    3,
+    -1,
+    0,
+    2,
+    -1,
+    1,
+    1,
+    -2,
+    1,
+    0,
+    -2,
+    2,
+    0,
+    0,
+    1,
+    -1,
+    1
+   ],
+   "higher": 9,
+   "lower": 6,
+   "same": 5,
+   "meanHelper": 7,
+   "meanWithout": 6.8,
+   "hist": [
+    {
+     "d": -3,
+     "learners": 0
+    },
+    {
+     "d": -2,
+     "learners": 3
+    },
+    {
+     "d": -1,
+     "learners": 3
+    },
+    {
+     "d": 0,
+     "learners": 5
+    },
+    {
+     "d": 1,
+     "learners": 6
+    },
+    {
+     "d": 2,
+     "learners": 2
+    },
+    {
+     "d": 3,
+     "learners": 1
+    }
+   ]
+  },
+  "predict": {
+   "wen": 4,
+   "adi": 2
+  }
+ },
  "views": {
   "start": [
    {

@@ -6,6 +6,7 @@
 // Stage 1, in Scissors paper stone. The first visit: a die has no favourite and no memory. The learner counts it, and does not
 // have to explain it yet. told and so are the site's own sentences; many is a list of (how many rolls, their three bars).
 #let stage-1(told: none, so: none, many: (), asks: none) = idea-page("Chance", areas: ("Quantum",), {
+  teach("chance/no-favourite", 1)
   page-title[A partner with no favourite]
   told
   v(1fr)
@@ -25,6 +26,7 @@
 // of twenty fair rolls, by how many times a number comes twice in a row. never is how many of the 100 have no such pair,
 // and expect is how many pairs a list has on average. Both come from the mission's sums.
 #let stage-4(dots: none, never: 3, expect: 3, asks: none) = idea-page("Chance", areas: ("Quantum",), {
+  teach("chance/no-memory", 4)
   page-title[What chance looks like]
   par[A die has no memory. It does not know what it rolled last. So the same number can come twice in a row, or even three times.]
   v(1fr)

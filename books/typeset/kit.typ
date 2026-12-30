@@ -4,3 +4,4 @@
 #import "blocks.typ": *
 #import "site.typ": *
 #import "parts.typ": *
+#import "ideas.typ": *
