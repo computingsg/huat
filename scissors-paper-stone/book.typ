@@ -90,7 +90,7 @@
 #let step(key) = { let s = step-of(m, key); step-mark(key, s.n, s.name) }
 #let ways = ("The favourite", "Same again", "What comes next").map(t => site-card(m, "three-ways", t))
 #let lines-of(c) = inside(c).filter(b => b.t == "p").map(b => par(say(m, b.x))).join()
-// Pictures of the story that are still to be drawn. Each says what it will show.
+// Pictures of the story. Each says what it shows, and a frame with these words stands in where a picture file is missing.
 #let SCENES = (
   opening: ("stage-1/sps-opening.png", [Adi and Wen play scissors paper stone at the foot of their block of flats. Mebi sits beside them.]),
   hands: ("stage-1/sps-hands.png", [three hands, showing scissors, paper and stone]),

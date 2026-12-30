@@ -140,7 +140,7 @@
 }
 
 // ---------- the story ----------
-// Pictures of the story that are still to be drawn. Each says what it will show.
+// Pictures of the story. Each says what it shows, and a frame with these words stands in where a picture file is missing.
 #let SCENES = (
   board: ("stage-9/dc-board.png", [A corridor of a secondary school in Singapore. Wen, 15, pins a printed sheet to a notice board. Adi, 15, in long trousers, holds a sealed envelope in one hand and two dice in the other. Mebi sits on top of the board.]),
   ladder: ("stage-9/dc-ladder.png", [A classroom in Korea in June. Seoyeon, 15, draws a ladder of five lines on a whiteboard, and a sheet of paper covers the foot of it. Dohyun, 15, holds up a phone. Wen and Adi watch from the front desks. Mebi sits on the ledge of the board.]),
@@ -227,7 +227,7 @@
   secret-mark(m.title, SECRET, "d9-meet", "d9-kept")
   mission-title-write(m)
   spread(
-    scene("board", height: 50mm),
+    scene("board", height: 60mm),
     par(m.lede),
     wen[Five students from our partner school in Korea visit in November. #cap(num-word(SMP.entries.len())) families in our class have offered to host one of them. There are #num-word(SMP.places) places.],
     adi[#cap(num-word(SMP.entries.len())) families and #num-word(SMP.places) places. Whoever runs that draw will be asked if it was fair.],
@@ -695,7 +695,7 @@
   let five = range(1, LD.lines + 1).map(str)
   page-title(above: [An exchange week, for the open hours])[A ladder on the board]
   spread(
-    scene("ladder", height: 40mm),
+    scene("ladder", height: 52mm),
     [In June the class spent a week at their partner school in Korea. On the second day, five students of the host class had to share out five jobs for a class party. One of the jobs was to pay for the snacks.],
     adi[At home we would play scissors paper stone for it.],
     seoyeon[Gawi-bawi-bo? We play it too. With five people and five jobs it takes too long. So we climb a ladder.],
@@ -1115,7 +1115,7 @@
   ref-mark("d9-drawn")
   page-title(above: [After your own twist])[The draw is run]
   spread(
-    scene("dice", height: 46mm),
+    scene("dice", height: 65mm),
     [On the Friday a parent rolled six dice on a desk, one after another, while another parent filmed them: #RL.dice.map(str).join(", "). Then Wen revealed her secret, #box(raw(RL.secret)). Python’s secrets module had made its #RL.chars characters, so nobody could have guessed it from the commitment. Anyone could now run the draw.],
     l-table(([The list of], [The five places go to]), (
       ([#R2.entries entries, as published on the Wednesday], text(weight: 700, and-list(R2.winners))),

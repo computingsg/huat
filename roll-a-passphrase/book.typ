@@ -138,7 +138,7 @@
 }
 
 // ---------- the story ----------
-// Pictures of the story that are still to be drawn. Each says what it will show.
+// Pictures of the story. Each says what it shows, and a frame with these words stands in where a picture file is missing.
 #let SCENES = (
   stall: ("stage-4/rap-stall.png", [Ah Ma stands at her noodle stall in a hawker centre and frowns at her phone. Wen sits at the table in front of the stall with her school bag. Mebi looks out of the bag.]),
   help: ("stage-4/rap-help.png", [At home. Ah Ma rolls dice at the table, beside a tablet that shows a list of words. Wen sits with her back to the table and her hands over her eyes. Mebi looks away too.]),

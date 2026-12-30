@@ -128,11 +128,11 @@
 #let mark-key(short: true) = stack(dir: ltr, spacing: 4mm, ..F.marks.map(k => text(size: 0.74em, weight: 600, mark(k, short: short))))
 
 // ---------- the story ----------
-// Pictures of the story that are still to be drawn. Each says what it will show.
+// Pictures of the story. Each says what it shows, and a frame with these words stands in where a picture file is missing.
 #let SCENES = (
   desk: ("stage-8/sh-desk.png", [A study corner in a block of flats in Singapore, in the evening. Wen, 14, sits at a table with a laptop and a stack of handwritten science notes. Adi, 14, leans over with a pencil and a grin. Mebi sits on the stack of notes.]),
   plant: ("stage-8/sh-plant.png", [A school library table. Adi types one line at the top of a page of notes on Wen's laptop, while Wen watches with her arms folded and a small smile. Mebi peers at the screen from behind the laptop.]),
-  library: ("stage-8/sh-library.png", [A reading room in a library. Ms Nour, a book conservator in a grey work apron, holds open a large old book with cotton gloves. Wen, Adi and two classmates lean in to look. Mebi sits on the table beside a magnifying glass.]),
+  library: ("stage-8/sh-library.png", [A reading room in a library. Ms Nour, a book conservator in a grey work apron, holds open a large old book with clean, bare hands. Wen, Adi and two classmates lean in to look. Mebi sits on the table beside a magnifying glass.]),
 )
 #let scene(key, height: 60mm) = picture(SCENES.at(key).at(0), height: height, shows: SCENES.at(key).at(1))
 // The people of the story who are not the two leads.
@@ -218,7 +218,7 @@
   secret-mark(m.title, SECRET, "sh-meet", "sh-kept")
   mission-title-write(m)
   spread(
-    scene("desk", height: 54mm),
+    scene("desk", height: 70mm),
     par(m.lede),
     wen[My science test on digestion is in two weeks. I am building a helper that quizzes me on my notes.],
     adi[I will be your second user. And I will try to break it.],
@@ -505,7 +505,7 @@
   left-mark("The visit")
   page-title(above: [A visit, for the open hours])[Whose words are these?]
   spread(
-    scene("library", height: 52mm),
+    scene("library", height: 62mm),
     [Ms Kaur takes the class to the National Library. Ms Nour is working there for a month. She is a book conservator from Cairo: she repairs old books, so that people can still read them a hundred years from now.],
     nour[Before I repair a page, I must know who wrote each mark on it. A book that was copied by hand can hold the words of many people.],
     [She shows three things. On a photograph of a papyrus from Egypt, the headings are in red. On a page of an old Chinese book, small notes run in double lines inside the text. On the last page of a Malay manuscript from the library's own shelves, the scribe wrote a name and the day that the copy was finished.],
@@ -896,7 +896,7 @@
   secret-mark(m.title, SECRET, "sh-cyb", "sh-source")
   chapter-title(CYBER-CHAPTER)
   spread(
-    scene("plant", height: 50mm),
+    scene("plant", height: 60mm),
     [#line-of("build-and-break", "Your helper reads your notes.", part: "Hijack")],
     [Adi wanted to find out what Wen's helper would do. He asked her first.],
     adi[May I plant one line in your notes? Just to see what happens.],

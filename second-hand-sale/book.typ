@@ -124,7 +124,7 @@
 })))
 
 // ---------- the story ----------
-// Pictures of the story that are still to be drawn. Each says what it will show.
+// Pictures of the story. Each says what it shows, and a frame with these words stands in where a picture file is missing.
 #let SCENES = (
   class: ("stage-5/shs-class.png", [A Primary 5 classroom in Singapore. Mrs Nair, the teacher, stands beside a low shelf of worn books. Wen, Adi and Fenna look at the shelf. Mebi sits on top of it.]),
   table: ("stage-5/shs-table.png", [A school canteen after school. A table holds books, toys, games and a folded uniform, each with a price sticker. Wen writes in a record book, Adi hands a comic to a pupil, and Fenna holds up a soft toy. Adi's mother sits at the end of the table with a cash box and a phone. Mebi looks out of a bag beside Wen.]),
