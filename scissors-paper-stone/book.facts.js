@@ -95,4 +95,18 @@ const die = {
 };
 for (const [face, m] of die.faces) for (const d of face.match(/\d/g)) if (Sps.dieMove(Number(d)) !== m) throw new Error('book.facts.js: the die table does not match logic.js');
 
-module.exports = { names: Sps.NAME, example, wen, luck, die };
+// ---------- a chart with a tie, or with a row that has no marks ----------
+// How often a chart made from 20 throws has a row where two numbers tie for most, or a row with no marks, when the partner
+// throws with no pattern at all. The exact sum is long, so this counts 100,000 made-up partners from the seeded generator.
+// The page that prints it says "about", and the count moves by less than one in 100 from seed to seed.
+const chartRows = (() => {
+  const r = mulberry32(2026), trials = 100000;
+  let found = 0;
+  for (let i = 0; i < trials; i++) {
+    const rules = Sps.rules(Array.from({ length: 20 }, () => MOVES[Math.floor(r() * 3)]));
+    if (MOVES.some((m) => rules[m].best.length !== 1)) found += 1;
+  }
+  return { trials, tiedOrEmpty: pct(found / trials) };
+})();
+
+module.exports = { names: Sps.NAME, example, wen, luck, die, chartRows };

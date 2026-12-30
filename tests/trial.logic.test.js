@@ -35,7 +35,7 @@ for (const [volume, m] of packs) {
   const short = t.slice(t.indexOf('short:'), t.indexOf('records:'));
   const out = short.slice(short.indexOf('out:'), short.indexOf('less:')).match(/"[^"]+"/g) || [];
   const less = (short.slice(short.indexOf('less:')).match(/\(\("[^"]+"|, \("[^"]+"/g) || []).map((x) => x.match(/"[^"]+"/)[0]);
-  assert.ok(out.length >= 1, `${m}: the shorter plan leaves something out`);
+  assert.ok(out.length + less.length >= 1, `${m}: the shorter plan leaves something out, or cuts something down`);
   for (const q of out.concat(less)) assert.equal(kept.filter((k) => k.startsWith(q.slice(1, -1))).length, 1, `${m}: ${q}`);
   // the plan's own sentence about a shorter plan is still there, since the marks are read from it by hand
   assert.ok(/With about \d+ hours, /.test(read(m, 'mission.js')), `${m}: the shorter plan`);
@@ -86,6 +86,9 @@ assert.equal((layout.slice(layout.indexOf('#let report-pages'), layout.indexOf('
   assert.ok(page.includes('Tally 20 throws') && page.includes('Ten new rounds'));
   assert.ok(t.includes('7 times out of 10') && t.includes('2 times out of 10') && t.includes('9 papers out of 20'));
   assert.ok(page.includes('I know that … because I counted …') && t.includes('“I know that … because I counted …”'));
+  // the shorter plan keeps session 7, where the partner sees the chart. So it leaves no line of the list out, and cuts two down
+  assert.ok(page.includes('With about 4 hours, do sessions 1, 2, 4, 5, 6, 7, 9 and 11.'));
+  assert.ok(t.includes('short: (out: (), less: (("The chart, shown to the partner", [shown to the partner, and no new partner]), ("What the die did", [one tally of the die, and not two]))),'));
 }
 
 // ---- Stage 4: about 3 neighbouring pairs in 20 rolls of a fair die match ----

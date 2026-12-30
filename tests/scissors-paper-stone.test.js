@@ -52,6 +52,7 @@ const tap = async (box, moves) => { for (const m of moves) await box.locator('.k
   assert.deepEqual(await tool.locator('table tr').allTextContents(), ['MoveTimes', 'VScissors5', 'Paper5', 'Stone10']);
   assert.equal(await tool.locator('p.out').textContent(), 'Stone came most: 10 of 20.');
   await p.locator('label.check', { hasText: /^Stone$/ }).click();
+  await p.selectOption('#f-start', 't');                                     // the starting guess is the favourite
   await p.locator('label.check', { hasText: 'The row of boxes and the tally are kept on paper.' }).click();
   // part 2: the chart counts what came next
   await p.getByRole('button', { name: 'Next: Chart' }).click();
@@ -65,12 +66,19 @@ const tap = async (box, moves) => { for (const m of moves) await box.locator('.k
   await p.getByRole('button', { name: 'Next: Test' }).click();
   assert.equal(await p.locator('main p.out').textContent(), 'Fill in both scores to compare them.');
   await p.fill('#f-right', '6');
-  assert.equal(await p.locator('main p.out').textContent(), 'With no chart, in Step 2: 3 of 10. With the chart: 6 of 10.');
+  assert.equal(await p.locator('main p.out').textContent(), 'Fill in both scores to compare them.');
+  await p.fill('#f-right2', '4');                                           // the other way, on the same ten throws
+  assert.equal(await p.locator('main p.out').textContent(), 'On the same ten throws: 6 of 10 with the chart, and 4 of 10 with the other way. With no chart, in Step 2, on other throws: 3 of 10.');
   const ten = 'tstpttstpt'.split('');
   await tap(tool, ten);
   const rule = { s: 't', p: 't', t: 's' };
   assert.deepEqual(await tool.locator('table tr').allTextContents(), ['Way of guessingRight', 'The child’s chart' + Sps.scoreChart(rule, 't', ten), 'The favourite' + Sps.scoreFavourite('t', ten), 'Same again' + Sps.scoreSame('t', ten)]);
   assert.deepEqual([Sps.scoreChart(rule, 't', ten), Sps.scoreFavourite('t', ten), Sps.scoreSame('t', ten)], [7, 6, 2]);
+  // a starting guess that the child picked counts before the favourite: it is the first guess of all three ways
+  await part(p, 'Tally'); await p.selectOption('#f-start', 'p'); await part(p, 'Test');
+  assert.deepEqual(await tool.locator('table tr').allTextContents(), ['Way of guessingRight', 'The child’s chart' + Sps.scoreChart(rule, 'p', ten), 'The favourite' + Sps.scoreFavourite('p', ten), 'Same again' + Sps.scoreSame('p', ten)]);
+  assert.deepEqual([Sps.scoreChart(rule, 'p', ten), Sps.scoreFavourite('p', ten), Sps.scoreSame('p', ten)], [6, 2, 1]);
+  await part(p, 'Tally'); await p.selectOption('#f-start', 't'); await part(p, 'Test');
   said = await main();
   assert.ok(said.includes('A guess with nothing behind it would get about 3.') && said.includes('about one time in 5.'), said);
   // part 4
@@ -108,8 +116,8 @@ const tap = async (box, moves) => { for (const m of moves) await box.locator('.k
   await p.fill('#f-say-next', 'A chart for my brother.');
   const rec = await H.record(t);
   for (const s of ['SCISSORS PAPER STONE. WHAT WE KEPT', 'The partner is: A classmate', 'The child asked first: yes', 'Right guesses with no chart, out of 10: 3', 'Will counting first help: Yes', 'The made-up partner’s next throw, as guessed: paper', 'The way to try first: What comes next',
-    'The 20 throws: St Sc St Pa St Sc St St Pa Sc St Pa St Sc St Pa St St Sc Pa', 'Counted by the page: scissors 5, paper 5, stone 10.', 'The favourite, as the child found it: stone', 'The child’s chart: after scissors guess stone, after paper guess stone, after stone guess scissors.',
-    'Right guesses with the chart, out of 10: 6', 'The test throws: St Sc St Pa St St Sc St Pa St', 'After the partner saw the chart, right guesses out of 10: 2', 'The child asked the new partner first: yes', 'Right guesses against the die, out of 10: 3', 'What the die did, in the child’s words: The die keeps changing.',
+    'The 20 throws: St Sc St Pa St Sc St St Pa Sc St Pa St Sc St Pa St St Sc Pa', 'Counted by the page: scissors 5, paper 5, stone 10.', 'The favourite, as the child found it: stone', 'The child’s starting guess: stone', 'The child’s chart: after scissors guess stone, after paper guess stone, after stone guess scissors.',
+    'Right guesses with the chart, out of 10: 6', 'Right guesses with the other way, on the same ten throws, out of 10: 4', 'The test throws: St Sc St Pa St St Sc St Pa St', 'After the partner saw the chart, right guesses out of 10: 2', 'The child asked the new partner first: yes', 'Right guesses against the die, out of 10: 3', 'What the die did, in the child’s words: The die keeps changing.',
     'I was only guessing when: I was only guessing with the die.', 'What the child wants to find out or make next: A chart for my brother.', 'On paper: the tally yes, the chart not yet, the die’s tallies not yet.']) assert.ok(rec.includes(s), 'record has: ' + s);
   assert.match(rec, /First 20 rolls: ((Sc|Pa|St) ){19}(Sc|Pa|St)\n/);
   const done = await p.locator('main li.done').allTextContents();

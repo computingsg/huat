@@ -810,9 +810,7 @@
   let level = first-sentence(plain(nth(inside(site-card(m, "mentor", "What to look for")), "p", 1).x))
   page-title[#all-blocks(view(m, "evidence")).find(b => b.t == "stephead").title]
   spread(
-    grid(columns: (1fr, 1fr), column-gutter: 5mm,
-      done[Done: tick the box.],
-      not-yet[Not yet: go back, and try again a different way.]),
+    kept-keys(),
     keep(title: "My evidence", stack(spacing: 2.5mm, ..kept-list.zip(where).map(((words, key)) => grid(columns: (auto, 1fr, auto), column-gutter: 0.6em, align: (left + horizon, left + horizon, right + horizon),
       box(width: 1.3em, height: 1.3em, radius: 0.22em, stroke: 1.1pt + edge, fill: white), words, text(size: 0.8em, fill: muted, page-of("activities", key)))))),
     trusted[#reword(level, "This mission gives evidence for one thing a learner can be trusted to do by the end of Stage 10: s", "S")],
@@ -1498,7 +1496,7 @@
   step-mark(none, none, "After the six steps")
   g-head[What the learner keeps]
   where-line(in-activities("d9-kept"))
-  par[On the site, the record of the mission stays in the learner's own browser. In the Activities book, the learner ticks each of these when it is done, and the page gives the number of the page that holds it:]
+  par[On the site, the record of the mission stays in the learner's own browser. In the Activities book, the learner ticks each of these when it is done, or draws a line in its box if you left that work out of your plan:]
   list(..kept-list)
   for title in ("The moment that tests the habit", "What to look for") {
     let c = mc(title)

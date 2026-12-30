@@ -9,7 +9,7 @@
   chapters: (),
   // What the mission's shorter plan does to the list of what is kept, by the first words of a line: out is work that it
   // leaves out, and less is work that it cuts down, with what it asks for. The report's page marks these lines.
-  short: (out: ("The chart, shown to the partner",), less: (("What the die did", [one tally of the die, and not two]),)),
+  short: (out: (), less: (("The chart, shown to the partner", [shown to the partner, and no new partner]), ("What the die did", [one tally of the die, and not two]))),
   // Two made-up records, the same for every mentor. Each is the evidence of one made-up child, with no level given.
   records: (
     [The chart was right 7 times out of 10, the best score in the group. You asked: “Why did you guess paper?” The child said: “Because paper is the best move.” With your finger on the tally, the child finished the sentence “I know that … because I counted …”. After the die, the child said: “The die likes stone. I will win next time.”],

@@ -8,7 +8,7 @@
 #cover("activities", 1, note: [Mission: Scissors paper stone])
 #imprint("activities", 1, lines: (
   [This is the learner's own book. A mentor reads each page aloud, and the learner writes, draws and counts. A mentor is a teacher, a parent or a volunteer in a community group.],
-  [Every page runs on paper, cards and one die. No screen is needed.],
+  [Every page runs on paper and cards. No screen is needed. The Teaching guide lists what to bring.],
   [This book holds one mission: Scissors paper stone, for Stage 1. Its page on the site is #link(sps.m.address)[#sps.m.address.replace("https://", "")].],
 ))
 #counter(page).update(1)

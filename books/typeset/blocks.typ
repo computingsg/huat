@@ -3,6 +3,7 @@
 //   Build and break         a plain edge with a bar of the circle's colour, with a hammer
 //   It worked, or Done      filled green, with a tick
 //   Not yet                 hollow, with a dashed orange edge and a retry arrow
+//   Left out                hollow and grey, with a short line in a box
 //   The twist               a folded corner
 //   Explain and pass on     a speech bubble
 //   What I keep             an offset shadow, with a bookmark
@@ -89,11 +90,22 @@
 #let mentor(body, title: "For the mentor", note: none) = block(width: 100%, breakable: false, fill: mentor-grey, radius: 1.6mm, inset: 1.1mm, stroke: 1pt + muted,
   block(width: 100%, radius: 1mm, stroke: 0.8pt + muted, inset: 4mm, headed(LOOK.icons.mentor, title, body, fill: white, note: note)))
 
-// Done, and Not yet. Green is filled, with a tick. Orange is hollow and dashed, with a retry arrow. Each says so in words.
+// Done, Not yet and Left out. Green is filled, with a tick. Orange is hollow and dashed, with a retry arrow. Each says so in words.
 #let done(body) = block(width: 100%, fill: ok-bg, radius: R, inset: (x: 3.6mm, y: 2.6mm), stroke: 1pt + ok-ink,
   grid(columns: (auto, 1fr), column-gutter: 0.6em, align: horizon, box(width: 1.5em, height: 1.5em, radius: 50%, fill: ok-ink, align(center + horizon, icon(LOOK.icons.tick, size: 0.95em, colour: white, weight: 2.8))), text(fill: ok-ink, weight: 600, body)))
 #let not-yet(body) = block(width: 100%, radius: R, inset: (x: 3.6mm, y: 2.6mm), stroke: (paint: retry-ink, thickness: 1.2pt, dash: (4pt, 3pt)),
   grid(columns: (auto, 1fr), column-gutter: 0.6em, align: horizon, box(width: 1.5em, height: 1.5em, radius: 50%, fill: retry-bg, align(center + horizon, icon(LOOK.icons.retry, size: 0.95em, colour: retry-ink, weight: 2.6))), text(fill: retry-ink, weight: 600, body)))
+
+// Left out: plain and grey, with the line that the learner draws in the box. It is for work that the mentor did not set,
+// so that a learner on a shorter plan can finish the list truthfully.
+#let left-out(body) = block(width: 100%, radius: R, inset: (x: 3.6mm, y: 2.6mm), stroke: 1pt + muted,
+  grid(columns: (auto, 1fr), column-gutter: 0.6em, align: horizon, box(width: 1.5em, height: 1.5em, radius: 0.22em, stroke: 1.1pt + muted, fill: white, align(center + horizon, line(length: 0.8em, stroke: 1.5pt + muted))), text(fill: muted, weight: 600, body)))
+// The three keys above a learner's list of evidence, the same in every Activities book.
+#let kept-keys() = { set text(size: 0.88em)
+  grid(columns: (0.8fr, 1.2fr, 1.2fr), column-gutter: 3mm, align: horizon,
+    done[Done: tick the box.],
+    not-yet[Not yet: go back, and try again a different way.],
+    left-out[Left out by your mentor: draw a line in the box.]) }
 
 // The head of an idea: its name on a dark pill, and the areas that it joins here.
 #let idea-head(name, areas: ()) = grid(columns: (auto, 1fr), column-gutter: 0.6em, align: (left + horizon, right + horizon),
@@ -135,15 +147,35 @@
 // A space to draw in.
 #let wspace(height, label: none) = block(width: 100%, height: height, radius: R, stroke: (paint: rule-colour, thickness: 1pt, dash: (2pt, 3pt)), inset: 3mm, if label != none { text(size: 0.74em, fill: muted, label) })
 // A row of numbered boxes, in fives, for a tally of throws or rolls.
-#let slots(n, per: 10, size: 13.5mm, filled: (), numbers: true) = block(width: 100%, stack(spacing: 2.2mm, ..range(calc.ceil(n / per)).map(r => {
-  stack(dir: ltr, spacing: 0mm, ..range(per).filter(i => r * per + i < n).map(i => {
+// join draws an arrow from the last box of a row to the first box of the next row, so that the two are read as neighbours.
+#let slots(n, per: 10, size: 13.5mm, filled: (), numbers: true, join: false) = {
+  let rows = calc.ceil(n / per)
+  let gap-after(i) = if calc.rem(i, 5) == 4 and i < per - 1 { 3.2mm } else { 1.4mm }
+  let row(r) = stack(dir: ltr, spacing: 0mm, ..range(per).filter(i => r * per + i < n).map(i => {
     let k = r * per + i
-    box(width: size + (if calc.rem(i, 5) == 4 and i < per - 1 { 3.2mm } else { 1.4mm }), align(left, box(width: size, height: size, radius: 1.5mm, stroke: 1.1pt + edge, fill: white, {
+    box(width: size + gap-after(i), align(left, box(width: size, height: size, radius: 1.5mm, stroke: 1.1pt + edge, fill: white, {
       if numbers { place(top + left, dx: 0.9mm, dy: 0.7mm, text(size: 6.5pt, fill: muted, features: (), str(k + 1))) }
       if k < filled.len() { align(center + horizon, filled.at(k)) }
     })))
   }))
-})))
+  if not join or rows < 2 { return block(width: 100%, stack(spacing: 2.2mm, ..range(rows).map(row))) }
+  // With join, the rows stand further apart and a dashed line runs between them, from the end of one row to the start of the next.
+  let pad = 5mm
+  let gap = 5mm
+  let right = pad + per * size + range(per - 1).map(gap-after).sum()   // the right edge of the last box of a full row
+  let line-of = (paint: edge, thickness: 1.3pt, dash: (3pt, 2.4pt))
+  block(width: right + pad, height: rows * size + (rows - 1) * gap, {
+    for r in range(rows) { place(dx: pad, dy: r * (size + gap), row(r)) }
+    for r in range(rows - 1) {
+      let y0 = r * (size + gap) + size / 2
+      let mid = r * (size + gap) + size + gap / 2
+      let y1 = (r + 1) * (size + gap) + size / 2
+      place(curve(stroke: line-of, curve.move((right + 0.8mm, y0)), curve.line((right + pad - 1.2mm, y0)), curve.line((right + pad - 1.2mm, mid)),
+        curve.line((1.2mm, mid)), curve.line((1.2mm, y1)), curve.line((pad - 1mm, y1))))
+      place(curve(stroke: (paint: edge, thickness: 1.3pt, cap: "round", join: "round"), curve.move((pad - 2.6mm, y1 - 1.5mm)), curve.line((pad - 0.9mm, y1)), curve.line((pad - 2.6mm, y1 + 1.5mm))))
+    }
+  })
+}
 // "Circle one": choices in a row, each in its own outline, so a child can ring one.
 #let choices(options, gap: 3.4mm) = block(width: 100%, {
   set par(leading: 1.25em)

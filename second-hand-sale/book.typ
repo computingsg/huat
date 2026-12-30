@@ -1160,9 +1160,7 @@
   let where = ("shs-buyers", "shs-think", "shs-money", "shs-prices", "shs-record", "shs-sales", "shs-count", "shs-qr", "shs-said", "shs-report", "shs-pass")
   page-title[What we kept]
   spread(
-    grid(columns: (1fr, 1fr), column-gutter: 5mm,
-      done[Done: tick the box.],
-      not-yet[Not yet: go back, and try again a different way.]),
+    kept-keys(),
     keep(title: "Our evidence", stack(spacing: 2.7mm, ..read-on.zip(where).map(((words, key)) => grid(columns: (auto, 1fr, auto), column-gutter: 0.6em, align: (left + horizon, left + horizon, right + horizon),
       box(width: 1.3em, height: 1.3em, radius: 0.22em, stroke: 1.1pt + edge, fill: white), words, text(size: 0.8em, fill: muted, page-of("activities", key)))))),
     { ask[Our mentor's sentence about what they saw:]; lines(2) },
@@ -1321,7 +1319,7 @@
   step-mark(none, none, "After the six steps")
   g-head[What the team keeps]
   pages-line(page-of("textbook", "shs-keep"), page-of("activities", "shs-kept"))
-  par[On the site, the record of the mission stays in the team's own browser. In the Activities book, each learner ticks these when they are done:]
+  par[On the site, the record of the mission stays in the team's own browser. In the Activities book, each learner ticks these when they are done, or draws a line in the box of work that you left out of your plan:]
   list(..all-blocks(view(m, "evidence")).find(b => b.t == "marks").items.map(x => x.replace(regex(" \\(\\d+ of \\d+\\)$"), "")))
   for title in ("The moment that tests the habit", "What to look for") {
     let c = mc(title)

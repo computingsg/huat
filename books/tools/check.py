@@ -5,7 +5,7 @@ A fault ends with 1:
   a page that is not A4, or that has no words on it;
   a font that is not embedded, or that is not one of the three families that the books use;
   a long dash, the word Grade before a number, a straight apostrophe outside a program, or a page number that was not filled in;
-  a word of a mission's twist on a learner's page that comes before the twist is told.
+  a word of a mission's twist on a learner's page that comes before the twist is told, or on the book's first pages.
 A note does not: a picture that is still to be drawn, and a textbook page with more words than its stage allows.
 The words that count are the main text and its headings: text at the book's main size or larger. Labels inside a
 drawing, the running head and foot, and the words that stand in for a missing picture are smaller, and are left out.
@@ -116,10 +116,12 @@ def check_book(path, secrets):
             found = pattern.search(where)
             if found:
                 faults.append(f'page {n}: {why}, near “{where[max(0, found.start() - 30):found.end() + 30].strip()}”')
-    # the twist of a mission stays a secret on the learner's pages before it is told
+    # the twist of a mission stays a secret on the learner's pages before it is told. The cover and the first pages of the
+    # book come before every mission, so they keep every mission's secret too.
+    front = min((s['first'] for s in secrets), default=1) - 1
     for s in secrets:
         words = re.compile(r'\b(' + '|'.join(re.escape(w) for w in s['words']) + r')\b', re.I)
-        for n in range(s['first'], s['last'] + 1):
+        for n in [*range(1, front + 1), *range(s['first'], s['last'] + 1)]:
             found = words.search(texts[n - 1][0])
             if found:
                 faults.append(f'page {n} says “{found.group(0)}”, which gives away the twist of {s["mission"]} before it is told')

@@ -481,6 +481,10 @@
     "moved": 45.2,
     "tieInEither": 32.1
    }
+  },
+  "chartRows": {
+   "trials": 100000,
+   "tiedOrEmpty": 57.1
   }
  },
  "views": {
@@ -490,7 +494,7 @@
     "eyebrow": "Stage 1 mission",
     "where": "Me",
     "title": "Scissors paper stone",
-    "lede": "Can you guess a friend’s next move? The child tallies a partner’s 20 throws, looks for a pattern, and makes a paper chart that guesses. Then the chart meets a die.",
+    "lede": "Can you guess a friend’s next move? The child tallies a partner’s 20 throws, looks for a pattern, and makes a paper chart that guesses. Then the next partner is a die.",
     "meta": [
      {
       "s": "About 8 hours"
@@ -546,7 +550,7 @@
        {
         "x": [
          {
-          "s": "What happened when the chart met a die."
+          "s": "What happened when the child tried to guess a die."
          }
         ]
        }
@@ -1334,6 +1338,13 @@
               "s": "Then the child counts each move with tally marks, and circles the one that came most."
              }
             ]
+           },
+           {
+            "x": [
+             {
+              "s": "The child draws a starting guess: the favourite. If two moves tie for most, the child picks one of them now, and draws a star beside it."
+             }
+            ]
            }
           ]
          }
@@ -1406,6 +1417,20 @@
            ]
           ],
           "id": "f-fav"
+         },
+         {
+          "t": "pick",
+          "label": [
+           {
+            "s": "The child’s starting guess"
+           }
+          ],
+          "options": [
+           "Scissors",
+           "Paper",
+           "Stone"
+          ],
+          "id": "f-start"
          },
          {
           "t": "tick",
@@ -1488,9 +1513,24 @@
            {
             "x": [
              {
+              "s": "The child counts the marks in each box, and writes the number. A box with no marks gets 0."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
               "s": "In each row of the chart, circle the biggest number. That is the guess."
              }
             ]
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "If numbers tie in a row, the child picks one of those moves now. If a row has no marks, the child uses the starting guess. A star beside a line shows that the child picked it."
            }
           ]
          },
@@ -1647,7 +1687,7 @@
            {
             "x": [
              {
-              "s": "For the first round, the child guesses the favourite."
+              "s": "For the first round, the child puts down the starting guess."
              }
             ]
            },
@@ -1661,7 +1701,7 @@
            {
             "x": [
              {
-              "s": "The partner throws. Turn the card over, and count the right guesses."
+              "s": "The partner throws, and the child draws the throw in a new row of boxes. Turn the card over, and count the right guesses."
              }
             ]
            }
@@ -1672,6 +1712,64 @@
           "x": [
            {
             "s": "Use new rounds, not the 20 from the tally. The chart was made from those, so it already knows them."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "card",
+        "title": "One more way, on the same ten throws",
+        "b": [
+         {
+          "t": "h",
+          "n": 3,
+          "x": [
+           {
+            "s": "One more way, on the same ten throws"
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "The score in Step 2 came from other throws. Two ways are compared fairly only on the same throws."
+           }
+          ]
+         },
+         {
+          "t": "ol",
+          "k": "plain",
+          "i": [
+           {
+            "x": [
+             {
+              "s": "The other way is the one that the child chose in Step 3. If that was What comes next, or if the child chose none, it is The favourite."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "The child covers the ten throws with a card. For each box, the child says what the other way would guess, and then slides the card to show the box."
+             }
+            ]
+           },
+           {
+            "x": [
+             {
+              "s": "The favourite guesses the starting guess every time. Same again begins with the starting guess, and then guesses the throw before."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "A way of the child’s own can be tried like this if it looks only at earlier throws. If it needs the partner in front of the child, play ten more rounds for it, and note that those were other throws."
            }
           ]
          }
@@ -1692,6 +1790,17 @@
           "kind": "number",
           "max": 10,
           "id": "f-right"
+         },
+         {
+          "t": "field",
+          "label": [
+           {
+            "s": "Right guesses with the other way, on the same ten throws, out of 10"
+           }
+          ],
+          "kind": "number",
+          "max": 10,
+          "id": "f-right2"
          },
          {
           "t": "p",
@@ -2047,7 +2156,7 @@
       "t": "p",
       "x": [
        {
-        "s": "For 10 more rolls, the child puts the favourite’s card face down each time."
+        "s": "For 10 more rolls, the child puts the favourite’s card face down each time. If two moves tie for most, the child picks one of them first. These 10 rolls are not tallied."
        }
       ]
      },
@@ -2182,7 +2291,7 @@
       "t": "p",
       "x": [
        {
-        "s": "A die has no favourite, and it does not remember its last roll. In 20 rolls one move still comes up most, by luck. In the next 20, the “favourite” often moves. With 3,000 rolls, the three bars are almost the same length."
+        "s": "A die has no favourite, and it does not remember its last roll. In 20 rolls one move often comes up most, by luck, and sometimes two moves tie. In the next 20, the “favourite” often moves. With 3,000 rolls, the three bars are almost the same length."
        }
       ]
      },
@@ -2278,7 +2387,7 @@
       "t": "p",
       "x": [
        {
-        "s": "At home, the child shows someone how to tally. This time that person tallies the child’s own 20 throws. They ask the child first."
+        "s": "The child shows someone at home, or a buddy, how to tally. This time that person tallies the child’s own 20 throws. They ask the child first."
        }
       ]
      },
@@ -2286,7 +2395,7 @@
       "t": "tick",
       "x": [
        {
-        "s": "Someone at home tallied the child’s throws."
+        "s": "Someone at home, or a buddy, tallied the child’s throws."
        }
       ],
       "id": "f-say-home"
@@ -2808,7 +2917,7 @@
         {
          "x": [
           {
-           "s": "Ten new rounds with the chart. Compare with session 2."
+           "s": "Ten new rounds with the chart. Then one more way on the same ten throws."
           }
          ]
         }
@@ -2952,7 +3061,7 @@
         {
          "x": [
           {
-           "s": "Someone at home tallies the child’s own throws."
+           "s": "Someone at home, or a buddy, tallies the child’s own throws."
           }
          ]
         }
@@ -2987,7 +3096,7 @@
       "t": "p",
       "x": [
        {
-        "s": "With about 4 hours, do sessions 1, 2, 4, 5, 6, 9 and 11."
+        "s": "With about 4 hours, do sessions 1, 2, 4, 5, 6, 7, 9 and 11."
        }
       ]
      }

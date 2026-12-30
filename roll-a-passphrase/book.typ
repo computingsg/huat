@@ -1143,9 +1143,7 @@
     ([Two words, counted by me], "rap-count"), ([The attacker, played at least once], "rap-break"), ([The choose or roll game], "rap-game"),
     ([My person, helped without my seeing their passphrase], "rap-explain"), ([What broke, said plainly], "rap-say"), ([What I tested, said aloud], "rap-say"))
   spread(
-    grid(columns: (1fr, 1fr), column-gutter: 5mm,
-      done[Done: tick the box.],
-      not-yet[Not yet: go back, and try again a different way.]),
+    kept-keys(),
     keep(title: "My evidence", stack(spacing: 3mm, ..kept.map(((words, key)) => grid(columns: (auto, 1fr, auto), column-gutter: 0.6em, align: (left + horizon, left + horizon, right + horizon),
       box(width: 1.3em, height: 1.3em, radius: 0.22em, stroke: 1.1pt + edge, fill: white), words, text(size: 0.8em, fill: muted, page-of("activities", key)))))),
     { ask[My mentor's sentence about what they saw:]; lines(2) },
@@ -1296,7 +1294,7 @@
   step-mark(none, none, "After the six steps")
   g-head[What the learner keeps]
   pages-line(page-of("textbook", "rap-keep"), page-of("activities", "rap-kept"))
-  par[On the site, the record of the mission stays in the learner's own browser. In the Activities book, the learner ticks each of these when it is done:]
+  par[On the site, the record of the mission stays in the learner's own browser. In the Activities book, the learner ticks each of these when it is done, or draws a line in its box if you left that work out of your plan:]
   list(..all-blocks(view(m, "evidence")).find(b => b.t == "marks").items)
   for title in ("The moment that tests the habit", "What to look for") {
     let c = mc(title)

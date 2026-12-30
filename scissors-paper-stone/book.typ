@@ -53,7 +53,9 @@
         align(center + horizon, text(weight: 700, features: (), str(counts.at(c))))) })).flatten())
 }
 // The chart of what came next. A row is the throw before, a column is the throw after. The biggest number of a row is ringed.
-#let chart-grid(ch, size: 15mm, ring: true, blank: false) = context {
+// mark-row gives one row a thick edge. cell, when given, draws each box from its row and column, in place of its number.
+// lit is one box, as (row, column), to fill with the circle's colour.
+#let chart-grid(ch, size: 15mm, ring: true, blank: false, mark-row: none, cell: none, lit: none) = context {
   let colour = cc()
   grid(columns: (auto,) + (size,) * 3, column-gutter: 2mm, row-gutter: 2mm, align: center + horizon,
     [], ..CODES.map(c => box(text(size: size * 0.22, weight: 600, fill: muted)[then #h(0.1em) #mv(c, size: size * 0.3)])),
@@ -61,10 +63,10 @@
       let row = ch.at(r)
       let most = calc.max(row.s, row.p, row.t)
       let single = CODES.filter(c => row.at(c) == most).len() == 1
-      (align(right, box(text(size: size * 0.24, weight: 600, fill: muted)[After #h(0.1em) #mv(r, size: size * 0.34)])),) + CODES.map(c => cellbox(if blank { none } else {
+      (align(right, box(text(size: size * 0.24, weight: 600, fill: muted)[After #h(0.1em) #mv(r, size: size * 0.34)])),) + CODES.map(c => cellbox(if blank { none } else if cell != none { cell(r, c) } else {
         let num = text(size: size * 0.42, weight: 700, features: (), str(row.at(c)))
         if ring and single and most > 0 and row.at(c) == most { box(width: size * 0.74, height: size * 0.74, radius: 50%, stroke: 1.8pt + edge, fill: colour, align(center + horizon, num)) } else { num }
-      }, size))
+      }, size, strong: r == mark-row, fill: if lit == (r, c) { colour } else { white }))
     }).flatten())
 }
 // Three bars, one for each move.
@@ -109,6 +111,7 @@
   mine: [What would a chart learn from your throws?],
   sure: [How many good scores would make you sure?],
   stopped: [Why did the chart stop working?],
+  what: [What could the new partner be?],
   none-too: [What else has no favourite?],
   aim: [What do you want to find out or make next? Who is it for?],
   refuse: [What will you do if your partner says no?],
@@ -117,7 +120,7 @@
 #let SECRET = ("die", "dice", "roll", "rolls", "rolled")
 // What Adi says in Step 6, written once. The solutions book shows it as an example.
 #let SAID = (
-  know: [I know that Wen throws #NAME.at(W.favourite) most, because I counted #W.counts.at(W.favourite) out of #W.throws.len().],
+  know: [I know that Wen threw #NAME.at(W.favourite) most, because I counted #W.counts.at(W.favourite) out of #W.throws.len().],
   guessing: [I was only guessing when I played against the die.],
 )
 
@@ -229,7 +232,7 @@
     par[Wen is a real partner. Adi draws each of her 20 throws in a box. Then he counts each move with tally marks.],
     centre(strip(W.throws, size: CELL)),
     centre(block(width: 88%, tally-table(W.counts))),
-    par[#cap(NAME.at(W.favourite)) came most. It is Wen's favourite.],
+    par[#cap(NAME.at(W.favourite)) came most in these 20 throws. Adi calls it Wen's favourite. It will be his starting guess.],
     foot: your-turn("sps-tally"))
   pagebreak()
 
@@ -238,9 +241,15 @@
   page-title[The guessing chart]
   spread(
     par[The chart looks at one throw, and at the throw after it. Adi makes one mark for each pair of boxes.],
-    context centre(stack(dir: ltr, spacing: 6mm,
-      strip(W.throws.slice(0, 5), size: CELL, per: 5, strong: i => i == 0, fill: i => if i == 1 { cc() } else { white }),
-      align(horizon, text(size: 0.8em, weight: 600)[After #mv(W.throws.at(0), size: 0.9em) \ came #mv(W.throws.at(1), size: 0.9em).]))),
+    // the first pair of boxes, and where its mark goes in an empty chart
+    { context centre(grid(columns: 3, column-gutter: 4mm, align: horizon,
+        stack(spacing: 3.4mm,
+          strip(W.throws.slice(0, 5), size: CELL, per: 5, strong: i => i == 0, fill: i => if i == 1 { cc() } else { white }),
+          text(size: 0.8em, weight: 600)[After #mv(W.throws.at(0), size: 0.9em) came #mv(W.throws.at(1), size: 0.9em).]),
+        arrow(length: 9mm),
+        labelled([The first mark], chart-grid(W.chart, size: 11.4mm, lit: (W.throws.at(0), W.throws.at(1)), cell: (r, c) => if (r, c) == (W.throws.at(0), W.throws.at(1)) { tally(1, h: 6mm) }))))
+      v(1mm)
+      par[Now look at boxes 2 and 3. Where does their mark go?] },
     grid(columns: (auto, 1fr), column-gutter: 8mm, align: (left + horizon, left + horizon),
       chart-grid(W.chart, size: 17mm),
       [20 throws give #W.marks marks.
@@ -252,10 +261,15 @@
 
   // ---- 10: idea, learning ----
   ref-mark("sps-learning")
+  // The picture needs its input: a chart guesses from the last throw. This one is the first throw of the test on the next page.
+  let just = W.test.throws.at(0)
   learning.stage-1(
-    examples: strip(W.throws, size: 7.4mm, per: 5, numbers: false),
-    learned: chart-grid(W.chart, size: 11mm),
-    guess: guess-card(W.lines.at(W.test.throws.at(0)), w: 19mm, name: false), asks: ASK.mine)
+    examples: strip(W.throws, size: 7mm, per: 5, numbers: false),
+    learned: chart-grid(W.chart, size: 11mm, mark-row: just),
+    last: mv(just, size: 8.4mm),
+    guess: guess-card(W.lines.at(just), w: 19mm, name: false),
+    note: [After #mv(just, size: 0.95em)#h(0.1em), #mv(W.lines.at(just), size: 0.95em) came most. So the chart guesses #mv(W.lines.at(just), size: 0.95em)#h(0.08em).],
+    asks: ASK.mine)
   pagebreak()
 
   // ---- 11: test the chart ----
@@ -265,8 +279,10 @@
     { par[On another day, Adi tests his chart on ten new rounds.]; par(say(m, site-line(m, "build-and-break", "Use new rounds", part: "Test").x)) },
     { centre(rounds((([Wen threw], W.test.throws), ([The chart guessed], W.test.guesses), ([Right?], right-row(W.test.guesses, W.test.throws))), size: ROUND))
       v(1mm)
-      centre(text(size: 0.62em, fill: muted, weight: 600)[Round 1 has no throw before it, so Adi guesses the favourite.]) },
-    centre(stack(dir: ltr, spacing: 8mm, score([With no chart], W.first.right), score([With the chart], W.test.chart))),
+      centre(text(size: 0.62em, fill: muted, weight: 600)[Round 1 has no throw before it, so Adi uses his starting guess.]) },
+    { centre(stack(dir: ltr, spacing: 8mm, score([The chart], W.test.chart), score([The favourite: always #NAME.at(W.favourite)], W.test.favourite)))
+      v(1mm)
+      centre(text(size: 0.62em, fill: muted, weight: 600)[Both scores are for the same ten throws. #cap(NAME.at(W.favourite)) is in #W.test.favourite of the ten boxes.]) },
     { says("adi", face: "happy", size: FACE)[#W.test.chart right! My chart works.]; says("wen", face: "doubtful", side: "right", size: FACE)[Or were you lucky?] },
     foot: your-turn("sps-test"))
   pagebreak()
@@ -300,14 +316,12 @@
   pagebreak()
 
   // ---- 15: the twist. This page keeps the secret, and the teaching guide holds it. ----
+  // Nothing is drawn on this page, because a class may share the Textbook. The child draws the new partner in the Activities book.
   ref-mark("sps-twist")
   step("twist")
   spread(
-    twist(title: step-of(m, "twist").name, {
-      par(text(size: 1.2em, weight: 600, step-of(m, "twist").line))
-      v(2mm)
-      wspace(112mm, label: [Draw the new partner here, after you have met it.])
-    }),
+    twist(title: step-of(m, "twist").name, par(text(size: 1.2em, weight: 600, step-of(m, "twist").line))),
+    mebi-asks(size: 46mm, ASK.what),
     stop-here[Stop here. Turn the page after you have met the new partner.],
     foot: your-turn("sps-twist"))
   pagebreak()
@@ -477,10 +491,14 @@
     build(title: "My partner’s 20 throws", {
       par[Play 20 rounds. After each round, draw your partner's throw in the next box.]
       v(1mm)
-      centre(slots(20, size: 13.4mm))
+      centre(slots(20, size: 13mm, join: true))
     }),
     { ask[Count each move with tally marks. Then write the number.]; block(width: 92%, tally-table(W.counts, blank: true)) },
-    { ask[My partner's favourite is: ring one.]; choices(radio-options("build-and-break", "The child found", part: "Tally")) })
+    { ask[My partner's favourite is: ring one.]; choices(radio-options("build-and-break", "The child found", part: "Tally")) },
+    // A tally can tie, and the test on the next pages needs one move to start with. So the choice is made here, before any test.
+    grid(columns: (auto, 1fr), column-gutter: 5mm, align: (left + horizon, left + horizon),
+      [#text(weight: 600)[My starting guess:] #h(0.3em) #wbox(size: 13mm)],
+      par[Draw the favourite. If two moves tie, pick one of them now, and draw a star beside it.]))
   pagebreak()
 
   // ---- 5: the chart ----
@@ -492,13 +510,15 @@
       enum(
         [Put a finger on box 1 of your 20 throws. Look at the box after it.],
         [In the chart, find the row for the first move and the column for the move after it. Make one mark there.],
-        [Move your finger one box along. Do it again, up to the last box.])
+        [Move your finger one box along. Do it again, up to the last box. Follow the arrow from box 10 to box 11.],
+        [Count the marks in each box, and write the number.])
       v(1mm)
-      centre(chart-grid(W.chart, size: 21mm, blank: true))
+      centre(chart-grid(W.chart, size: 18mm, blank: true))
       v(1mm)
       block[20 throws give #W.marks marks. I made #h(0.2em) #wbox(size: 12mm) #h(0.2em) marks.]
     }),
     { ask[In each row, ring the biggest number. That is my guess.]
+      par[If numbers tie, pick one of those moves now. If a row has no marks, use your starting guess. Draw a star beside a guess you picked.]
       v(1mm)
       grid(columns: (1fr, 1fr, 1fr), column-gutter: 2mm, ..CODES.map(c => box(text(size: 0.9em)[After #h(0.1em) #mv(c, size: 0.95em)#h(0.1em), I guess #h(0.1em) #wbox(size: 11mm)]))) })
   pagebreak()
@@ -510,14 +530,26 @@
     read-first("sps-test"),
     build(title: "Ten new rounds", {
       enum(
-        [For round 1, guess your partner's favourite.],
+        [For round 1, put down your starting guess.],
         [After that, look at your partner's last throw. Find its line on your chart. Put that guess card face down.],
-        [Your partner throws. Turn the card over.])
+        [Your partner throws. Draw the throw. Turn the card over.])
       v(1mm)
-      centre(blank-rounds(([My partner threw], [Tick each right guess]), small: (1,)))
+      centre(blank-rounds(([My partner threw], [My chart], [My other way]), small: (1, 2)))
+      v(0.6mm)
+      centre(text(size: 0.7em, weight: 600, fill: muted)[Tick each right guess.])
     }),
-    { score-line[Right guesses with my chart:]; score-line[Right guesses with no chart, from #page-of("activities", "sps-think"):] },
-    { ask[Did the chart help? How do I know?]; wlines(3) })
+    // The first score, on page 4, came from other throws. Two ways are compared fairly on the same ten, so the child scores a
+    // second way here. A card that slides along the row keeps the next throw out of sight, as it was in the real rounds.
+    task({
+      block(below: 0.6em, h-display(1.08em)[One more way, on the same ten throws])
+      set par(spacing: 0.75em)
+      par[Use the way you ringed on #page-of("activities", "sps-ways"). If that was What comes next, or none, use The favourite: your starting guess, every time.]
+      par[Cover the ten throws with a card. Say your guess. Then slide the card to see the next box.]
+    }),
+    grid(columns: (1fr, 1fr), column-gutter: 4mm,
+      block[My chart: #h(0.2em) #wbox(size: 12mm) #h(0.2em) out of 10],
+      block[My other way: #h(0.2em) #wbox(size: 12mm) #h(0.2em) out of 10]),
+    { ask[Did the chart help? How do I know?]; wlines(2) })
   pagebreak()
 
   // ---- 7: break, the partner sees the chart ----
@@ -560,7 +592,7 @@
     }),
     block(width: 92%, tally-table(W.counts, blank: true)),
     { ask[My new partner's favourite is: ring one.]; choices(radio-options("build-and-break", "The child found", part: "Tally")) },
-    { ask[For 10 more moves, guess the favourite each time.]
+    { ask[For 10 more moves, guess the favourite each time. If two moves tie, pick one of them first.]
       centre(blank-rounds(([Tick each right guess],), small: ()))
       v(1mm)
       score-line[Right guesses:] })
@@ -573,7 +605,8 @@
     { par[Tally 20 more moves of your new partner.]; v(1mm); centre(slots(20, size: 13.4mm)) },
     block(width: 92%, tally-table(W.counts, blank: true)),
     { ask[Is the favourite the same as before? Ring one.]; choices(("Yes", "No", "There is no clear favourite")) },
-    { ask[What did my new partner do?]; wlines(3) },
+    { ask[What did my new partner do?]; wlines(2) },
+    wspace(30mm, label: [Draw your new partner here.]),
     read-first("sps-die"))
   pagebreak()
 
@@ -591,8 +624,8 @@
       wline(label: [I told:])
     }),
     card(title: [Pass it on], {
-      par[At home, show someone how to tally. This time they tally your 20 throws. They ask you first.]
-      tick-line[Someone at home tallied my throws.]
+      par[Show someone at home, or a buddy, how to tally. This time they tally your 20 throws. They ask you first.]
+      tick-line[Someone at home, or a buddy, tallied my throws.]
       ask[What did they find out about my moves?]
       wlines(2)
     }),
@@ -624,16 +657,15 @@
     "The chart, shown to the partner or tried on someone new", "What the die did", "How I know, and when I was guessing, said aloud")
   if on-site != read-on { panic(m.name + ": the site's list of evidence has changed. Read the page What we kept again.") }
   page-title[What we kept]
+  // Each line has the first page of its work and, where the work runs on, the last one.
   let kept = (
-    ([I asked my partner first], "sps-meet"), ([My first score, with no chart], "sps-think"), ([My tally of 20 throws], "sps-tally"), ([My guessing chart], "sps-chart"),
-    ([My chart, tested on new rounds], "sps-test"), ([My chart, shown to my partner or tried on someone new], "sps-break"), ([What my new partner did], "sps-twist"),
-    ([How I know, and when I was guessing, said aloud], "sps-explain"))
+    ([I asked my partner first], "sps-meet", none), ([My first score, with no chart], "sps-think", none), ([My tally of 20 throws], "sps-tally", none), ([My guessing chart], "sps-chart", none),
+    ([My chart, tested on new rounds], "sps-test", none), ([My chart, shown to my partner or tried on someone new], "sps-break", "sps-break-new"), ([What my new partner in the twist did], "sps-twist", "sps-more"),
+    ([How I know, and when I was guessing, said aloud], "sps-explain", none))
   spread(
-    grid(columns: (1fr, 1fr), column-gutter: 5mm,
-      done[Done: tick the box.],
-      not-yet[Not yet: go back, and try again a different way.]),
-    keep(title: "My evidence", stack(spacing: 3.2mm, ..kept.map(((words, key)) => grid(columns: (auto, 1fr, auto), column-gutter: 0.6em, align: (left + horizon, left + horizon, right + horizon),
-      box(width: 1.3em, height: 1.3em, radius: 0.22em, stroke: 1.1pt + edge, fill: white), words, text(size: 0.8em, fill: muted, page-of("activities", key)))))),
+    kept-keys(),
+    keep(title: "My evidence", stack(spacing: 3.2mm, ..kept.map(((words, key, last)) => grid(columns: (auto, 1fr, auto), column-gutter: 0.6em, align: (left + horizon, left + horizon, right + horizon),
+      box(width: 1.3em, height: 1.3em, radius: 0.22em, stroke: 1.1pt + edge, fill: white), words, text(size: 0.8em, fill: muted, pages-of("activities", key, last: last)))))),
     { ask[My mentor's sentence about what they saw:]; wlines(2) },
     { ask[My sentence back:]; wlines(2) })
 }
@@ -737,6 +769,7 @@
   pages-line(page-of("textbook", "sps-keep"), page-of("activities", "sps-kept"))
   par[#first-sentence(plain(nth(view(m, "evidence"), "p", 1).x)) In the Activities book, the child ticks each of these when it is done:]
   list(..all-blocks(view(m, "evidence")).find(b => b.t == "marks").items)
+  par[If you left the work of a line out of your plan, the child draws a line in its box. With the shorter plan, every line can still be ticked: the chart shown to the partner is enough for the sixth line, and one tally of the die is enough for the seventh.]
   for title in ("The moment that tests the habit", "What to look for") {
     let c = mc(title)
     block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title]))
