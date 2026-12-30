@@ -557,7 +557,7 @@
           field('My report on theirs', 'attack.gave', { area: true, hint: 'Write one thing that is sound, one thing that is missing, and one suggestion. Be kind and useful.' }))),
       h('section', { class: 'card do' },
         h('h3', {}, 'What a plan cannot fix'),
-        p('A plan protects what is sent from now on. It cannot protect a copy that someone made last year.'),
+        p('A plan protects what is sent after the keeper carries it out. It cannot protect a copy made last year.'),
         field('Which of the keeper’s records may already have been copied? What can still be done about them?', 'attack.cannot', { area: true, rows: 3 })),
       K.aiLog(),
       h('p', { class: 'hint' }, 'Break only the key on this page. The ', out(CYBER, 'cyber news pathway'), ' has the same rule: use these skills only where you have permission to test.'),
