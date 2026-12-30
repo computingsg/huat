@@ -128,8 +128,11 @@ const chance = {
   threeSame: Math.round(1 / binom(N * P) ** 3 / 10) * 10,
   // a wider band, for a class that puts its own tests on one line of crosses
   band: { low: N * P - 4, high: N * P + 4, tests: counts.filter((c) => Math.abs(c - N * P) <= 4).length, exact: pct(near(N * P - 4, N * P + 4)) },
+  // The line of crosses in the Activities book runs from 2 to 18, and its two end columns also take a count beyond them.
+  // Such a count comes about once in this many tests, to the nearest hundred. For the mentor's books.
+  axis: { low: 2, high: 18, beyondOneIn: Math.round(1 / (near(0, 1) + near(19, N)) / 100) * 100 },
 };
-if (!(chance.low >= 3 && chance.high <= 18 && Math.abs(sum(counts) / TESTS - N * P) < 0.4)) fail('the 100 tests no longer look like chance: pick another seed');
+if (!(chance.low >= 3 && chance.high <= chance.axis.high && Math.abs(sum(counts) / TESTS - N * P) < 0.4)) fail('the 100 tests no longer look like chance: pick another seed');
 if (!(Math.abs(chance.within2 - chance.exact.within2) <= 5 && chance.held >= 92 && chance.held <= 98)) fail('the 100 tests are not typical any more: pick another seed');
 // The rough range for every count out of 30, for the learner to look up.
 const table = Array.from({ length: N + 1 }, (_, k) => { const r = H.roughRange(k, N); return { k, rate: pct(k / N), low: pct(r[0]), high: pct(r[1]) }; });

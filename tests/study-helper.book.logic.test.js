@@ -105,6 +105,10 @@ assert.deepEqual([CH.exact.exactly, CH.exact.within2, CH.band.exact, CH.exact.he
 assert.deepEqual([CH.band.low, CH.band.high], [6, 14]);
 assert.equal(CH.counts.filter((c) => c >= 6 && c <= 14).length, CH.band.tests);
 assert.equal(Math.round(60 * (100 - CH.band.exact) / 100), 5);            // "with 60 crosses, about 5 fall outside that band"
+// the line of crosses runs from 2 to 18: a count beyond it comes about once in 1,200 tests, and the end columns take it
+assert.deepEqual([CH.axis.low, CH.axis.high, CH.axis.beyondOneIn], [2, 18, 1200]);
+assert.ok(Math.abs(1 / (from(0, 1) + from(19, 30)) - 1200) < 50);
+assert.ok(CH.low >= CH.axis.low && CH.high <= CH.axis.high);
 assert.ok(CH.exact.held >= 93);                                            // "for about 19 of every 20"
 // three tests that each give exactly 10: real rolls do this for about one learner in 280, so the count alone accuses nobody
 assert.equal(CH.threeSame, 280);

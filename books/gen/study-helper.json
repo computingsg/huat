@@ -2560,6 +2560,11 @@
     "high": 14,
     "tests": 90,
     "exact": 92
+   },
+   "axis": {
+    "low": 2,
+    "high": 18,
+    "beyondOneIn": 1200
    }
   },
   "range": {

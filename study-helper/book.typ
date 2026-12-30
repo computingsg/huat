@@ -478,9 +478,11 @@
       slots(C.n, per: 15, size: 9.6mm) },
     block({ set par(leading: 1.45em); [Not right in my first test: #nbox() of #C.n. #h(0.6em) I roll two more tests: #nbox() and #nbox().] }),
     { ask[Put a cross above each count, for your three tests and for the tests of your classmates.]
-      let ks = range(2, 19)
+      // A count below the first column or above the last is rare, and the two end columns take it. They are wider, for their words.
+      let ks = range(C.axis.low, C.axis.high + 1)
+      let name-of(k) = if k == ks.first() [#k or fewer] else if k == ks.last() [#k or more] else [#k]
       block(width: 100%, radius: R, stroke: 1.1pt + edge, fill: white, inset: (x: 4mm, top: 34mm, bottom: 2.4mm),
-        grid(columns: (1fr,) * ks.len(), align: center, ..ks.map(k => box(width: 100%, inset: (top: 1.6mm), stroke: (top: 0.9pt + edge), text(size: 0.8em, weight: 600, features: (), str(k))))))
+        grid(columns: ks.map(k => if k in (ks.first(), ks.last()) { 1.9fr } else { 1fr }), align: center, ..ks.map(k => box(width: 100%, inset: (top: 1.6mm), stroke: (top: 0.9pt + edge), text(size: 0.8em, weight: 600, features: (), name-of(k))))))
       block(above: 1.4mm, align(center, hint[How many answers were not right, out of #C.n])) },
     { ask[Every test used the same kind of die. Why are the counts not all the same?]; lines(2) },
     foot: read-ai("sh-chance", last: "sh-range"))
