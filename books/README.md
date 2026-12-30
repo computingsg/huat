@@ -74,6 +74,7 @@ The build reads the marks of every book. It stops when something is taught twice
 
 - Every page is A4 and has words on it. Every font is embedded, and is one of the two families.
 - No long dash, no "Grade" before a number, and no page number left as a question mark.
+- No straight apostrophe inside a word. Markup gets the curly one by itself. A title or a running head that is given as a string does not, so write `’` in the string.
 - The twist stays a secret. A mission names the words of its twist and the learner's pages that must not say them. For Scissors paper stone, no page of the Activities book says "die", and no page of the Textbook says it before the page that tells the twist. For Roll a passphrase and The second-hand sale the mentor chooses one of three twists, so no page of the Activities book names any of them, and the Textbook names none before the page that tells the team's. For The study helper the mentor chooses one of two. No page of the Activities book names either. The AI chapter names none before its page that tells the story's, and the Cybersecurity chapter names none at all.
 - It notes each picture that is still to draw, and each textbook page with more words than its stage allows. For Stages 1 and 2 the aim is about 50 words of main text on a page, and no more than 80. For Stages 3 and 4 it is about 100, and no more than 140. For Stages 5 and 6 it is about 150, and no more than 200. For Part 1 of an area textbook, which is for Stages 7 and 8, it is about 220, and no more than 300. Labels inside a drawing are not counted.
 

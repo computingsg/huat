@@ -908,7 +908,7 @@
   page-title(above: [With your mentor])[#bot.title]
   spread(
     read-first("rap-chatbot"),
-    build(title: "The chatbot's twenty numbers", {
+    build(title: "The chatbot’s twenty numbers", {
       par[Do this one with your mentor. Ask a chatbot: #text(weight: 600, "“" + quoted(plain(nth(inside(bot), "p", 1).x)) + "”") Write its numbers here.]
       v(1mm)
       twenty()

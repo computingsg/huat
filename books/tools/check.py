@@ -4,7 +4,7 @@
 A fault ends with 1:
   a page that is not A4, or that has no words on it;
   a font that is not embedded, or that is not one of the two families that the books use;
-  a long dash, the word Grade before a number, or a page number that was not filled in;
+  a long dash, the word Grade before a number, a straight apostrophe, or a page number that was not filled in;
   a word of a mission's twist on a learner's page that comes before the twist is told.
 A note does not: a picture that is still to be drawn, and a textbook page with more words than its stage allows.
 The words that count are the main text and its headings: text at the book's main size or larger. Labels inside a
@@ -28,6 +28,8 @@ FAULTS = [
     (re.compile('[\u2014\u2013]'), 'a long dash'),
     (re.compile(r'\bGrades? \d'), 'the word Grade before a number: say Stage'),
     (re.compile(r'\bpage \?|\bp\. \?|\bpages \? '), 'a page number that was not filled in'),
+    # A title or a head that is given as a string keeps a straight apostrophe, because only markup gets the curly one.
+    (re.compile(r"[A-Za-z]'[A-Za-z]"), 'a straight apostrophe: write ’ in the string'),
 ]
 PICTURE = re.compile(r'\bPicture: ')
 

@@ -352,7 +352,7 @@
       lines(5)
     }),
     build(title: "The program that matches words", {
-      par[#reword(plain(nth(inside(helper), "p", 1).x), "It runs on this page.", "It runs on the mission's page.") The square code opens it.]
+      par[#reword(plain(nth(inside(helper), "p", 1).x), "It runs on this page.", "It runs on the mission’s page.") The square code opens it.]
       on-site(m.name, "build-and-break", [#text(weight: 700)[On the site: #helper.title] #linebreak() Put your notes in, with one fact on each line.], size: 20mm)
       block(above: 2.6mm, below: 2.6mm, { set par(leading: 1.3em); [#plain(setting.label): #h(0.4em) #rings(setting.options.map(o => [#o]))] })
       tick-line(say(m, show-src.x))
@@ -1172,7 +1172,7 @@
     if x.t == "card" and x.at("k", default: "") == "tool" {
       // a tool of the site: its own words, said as a book needs them, and what the learner sets on it
       let said = inside(x).filter(b => b.t == "p").map(b => plain(b.x)).join(" ")
-      on-site(m.name, key, [#text(weight: 700)[On the site: #x.title] #linebreak() #reword(said, "It runs on this page.", "It runs on the mission's page.")])
+      on-site(m.name, key, [#text(weight: 700)[On the site: #x.title] #linebreak() #reword(said, "It runs on this page.", "It runs on the mission’s page.")])
       show-blocks(m, inside(x).filter(b => b.t in ("details", "field", "pick", "tick")), key: key, skip: SKIP, whole: 6)
     } else { show-blocks(m, (x,), key: key, skip: SKIP) }
     let t = title-of(x)

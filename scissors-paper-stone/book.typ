@@ -246,7 +246,7 @@
       [20 throws give #W.marks marks.
 
       In each row, Adi rings the biggest number. That is his guess.]),
-    keep(title: "Adi's chart", chart-lines(W.lines)),
+    keep(title: "Adi’s chart", chart-lines(W.lines)),
     foot: your-turn("sps-chart"))
   pagebreak()
 
@@ -474,7 +474,7 @@
   page-title[Tally 20 throws]
   spread(
     read-first("sps-tally"),
-    build(title: "My partner's 20 throws", {
+    build(title: "My partner’s 20 throws", {
       par[Play 20 rounds. After each round, draw your partner's throw in the next box.]
       v(1mm)
       centre(slots(20, size: 13.4mm))
@@ -609,7 +609,7 @@
       v(1mm)
       ask[The three moves, and my mark for each:]
       grid(columns: (1fr, 1fr, 1fr), column-gutter: 5mm, ..range(3).map(_ => stack(spacing: 1mm, centre(wbox(size: 20mm)), wline()))) },
-    build(title: "My partner's 20 moves", centre(slots(20, size: 13.4mm))),
+    build(title: "My partner’s 20 moves", centre(slots(20, size: 13.4mm))),
     { ask[Does my old chart work for this game? Ring one.]; choices(("Yes", "No")) },
     { ask[Why?]; wlines(2) })
   pagebreak()
