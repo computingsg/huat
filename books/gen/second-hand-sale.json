@@ -1384,6 +1384,11 @@
     "cash": "$8.50",
     "paynow": "$6.50"
    }
+  },
+  "paper": {
+   "item": "Board game",
+   "price": "$4.00",
+   "n": 2
   }
  },
  "views": {
@@ -3710,7 +3715,44 @@
           "t": "p",
           "x": [
            {
-            "s": "Ask the adult to make or receive one PayNow payment while you watch. They can cover the account details."
+            "s": "Follow one PayNow payment, from a buyer to the adult. Your mentor chooses one of two ways. Each counts."
+           }
+          ]
+         },
+         {
+          "t": "radios",
+          "legend": [
+           {
+            "s": "Which payment did you follow?"
+           }
+          ],
+          "options": [
+           [
+            {
+             "s": "A made-up payment, on paper."
+            }
+           ],
+           [
+            {
+             "s": "A real payment. Our adult told us what their app showed."
+            }
+           ]
+          ],
+          "id": "f-qr-how"
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "The made-up payment: a buyer pays $4.00 for a board game by PayNow. The adult’s bank app shows it."
+           }
+          ]
+         },
+         {
+          "t": "p",
+          "x": [
+           {
+            "s": "With a real payment, the adult tells you what their app shows. Nobody has to show a phone or an account."
            }
           ]
          },
@@ -3740,7 +3782,7 @@
           "t": "field",
           "label": [
            {
-            "s": "What changed on the payer’s phone?"
+            "s": "What changed for the payer?"
            }
           ],
           "kind": "lines",
@@ -3751,7 +3793,7 @@
           "t": "field",
           "label": [
            {
-            "s": "What changed on the receiver’s phone?"
+            "s": "What changed for the receiver?"
            }
           ],
           "kind": "lines",
@@ -3765,7 +3807,7 @@
             "s": "Which records changed, and who keeps each one?"
            }
           ],
-          "hint": "Count your own sale record too.",
+          "hint": "Count the sale record too.",
           "kind": "lines",
           "rows": 3,
           "id": "f-qr-keeps"
@@ -4954,7 +4996,7 @@
       "t": "p",
       "x": [
        {
-        "s": "Keep the record in a book, with a code that learners work out by hand. Start with the code 1. For each sale, multiply the code before by 3, add the price in cents, and keep the last three digits. Sales of $2.00, $4.00 and $3.00 give the codes 203, 9 and 327. A changed price changes every code after it, so the sellers’ paper still catches it."
+        "s": "Keep the record in a book, with a code that learners work out by hand. Start with the code 1. For each sale, multiply the code before by 3, add the price in cents, and keep the last three digits. Sales of $2.00, $4.00 and $3.00 give the codes 203, 9 and 327. A changed price changes every code after it, so the sellers’ paper still catches it. The QR payment can be followed on paper, with the made-up payment."
        }
       ]
      }
@@ -4988,6 +5030,13 @@
         "x": [
          {
           "s": "For a PayNow payment, the adult checks their own bank app. A picture of a payment on the buyer’s phone is not proof."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "No real payment is needed to finish. The QR payment can be followed on paper. With a real one, the adult says what their own app shows, and no learner has to look at a phone or an account."
          }
         ]
        },

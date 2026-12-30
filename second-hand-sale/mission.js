@@ -14,6 +14,10 @@
   const KEEP = { book: 'One book, one keeper', lists: 'Every seller keeps a list', codes: 'One record that checks itself' };
   const MONEY = { own: 'Each seller keeps what their own things sold for', share: 'Each seller keeps a part, and a part goes to something we agreed on', all: 'All of it goes to something we agreed on' };
   const PAY = { cash: 'Cash', paynow: 'PayNow to our adult' };
+  // The two ways to follow one payment on Sale day. Each counts, so nobody needs a real payment to finish.
+  const HOW = [['paper', 'A made-up payment, on paper.'], ['real', 'A real payment. Our adult told us what their app showed.']];
+  // The made-up payment is the first PayNow sale of the practice record.
+  const PAPER = Sale.PRACTICE.find((x) => x[3] === 'paynow');
   const ABS = 'https://www.abs.org.sg/PayNow';
   const MAS = 'https://www.mas.gov.sg/development/e-payments/paynow';
 
@@ -31,7 +35,7 @@
     sale: [],
     cheat: { n: '', to: '', one: false, two: false, limit: '', got: '', gave: '' },
     day: { cash: '', paynow: '', left: '', did: '' },
-    qr: { payer: '', receiver: '', keeps: '', trust: '' },
+    qr: { how: '', payer: '', receiver: '', keeps: '', trust: '' },
     twist: { what: '', keep: '', change: '', why: '' },
     after: { came: '', bought: '', why: '', helped: '', s1: false, s2: false, s3: false },
     say: { to: '', keep: '', change: '', next: '' },
@@ -386,11 +390,14 @@
         field('What did not match, and what we did about it', 'day.did', { area: true, rows: 2 })),
       h('section', { class: 'card do' },
         h('h3', {}, 'Follow one QR payment'),
-        p('Ask the adult to make or receive one PayNow payment while you watch. They can cover the account details.'),
+        p('Follow one PayNow payment, from a buyer to the adult. Your mentor chooses one of two ways. Each counts.'),
+        radios('Which payment did you follow?', 'qr.how', HOW),
+        p(`The made-up payment: a buyer pays ${money(PAPER[2])} for a ${PAPER[0].toLowerCase()} by PayNow. The adult’s bank app shows it.`),
+        p('With a real payment, the adult tells you what their app shows. Nobody has to show a phone or an account.'),
         h('p', {}, 'The QR code tells the payer’s bank app who to pay. PayNow links a mobile number, an NRIC or FIN, or a business’s number (its UEN) to a bank account, and the money moves between banks through a system called FAST (', out(ABS, 'Association of Banks in Singapore'), ', ', out(MAS, 'Monetary Authority of Singapore'), '). Each bank keeps its own record of its customers’ accounts.'),
-        field('What changed on the payer’s phone?', 'qr.payer', { area: true, rows: 2 }),
-        field('What changed on the receiver’s phone?', 'qr.receiver', { area: true, rows: 2 }),
-        field('Which records changed, and who keeps each one?', 'qr.keeps', { area: true, rows: 3, hint: 'Count your own sale record too.' }),
+        field('What changed for the payer?', 'qr.payer', { area: true, rows: 2 }),
+        field('What changed for the receiver?', 'qr.receiver', { area: true, rows: 2 }),
+        field('Which records changed, and who keeps each one?', 'qr.keeps', { area: true, rows: 3, hint: 'Count the sale record too.' }),
         field('Who has to be trusted for this payment to work? Who can check?', 'qr.trust', { area: true, rows: 2 })),
     ];
   };
@@ -475,7 +482,7 @@
     kv('What else we count or check', S.cheat.limit); kv('What another team tried, and what caught it', S.cheat.got); kv('What we told them', S.cheat.gave);
     recordLines(add, 'The sale record', S.sale);
     add(`Counted: cash ${text(S.day.cash) || '?'}, PayNow ${text(S.day.paynow) || '?'}, things left ${text(S.day.left) || '?'}.`); kv('What did not match, and what we did', S.day.did);
-    kv('QR payment, on the payer’s phone', S.qr.payer); kv('On the receiver’s phone', S.qr.receiver); kv('Which records changed, and who keeps them', S.qr.keeps); kv('Who has to be trusted, and who can check', S.qr.trust); add('');
+    kv('The QR payment we followed', Object.fromEntries(HOW)[S.qr.how]); kv('What changed for the payer', S.qr.payer); kv('What changed for the receiver', S.qr.receiver); kv('Which records changed, and who keeps them', S.qr.keeps); kv('Who has to be trusted, and who can check', S.qr.trust); add('');
     add('5 THE TWIST'); kv('What changed', S.twist.what); kv('Keep', S.twist.keep); kv('Change', S.twist.change); kv('Why', S.twist.why); add('');
     add('6 EXPLAIN AND PASS ON'); kv('Of the ten buyers, came', S.after.came); kv('Bought', S.after.bought); kv('Where they did something different, and why', S.after.why); kv('Who was helped, and how we know', S.after.helped);
     add(`Report to sellers: ${[S.after.s1, S.after.s2, S.after.s3].filter(Boolean).length} of 3 checks ticked.`); kv('Explained to', S.say.to); kv('Keep', S.say.keep); kv('Change', S.say.change); kv('What we want to make better next', S.say.next); add('');
@@ -556,12 +563,13 @@
       K.levelPick('Level for running a small sale honestly, with fair prices and a record that anyone can check')),
     h('section', { class: 'card' },
       h('h3', {}, 'With no devices'),
-      p('Keep the record in a book, with a code that learners work out by hand. Start with the code 1. For each sale, multiply the code before by 3, add the price in cents, and keep the last three digits. Sales of $2.00, $4.00 and $3.00 give the codes 203, 9 and 327. A changed price changes every code after it, so the sellers’ paper still catches it.')),
+      p('Keep the record in a book, with a code that learners work out by hand. Start with the code 1. For each sale, multiply the code before by 3, add the price in cents, and keep the last three digits. Sales of $2.00, $4.00 and $3.00 give the codes 203, 9 and 327. A changed price changes every code after it, so the sellers’ paper still catches it. The QR payment can be followed on paper, with the made-up payment.')),
     h('section', { class: 'card' },
       h('h3', {}, 'Safety and permission'),
       h('ul', { class: 'plain' },
         h('li', {}, 'An adult holds the money, and two people count it. PayNow payments go to that adult, and learners do not handle anyone’s bank details.'),
         h('li', {}, 'For a PayNow payment, the adult checks their own bank app. A picture of a payment on the buyer’s phone is not proof.'),
+        h('li', {}, 'No real payment is needed to finish. The QR payment can be followed on paper. With a real one, the adult says what their own app shows, and no learner has to look at a phone or an account.'),
         h('li', {}, 'The record is kept in one browser. Save the evidence as a file as soon as the sale ends, and keep the sellers’ paper.'),
         h('li', {}, 'A buyer must be free to say no. Learners do not sell to younger children, and nobody is pressed to buy.'),
         h('li', {}, 'Each seller’s family agrees to what is sold. Things are clean and safe, and faults are stated.'),

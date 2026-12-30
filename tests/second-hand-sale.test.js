@@ -141,6 +141,13 @@ const KEY = 'huat-second-hand-sale-1';
   await p.fill('#f-day-cash', '4');
   assert.ok((await main()).includes('There is $0.50 too much.'));
   await p.fill('#f-day-cash', '3.50'); await p.fill('#f-day-left', '1');
+  // One payment is followed in one of two ways. The made-up one needs no phone and no payer, and it is the practice record’s PayNow sale.
+  const qr = p.locator('section.card', { hasText: 'Follow one QR payment' });
+  assert.equal(await qr.locator('fieldset label.check').count(), 2);
+  assert.ok((await qr.textContent()).includes('The made-up payment: a buyer pays $4.00 for a board game by PayNow.'));
+  assert.ok(!/while you watch|payer’s phone|receiver’s phone/.test(await qr.textContent()), 'no learner is asked to watch a phone');
+  await qr.locator('label.check', { hasText: 'A made-up payment, on paper.' }).click();
+  await p.fill('#f-qr-payer', 'Their account has $4.00 less.');
   await p.fill('#f-qr-keeps', 'The payer’s bank, the receiver’s bank and our sale record.');
   await p.getByRole('link', { name: 'Next: The twist' }).click();
   assert.equal(await p.locator('main h2').textContent(), 'The twist');
@@ -163,7 +170,7 @@ const KEY = 'huat-second-hand-sale-1';
     'Ask first: 1 of 3 checks ticked', 'My price for the storybook: 2', 'My prediction: buyers who will really buy: 5', 'We chose: One record that checks itself', 'Where the money goes: Each seller keeps a part, and a part goes to something we agreed on',
     'Things for sale with a price: 4.', '  Puzzle | S1 | $1.50', 'AI use log: 1 entry.', 'Practice record: 5 lines. Every line matches its code. Cash $6.00, PayNow $0.00, total $6.00. 3 things sold.', `  4. Came back: Board game (line 2) | S2 | -$4.00 | PayNow | ${want[3].code}`,
     'Tried to cheat: one changed price yes, two changes that cancel yes.', 'The sale record: 3 lines. Every line matches its code. Cash $3.50, PayNow $4.00, total $7.50. 3 things sold.', `  3. Puzzle | S1 | $1.50 | cash | ${real[2].code}`,
-    'Counted: cash 3.50, PayNow 4, things left 1.', 'Which records changed, and who keeps them: The payer’s bank, the receiver’s bank and our sale record.', 'Of the ten buyers, came: 6', 'Report to sellers: 3 of 3 checks ticked.', 'What we want to make better next: A swap shelf for storybooks, for the Stage 1 classes.']) assert.ok(rec.includes(s), 'record has: ' + s);
+    'Counted: cash 3.50, PayNow 4, things left 1.', 'The QR payment we followed: A made-up payment, on paper.', 'What changed for the payer: Their account has $4.00 less.', 'Which records changed, and who keeps them: The payer’s bank, the receiver’s bank and our sale record.', 'Of the ten buyers, came: 6', 'Report to sellers: 3 of 3 checks ticked.', 'What we want to make better next: A swap shelf for storybooks, for the Stage 1 classes.']) assert.ok(rec.includes(s), 'record has: ' + s);
   const done = await p.locator('main li.done').allTextContents();
   for (const s of ['Done: Ten buyers’ answers, asked first', 'Done: The practice record, and two ways to cheat it', 'Done: The sale record, with every line matching its code', 'Done: The count after the sale', 'Done: The report to every seller']) assert.ok(done.includes(s), s + ' in ' + done.join(' | '));
   assert.equal(await p.locator('main li.todo').count(), 0, (await p.locator('main li.todo').allTextContents()).join(' | '));

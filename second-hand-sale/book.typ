@@ -513,8 +513,8 @@
   let shirt = D.lines.find(l => l.pay == "paynow")
   page-title[#qr.title]
   spread(
-    par[A parent buys the #lower(shirt.item) for #shirt.price, and scans the QR code of Adi's mother. The team watches, and Adi's mother covers her account details.],
-    par(say(m, nth(inside(qr), "p", 2).x)),
+    par[A parent buys the #lower(shirt.item) for #shirt.price, and scans the QR code of Adi's mother. Adi's mother looks at her own bank app. “It has arrived,” she says. Nobody else has to see her phone.],
+    par(told("build-and-break", "The QR code tells", part: "Sale day")),
     records((
       ([the buyer's bank], [The buyer's account has #shirt.price less in it.]),
       ([the bank of Adi's mother], [Her account has #shirt.price more in it.]),
@@ -1026,10 +1026,16 @@
   // ---- 15: follow one QR payment ----
   ref-mark("shs-qr")
   let qr = day("Follow one QR payment")
+  // The two ways to follow a payment, each with the site's own line about it. Nobody needs a real payment to finish.
+  let how = site-find(m, "build-and-break", "radios", "Which payment did you follow?", part: "Sale day")
+  if how.options.len() != 2 { panic(m.name + ": the ways to follow a payment have changed. Read this page again.") }
+  let about = ("The made-up payment: ", "With a real payment, ").map(w => told("build-and-break", w, part: "Sale day"))
   page-title[#qr.title]
   spread(
     read-first("shs-qr"),
     par(say(m, nth(inside(qr), "p", 1).x)),
+    { ask[#plain(how.legend) Tick one.]
+      stack(spacing: 2.4mm, ..how.options.zip(about).map(((o, a)) => tick-line[#text(weight: 600, plain(o)) \ #a])) },
     ..inside(qr).filter(b => b.t == "field").map(f => {
       ask[#plain(f.label)#if "hint" in f [ #h(0.3em) #hint(f.hint)]]
       lines(if f.at("rows", default: 2) >= 3 { 3 } else { 2 })

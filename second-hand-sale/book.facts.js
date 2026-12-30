@@ -215,4 +215,10 @@ const far = cheat([[1, PRACTICE[0].cents + 125], [3, PRACTICE[2].cents - 125]]);
 if (!far.same || far.differ.join(' ') !== '1 2') fail('the pair of changes two lines apart should keep the total and change only the first two codes');
 cheats.far = far;
 
-module.exports = { buyers, first, things, practice, cheats, day, after, mids, firstCode: FIRST_CODE, codes, backLow, swapSeller, twists };
+// ---------- Step 4, part 4: the made-up payment that a team can follow on paper ----------
+// The page takes it from the first PayNow sale of the practice record. The Solutions book says its price.
+const paperPay = Sale.PRACTICE.find((x) => x[3] === 'paynow');
+const paper = { item: paperPay[0], price: money(paperPay[2]), n: Sale.PRACTICE.indexOf(paperPay) + 1 };
+if (paper.item !== 'Board game' || paper.price !== '$4.00' || paper.n !== 2) fail('the made-up payment should be line 2 of the practice record: the board game at $4.00');
+
+module.exports = { buyers, first, things, practice, cheats, day, after, mids, firstCode: FIRST_CODE, codes, backLow, swapSeller, twists, paper };
