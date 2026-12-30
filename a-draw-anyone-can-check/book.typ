@@ -165,7 +165,7 @@
   checks: [The checks caught Adi's row. They did not catch the program's row. Would you let the program choose the winners?],
   guess: [A number looks random to you. Who else has seen it?],
   light: [Nobody can know the number before it is made. Why does a draw need that more than it needs speed?],
-  trust: [In each of the three ways, who is the one person that everybody has to believe?],
+  trust: [In each of the three ways, whom does everybody have to believe, and about what?],
   print: [A fingerprint cannot tell you what the list was. So what is it good for?],
   commit: [Adi sealed his number before the dice were rolled. Whom does that protect: the entrants, or Adi?],
   repeat: [Anyone can repeat the draw. How many people have to do it before you believe the result?],
@@ -325,9 +325,15 @@
   let guess = inside(one).find(b => b.t == "field")
   let qs = inside(sum).filter(b => b.t == "field")
   if qs.len() != 3 { panic(m.name + ": the school to work out no longer has three questions") }
+  // The third sum needs a rule for how the ballot picks, and the site gives it just before the question.
+  let pack = plain(nth(inside(sum), "p", 2).x)
+  if not pack.starts-with("For question 3, picture the ballot as a pack of cards") { panic(m.name + ": the site no longer says how to picture the ballot for the third sum") }
   page-title(above: [Step 2])[Three sums and one prediction]
   spread(
-    ..qs.map(q => think(title: none, { ask(plain(q.label)); wspace(27mm, label: [My working]) })),
+    ..qs.enumerate().map(((i, q)) => think(title: none, {
+      if i == 2 { block(below: 3.6mm, reword(pack, "For question 3, picture", "Picture")) }
+      ask(plain(q.label)); wspace(if i == 2 { 23mm } else { 27mm }, label: [My working])
+    })),
     think(title: one.title, {
       grid(columns: (1fr, auto), column-gutter: 4mm, align: (left + horizon, right + horizon), [#plain(guess.label)], nbox(w: 22mm))
       v(1mm)
@@ -751,16 +757,29 @@
   let hs = ex.filter(b => b.t == "h").map(b => plain(b.x))
   if hs != ("Run the real draw", "One page for parents", "Say it aloud", "Hand it over", "What next?") { panic(m.name + ": the parts of Step 6 on the site have changed. Read these pages again.") }
   page-title(above: [Step 6])[#hs.at(0)]
+  // The site names two ways that an entrant can check, and says when not to run the draw at all.
+  let pass = ex.find(b => b.t == "ul")
+  if pass.i.len() != 2 or not plain(pass.i.at(0).x).starts-with("In front of everyone, with numbered slips.") { panic(m.name + ": the site no longer gives two ways to run the real draw, with the slips first") }
+  let did = site-find(m, "explain", "radios", "What I did")
+  if did.options.len() != 3 { panic(m.name + ": the real draw on the site no longer has three endings") }
+  let said = lab("explain", "What they said")
   spread(
-    [#line-of("explain", "Use your own program for the draw") With no computer, run the draw on paper: the pinned list and the sealed envelope take the place of the two fingerprints.],
-    tick-line[I looked again at the three ticks on #page-of("activities", "d9-own"). All three are still true.],
+    {
+      par(told("explain", "Run the draw that you found in Step 1"))
+      set list(spacing: 0.75em)
+      // In a book, “this page” would be the sheet of paper, so the second way names the mission's page.
+      list(..pass.i.enumerate().map(((k, i)) => [#strong(i.x.at(0).s)#(if k == 1 { reword(i.x.at(1).s, "agrees with this page", "agrees with the mission’s page") } else { i.x.at(1).s })]))
+      par[#line-of("explain", "Do not run it if") Keep the draw with the envelope for practice: it gives places to neighbours on the list (#page-of("activities", "d9-envelope")).]
+      block(above: 3.4mm, tick-line[I looked again at the three ticks on #page-of("activities", "d9-own"). All three are still true.])
+    },
     build(title: "My record of the real draw", {
-      for f in ("Where I published the two fingerprints", "How the public number was made", "An entrant who checked the result") { block(above: 2.6mm, { ask(lab("explain", f)); lines(1) }) }
-      block(above: 2.6mm, { ask(lab("explain", "What they said")); lines(2) })
+      block(above: 1mm, { text(weight: 600)[#reword(plain(did.legend), "What I did.", "What I did. Ring one.")]; v(1.6mm, weak: true); rings(did.options.map(o => text(size: 0.9em, plain(o)))) })
+      for f in ("What I published or pinned up", "How the slips were drawn") { block(above: 2.6mm, { ask(lab("explain", f)); lines(1) }) }
+      block(above: 2.6mm, { ask[#lab("explain", "An entrant who checked the result"), and #(lower(said.first()) + said.slice(1))]; lines(2) })
+      block(above: 2.6mm, { ask(lab("explain", "If I did not run it")); lines(2) })
     }),
     wen[Mdm Faridah chose my draw for the host families, because not every parent can come to school at four. The public number came from Adi’s dice, rolled in the classroom while a parent filmed them.],
-    adi[So each of us was right about something. People in the room believe dice. People outside the room can check fingerprints.],
-    hint[If your draw also has to pair people with things, such as a team with a topic, a ladder can do the pairing. Cover the lots, and let each person add one leg.])
+    adi[So each of us was right about something. People in the room believe dice. People outside the room can check fingerprints.])
   pagebreak()
 
   // ---- 28 and 29: one page for parents ----
@@ -794,7 +813,7 @@
     told("explain", "Explain your draw to a friend"),
     explain(title: "Say these four things", {
       set list(spacing: 0.7em)
-      list(..ex.find(b => b.t == "ul").i.map(i => [#plain(i.x)]))
+      list(..ex.filter(b => b.t == "ul").find(b => plain(b.i.at(0).x).starts-with("What a family")).i.map(i => [#plain(i.x)]))
     }),
     { ask(lab("explain", "The cheat I will show")); lines(2) },
     { ask(lab("explain", "What I am still unsure of")); lines(2) },
@@ -1003,7 +1022,7 @@
     l-table(([The way], [Whom does an entrant have to believe?], [Who can check?]), (
       ([In front of everyone], [The hand that draws the slips.], [The people in the room, while it happens.]),
       ([By someone we trust], [The office, and its program.], [Nobody outside the office.]),
-      ([So that anyone can check], [Nobody, if the steps are done in order and in the open.], [Anyone, at any time afterwards.]),
+      ([So that anyone can check], [For the result, nobody, if the steps are done in order and in the open.], [Anyone, at any time afterwards.]),
     ), (1.1fr, 1.6fr, 1.5fr), size: 0.9em, at: left + top, pad: 2.2mm),
     adi[Mine is the first way. Everyone in the room can follow it.],
     wen[Mine is the third. It still works for someone who was not in the room.],
@@ -1103,7 +1122,7 @@
     ), (1fr, 0.7fr, 1.6fr, 1.8fr), size: 0.9em, pad: 1.8mm),
     [#R2.differ of the #SH.characters characters of the list’s fingerprint changed. The commitment stayed, because the secret stayed.],
     adi(face: "doubtful")[Is that fair to the twelve who were on time? Each of them had #RL.before.at(0) chances in #RL.before.at(1). Now it is #RL.one.at(0) in #RL.one.at(1).],
-    [Each family’s chance did go down, from about #pc(RL.beforePct) to about #pc(RL.onePct). Whether a late family may join is for Mdm Faridah and the families to decide. What the draw can promise is narrower: nobody gained from the timing. The dice had not been rolled. So nobody could know who would win with either list, and that includes Wen.],
+    [Each family’s chance did go down, from about #pc(RL.beforePct) to about #pc(RL.onePct). Whether a late family may join is for Mdm Faridah and the families to decide. A draw that anyone can check proves the result. It cannot prove that the list is right. About a late entry it can promise one thing: nobody gained from the timing. The dice had not been rolled. So nobody could know who would win with either list, and that includes Wen.],
     idea-of("agreement/change-in-public", "Web3")[],
     mebi-asks(ASK.late),
     foot: now-try([Your own twist, and what you changed], "d9-twist"))
@@ -1114,7 +1133,7 @@
   page-title(above: [After your own twist])[The draw is run]
   spread(
     scene("dice", height: 65mm),
-    [On the Friday a parent rolled six dice on a desk, one after another, while another parent filmed them: #RL.dice.map(str).join(", "). Then Wen revealed her secret, #box(raw(RL.secret)). Python’s secrets module had made its #RL.chars characters, so nobody could have guessed it from the commitment. Anyone could now run the draw.],
+    [On the Friday a parent rolled six dice on a desk, one after another, while another parent filmed them: #RL.dice.map(str).join(", "). Then Wen revealed her secret, #box(raw(RL.secret)). Python’s secrets module had made its #RL.chars characters, so nobody could have guessed it from the commitment. Anyone could now run the draw. Until then nobody could: the families had to trust that she would reveal it, whatever the dice showed.],
     l-table(([The list of], [The five places go to]), (
       ([#R2.entries entries, as published on the Wednesday], text(weight: 700, and-list(R2.winners))),
       ([#R1.entries entries, if #RL.late had not joined], and-list(R1.winners)),
@@ -1167,7 +1186,7 @@
       ([the program], [Someone else writes a second program, and the two must agree.]),
     ), (1fr, 2.4fr), size: 0.9em, pad: 1.9mm),
     recall("adversaries/think-like-the-attacker", STAGE, [Who would want to bend this draw, and what would they try first?]),
-    idea-of("adversaries/the-insider", "Cybersecurity")[An honest organiser gains the most from this. Nobody has to take their word.],
+    idea-of("adversaries/the-insider", "Cybersecurity")[An honest organiser gains the most from this. Nobody has to take their word for the result.],
     mebi-asks(ASK.insider))
   pagebreak()
 
@@ -1455,7 +1474,7 @@
     "A shuffle that looks fair": [The learner follows both shuffles by hand before running either, on #pages-of("activities", "d9-shuffle", last: "d9-shuffle2").],
     "Swap with a classmate": [Read a few of the reports. Each has one thing that works, one thing that failed and one suggestion. In the Cybersecurity textbook, Adi types #RV.entry a second time with a space after it, and Wen's program gives that family two entries.],
     "Each time you used AI": [The log is on #page-of("activities", "d9-log"). A learner who used no AI tool writes that there, and it counts as an answer.],
-    "Run the real draw": [Before the draw, ask how the learner made the secret, and where the two fingerprints will be published. In the story, the secret comes from Python's secrets module and the public number from six dice.],
+    "Run the real draw": [Before the draw, ask which way the learner will use, and who will check. With fingerprints, ask how the secret was made and where the two fingerprints will be published. A learner who stops and writes why has finished this part. In the story, the secret comes from Python's secrets module and the public number from six dice.],
     "One page for parents": [Page #page-no("activities", "d9-parents2") of the Activities book is the trial on the parent. It is the moment that tests the habit, which the site's note describes below.],
     "Say it aloud": [Ask for the change yourself, and keep it small: one more entry, another number of places, or a new public number.],
   )
@@ -1534,7 +1553,7 @@
   block(breakable: false, above: 1.6em, {
     g-head[For a learner who needs less, or more]
     g-table(([The learner], [What to change]), (
-      ([Needs less], [Keep to paper: the cards, the fingerprint by hand, the draw with the envelope and its three cheats, and a real draw on paper. Read the Web3 pages on a fingerprint and on sealing first, and the first two Cybersecurity pages. The site's plan above says what to keep with about half the hours.]),
+      ([Needs less], [Keep to paper: the cards, the fingerprint by hand, the draw with the envelope and its three cheats, and a real draw with numbered slips. Read the Web3 pages on a fingerprint and on sealing first, and the first two Cybersecurity pages. The site's plan above says what to keep with about half the hours.]),
       ([Needs more], [Give the twist with no reveal, and let the learner build a draw for two organisers. Or let the learner write tests for the program as a file of its own, and a second program in another language that must agree. A learner who wants a harder sum can show why #code("shuffle_a") is never fair from three names on.]),
       ([Is older, and starts here], [Stages are not ages. An older learner can start with the program, and spend the time on the review and on the page for parents. The sums of Step 2 and the draw on paper still come first, because the rest leans on them.]),
     ), (auto, 1fr))

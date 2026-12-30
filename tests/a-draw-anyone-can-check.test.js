@@ -14,6 +14,7 @@ const assert = H.assert;
   assert.ok(!own.includes('who gets the five places on a trip'), 'trip places are not offered as a draw to run');
   // Step 2
   await p.click('.steps a[href="#think-first"]');
+  assert.ok((await p.locator('section.card', { hasText: 'A school to work out' }).textContent()).includes('For question 3, picture the ballot as a pack of cards, one card for each child in it. The pack is shuffled well, and the top cards get the places, one each.3. Two friends are both in that ballot.'), 'the rule that the third sum needs stands just before it');
   await p.fill('#f-first-one', '22 in 41');
   await p.fill('#f-first-guess', '5000');
   assert.match(await p.locator('main .hint').last().textContent(), /First written on/);
@@ -125,15 +126,38 @@ const assert = H.assert;
   // Step 6
   await p.click('.steps a[href="#explain"]');
   await p.fill('#f-parents-text', 'Here is how to check the draw yourself.');
-  assert.match(await p.locator('.card.do .hint').first().textContent(), /8 words\. Aim for under 250\./);
+  assert.match(await p.locator('.card.do .hint', { hasText: 'Aim for under' }).textContent(), /8 words\. Aim for under 250\./);
+  // the real draw: two ways that an entrant can check, and a written decision to stop counts as well
+  const real = await p.locator('main section.stack').first().textContent();
+  assert.ok(real.includes('An entrant must be able to check the result without your help. Two of the ways in Step 3 pass that test.'), real);
+  assert.ok(real.includes('In front of everyone, with numbered slips. Write each entry number on a slip') && real.includes('So that anyone can check, with fingerprints. Use your own program if it agrees with this page. If it does not yet, use the practice draw of Step 4.'), real);
+  assert.ok(real.includes('Do not run it if the person in charge says no, if a tick in Step 1 is no longer true, or if your own tests of the draw fail. Write what you decided, and why. That finishes this part too.'), real);
+  assert.deepEqual(await p.locator('main section.stack').first().locator('fieldset label').allTextContents(), ['A draw with numbered slips', 'A draw with fingerprints', 'I did not run it']);
+  const realLine = async () => (await p.locator('ul.marks li').allTextContents()).find((x) => x.includes('The real draw'));
+  await p.click('.steps a[href="#evidence"]');
+  assert.equal(await realLine(), 'Not yet: The real draw, checked by an entrant, or my written decision to stop');
+  await p.click('.steps a[href="#explain"]');
+  await p.check('#f-run-how-2');
+  await p.click('.steps a[href="#evidence"]');
+  assert.equal(await realLine(), 'Not yet: The real draw, checked by an entrant, or my written decision to stop', 'a choice alone is not a written decision');
+  await p.click('.steps a[href="#explain"]');
+  await p.fill('#f-run-stop', 'My program gave other winners than the page, so I told the person in charge and we used no draw.');
+  await p.click('.steps a[href="#evidence"]');
+  assert.equal(await realLine(), 'Done: The real draw, checked by an entrant, or my written decision to stop');
+  assert.ok((await H.record(t)).includes('The real draw: I did not run it') && (await H.record(t)).includes('My decision not to run it: My program gave other winners than the page'));
+  await p.click('.steps a[href="#explain"]');
+  await p.check('#f-run-how-0');
+  await p.click('.steps a[href="#evidence"]');
+  assert.equal(await realLine(), 'Not yet: The real draw, checked by an entrant, or my written decision to stop', 'a draw that was run needs an entrant who checked');
+  await p.click('.steps a[href="#explain"]');
   await p.fill('#f-run-checker', 'T.W.');
   // the record
   const rec = await H.record(t);
   for (const s of ['A DRAW ANYONE CAN CHECK. MY EVIDENCE', 'One family’s chance: 22 in 41', 'Chances: 22 places among 41 entries. Exact 53.7%.', 'A real school: (nothing yet), phase ?, 10 places in the ballot, 12 applicants in it.',
     'Commitment ' + mine.commitment, 'Winners: E09, E02, E06, E03, E08.', 'Secret revealed: teh-tarik-0915. Public number: 463251.', 'My own program agrees with the page: Yes, the same five winners.',
-    'A person: 20 digits, ', `Rigged with no public number: secret number ${rig.tries} put E03 first.`, 'Shuffle A, per order: ', 'For parents (8 words):', 'Checked by: T.W.']) assert.ok(rec.includes(s), 'record has: ' + s);
+    'A person: 20 digits, ', `Rigged with no public number: secret number ${rig.tries} put E03 first.`, 'Shuffle A, per order: ', 'For parents (8 words):', 'The real draw: A draw with numbered slips', 'Checked by: T.W.']) assert.ok(rec.includes(s), 'record has: ' + s);
   const done = await p.locator('main li.done').allTextContents();
-  assert.ok(done.includes('Done: The practice draw, published and revealed') && done.includes('Done: Two ways to cheat, tried') && done.includes('Done: Three sources of random numbers, compared'), done.join(' | '));
+  assert.ok(done.includes('Done: The practice draw, published and revealed') && done.includes('Done: Two ways to cheat, tried') && done.includes('Done: Three sources of random numbers, compared') && done.includes('Done: The real draw, checked by an entrant, or my written decision to stop'), done.join(' | '));
   // saved work survives a reload
   await p.waitForTimeout(500);
   await p.reload();
@@ -142,6 +166,9 @@ const assert = H.assert;
   assert.equal(await p.locator('.bar').count(), 12);
   await part(p, 'Draw');
   assert.equal(await p.locator('p.big').textContent(), 'The first 5 win: E09, E02, E06, E03, E08.');
+  await p.click('.steps a[href="#explain"]');
+  assert.ok(await p.isChecked('#f-run-how-0'), 'the way of the real draw is saved');
+  assert.match(await p.inputValue('#f-run-stop'), /^My program gave other winners/);
   await H.everyView(t, { 'build-and-break': ['Chances', 'Draw', 'Randomness', 'Break'] });
   await H.saveFile(t, 'a-draw-anyone-can-check-evidence.txt');
   await H.clear(t, 'A draw anyone can check');

@@ -15,6 +15,7 @@
   const D10 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
   const SOURCES = [['', 'Choose one'], ['person', 'A person'], ['program', 'A program'], ['quantum', 'A quantum device'], ['dice', 'Dice rolled in front of everyone']];
   const SAME = [['', 'Not yet'], ['yes', 'Yes, the same five winners'], ['no', 'No, not yet']];
+  const RUNS = [['slips', 'A draw with numbered slips'], ['prints', 'A draw with fingerprints'], ['stop', 'I did not run it']];
   const BREAKS = [
     'Enter the same entry twice.',
     'Change one character of the list after it is published.',
@@ -40,7 +41,7 @@
     swap: { t0: false, t1: false, t2: false, t3: false, t4: false, t5: false, got: '', gave: '' },
     log: [{ ask: '', kept: '', threw: '' }],
     twist: { what: '', keep: '', change: '', why: '' },
-    run: { where: '', pub: '', checker: '', said: '' },
+    run: { how: '', where: '', pub: '', checker: '', said: '', stop: '' },
     parents: { text: '', tried: '', said: '' },
     say: { fail: '', unsure: '', to: '', hand: '', next: '' },
     mentor: { level: '', says: '', back: '' },
@@ -60,7 +61,7 @@
     'three-ways': () => S.ways.pick || text(S.ways.a) || text(S.ways.b) || text(S.ways.c),
     'build-and-break': () => S.sim.last || S.draw.published || S.rand.person.length || S.attack.rig,
     twist: () => text(S.twist.what),
-    explain: () => text(S.run.where) || text(S.parents.text) || text(S.say.hand),
+    explain: () => S.run.how || text(S.run.where) || text(S.run.stop) || text(S.parents.text) || text(S.say.hand),
   };
 
   // ---------- views ----------
@@ -125,6 +126,7 @@
         K.table(['Group', 'Applicants'], [['Singapore Citizens living within 1 km', '38'], ['Singapore Citizens living 1 km to 2 km away', '41'], ['Singapore Citizens living more than 2 km away', '15'], ['Permanent Residents', '10']], [1]),
         field('1. Which group goes to the ballot, and for how many places?', 'first.group'),
         field('2. What is the chance that one family in that ballot gets a place?', 'first.one'),
+        p('For question 3, picture the ballot as a pack of cards, one card for each child in it. The pack is shuffled well, and the top cards get the places, one each.'),
         field('3. Two friends are both in that ballot. What is the chance that both get a place?', 'first.both', { hint: 'Show your working on paper, and keep the paper.' })),
       h('section', { class: 'card do' },
         h('h3', {}, 'One prediction'),
@@ -452,12 +454,18 @@
       ...stepHead('explain'),
       h('section', { class: 'stack' },
         h('h3', {}, 'Run the real draw'),
-        p('Use your own program for the draw that you found in Step 1. Publish first. Roll the dice in front of the entrants. Then reveal.'),
+        p('Run the draw that you found in Step 1. An entrant must be able to check the result without your help. Two of the ways in Step 3 pass that test.'),
+        h('ul', { class: 'plain' },
+          h('li', {}, h('b', {}, 'In front of everyone, with numbered slips. '), 'Write each entry number on a slip, and fold every slip the same way. An entrant checks the slips against the list as they go into a box. Mix the box in front of the entrants, draw one slip for each place, and put none back.'),
+          h('li', {}, h('b', {}, 'So that anyone can check, with fingerprints. '), 'Use your own program if it agrees with this page. If it does not yet, use the practice draw of Step 4. Publish first. Roll the dice in front of the entrants. Then reveal.')),
+        p('Do not run it if the person in charge says no, if a tick in Step 1 is no longer true, or if your own tests of the draw fail. Write what you decided, and why. That finishes this part too.'),
         h('div', { class: 'card do' },
-          field('Where I published the two fingerprints, and when', 'run.where'),
-          field('How the public number was made, and who saw it', 'run.pub'),
+          radios('What I did. Each of these counts.', 'run.how', RUNS),
+          field('What I published or pinned up before the draw, where and when', 'run.where', { hint: 'The numbered list, or the two fingerprints.' }),
+          field('How the slips were drawn or the public number was made, and who saw it', 'run.pub'),
           field('An entrant who checked the result without my help (initials only)', 'run.checker'),
-          field('What they said', 'run.said', { area: true, rows: 2 }))),
+          field('What they said', 'run.said', { area: true, rows: 2 }),
+          field('If I did not run it: what I decided, and why', 'run.stop', { area: true, rows: 2 }))),
       h('section', { class: 'stack' },
         h('h3', {}, 'One page for parents'),
         p('Write for the parent you met in Step 1. They should be able to check the sample draw with your page and a phone, without you in the room.'),
@@ -485,6 +493,7 @@
   };
 
   // ---------- evidence ----------
+  const RUN_NAME = Object.fromEntries(RUNS);
   const NAME = { watch: 'In front of everyone', trust: 'By someone we trust', check: 'So that anyone can check', own: 'My own way' };
   const src = (v) => (SOURCES.find((s) => s[0] === v && v) || ['', '(nothing yet)'])[1];
   const record = () => {
@@ -520,7 +529,8 @@
     add(`Swap: tried ${BREAKS.filter((b, i) => S.swap['t' + i]).length} of ${BREAKS.length} ways to break it.`); kv('What my classmate found', S.swap.got); kv('My report on theirs', S.swap.gave);
     K.logLines(add); add('');
     add('5 THE TWIST'); kv('What changed', S.twist.what); kv('Keep', S.twist.keep); kv('Change', S.twist.change); kv('Why', S.twist.why); add('');
-    add('6 EXPLAIN AND PASS ON'); kv('Published where and when', S.run.where); kv('The public number', S.run.pub); kv('Checked by', S.run.checker); kv('What they said', S.run.said);
+    add('6 EXPLAIN AND PASS ON'); kv('The real draw', RUN_NAME[S.run.how]); kv('Published or pinned up, where and when', S.run.where); kv('The slips or the public number', S.run.pub); kv('Checked by', S.run.checker); kv('What they said', S.run.said);
+    if (S.run.how === 'stop' || text(S.run.stop)) kv('My decision not to run it', S.run.stop);
     add(`For parents (${words(S.parents.text)} words):`, text(S.parents.text) || '(nothing yet)'); kv('When the parent tried it', S.parents.tried); kv('What I changed', S.parents.said);
     kv('The cheat I showed', S.say.fail); kv('Still unsure of', S.say.unsure); kv('Explained to', S.say.to); kv('Note for the next person', S.say.hand); kv('What I want to make better next', S.say.next); add('');
     add('MENTOR'); kv('Level for shipping software with tests and a review from someone else', K.levelName()); kv('My mentor’s sentence', S.mentor.says); kv('My sentence back', S.mentor.back);
@@ -536,7 +546,7 @@
       ['My own program, which agrees with the page', S.own.same === 'yes', ''],
       ['Three sources of random numbers, compared', S.rand.person.length >= 20 && !!text(S.rand.why), ''],
       ['Two ways to cheat, tried', !!S.attack.rig && !!S.attack.shuffle, ''],
-      ['The real draw, checked by an entrant', !!text(S.run.checker), ''],
+      ['The real draw, checked by an entrant, or my written decision to stop', S.run.how === 'stop' ? !!text(S.run.stop) : !!text(S.run.checker), ''],
       ['One page for parents, tried on a parent', !!text(S.parents.text) && !!text(S.parents.tried), ''],
       ['My first attempt, made before any help', !!S.first.t0, ''],
       ['A review given and a review received', !!text(S.swap.got) && !!text(S.swap.gave), ''],
@@ -579,6 +589,7 @@
     h('section', { class: 'card' },
       h('h3', {}, 'Answers for Step 2'),
       p('The 38 citizens within 1 km take 38 places. The 41 citizens living 1 km to 2 km away go to the ballot for the 22 places left. One family has 22 chances in 41, about 54%. Both friends get places with chance 22/41 × 21/40, about 28%. In 10,000 ballots, one family gets a place about 5,370 times.'),
+      p('The sum for both friends needs the pack of cards of question 3, in which every set of 22 children is as likely as any other. A draw can give each entry the same chance and still not treat every pair alike. The draw on paper below is one.'),
       p('Do not give these out. Learners check their own answers in Step 4.')),
     h('section', { class: 'card' },
       h('h3', {}, 'The twist'),
@@ -600,11 +611,12 @@
       K.levelPick('Level for shipping software with tests and a review from someone else')),
     h('section', { class: 'card' },
       h('h3', {}, 'With no devices'),
-      p('A sealed envelope does the work of the fingerprint. The organiser writes a secret number from 1 to 100, seals it and signs across the flap. The envelope is pinned up where all can see. The entrants roll dice for the public number. Then the envelope is opened. Add the two numbers and count that many places round the numbered list. The entry where the count stops gets the first place, and the entries after it on the list get the other places. Learners can still try to cheat, and can still work out the chances by hand.')),
+      p('A sealed envelope does the work of the fingerprint. The organiser writes a secret number from 1 to 100, seals it and signs across the flap. The envelope is pinned up where all can see. The entrants roll dice for the public number. Then the envelope is opened. Add the two numbers and count that many places round the numbered list. The entry where the count stops gets the first place, and the entries after it on the list get the other places. Learners can still try to cheat, and can still work out the chances by hand.'),
+      p('Keep this draw for practice. It gives places to entries that stand together on the list, so two entries far apart never both get one. For the real draw on paper, use the numbered slips of Step 6.')),
     h('section', { class: 'card' },
       h('h3', {}, 'Safety and permission'),
       h('ul', { class: 'plain' },
-        h('li', {}, 'The real draw needs the yes of the person in charge, and entrants who know how it works. Keep the stakes small: an order, a turn or a topic. No learner’s draw decides money, a place on a trip or where someone stays.'),
+        h('li', {}, 'The real draw needs the yes of the person in charge, and entrants who know how it works. Without both, the learner does not run it, and a written decision to stop finishes that part. Keep the stakes small: an order, a turn or a topic. No learner’s draw decides money, a place on a trip or where someone stays.'),
         h('li', {}, 'Nobody pays to enter. A draw that people pay to enter is a lottery, and learners do not run one.'),
         h('li', {}, 'Use entry numbers, not names.'),
         h('li', {}, 'This mission does not test MOE’s ballot. It uses MOE’s published rules and numbers to practise working out chances.'))),

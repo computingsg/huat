@@ -2176,6 +2176,14 @@
       "id": "f-first-one"
      },
      {
+      "t": "p",
+      "x": [
+       {
+        "s": "For question 3, picture the ballot as a pack of cards, one card for each child in it. The pack is shuffled well, and the top cards get the places, one each."
+       }
+      ]
+     },
+     {
       "t": "field",
       "label": [
        {
@@ -3885,7 +3893,43 @@
       "t": "p",
       "x": [
        {
-        "s": "Use your own program for the draw that you found in Step 1. Publish first. Roll the dice in front of the entrants. Then reveal."
+        "s": "Run the draw that you found in Step 1. An entrant must be able to check the result without your help. Two of the ways in Step 3 pass that test."
+       }
+      ]
+     },
+     {
+      "t": "ul",
+      "k": "plain",
+      "i": [
+       {
+        "x": [
+         {
+          "s": "In front of everyone, with numbered slips. ",
+          "b": 1
+         },
+         {
+          "s": "Write each entry number on a slip, and fold every slip the same way. An entrant checks the slips against the list as they go into a box. Mix the box in front of the entrants, draw one slip for each place, and put none back."
+         }
+        ]
+       },
+       {
+        "x": [
+         {
+          "s": "So that anyone can check, with fingerprints. ",
+          "b": 1
+         },
+         {
+          "s": "Use your own program if it agrees with this page. If it does not yet, use the practice draw of Step 4. Publish first. Roll the dice in front of the entrants. Then reveal."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Do not run it if the person in charge says no, if a tick in Step 1 is no longer true, or if your own tests of the draw fail. Write what you decided, and why. That finishes this part too."
        }
       ]
      },
@@ -3894,12 +3938,39 @@
       "k": "card do",
       "b": [
        {
+        "t": "radios",
+        "legend": [
+         {
+          "s": "What I did. Each of these counts."
+         }
+        ],
+        "options": [
+         [
+          {
+           "s": "A draw with numbered slips"
+          }
+         ],
+         [
+          {
+           "s": "A draw with fingerprints"
+          }
+         ],
+         [
+          {
+           "s": "I did not run it"
+          }
+         ]
+        ],
+        "id": "f-run-how"
+       },
+       {
         "t": "field",
         "label": [
          {
-          "s": "Where I published the two fingerprints, and when"
+          "s": "What I published or pinned up before the draw, where and when"
          }
         ],
+        "hint": "The numbered list, or the two fingerprints.",
         "kind": "line",
         "id": "f-run-where"
        },
@@ -3907,7 +3978,7 @@
         "t": "field",
         "label": [
          {
-          "s": "How the public number was made, and who saw it"
+          "s": "How the slips were drawn or the public number was made, and who saw it"
          }
         ],
         "kind": "line",
@@ -3933,6 +4004,17 @@
         "kind": "lines",
         "rows": 2,
         "id": "f-run-said"
+       },
+       {
+        "t": "field",
+        "label": [
+         {
+          "s": "If I did not run it: what I decided, and why"
+         }
+        ],
+        "kind": "lines",
+        "rows": 2,
+        "id": "f-run-stop"
        }
       ]
      }
@@ -4200,7 +4282,7 @@
        "My own program, which agrees with the page",
        "Three sources of random numbers, compared",
        "Two ways to cheat, tried",
-       "The real draw, checked by an entrant",
+       "The real draw, checked by an entrant, or my written decision to stop",
        "One page for parents, tried on a parent",
        "My first attempt, made before any help",
        "A review given and a review received",
@@ -4864,6 +4946,14 @@
       "t": "p",
       "x": [
        {
+        "s": "The sum for both friends needs the pack of cards of question 3, in which every set of 22 children is as likely as any other. A draw can give each entry the same chance and still not treat every pair alike. The draw on paper below is one."
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
         "s": "Do not give these out. Learners check their own answers in Step 4."
        }
       ]
@@ -5068,6 +5158,14 @@
         "s": "A sealed envelope does the work of the fingerprint. The organiser writes a secret number from 1 to 100, seals it and signs across the flap. The envelope is pinned up where all can see. The entrants roll dice for the public number. Then the envelope is opened. Add the two numbers and count that many places round the numbered list. The entry where the count stops gets the first place, and the entries after it on the list get the other places. Learners can still try to cheat, and can still work out the chances by hand."
        }
       ]
+     },
+     {
+      "t": "p",
+      "x": [
+       {
+        "s": "Keep this draw for practice. It gives places to entries that stand together on the list, so two entries far apart never both get one. For the real draw on paper, use the numbered slips of Step 6."
+       }
+      ]
      }
     ]
    },
@@ -5091,7 +5189,7 @@
        {
         "x": [
          {
-          "s": "The real draw needs the yes of the person in charge, and entrants who know how it works. Keep the stakes small: an order, a turn or a topic. No learner’s draw decides money, a place on a trip or where someone stays."
+          "s": "The real draw needs the yes of the person in charge, and entrants who know how it works. Without both, the learner does not run it, and a written decision to stop finishes that part. Keep the stakes small: an order, a turn or a topic. No learner’s draw decides money, a place on a trip or where someone stays."
          }
         ]
        },
