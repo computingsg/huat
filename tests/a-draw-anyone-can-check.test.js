@@ -7,6 +7,11 @@ const assert = H.assert;
   const { p, go, part } = t;
   assert.equal(await p.locator('h1').textContent(), 'A draw anyone can check');
   assert.equal(await p.locator('.path a').count(), 6);
+  // Step 1: a learner’s own draw decides something small, and never a place on a trip or where someone stays
+  await p.click('.steps a[href="#meet"]');
+  const own = await p.locator('section.card', { hasText: 'A draw of your own' }).textContent();
+  assert.ok(own.includes('Keep it small: the order of presentations') && own.includes('is for the adults in charge.'), own);
+  assert.ok(!own.includes('who gets the five places on a trip'), 'trip places are not offered as a draw to run');
   // Step 2
   await p.click('.steps a[href="#think-first"]');
   await p.fill('#f-first-one', '22 in 41');

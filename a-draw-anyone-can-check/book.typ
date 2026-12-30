@@ -293,7 +293,7 @@
     { ask[How many entries will it have, and how many places?]; lines(1) },
     card(title: [#first.title], { for t in all-blocks(inside(first)).filter(b => b.t == "tick") { tick-line(say(m, t.x)); v(1.6mm) } }),
     adi[Ours is the draw for the host families. Mdm Faridah is in charge of the visit.],
-    faridah[Yes, your draw may decide it. Tell every family how it works before you run it. And use entry numbers on anything that you pin up.],
+    faridah[I have visited all #num-word(SMP.entries.len()) families, and any #num-word(SMP.places) will do. So yes, your draw may decide it. Tell every family how it works first, and use entry numbers on anything that you pin up.],
     hint[#line-of("meet", "MOE explains the Primary 1 ballot")])
   pagebreak()
 
@@ -760,7 +760,7 @@
     }),
     wen[Mdm Faridah chose my draw for the host families, because not every parent can come to school at four. The public number came from Adi’s dice, rolled in the classroom while a parent filmed them.],
     adi[So each of us was right about something. People in the room believe dice. People outside the room can check fingerprints.],
-    hint[If your draw also has to pair people with things, such as a visitor with a host, a ladder can do the pairing. Cover the lots, and let each person add one leg.])
+    hint[If your draw also has to pair people with things, such as a team with a topic, a ladder can do the pairing. Cover the lots, and let each person add one leg.])
   pagebreak()
 
   // ---- 28 and 29: one page for parents ----
@@ -1095,7 +1095,7 @@
   page-title(above: [After your own twist])[The list changed]
   spread(
     [Your mentor has told you your twist by now. This was Wen’s. It came on the Wednesday, two days after she had published her two fingerprints and two days before the dice.],
-    faridah[One more family has asked to host. They missed the form, because their child was ill that week. Can they still join?],
+    faridah[One more family has asked to host. They missed the form, because their child was ill that week. I have visited them too. Can they still join?],
     [Wen could have added #RL.late to her list and said nothing. She did not. She published a second notice beside the first, on the board and in the class chat.],
     l-table(([Published on], [Entries], [The list’s fingerprint begins], [The commitment begins]), (
       ([Monday], [#R1.entries], short(R1.listPrint), short(RL.commitment)),
@@ -1348,12 +1348,12 @@
   // ---- only in the guide: what the learner ends with ----
   block(breakable: false, above: 1.6em, {
     g-head[What a finished draw looks like]
-    par[The mission gives evidence for one thing: the learner can ship software with tests and a review from someone else. This is the record of Wen's draw in Step 6, as the story tells it. A learner's own draw will be smaller or larger, and a draw on paper passes when its record is as complete as this.]
+    par[The mission gives evidence for one thing: the learner can ship software with tests and a review from someone else. This is the record of Wen's draw in Step 6, as the story tells it. A learner's own draw decides something smaller, such as an order or a topic. A draw on paper passes when its record is as complete as this.]
     v(1mm)
     block(width: 100%, inset: (x: 5mm, y: 3.6mm), radius: R, stroke: 0.9pt + hair, fill: white, {
       set par(leading: 0.6em)
       grid(columns: (auto, 1fr), column-gutter: 5mm, row-gutter: 2.8mm,
-        text(weight: 700)[The draw], [#cap(num-word(RL.places)) places as host families, for #RL.second.entries entries. Mdm Faridah is in charge and said yes. Entry numbers, no names.],
+        text(weight: 700)[The draw], [#cap(num-word(RL.places)) places as host families, for #RL.second.entries entries. Mdm Faridah is in charge. She had visited every family, and said yes. Entry numbers, no names.],
         text(weight: 700)[Published], [On the Monday, on the class board and in the class chat: the list's fingerprint and the commitment. On the Wednesday, a second notice, because one family joined: the new list, its fingerprint, and the same commitment.],
         text(weight: 700)[The public number], [Six dice, rolled by a parent on the Friday in front of the others, and filmed: #RL.dice.map(str).join(", ").],
         text(weight: 700)[Revealed], [The secret: #RL.chars characters that Python's secrets module made.],
