@@ -2,7 +2,1451 @@
  "mission": "harvest-now-decrypt-later",
  "circle": 6,
  "address": "https://computing.sg/huat/harvest-now-decrypt-later/",
- "facts": {},
+ "facts": {
+  "worked": {
+   "site": {
+    "n": 15,
+    "a": 7,
+    "powers": [
+     7,
+     4,
+     13,
+     1
+    ],
+    "r": 4,
+    "even": true,
+    "half": 4,
+    "bits": 4,
+    "less": 3,
+    "more": 5,
+    "g1": 3,
+    "g2": 5,
+    "ok": true,
+    "why": "",
+    "p": 3,
+    "q": 5
+   },
+   "turn": {
+    "n": 21,
+    "a": 2,
+    "powers": [
+     2,
+     4,
+     8,
+     16,
+     11,
+     1
+    ],
+    "r": 6,
+    "even": true,
+    "half": 8,
+    "bits": 5,
+    "less": 7,
+    "more": 9,
+    "g1": 7,
+    "g2": 3,
+    "ok": true,
+    "why": "",
+    "p": 3,
+    "q": 7
+   },
+   "minus": {
+    "n": 15,
+    "a": 14,
+    "powers": [
+     14,
+     1
+    ],
+    "r": 2,
+    "even": true,
+    "half": 14,
+    "bits": 4,
+    "less": 13,
+    "more": 15,
+    "g1": 1,
+    "g2": 15,
+    "ok": false,
+    "why": "minus",
+    "p": null,
+    "q": null
+   },
+   "odd": {
+    "n": 21,
+    "a": 4,
+    "powers": [
+     4,
+     16,
+     1
+    ],
+    "r": 3,
+    "even": false,
+    "half": null,
+    "bits": 5,
+    "less": null,
+    "more": null,
+    "g1": null,
+    "g2": null,
+    "ok": false,
+    "why": "odd",
+    "p": null,
+    "q": null
+   },
+   "check": {
+    "n": 35,
+    "a": 2,
+    "powers": [
+     2,
+     4,
+     8,
+     16,
+     32,
+     29,
+     23,
+     11,
+     22,
+     9,
+     18,
+     1
+    ],
+    "r": 12,
+    "even": true,
+    "half": 29,
+    "bits": 6,
+    "less": 28,
+    "more": 30,
+    "g1": 7,
+    "g2": 5,
+    "ok": true,
+    "why": "",
+    "p": 5,
+    "q": 7
+   },
+   "fail33": {
+    "n": 33,
+    "a": 2,
+    "powers": [
+     2,
+     4,
+     8,
+     16,
+     32,
+     31,
+     29,
+     25,
+     17,
+     1
+    ],
+    "r": 10,
+    "even": true,
+    "half": 32,
+    "bits": 6,
+    "less": 31,
+    "more": 33,
+    "g1": 1,
+    "g2": 33,
+    "ok": false,
+    "why": "minus",
+    "p": null,
+    "q": null
+   },
+   "ok33": {
+    "n": 33,
+    "a": 5,
+    "powers": [
+     5,
+     25,
+     26,
+     31,
+     23,
+     16,
+     14,
+     4,
+     20,
+     1
+    ],
+    "r": 10,
+    "even": true,
+    "half": 23,
+    "bits": 6,
+    "less": 22,
+    "more": 24,
+    "g1": 11,
+    "g2": 3,
+    "ok": true,
+    "why": "",
+    "p": 3,
+    "q": 11
+   }
+  },
+  "share": [
+   {
+    "n": 15,
+    "all": 7,
+    "good": 6,
+    "odd": [],
+    "minus": [
+     14
+    ]
+   },
+   {
+    "n": 21,
+    "all": 11,
+    "good": 6,
+    "odd": [
+     4,
+     16
+    ],
+    "minus": [
+     5,
+     17,
+     20
+    ]
+   },
+   {
+    "n": 33,
+    "all": 19,
+    "good": 10,
+    "odd": [
+     4,
+     16,
+     25,
+     31
+    ],
+    "minus": [
+     2,
+     8,
+     17,
+     29,
+     32
+    ]
+   },
+   {
+    "n": 35,
+    "all": 23,
+    "good": 18,
+    "odd": [
+     11,
+     16
+    ],
+    "minus": [
+     19,
+     24,
+     34
+    ]
+   }
+  ],
+  "envelope": {
+   "primes": [
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23
+   ],
+   "pairs": [
+    {
+     "p": 3,
+     "q": 5,
+     "n": 15,
+     "bits": 4,
+     "r": 4,
+     "ok": true,
+     "why": "",
+     "half": 4,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 3,
+     "q": 7,
+     "n": 21,
+     "bits": 5,
+     "r": 6,
+     "ok": true,
+     "why": "",
+     "half": 8,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 3,
+     "q": 11,
+     "n": 33,
+     "bits": 6,
+     "r": 10,
+     "ok": false,
+     "why": "minus",
+     "half": 32,
+     "next": 3,
+     "nextShares": true,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 3,
+     "q": 13,
+     "n": 39,
+     "bits": 6,
+     "r": 12,
+     "ok": true,
+     "why": "",
+     "half": 25,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 3,
+     "q": 17,
+     "n": 51,
+     "bits": 6,
+     "r": 8,
+     "ok": true,
+     "why": "",
+     "half": 16,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 3,
+     "q": 19,
+     "n": 57,
+     "bits": 6,
+     "r": 18,
+     "ok": false,
+     "why": "minus",
+     "half": 56,
+     "next": 3,
+     "nextShares": true,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 3,
+     "q": 23,
+     "n": 69,
+     "bits": 7,
+     "r": 22,
+     "ok": true,
+     "why": "",
+     "half": 47,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 5,
+     "q": 7,
+     "n": 35,
+     "bits": 6,
+     "r": 12,
+     "ok": true,
+     "why": "",
+     "half": 29,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 5,
+     "q": 11,
+     "n": 55,
+     "bits": 6,
+     "r": 20,
+     "ok": true,
+     "why": "",
+     "half": 34,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 5,
+     "q": 13,
+     "n": 65,
+     "bits": 7,
+     "r": 12,
+     "ok": false,
+     "why": "minus",
+     "half": 64,
+     "next": 3,
+     "nextShares": false,
+     "nextR": 12,
+     "nextHalf": 14
+    },
+    {
+     "p": 5,
+     "q": 17,
+     "n": 85,
+     "bits": 7,
+     "r": 8,
+     "ok": true,
+     "why": "",
+     "half": 16,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 5,
+     "q": 19,
+     "n": 95,
+     "bits": 7,
+     "r": 36,
+     "ok": true,
+     "why": "",
+     "half": 39,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 5,
+     "q": 23,
+     "n": 115,
+     "bits": 7,
+     "r": 44,
+     "ok": true,
+     "why": "",
+     "half": 24,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 7,
+     "q": 11,
+     "n": 77,
+     "bits": 7,
+     "r": 30,
+     "ok": true,
+     "why": "",
+     "half": 43,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 7,
+     "q": 13,
+     "n": 91,
+     "bits": 7,
+     "r": 12,
+     "ok": true,
+     "why": "",
+     "half": 64,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 7,
+     "q": 17,
+     "n": 119,
+     "bits": 7,
+     "r": 24,
+     "ok": true,
+     "why": "",
+     "half": 50,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 7,
+     "q": 19,
+     "n": 133,
+     "bits": 8,
+     "r": 18,
+     "ok": true,
+     "why": "",
+     "half": 113,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 7,
+     "q": 23,
+     "n": 161,
+     "bits": 8,
+     "r": 33,
+     "ok": false,
+     "why": "odd",
+     "half": null,
+     "next": 3,
+     "nextShares": false,
+     "nextR": 66,
+     "nextHalf": 139
+    },
+    {
+     "p": 11,
+     "q": 13,
+     "n": 143,
+     "bits": 8,
+     "r": 60,
+     "ok": true,
+     "why": "",
+     "half": 12,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 11,
+     "q": 17,
+     "n": 187,
+     "bits": 8,
+     "r": 40,
+     "ok": true,
+     "why": "",
+     "half": 67,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 11,
+     "q": 19,
+     "n": 209,
+     "bits": 8,
+     "r": 90,
+     "ok": false,
+     "why": "minus",
+     "half": 208,
+     "next": 3,
+     "nextShares": false,
+     "nextR": 90,
+     "nextHalf": 56
+    },
+    {
+     "p": 11,
+     "q": 23,
+     "n": 253,
+     "bits": 8,
+     "r": 110,
+     "ok": true,
+     "why": "",
+     "half": 208,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 13,
+     "q": 17,
+     "n": 221,
+     "bits": 8,
+     "r": 24,
+     "ok": true,
+     "why": "",
+     "half": 118,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 13,
+     "q": 19,
+     "n": 247,
+     "bits": 8,
+     "r": 36,
+     "ok": true,
+     "why": "",
+     "half": 77,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 13,
+     "q": 23,
+     "n": 299,
+     "bits": 9,
+     "r": 132,
+     "ok": true,
+     "why": "",
+     "half": 116,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 17,
+     "q": 19,
+     "n": 323,
+     "bits": 9,
+     "r": 72,
+     "ok": true,
+     "why": "",
+     "half": 305,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 17,
+     "q": 23,
+     "n": 391,
+     "bits": 9,
+     "r": 88,
+     "ok": true,
+     "why": "",
+     "half": 254,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    },
+    {
+     "p": 19,
+     "q": 23,
+     "n": 437,
+     "bits": 9,
+     "r": 198,
+     "ok": true,
+     "why": "",
+     "half": 208,
+     "next": null,
+     "nextShares": false,
+     "nextR": null,
+     "nextHalf": null
+    }
+   ],
+   "count": 28,
+   "longest": {
+    "p": 19,
+    "q": 23,
+    "n": 437,
+    "bits": 9,
+    "r": 198,
+    "ok": true,
+    "why": "",
+    "half": 208,
+    "next": null,
+    "nextShares": false,
+    "nextR": null,
+    "nextHalf": null
+   },
+   "works": 23,
+   "largest": 437
+  },
+  "byHand": [
+   {
+    "p": 5,
+    "q": 7,
+    "n": 35,
+    "bits": 6,
+    "r": 12,
+    "half": 29
+   },
+   {
+    "p": 7,
+    "q": 11,
+    "n": 77,
+    "bits": 7,
+    "r": 30,
+    "half": 43
+   },
+   {
+    "p": 11,
+    "q": 23,
+    "n": 253,
+    "bits": 8,
+    "r": 110,
+    "half": 208
+   }
+  ],
+  "ladder": [
+   {
+    "p": 11,
+    "q": 23,
+    "n": 253,
+    "bits": 8,
+    "r": 110,
+    "times": null,
+    "perBit": null
+   },
+   {
+    "p": 47,
+    "q": 59,
+    "n": 2773,
+    "bits": 12,
+    "r": 1334,
+    "times": 12.1,
+    "perBit": 1.87
+   },
+   {
+    "p": 227,
+    "q": 263,
+    "n": 59701,
+    "bits": 16,
+    "r": 29606,
+    "times": 22.2,
+    "perBit": 2.17
+   },
+   {
+    "p": 839,
+    "q": 1019,
+    "n": 854941,
+    "bits": 20,
+    "r": 426542,
+    "times": 14.4,
+    "perBit": 1.95
+   },
+   {
+    "p": 2903,
+    "q": 2963,
+    "n": 8601589,
+    "bits": 24,
+    "r": 4297862,
+    "times": 10.1,
+    "perBit": 1.78
+   },
+   {
+    "p": 5807,
+    "q": 5939,
+    "n": 34487773,
+    "bits": 26,
+    "r": 17238014,
+    "times": 4,
+    "perBit": 2
+   }
+  ],
+  "growth": {
+   "perBit": 1.94,
+   "from": 8,
+   "to": 26,
+   "realBits": 2048,
+   "realDigits": 617,
+   "stepsDigits": 590
+  },
+  "arrows": {
+   "r": 4,
+   "Q": 16,
+   "count": 4,
+   "results": [
+    {
+     "c": 0,
+     "quarter": 0,
+     "chance": 0.25
+    },
+    {
+     "c": 1,
+     "quarter": 1,
+     "chance": 0
+    },
+    {
+     "c": 2,
+     "quarter": 2,
+     "chance": 0
+    },
+    {
+     "c": 3,
+     "quarter": 3,
+     "chance": 0
+    },
+    {
+     "c": 4,
+     "quarter": 0,
+     "chance": 0.25
+    },
+    {
+     "c": 5,
+     "quarter": 1,
+     "chance": 0
+    },
+    {
+     "c": 6,
+     "quarter": 2,
+     "chance": 0
+    },
+    {
+     "c": 7,
+     "quarter": 3,
+     "chance": 0
+    },
+    {
+     "c": 8,
+     "quarter": 0,
+     "chance": 0.25
+    },
+    {
+     "c": 9,
+     "quarter": 1,
+     "chance": 0
+    },
+    {
+     "c": 10,
+     "quarter": 2,
+     "chance": 0
+    },
+    {
+     "c": 11,
+     "quarter": 3,
+     "chance": 0
+    },
+    {
+     "c": 12,
+     "quarter": 0,
+     "chance": 0.25
+    },
+    {
+     "c": 13,
+     "quarter": 1,
+     "chance": 0
+    },
+    {
+     "c": 14,
+     "quarter": 2,
+     "chance": 0
+    },
+    {
+     "c": 15,
+     "quarter": 3,
+     "chance": 0
+    }
+   ],
+   "peaks": [
+    0,
+    4,
+    8,
+    12
+   ]
+  },
+  "measured": {
+   "coins": {
+    "n": 15,
+    "a": 7,
+    "r": 4,
+    "Q": 256,
+    "qBits": 8,
+    "exact": true,
+    "peaks": [
+     {
+      "k": 0,
+      "c": 0,
+      "chance": 0.25,
+      "frac": [
+       0,
+       1
+      ],
+      "den": 1,
+      "tried": [],
+      "r": 0,
+      "ok": false
+     },
+     {
+      "k": 1,
+      "c": 64,
+      "chance": 0.25,
+      "frac": [
+       1,
+       4
+      ],
+      "den": 4,
+      "tried": [
+       4
+      ],
+      "r": 4,
+      "ok": true
+     },
+     {
+      "k": 2,
+      "c": 128,
+      "chance": 0.25,
+      "frac": [
+       1,
+       2
+      ],
+      "den": 2,
+      "tried": [
+       2,
+       4
+      ],
+      "r": 4,
+      "ok": true
+     },
+     {
+      "k": 3,
+      "c": 192,
+      "chance": 0.25,
+      "frac": [
+       3,
+       4
+      ],
+      "den": 4,
+      "tried": [
+       4
+      ],
+      "r": 4,
+      "ok": true
+     }
+    ],
+    "onPeaks": 1,
+    "chance": 0.75,
+    "good": 3
+   },
+   "die": {
+    "n": 21,
+    "a": 2,
+    "r": 6,
+    "Q": 512,
+    "qBits": 9,
+    "exact": false,
+    "peaks": [
+     {
+      "k": 0,
+      "c": 0,
+      "chance": 0.168,
+      "frac": [
+       0,
+       1
+      ],
+      "den": 1,
+      "tried": [],
+      "r": 0,
+      "ok": false
+     },
+     {
+      "k": 1,
+      "c": 85,
+      "chance": 0.114,
+      "frac": [
+       1,
+       6
+      ],
+      "den": 6,
+      "tried": [
+       6
+      ],
+      "r": 6,
+      "ok": true
+     },
+     {
+      "k": 2,
+      "c": 171,
+      "chance": 0.114,
+      "frac": [
+       1,
+       3
+      ],
+      "den": 3,
+      "tried": [
+       3,
+       6
+      ],
+      "r": 6,
+      "ok": true
+     },
+     {
+      "k": 3,
+      "c": 256,
+      "chance": 0.168,
+      "frac": [
+       1,
+       2
+      ],
+      "den": 2,
+      "tried": [
+       2,
+       4,
+       6
+      ],
+      "r": 6,
+      "ok": true
+     },
+     {
+      "k": 4,
+      "c": 341,
+      "chance": 0.114,
+      "frac": [
+       2,
+       3
+      ],
+      "den": 3,
+      "tried": [
+       3,
+       6
+      ],
+      "r": 6,
+      "ok": true
+     },
+     {
+      "k": 5,
+      "c": 427,
+      "chance": 0.114,
+      "frac": [
+       5,
+       6
+      ],
+      "den": 6,
+      "tried": [
+       6
+      ],
+      "r": 6,
+      "ok": true
+     }
+    ],
+    "onPeaks": 0.793,
+    "chance": 0.813,
+    "good": 5
+   }
+  },
+  "recorded": {
+   "message": "laksa on friday",
+   "n": 30662057,
+   "e": 65537,
+   "bits": 25,
+   "blocks": [
+    27059662,
+    5922783,
+    29033544,
+    11823579,
+    11743900
+   ],
+   "length": 15,
+   "tries": [
+    {
+     "a": 2,
+     "r": 7662645,
+     "why": "odd"
+    },
+    {
+     "a": 3,
+     "r": 15325290,
+     "why": ""
+    }
+   ],
+   "steps": 22987935,
+   "p": 4231,
+   "q": 7247,
+   "d": 12107393,
+   "read": "laksa on friday",
+   "weeks": 4
+  },
+  "toy": {
+   "p": 3,
+   "q": 11,
+   "n": 33,
+   "e": 3,
+   "phi": 20,
+   "d": 7,
+   "m": 5,
+   "cube": 125,
+   "c": 26,
+   "squares": [
+    26,
+    16,
+    25
+   ],
+   "product": 10400,
+   "back": 5
+  },
+  "keepers": {
+   "wen": {
+    "role": "My aunt, who keeps the records of our family’s noodle stall",
+    "records": [
+     [
+      "Photographs of my grandmother’s recipe notebook",
+      30
+     ],
+     [
+      "The stall’s accounts and bills",
+      5
+     ],
+     [
+      "The helpers’ pay records and identity numbers",
+      40
+     ]
+    ]
+   },
+   "adi": {
+    "role": "My mother, who keeps our family’s documents",
+    "records": [
+     [
+      "Scans of our identity cards and passports",
+      60
+     ],
+     [
+      "Medical reports",
+      60
+     ],
+     [
+      "Bank and insurance papers",
+      20
+     ]
+    ]
+   }
+  },
+  "inventory": {
+   "rows": [
+    {
+     "what": "The family chat that carries the photographs",
+     "kind": "unknown",
+     "kindName": "I could not find out",
+     "found": "The maker’s page did not say",
+     "x": 30,
+     "who": "The provider",
+     "where": "The app’s help pages",
+     "worry": -1,
+     "of": 3,
+     "harvest": false,
+     "says": "Not known yet. Finding out is the next step, and “I could not find out” is a finding.",
+     "sums": null
+    },
+    {
+     "what": "The cloud drive’s website",
+     "kind": "kxpq",
+     "kindName": "Key exchange, hybrid or post-quantum",
+     "found": "X25519MLKEM768",
+     "x": 30,
+     "who": "The provider",
+     "where": "The browser’s developer tools",
+     "worry": 0,
+     "of": 3,
+     "harvest": false,
+     "says": "No quantum attack on it is known. The algorithms are new, which is why a hybrid keeps an older one beside them.",
+     "sums": null
+    },
+    {
+     "what": "The files as the cloud drive stores them",
+     "kind": "sym",
+     "kindName": "Symmetric encryption",
+     "found": "AES, 256 bits",
+     "x": 30,
+     "who": "The provider",
+     "where": "The provider’s security page",
+     "worry": 0,
+     "of": 3,
+     "harvest": false,
+     "says": "A quantum computer weakens it in theory and does not break it. Check how its key is agreed or wrapped, because that part may be classical.",
+     "sums": null
+    },
+    {
+     "what": "My aunt’s email to the suppliers",
+     "kind": "kx",
+     "kindName": "Key exchange or public-key encryption, classical",
+     "found": "RSA, 2,048 bits",
+     "x": 5,
+     "who": "The provider",
+     "where": "The mail service’s help pages",
+     "worry": 1,
+     "of": 3,
+     "harvest": true,
+     "says": "A copy made today can be read once a large quantum computer exists.",
+     "sums": [
+      true,
+      false,
+      false
+     ]
+    },
+    {
+     "what": "The signed tenancy agreement, a PDF",
+     "kind": "sig",
+     "kindName": "Signature, classical",
+     "found": "RSA, 2,048 bits",
+     "x": 6,
+     "who": "The keeper",
+     "where": "The signature panel of the PDF",
+     "worry": 0,
+     "of": 3,
+     "harvest": false,
+     "says": "A copy made today exposes nothing. But the signature can be forged once a large quantum computer exists, so it must be replaced before then.",
+     "sums": [
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "what": "The stall’s Wi-Fi",
+     "kind": "sym",
+     "kindName": "Symmetric encryption",
+     "found": "AES, with a password",
+     "x": 1,
+     "who": "The keeper",
+     "where": "The router’s settings page",
+     "worry": 0,
+     "of": 3,
+     "harvest": false,
+     "says": "A quantum computer weakens it in theory and does not break it. Check how its key is agreed or wrapped, because that part may be classical.",
+     "sums": null
+    },
+    {
+     "what": "The login of the accounts app",
+     "kind": "hash",
+     "kindName": "Hash or password hash",
+     "found": "Could not find out which",
+     "x": 5,
+     "who": "The provider",
+     "where": "The app’s help pages",
+     "worry": 0,
+     "of": 3,
+     "harvest": false,
+     "says": "A quantum computer weakens it in theory and does not break it. A weak password is the bigger risk.",
+     "sums": null
+    },
+    {
+     "what": "The bank’s app",
+     "kind": "unknown",
+     "kindName": "I could not find out",
+     "found": "The bank’s page did not say",
+     "x": 20,
+     "who": "The provider",
+     "where": "The bank’s security page",
+     "worry": -1,
+     "of": 3,
+     "harvest": false,
+     "says": "Not known yet. Finding out is the next step, and “I could not find out” is a finding.",
+     "sums": null
+    }
+   ],
+   "y": 2,
+   "guesses": {
+    "soon": 2030,
+    "middle": 2035,
+    "late": 2050
+   },
+   "zs": [
+    4,
+    9,
+    24
+   ],
+   "year": 2026,
+   "unknown": 2,
+   "harvest": 1
+  },
+  "mosca": {
+   "y": 2,
+   "zs": [
+    4,
+    9,
+    24
+   ],
+   "records": [
+    {
+     "what": "Photographs of my grandmother’s recipe notebook",
+     "x": 30,
+     "total": 32,
+     "worry": [
+      true,
+      true,
+      true
+     ],
+     "n": 3
+    },
+    {
+     "what": "The stall’s accounts and bills",
+     "x": 5,
+     "total": 7,
+     "worry": [
+      true,
+      false,
+      false
+     ],
+     "n": 1
+    },
+    {
+     "what": "The helpers’ pay records and identity numbers",
+     "x": 40,
+     "total": 42,
+     "worry": [
+      true,
+      true,
+      true
+     ],
+     "n": 3
+    },
+    {
+     "what": "Scans of our identity cards and passports",
+     "x": 60,
+     "total": 62,
+     "worry": [
+      true,
+      true,
+      true
+     ],
+     "n": 3
+    },
+    {
+     "what": "Medical reports",
+     "x": 60,
+     "total": 62,
+     "worry": [
+      true,
+      true,
+      true
+     ],
+     "n": 3
+    },
+    {
+     "what": "Bank and insurance papers",
+     "x": 20,
+     "total": 22,
+     "worry": [
+      true,
+      true,
+      false
+     ],
+     "n": 2
+    }
+   ],
+   "dinner": {
+    "x": 0,
+    "total": 2,
+    "n": 0
+   }
+  },
+  "records": {
+   "rsa250": {
+    "name": "RSA-250",
+    "digits": 250,
+    "bits": 829,
+    "when": "February 2020",
+    "coreYears": 2700
+   },
+   "rsa260": {
+    "name": "RSA-260",
+    "digits": 260,
+    "bits": 862,
+    "date": "2026-09-03",
+    "when": "3 September 2026",
+    "gpuDays": 4900,
+    "gpuYears": 13.5
+   },
+   "rsa896": {
+    "name": "RSA-896",
+    "date": "2026-09-19",
+    "when": "19 September 2026",
+    "gpuYears": 30,
+    "gpus": 2048,
+    "days": 10,
+    "p": "636606729769440499166579950236036751749912014371509557713570027508971809534551913252252094954941974952859310861988904737359709200557919",
+    "q": "647218161102195448058768698177623951380616936266986989243011933572862870905830904361851542450154852431416136790787107595965374752513489",
+    "n": "412023436986659543855531365332575948179811699844327982845455626433876445565248426198098870423161841879261420247188869492560931776375033421130982397485150944909106910269861031862704114880866970564902903653658867433731720813104105190864254793282601391257624033946373269391",
+    "pDigits": 135,
+    "qDigits": 135,
+    "digits": 270,
+    "bits": 896
+   },
+   "shor": {
+    "n": 21,
+    "year": 2012
+   },
+   "small": 1024,
+   "real": 2048,
+   "apart": 16
+  },
+  "estimates": [
+   {
+    "year": 2019,
+    "who": "Gidney and Ekerå",
+    "qubits": "about 20 million",
+    "time": "about 8 hours"
+   },
+   {
+    "year": 2025,
+    "who": "Gidney",
+    "qubits": "fewer than 1 million",
+    "time": "under a week"
+   },
+   {
+    "year": 2026,
+    "who": "Webster and others",
+    "qubits": "fewer than 100,000",
+    "time": "not given in its summary"
+   },
+   {
+    "year": 2026,
+    "who": "Pappalardo and others",
+    "qubits": "about 23,000, of a kind called cat qubits",
+    "time": "about 3 days"
+   }
+  ],
+  "curve": {
+   "year": 2026,
+   "month": "March",
+   "who": "Babbush and others, at Google",
+   "qubits": "fewer than half a million",
+   "time": "minutes",
+   "bits": 256
+  },
+  "chain": {
+   "hide": {
+    "name": "BIP 360",
+    "status": "Draft",
+    "since": "December 2024"
+   },
+   "sunset": {
+    "name": "BIP 361",
+    "status": "Draft",
+    "since": "February 2026",
+    "shown": 34,
+    "asOf": "1 March 2026",
+    "blocksA": 160000,
+    "yearsA": 3,
+    "yearsB": 2
+   }
+  },
+  "mary": {
+   "from": 1578,
+   "to": 1584,
+   "letters": 57,
+   "symbols": 200,
+   "symbolsInAll": 150000,
+   "words": 50000,
+   "readIn": 2023,
+   "readers": 3,
+   "leaked": [
+    1583,
+    1584
+   ],
+   "known": 7,
+   "reply": "17 July 1586",
+   "babington": "20 September 1586",
+   "trial": "October 1586",
+   "died": "8 February 1587",
+   "replyYear": 1586,
+   "diedYear": 1587,
+   "waited": 439,
+   "lostBefore": 50,
+   "months": 6.767411300919842
+  },
+  "census": {
+   "years": 100,
+   "taken": 1921,
+   "opened": 2022,
+   "people": 4.8
+  }
+ },
  "views": {
   "start": [
    {

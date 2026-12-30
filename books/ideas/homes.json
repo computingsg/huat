@@ -271,5 +271,133 @@
   "where": "Cybersecurity textbook, Part 2",
   "space": "cybersecurity",
   "mark": "d9-review"
+ },
+ "steps/easy-one-way": {
+  "says": "Some steps are quick to do and slow to undo: multiplying two primes is quick, and finding them again from the product is slow.",
+  "home": "quantum-textbook",
+  "stage": 11,
+  "where": "Quantum textbook, Part 3",
+  "space": "quantum",
+  "mark": "h11-qua"
+ },
+ "proof/a-period-gives-the-factors": {
+  "says": "A period of the powers of a number gives the two primes of N, because (h − 1) × (h + 1) is a multiple of N.",
+  "home": "quantum-textbook",
+  "stage": 11,
+  "where": "Quantum textbook, Part 3",
+  "space": "quantum",
+  "mark": "h11-period"
+ },
+ "steps/growth-decides": {
+  "says": "What decides whether a method can be used is how its work grows as the input grows, not how fast it is on a small case.",
+  "home": "quantum-textbook",
+  "stage": 11,
+  "where": "Quantum textbook, Part 3",
+  "space": "quantum",
+  "mark": "h11-growth"
+ },
+ "models/arrows-add-or-cancel": {
+  "says": "A quantum state can be pictured as arrows that add: where they point the same way the chance is high, and where they point every way they cancel.",
+  "home": "quantum-textbook",
+  "stage": 11,
+  "where": "Quantum textbook, Part 3",
+  "space": "quantum",
+  "mark": "h11-arrows"
+ },
+ "chance/a-clue-not-an-answer": {
+  "says": "One measurement gives a clue that is right only some of the time, so an ordinary computer checks it and the measurement is repeated.",
+  "home": "quantum-textbook",
+  "stage": 11,
+  "where": "Quantum textbook, Part 3",
+  "space": "quantum",
+  "mark": "h11-clue"
+ },
+ "evidence/what-an-estimate-assumes": {
+  "says": "An estimate about a machine that has not been built is only as good as what it assumes, so read the assumptions before the number.",
+  "home": "quantum-textbook",
+  "stage": 11,
+  "where": "Quantum textbook, Part 3",
+  "space": "quantum",
+  "mark": "h11-stands"
+ },
+ "adversaries/copy-now-read-later": {
+  "says": "An attacker can copy locked data today and keep it until the lock can be opened.",
+  "home": "cybersecurity-textbook",
+  "stage": 11,
+  "where": "Cybersecurity textbook, Part 3",
+  "space": "cybersecurity",
+  "mark": "h11-cyb"
+ },
+ "evidence/which-lock-guards-the-key": {
+  "says": "A strong lock on the data proves little until you know which lock guards its key.",
+  "home": "cybersecurity-textbook",
+  "stage": 11,
+  "where": "Cybersecurity textbook, Part 3",
+  "space": "cybersecurity",
+  "mark": "h11-locks"
+ },
+ "value/a-secret-has-a-lifetime": {
+  "says": "A secret is worth protecting for a number of years, and that number decides how soon to act.",
+  "home": "cybersecurity-textbook",
+  "stage": 11,
+  "where": "Cybersecurity textbook, Part 3",
+  "space": "cybersecurity",
+  "mark": "h11-life"
+ },
+ "adversaries/the-break-stays-quiet": {
+  "says": "Whoever breaks a lock gains most by saying nothing, so no news of a break is not evidence that there is none.",
+  "home": "cybersecurity-textbook",
+  "stage": 11,
+  "where": "Cybersecurity textbook, Part 3",
+  "space": "cybersecurity",
+  "mark": "h11-quiet"
+ },
+ "evidence/list-before-you-plan": {
+  "says": "Before planning a change, list every place that the change must reach.",
+  "home": "cybersecurity-textbook",
+  "stage": 11,
+  "where": "Cybersecurity textbook, Part 3",
+  "space": "cybersecurity",
+  "mark": "h11-first"
+ },
+ "evidence/no-known-attack": {
+  "says": "“No attack is known” is the strongest thing that can be said of a lock, and it is weaker than “it cannot be broken”.",
+  "home": "cybersecurity-textbook",
+  "stage": 11,
+  "where": "Cybersecurity textbook, Part 3",
+  "space": "cybersecurity",
+  "mark": "h11-both"
+ },
+ "value/keep-less": {
+  "says": "What is not kept cannot be copied, so keeping less, and for a shorter time, protects without any new mathematics.",
+  "home": "cybersecurity-textbook",
+  "stage": 11,
+  "where": "Cybersecurity textbook, Part 3",
+  "space": "cybersecurity",
+  "mark": "h11-less"
+ },
+ "proof/a-signature-can-expire": {
+  "says": "A signature proves who signed only while nobody else can make it, so a proof can stop being one.",
+  "home": "web3-textbook",
+  "stage": 11,
+  "where": "Web3 textbook, Part 3",
+  "space": "web3",
+  "mark": "h11-shown"
+ },
+ "agreement/nobody-can-order-it": {
+  "says": "A system with no owner changes only when enough of its users agree, and nobody can order them to.",
+  "home": "web3-textbook",
+  "stage": 11,
+  "where": "Web3 textbook, Part 3",
+  "space": "web3",
+  "mark": "h11-who"
+ },
+ "agreement/somebody-loses-either-way": {
+  "says": "Some decisions have no choice that is fair to everyone: either way somebody loses, and the group has to say who and why.",
+  "home": "web3-textbook",
+  "stage": 11,
+  "where": "Web3 textbook, Part 3",
+  "space": "web3",
+  "mark": "h11-lost"
  }
 }
