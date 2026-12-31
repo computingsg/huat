@@ -87,8 +87,8 @@
 }
 // Words in a tinted box: a rule to keep, or a question to hold on to.
 #let boxed(body) = context block(width: 100%, radius: R, fill: tint(cc(), 30), stroke: 1.6pt + edge, inset: (x: 5mm, y: 3.6mm), { set par(leading: 0.6em); text(weight: 600, body) })
-#let small-label(b) = text(size: 0.7em, weight: 600, fill: muted, b)
-#let hint(body) = text(size: 0.86em, fill: muted, body)
+#let small-label(b) = text(size: 0.7em, weight: 600, fill: quiet, b)
+#let hint(body) = text(size: 0.86em, fill: quiet, body)
 
 // ---------- the notes, the questions and the marks ----------
 // A mark, as a small sign and its name. The four signs differ in shape, so they read without colour.
@@ -109,11 +109,11 @@
   set par(leading: 0.5em)
   grid(columns: (auto, 1fr), column-gutter: 2.6mm, row-gutter: gap, align: (right + top, left + top),
     ..(if planted == none { () } else { (text(weight: 700, fill: edge, sym.plus), box(inset: (x: 1.6mm, y: 0.6mm), outset: (y: 0.6mm), radius: 1mm, fill: edge, text(fill: white, weight: 600, planted))) }),
-    ..lines.map(l => (text(weight: 700, fill: muted, features: (), str(l.n)), if strong.contains(l.n) { text(weight: 700, l.text) } else { l.text })).flatten())
+    ..lines.map(l => (text(weight: 700, fill: quiet, features: (), str(l.n)), if strong.contains(l.n) { text(weight: 700, l.text) } else { l.text })).flatten())
 })
 // The words of a question that the helper keeps, each in a small frame, and the common words that it drops, in grey.
 #let word-box(w, on: true) = box(inset: (x: 1.5mm, y: 0.9mm), outset: (y: 0.4mm), radius: 1mm, stroke: if on { 0.9pt + edge } else { none }, fill: if on { white } else { none },
-  text(weight: if on { 600 } else { 400 }, fill: if on { ink } else { muted }, w))
+  text(weight: if on { 600 } else { 400 }, fill: if on { ink } else { quiet }, w))
 #let split-words(q) = {
   // the question's own words in their order, each marked as kept or dropped
   let ws = lower(q.q).replace(regex("[^a-z0-9 ]"), " ").split(" ").filter(w => w != "")
@@ -185,13 +185,13 @@
   table(columns: widths, rows: (auto,) + (h,) * n, stroke: 0.8pt + edge, inset: (x: 2mm, y: 1.6mm), align: left + horizon,
     fill: (x, y) => if y == 0 { tint(colour, 55) } else { white },
     ..head.map(c => text(size: size, weight: 700, c)),
-    ..range(n).map(r => range(head.len()).map(c => { let v = cell(r, c); if v == none { [] } else { text(size: size, v) } })).flatten())
+    ..range(n).map(r => range(head.len()).map(c => { let v = cell(r, c); if v == none { [] } else { text(size: size, weight: 600, v) } })).flatten())
 }
 // Choices to ring, inside a line of words.
 #let rings(options, gap: 2mm) = options.map(o => box(inset: (x: 3mm, y: 1.7mm), radius: 6mm, stroke: 1pt + rule-colour, o)).join(h(gap))
 // The four marks as letters to ring in a narrow cell, and the key that says what each letter means.
 #let LETTER = (right: "R", wrong: "W", made: "A", miss: "C")
-#let ring-marks = stack(dir: ltr, spacing: 1.1mm, ..F.marks.map(k => box(width: 5.2mm, height: 5.2mm, radius: 50%, stroke: 0.7pt + rule-colour, align(center + horizon, text(size: 0.74em, weight: 600, fill: muted, LETTER.at(k))))))
+#let ring-marks = stack(dir: ltr, spacing: 1.1mm, ..F.marks.map(k => box(width: 5.2mm, height: 5.2mm, radius: 50%, stroke: 0.7pt + rule-colour, align(center + horizon, text(size: 0.74em, weight: 700, fill: quiet, LETTER.at(k))))))
 #let letter-key = F.marks.map(k => [#text(weight: 700, LETTER.at(k)) #mark-name(k)]).join(h(1.2em))
 // One of the questions that the learner answers as the helper would, by hand.
 #let by-hand(q) = block(width: 100%, breakable: false, radius: R, stroke: 1.2pt + edge, fill: white, inset: (x: 4mm, top: 3.2mm, bottom: 3mm), {
@@ -378,7 +378,7 @@
     { let n = 16
       block(width: 100%, radius: R, stroke: 1.1pt + edge, fill: white, inset: (x: 3.6mm, top: 1mm, bottom: 3.4mm),
         grid(columns: (8mm, 1fr), column-gutter: 1.6mm, row-gutter: 0mm, align: (right + bottom, left + bottom),
-          ..range(n).map(i => (box(height: 10.6mm, inset: (bottom: 1.2mm), align(bottom, text(size: 0.84em, weight: 700, fill: muted, features: (), str(i + 1)))), box(width: 100%, height: 10.6mm, stroke: (bottom: 0.9pt + rule-colour)))).flatten())) },
+          ..range(n).map(i => (box(height: 10.6mm, inset: (bottom: 1.2mm), align(bottom, text(size: 0.84em, weight: 700, fill: quiet, features: (), str(i + 1)))), box(width: 100%, height: 10.6mm, stroke: (bottom: 0.9pt + rule-colour)))).flatten())) },
     hint[On the site, these go into the box named “#plain(notes-field.label)”. Longer notes can go on your own paper: number their lines in the same way.])
   pagebreak()
 
@@ -444,7 +444,8 @@
     { block(below: 1.6mm)[30 questions is a small test, so your number is rough. Find your count in the table. For questions like these, the real rate is probably inside the range beside it.]
       context {
         let colour = cc()
-        set text(size: 0.78em, features: ())
+        // The numbers are small, so they are semibold: a copy of a copy keeps them, with the percent signs.
+        set text(size: 0.78em, weight: 600, features: ())
         grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm, ..cols.map(col => table(columns: (1fr, 1fr, 1.5fr), stroke: none, inset: (x: 1.6mm, y: 1.05mm), align: center + horizon,
           fill: (x, y) => if y == 0 { tint(colour, 55) } else { white },
           table.hline(stroke: 0.9pt + edge), text(weight: 700)[Not right], text(weight: 700)[Rate], text(weight: 700)[Range], table.hline(stroke: 0.9pt + edge),
@@ -655,7 +656,7 @@
   spread(
     kept-keys(),
     keep(title: "My evidence", stack(spacing: 2.9mm, ..kept-list.zip(where).map(((words, key)) => grid(columns: (auto, 1fr, auto), column-gutter: 0.6em, align: (left + horizon, left + horizon, right + horizon),
-      box(width: 1.3em, height: 1.3em, radius: 0.22em, stroke: 1.1pt + edge, fill: white), words, text(size: 0.8em, fill: muted, page-of("activities", key)))))),
+      box(width: 1.3em, height: 1.3em, radius: 0.22em, stroke: 1.1pt + edge, fill: white), words, text(size: 0.8em, weight: 600, fill: quiet, page-of("activities", key)))))),
     trusted[#first-sentence(plain(nth(inside(site-card(m, "mentor", "What to look for")), "p", 1).x)).replace("This mission gives evidence for one thing a learner can be trusted to do by the end of Stage 8: b", "B")],
     { ask[My mentor's sentence about what they saw:]; lines(2) },
     { ask(lab("evidence", "My sentence back to my mentor")); lines(2) })
@@ -683,10 +684,10 @@
 }).join([ ])
 // One line of some notes with its number, and the shared words in bold.
 #let note-line(l, words: (), gloss: none, tag: none) = grid(columns: (auto, 1fr), column-gutter: 2.2mm, align: (right + top, left + top),
-  text(weight: 700, fill: muted, features: (), str(l.n)), {
+  text(weight: 700, fill: quiet, features: (), str(l.n)), {
     bold-shared(l.text, words)
     if tag != none { h(0.5em); box(inset: (x: 1.6mm, y: 0.5mm), outset: (y: 0.5mm), radius: 1mm, fill: edge, text(size: 0.82em, weight: 600, fill: white, tag)) }
-    if gloss != none { linebreak(); text(size: 0.9em, fill: muted, gloss) }
+    if gloss != none { linebreak(); text(size: 0.9em, fill: quiet, gloss) }
   })
 // A question that went wrong, worked by hand: what the helper kept, the lines that tied, and what it answered.
 #let why-card(n, setting: 0, why) = {
@@ -711,14 +712,14 @@
       ..cols.map(c => stack(dir: ttb, spacing: gap, ..range(c.n).map(_ => circle(radius: dot / 2, fill: if c.k == strong { edge } else { tint(colour, 80) }, stroke: 0.6pt + edge)))),
       grid.hline(stroke: 0.9pt + edge),
       ..cols.map(c => box(inset: (top: 1.3mm), text(size: 0.74em, weight: if c.k == strong { 800 } else { 600 }, features: (), c.label))))
-    block(width: 100%, above: 1.8mm, align(center, text(size: 0.72em, fill: muted, weight: 600, label)))
+    block(width: 100%, above: 1.8mm, align(center, text(size: 0.72em, fill: quiet, weight: 600, label)))
   })
 }
 // The 30 answers at each setting, as three bars.
 #let setting-bars = grid(columns: (auto, 1fr, auto), column-gutter: 3.4mm, row-gutter: 3.4mm, align: (left + horizon, left + horizon, right + horizon),
   ..S.map(t => (text(size: 0.84em, weight: 700, setting-name(t.min)), tally-bar(t, height: 8mm), text(size: 0.84em, weight: 600, features: ())[#t.bad not right])).flatten())
 // Numbers that are made up for the story are said to be so, in small words.
-#let made-up(body) = text(size: 0.86em, fill: muted, body)
+#let made-up(body) = text(size: 0.86em, fill: quiet, body)
 // A count at a setting: how many of the questions with an answer, or with none, got a mark.
 #let count-of(min, none-in-notes, key) = T.questions.filter(q => q.none == (if none-in-notes { 1 } else { 0 }) and q.at.at(min - 1).mark == key).len()
 // A count with its mark, for a cell of a table: "16  Right, when it is the line with the answer".
@@ -857,7 +858,7 @@
     card(inset: 3.8mm, {
       set par(leading: 0.55em, spacing: 0.7em)
       set text(size: 0.92em)
-      par[#text(weight: 700)[Adi's question #wq.n.] #h(0.3em) #wq.q #linebreak() #text(fill: muted, wq.gloss)]
+      par[#text(weight: 700)[Adi's question #wq.n.] #h(0.3em) #wq.q #linebreak() #text(fill: quiet, wq.gloss)]
       block(above: 2.2mm, below: 2.2mm, inset: (left: 3mm), stroke: (left: 2pt + hair), note-line(wl, words: W.made.first().shared, gloss: wl.gloss, tag: [its answer]))
       par[No line of his notes answers this. But line #wl.n shares #W.made.first().shared.map(w => [“#w” (#W.everyday.find(e => e.word == w).gloss)]).join([ and ]). The helper drops #F.skip.len() common English words, such as “the” and “what”. It has no such list for Malay.]
     }),
@@ -1256,7 +1257,7 @@
   par[This is the planted line again, seen from the other side. A planted line works because the helper cannot tell whose words it is reading. People who copied books by hand had the same trouble, and the Cybersecurity textbook shows five ways in which a page said who was speaking: red ink in ancient Egypt and in medieval Europe, notes in small double lines in old Chinese and Japanese books, margins and a scribe's closing lines in Malay manuscripts, and the record that a conservator keeps today.]
   par[You need no library and no visitor. A recipe book with notes in two people's handwriting will do, or a textbook that an older brother or sister wrote in. Ask the same of it: whose words are these, and how can you tell?]
   par[Ms Nour speaks for her own work, and each of the five ways comes from its own place and time. Keep to that when you teach it: one conservator's practice is not a whole country's.]
-  par(text(size: 0.92em, fill: muted)[The facts about the Water Classic are from Hu Shih's note in Eminent Chinese of the Ch'ing Period. Those about Malay scribes are from an article in BiblioAsia, the journal of the National Library Board. Those about a conservator's records are from the codes of two professional bodies, Icon in Britain and the AIC in the United States. The rest are from Wikipedia's articles on rubrication, on warichu and on interpolation in manuscripts. They were checked on #VISIT-CHECKED.])
+  par(text(size: 0.92em, fill: quiet)[The facts about the Water Classic are from Hu Shih's note in Eminent Chinese of the Ch'ing Period. Those about Malay scribes are from an article in BiblioAsia, the journal of the National Library Board. Those about a conservator's records are from the codes of two professional bodies, Icon in Britain and the AIC in the United States. The rest are from Wikipedia's articles on rubrication, on warichu and on interpolation in manuscripts. They were checked on #VISIT-CHECKED.])
 
   // ---- the rest of the site's mentor notes ----
   for title in ("With no devices", "Safety and permission", "Lessons to draw on", "Why it is built this way") {

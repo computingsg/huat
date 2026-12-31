@@ -8,6 +8,21 @@
 #let edge = rgb(LOOK.edge)
 #let ink = rgb(LOOK.css.ink)
 #let muted = rgb(LOOK.css.muted)
+// A hint, a label and the small words above a title are as dark as the rest of the page. A pale word is lost when
+// a page is photocopied in black and white, and a small one is lost sooner. `muted` is left for what a page can
+// lose: the running head, the foot line, a frame, an icon.
+#let quiet = ink
+
+// A thin mark in small type is the first thing that a copy of a copy loses, and what is left reads as something else:
+// 35 = 5 × 7 came out as 35 - 5 × 7, and computing.sg/huat/study-helper/ as computing.sg huat study helper. So the
+// signs of a sum, a fraction, and a web address with its slashes and hyphens carry a hair of extra weight, in the
+// colour of the words around them. The width of a letter does not change, so no line moves.
+#let firm-marks(body) = {
+  let firm(it) = context text(stroke: 0.22pt + text.fill, it)
+  show regex("[=+−÷%]"): firm
+  show regex("[a-z0-9\\-]+(\\.[a-z0-9\\-]+)+/[^\\s,;)”]*|\\d+/\\d+"): firm
+  body
+}
 #let hair = rgb(LOOK.css.line)
 #let soft = rgb(LOOK.css.soft)
 #let ok-bg = rgb(LOOK.css.at("ok-bg"))

@@ -23,7 +23,7 @@
 // The edition is in the foot of every page, because the sheets of a pack are separated. Change it whenever a page of the
 // pack changes. The first packs, of 30 December 2026, carry no edition: a sheet without one is from edition 1.
 // The foot is dark, so that a photocopy of a sheet still says which edition and which page it is.
-#let EDITION = [Edition 6, 31 December 2026]
+#let EDITION = [Edition 7, 31 December 2026]
 #let sheet-name = state("huat-trial-sheet", none)
 #let trial-book(m, body) = {
   set document(title: "HUAT, trial pack, " + m.title, author: "computing.sg")
@@ -31,7 +31,7 @@
     footer: context {
       let s = sheet-name.get()
       grid(columns: (1fr, auto), align: (left + horizon, right + horizon),
-        text(size: 8pt, fill: ink)[HUAT #sym.dot.c Trial pack #sym.dot.c #m.title#if s != none [ #sym.dot.c #s] #sym.dot.c #EDITION],
+        text(size: 8pt, fill: ink, weight: 600)[HUAT #sym.dot.c Trial pack #sym.dot.c #m.title#if s != none [ #sym.dot.c #s] #sym.dot.c #EDITION],
         text(size: 8pt, fill: ink, weight: 600)[Page #counter(page).get().first() of #counter(page).final().first()])
     })
   set text(font: body-font, size: 10.5pt, fill: ink, lang: "en", region: "gb", hyphenate: false, number-type: "lining")
@@ -39,6 +39,7 @@
   set list(marker: text(fill: edge, sym.bullet), indent: 0.2em, body-indent: 0.55em)
   set enum(indent: 0.2em, body-indent: 0.55em)
   show link: it => it
+  show: firm-marks
   circle-no.update(m.circle)
   book-kind.update("guide")
   body
@@ -70,7 +71,7 @@
   grid(columns: (auto, 1fr), column-gutter: 3mm, align: (left + horizon, left + horizon), text(weight: 600, label), ring(..options)))
 // A question, and the place to answer it.
 #let q(label, body, hint: none) = block(width: 100%, breakable: false, above: 1.15em, below: 0.4em, {
-  block(below: 0.6em, [#text(weight: 600, label)#if hint != none [ #text(fill: muted, hint)]])
+  block(below: 0.6em, [#text(weight: 600, label)#if hint != none [ #text(fill: quiet, hint)]])
   body
 })
 #let lines(n, height: 8.6mm) = wlines(n, height: height)
@@ -229,7 +230,7 @@
       ..plan.rows.map(r => (text(weight: 600, r.at(0)), text(size: 0.95em, r.at(1)), ..if hours { (align(center, r.at(plan.hours)),) } else { () },
         [], align(center, tick-box), align(center, tick-box), align(center, tick-box), [])).flatten())
   }
-  if plan.short != none { block(above: 0.9em, text(fill: muted)[The shorter plan: #plan.short]) }
+  if plan.short != none { block(above: 0.9em, text(fill: quiet)[The shorter plan: #plan.short]) }
   pagebreak()
 
   sheet-head(m, [As it happens], sheet: [Run sheet], sub: [This is the second page of the run sheet. Write on it during a session, or straight after, while you still have the words.])
@@ -322,7 +323,7 @@
     let label(x) = text(size: 0.72em, weight: 600, x)
     let row(k) = block(width: 100%, breakable: false, grid(columns: (auto, 1fr), column-gutter: 2.4mm, align: (left + horizon, left + horizon),
       two(small-box(width: 12mm, height: 6.6mm), small-box(width: 12mm, height: 6.6mm)),
-      { set par(leading: 0.45em); text(size: 0.95em, k); let n = note-of(k); if n != none { linebreak(); text(size: 0.8em, fill: muted, n) } }))
+      { set par(leading: 0.45em); text(size: 0.95em, k); let n = note-of(k); if n != none { linebreak(); text(size: 0.8em, weight: 600, fill: quiet, n) } }))
     let col(items) = stack(spacing: 2.8mm, grid(columns: (auto, 1fr), column-gutter: 2.4mm, two(label[Set], label[Finished]), []), ..items.map(row))
     grid(columns: (1fr, 1fr), column-gutter: 6mm, col(kept.slice(0, half)), col(kept.slice(half)))
   }

@@ -70,7 +70,7 @@
   set par(leading: 0.5em)
   grid(columns: (auto, 1fr), column-gutter: 3mm, row-gutter: 1.5mm, align: (right + horizon, left + horizon),
     ..src.split("\n").enumerate().map(((i, l)) => (
-      text(size: 0.72em, weight: if strong.contains(i + 1) { 800 } else { 400 }, fill: if strong.contains(i + 1) { edge } else { muted }, features: (), str(i + 1)),
+      text(size: 0.72em, weight: if strong.contains(i + 1) { 800 } else { 600 }, fill: if strong.contains(i + 1) { edge } else { quiet }, features: (), str(i + 1)),
       if l == "" { box(height: 0.72em) } else { raw(l) })).flatten())
 })
 // What a program printed.
@@ -93,9 +93,9 @@
 }
 // Words in a tinted box: a rule to keep, or a question to hold on to.
 #let boxed(body) = context block(width: 100%, radius: R, fill: tint(cc(), 30), stroke: 1.6pt + edge, inset: (x: 5mm, y: 3.6mm), { set par(leading: 0.6em); text(weight: 600, body) })
-#let hint(body) = text(size: 0.86em, fill: muted, body)
+#let hint(body) = text(size: 0.86em, fill: quiet, body)
 // Numbers that are made up for the story are said to be so, in small words.
-#let made-up(body) = text(size: 0.86em, fill: muted, body)
+#let made-up(body) = text(size: 0.86em, fill: quiet, body)
 
 // ---------- drawings ----------
 // A numbered list of entries in a row. The entry where a count stopped has a thick edge, and the entries with a place are tinted.
@@ -122,15 +122,19 @@
         place(line(start: (x(g), y(k)), end: (x(g + 1), y(k)), stroke: if k >= legs.len() - dashed { (paint: edge, thickness: 1.4pt, dash: (3.4pt, 2.4pt)) } else { 1.2pt + edge }))
       }
       if trace != none {
-        let pen = (paint: colour, thickness: 4.4pt, cap: "round")
+        let path = ()
         let top = 0mm
         for (k, g) in legs.enumerate() {
           let (a, b) = (trace.at(k), trace.at(k + 1))
-          place(line(start: (x(a), top), end: (x(a), y(k)), stroke: pen))
-          if a != b { place(line(start: (x(a), y(k)), end: (x(b), y(k)), stroke: pen)) }
+          path.push(((x(a), top), (x(a), y(k))))
+          if a != b { path.push(((x(a), y(k)), (x(b), y(k)))) }
           top = y(k)
         }
-        place(line(start: (x(trace.last()), top), end: (x(trace.last()), height), stroke: pen))
+        path.push(((x(trace.last()), top), (x(trace.last()), height)))
+        // The path is a band of the circle's colour with a dark edge. A copy in black and white drops the colour
+        // and keeps the edge, so the path is still a thick one.
+        for (from, to) in path { place(line(start: from, end: to, stroke: (paint: edge, thickness: 6.2pt, cap: "round"))) }
+        for (from, to) in path { place(line(start: from, end: to, stroke: (paint: colour, thickness: 4.4pt, cap: "round"))) }
         // the dark lines again, thin, so that the ladder still reads on top of the path
         for i in range(1, lines + 1) { place(line(start: (x(i), 0mm), end: (x(i), height), stroke: 0.6pt + edge)) }
         for (k, g) in legs.enumerate() { place(line(start: (x(g), y(k)), end: (x(g + 1), y(k)), stroke: if k >= legs.len() - dashed { (paint: edge, thickness: 0.9pt, dash: (3.4pt, 2.4pt)) } else { 0.6pt + edge })) }
@@ -197,7 +201,7 @@
   table(columns: widths, rows: (auto,) + (h,) * n, stroke: 0.8pt + edge, inset: (x: 2mm, y: 1.6mm), align: left + horizon,
     fill: (x, y) => if y == 0 { tint(colour, 55) } else { white },
     ..head.map(c => text(size: size, weight: 700, c)),
-    ..range(n).map(r => range(head.len()).map(c => { let v = cell(r, c); if v == none { [] } else { text(size: size, v) } })).flatten())
+    ..range(n).map(r => range(head.len()).map(c => { let v = cell(r, c); if v == none { [] } else { text(size: size, weight: 600, v) } })).flatten())
 }
 // Choices to ring, inside a line of words.
 #let rings(options, gap: 2mm) = options.map(o => box(inset: (x: 3mm, y: 1.7mm), radius: 6mm, stroke: 1pt + rule-colour, o)).join(h(gap))
@@ -836,7 +840,7 @@
   spread(
     kept-keys(),
     keep(title: "My evidence", stack(spacing: 2.5mm, ..kept-list.zip(where).map(((words, key)) => grid(columns: (auto, 1fr, auto), column-gutter: 0.6em, align: (left + horizon, left + horizon, right + horizon),
-      box(width: 1.3em, height: 1.3em, radius: 0.22em, stroke: 1.1pt + edge, fill: white), words, text(size: 0.8em, fill: muted, page-of("activities", key)))))),
+      box(width: 1.3em, height: 1.3em, radius: 0.22em, stroke: 1.1pt + edge, fill: white), words, text(size: 0.8em, weight: 600, fill: quiet, page-of("activities", key)))))),
     trusted[#reword(level, "This mission gives evidence for one thing a learner can be trusted to do by the end of Stage 10: s", "S")],
     { ask[My mentor’s sentence about what they saw:]; lines(2) },
     { ask(lab("evidence", "My sentence back to my mentor")); lines(2) })
@@ -1577,7 +1581,7 @@
   })
   par[So a class that wants a fair ladder draws many legs, and lets many hands draw them. The last question on #page-of("activities", "d9-ladder2") leads there: with four legs, line 1 can reach lot #LD.lines only if every leg carries it one step to the right. That is #num-word(LD.reach.four.ways) ladder in #LD.reach.four.of, and the table shows it as less than 1.]
   par[You need no visit and no partner school. Any five jobs and a board will do. One classmate's way of playing is not a whole country's, so let a learner who knows the game from home show how their family plays it.]
-  par(text(size: 0.92em, fill: muted)[The facts about the ladder game and about gawi-bawi-bo are from Wikipedia's articles “Ghost Leg” and “Rock paper scissors”. Those about the beacon are from NIST's release of 11 June 2025, and those about SHA-256 from Wikipedia's article “SHA-2”. They were checked on #CHECKED. The speed of a guesser on #area-pages("Cybersecurity", "d9-guess") of the Cybersecurity textbook is a supposition, and that page says so.])
+  par(text(size: 0.92em, fill: quiet)[The facts about the ladder game and about gawi-bawi-bo are from Wikipedia's articles “Ghost Leg” and “Rock paper scissors”. Those about the beacon are from NIST's release of 11 June 2025, and those about SHA-256 from Wikipedia's article “SHA-2”. They were checked on #CHECKED. The speed of a guesser on #area-pages("Cybersecurity", "d9-guess") of the Cybersecurity textbook is a supposition, and that page says so.])
 
   // ---- the rest of the site's mentor notes ----
   for title in ("Answers for Step 2", "With no devices", "Safety and permission", "Lessons to draw on", "Why it is built this way") {

@@ -36,7 +36,7 @@
     block(below: 0.6em, grid(columns: (auto, 1fr), column-gutter: 0.6em, align: (left + horizon, right + horizon),
       box(inset: (x: 0.7em, y: 0.28em), radius: 1em, fill: white, stroke: 0.9pt + edge,
         text(font: display, weight: 700, size: 0.76em, fill: edge)[#icon(LOOK.icons.keep, size: 1em, colour: edge) #h(0.15em) #if home.home == "outside" [You may have met this] else [You have met this]: #idea-name(key)]),
-      text(size: 0.76em, weight: 600, fill: muted, home-words(home))))
+      text(size: 0.76em, weight: 600, fill: quiet, home-words(home))))
     par(home.says)
     if ask != none { par(text(weight: 600, ask)) }
   })

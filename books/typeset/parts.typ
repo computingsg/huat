@@ -32,7 +32,7 @@
 #let no = box(width: 6.6mm, height: 6.6mm, align(center + horizon, text(size: 13pt, weight: 700, fill: muted, features: (), sym.times)))
 // A score, as a number with its words.
 #let score(label, n, of: 10, words: none) = box(inset: (x: 4mm, y: 3mm), radius: R, stroke: 1.1pt + edge, fill: white,
-  stack(spacing: 2.2mm, text(size: 0.66em, weight: 600, fill: muted, label), [#h-display(1.5em, str(n)) #h(0.15em) #text(size: 0.82em, if words == none [right out of #of] else { words })]))
+  stack(spacing: 2.2mm, text(size: 0.66em, weight: 600, fill: quiet, label), [#h-display(1.5em, str(n)) #h(0.15em) #text(size: 0.82em, if words == none [right out of #of] else { words })]))
 
 // ---------- a learner's page ----------
 // The mission's name where it starts in the Textbook, with its stage and its areas.
@@ -142,7 +142,7 @@
 #let answers(..rows) = g-table(([In the Activities book], [The answer, or what to listen for]), rows.pos(), (0.72fr, 1.4fr))
 // A worked example from the Textbook, in a frame.
 #let worked(body, label: [In the Textbook]) = block(width: 100%, breakable: false, above: 0.9em, below: 0.9em, radius: R, stroke: 0.9pt + hair, fill: white, inset: (x: 4mm, y: 3.4mm), {
-  text(size: 0.8em, weight: 700, tracking: 0.05em, fill: muted, upper(label))
+  text(size: 0.8em, weight: 700, tracking: 0.05em, fill: quiet, upper(label))
   v(1.6mm)
   body
 })
@@ -179,7 +179,7 @@
 #let prune(blocks, drop) = blocks.filter(b => not drop(b)).map(b => if "b" in b { let c = b; c.insert("b", prune(b.b, drop)); c } else { b })
 // A note that only the books have, beside the site's own words.
 #let in-books(body) = block(width: 100%, breakable: false, above: 0.8em, below: 0.9em, inset: (x: 3mm, y: 2mm), radius: 1.4mm, fill: mentor-grey, [#text(weight: 700)[In the books.] #body])
-#let part-label(body) = block(above: 1.2em, below: 0.5em, sticky: true, text(size: 0.86em, weight: 700, tracking: 0.05em, fill: muted, upper(body)))
+#let part-label(body) = block(above: 1.2em, below: 0.5em, sticky: true, text(size: 0.86em, weight: 700, tracking: 0.05em, fill: quiet, upper(body)))
 // The name of a block of the site: a card's title, the question of a choice inside a card with no title, or the heading inside a box.
 #let title-of(b) = {
   if b.t == "card" and b.title != "" { b.title }

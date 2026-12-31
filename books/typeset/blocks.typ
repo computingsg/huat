@@ -21,7 +21,7 @@
   grid(columns: (auto, 1fr, auto), column-gutter: 0.5em, align: (left + horizon, left + horizon, right + horizon),
     box(width: 1.7em, height: 1.7em, radius: 50%, fill: f, stroke: 0.9pt + edge, align(center + horizon, icon(d, size: 1em, colour: edge))),
     h-display(1.08em, name),
-    if note != none { text(size: 0.74em, fill: muted, weight: 600, note) })
+    if note != none { text(size: 0.74em, fill: quiet, weight: 600, note) })
 }
 #let headed(d, name, body, fill: none, note: none) = { if name != none { block(below: 0.7em, block-head(d, name, fill: fill, note: note)) }; body }
 
@@ -96,10 +96,14 @@
 #let not-yet(body) = block(width: 100%, radius: R, inset: (x: 3.6mm, y: 2.6mm), stroke: (paint: retry-ink, thickness: 1.2pt, dash: (4pt, 3pt)),
   grid(columns: (auto, 1fr), column-gutter: 0.6em, align: horizon, box(width: 1.5em, height: 1.5em, radius: 50%, fill: retry-bg, align(center + horizon, icon(LOOK.icons.retry, size: 0.95em, colour: retry-ink, weight: 2.6))), text(fill: retry-ink, weight: 600, body)))
 
-// Left out: plain and grey, with the line that the learner draws in the box. It is for work that the mentor did not set,
+// The lines, circles and outlines that a person writes on, ticks or rings are dark. A pale line is lost in a photocopy
+// set to black and white, and these pages are made to be copied.
+#let rule-colour = edge
+// Left out: plain, in a grey frame, with the line that the learner draws in the box. The small box, its line and the
+// words are dark, so that a copy in black and white keeps them. It is for work that the mentor did not set,
 // so that a learner on a shorter plan can finish the list truthfully.
 #let left-out(body) = block(width: 100%, radius: R, inset: (x: 3.6mm, y: 2.6mm), stroke: 1pt + muted,
-  grid(columns: (auto, 1fr), column-gutter: 0.6em, align: horizon, box(width: 1.5em, height: 1.5em, radius: 0.22em, stroke: 1.1pt + muted, fill: white, align(center + horizon, line(length: 0.8em, stroke: 1.5pt + muted))), text(fill: muted, weight: 600, body)))
+  grid(columns: (auto, 1fr), column-gutter: 0.6em, align: horizon, box(width: 1.5em, height: 1.5em, radius: 0.22em, stroke: 1.1pt + rule-colour, fill: white, align(center + horizon, line(length: 0.8em, stroke: 1.5pt + rule-colour))), text(fill: quiet, weight: 600, body)))
 // The three keys above a learner's list of evidence, the same in every Activities book.
 #let kept-keys() = { set text(size: 0.88em)
   grid(columns: (0.8fr, 1.2fr, 1.2fr), column-gutter: 3mm, align: horizon,
@@ -135,9 +139,6 @@
 
 // ---------- places to write ----------
 #let LINE = 12mm                                  // the height of one line of a young learner's writing
-// The lines, circles and outlines that a person writes on, ticks or rings are dark. A pale line is lost in a photocopy
-// set to black and white, and these pages are made to be copied.
-#let rule-colour = edge
 // One line to write on. With a label, the label sits before the line.
 #let wline(label: none, width: 1fr, height: LINE) = box(width: 100%, grid(columns: if label == none { (width,) } else { (auto, width) }, column-gutter: 0.6em, align: bottom,
   ..(if label == none { () } else { (box(inset: (bottom: 1.6mm), label),) }),
@@ -147,7 +148,7 @@
 // A box to write one number or draw one mark in.
 #let wbox(size: 13mm, body: none, stroke: 1.1pt + edge) = box(width: size, height: size, radius: 1.6mm, stroke: stroke, fill: white, baseline: 30%, if body != none { align(center + horizon, body) })
 // A space to draw in.
-#let wspace(height, label: none) = block(width: 100%, height: height, radius: R, stroke: (paint: rule-colour, thickness: 1pt, dash: (2pt, 3pt)), inset: 3mm, if label != none { text(size: 0.74em, fill: muted, label) })
+#let wspace(height, label: none) = block(width: 100%, height: height, radius: R, stroke: (paint: rule-colour, thickness: 1pt, dash: (2pt, 3pt)), inset: 3mm, if label != none { text(size: 0.74em, weight: 600, fill: quiet, label) })
 // A row of numbered boxes, in fives, for a tally of throws or rolls.
 // The numbers are small and dark. A pale number of this size is lost in a photocopy.
 // join draws an arrow from the last box of a row to the first box of the next row, so that the two are read as neighbours.

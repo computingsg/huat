@@ -71,9 +71,9 @@
 }
 // Words in a tinted box: a rule to keep, or a question to hold on to.
 #let boxed(body) = context block(width: 100%, radius: R, fill: tint(cc(), 30), stroke: 1.6pt + edge, inset: (x: 5mm, y: 3.6mm), { set par(leading: 0.6em); text(weight: 600, body) })
-#let hint(body) = text(size: 0.86em, fill: muted, body)
+#let hint(body) = text(size: 0.86em, fill: quiet, body)
 // Numbers that are made up for the story are said to be so, in small words.
-#let made-up(body) = text(size: 0.86em, fill: muted, body)
+#let made-up(body) = text(size: 0.86em, fill: quiet, body)
 
 // ---------- places to write ----------
 #let LH = 9mm
@@ -88,7 +88,7 @@
   table(columns: widths, rows: (auto,) + (h,) * n, stroke: 0.8pt + edge, inset: (x: 2mm, y: 1.6mm), align: left + horizon,
     fill: (x, y) => if y == 0 { tint(colour, 55) } else { white },
     ..head.map(c => text(size: size, weight: 700, c)),
-    ..range(n).map(r => range(head.len()).map(c => { let v = cell(r, c); if v == none { [] } else { text(size: size, v) } })).flatten())
+    ..range(n).map(r => range(head.len()).map(c => { let v = cell(r, c); if v == none { [] } else { text(size: size, weight: 600, v) } })).flatten())
 }
 // A sentence with boxes in it, spaced so that a pencil fits.
 #let fill-in(body) = block(above: 3mm, { set par(leading: 1.3em); body })
@@ -109,7 +109,7 @@
 // An arrow on a dial. q counts quarter turns from the right, turning to the left. none leaves the dial empty for a pencil.
 #let dial(q, size: 9mm) = box(width: size, height: size, baseline: 32%, {
   let c = size / 2
-  place(circle(radius: c, stroke: 0.7pt + hair, fill: white))
+  place(circle(radius: c, stroke: 0.9pt + rule-colour, fill: white))   // a learner draws an arrow in it, so the circle is dark, and thick enough for a copy of a copy
   place(dx: c - 0.45mm, dy: c - 0.45mm, circle(radius: 0.45mm, fill: muted))
   if q != none {
     let len = size * 0.4
@@ -153,7 +153,7 @@
   block(width: width, breakable: false, {
     grid(columns: (1fr,) * rows.len(), column-gutter: 0.6mm, align: center + bottom,
       ..rows.map(r => box(width: 100%, height: height, align(bottom, rect(width: 100%, height: calc.max(0.3mm, height * r.at(1) / most), fill: if r.at(1) > 0 { tint(colour, 85) } else { hair }, stroke: if r.at(1) > 0 { 0.8pt + edge } else { none })))),
-      ..rows.enumerate().map(((i, r)) => block(above: 1mm, text(size: 0.62em, weight: if r.at(1) > 0 { 700 } else { 400 }, fill: if r.at(1) > 0 { edge } else { muted }, features: (), if strong == none or strong.contains(i) { r.at(0) } else { [] }))))
+      ..rows.enumerate().map(((i, r)) => block(above: 1mm, text(size: 0.62em, weight: if r.at(1) > 0 { 700 } else { 600 }, fill: if r.at(1) > 0 { edge } else { quiet }, features: (), if strong == none or strong.contains(i) { r.at(0) } else { [] }))))
   })
 }
 
@@ -492,13 +492,13 @@
       on-site(m.name, "build-and-break", [#text(weight: 700)[On the site: #grow.title] #linebreak() #say(m, nth(inside(grow), "p", 1).x) Press the button that counts the multiplications, and copy the counts here.], size: 18mm)
       v(0.6mm)
       w-table(([Key length], [N], [Multiplications], [Times as many as for the key before], [For each extra bit]), L.len(), (auto, auto, 1fr, 1fr, 0.8fr),
-        cell: (r, c) => if c == 0 { [#L.at(r).bits bits] } else if c == 1 { text(features: (), group(L.at(r).n)) } else if r == 0 and c >= 3 { align(center, text(fill: muted)[none]) } else { none }, h: 7.4mm)
+        cell: (r, c) => if c == 0 { [#L.at(r).bits bits] } else if c == 1 { text(features: (), group(L.at(r).n)) } else if r == 0 and c >= 3 { align(center, text(fill: quiet)[none]) } else { none }, h: 7.4mm)
       block(above: 1.6mm, hint[Most of these keys are four bits apart, and the last two are two bits apart. For four bits, take the square root of “times as many” twice. For two bits, take it once.])
     }),
     build(title: "By hand: three small keys", {
       par[With no screen, count the powers of #W.check.a up to the first 1 for three small keys. You have the first count from #page-of("activities", "h11-check"). The third is long, so share it with a classmate.]
       w-table(([N], [Bits], [Powers of #W.check.a up to the first 1], [Times as many as for the key before]), BH.len(), (auto, auto, 1fr, 1fr),
-        cell: (r, c) => if c == 0 { [#BH.at(r).n = #BH.at(r).p × #BH.at(r).q] } else if c == 1 { [#BH.at(r).bits] } else if r == 0 and c == 3 { align(center, text(fill: muted)[none]) } else { none }, h: 7.4mm)
+        cell: (r, c) => if c == 0 { [#BH.at(r).n = #BH.at(r).p × #BH.at(r).q] } else if c == 1 { [#BH.at(r).bits] } else if r == 0 and c == 3 { align(center, text(fill: quiet)[none]) } else { none }, h: 7.4mm)
     }),
     { ask(plain(gq.label)); lines(3) },
     fill-in[On #page-of("activities", "h11-predict") I predicted #sbox(w: 18mm) times as many for each extra bit. I measured about #sbox(w: 18mm).],
@@ -833,7 +833,7 @@
   spread(
     kept-keys(),
     keep(title: "Tick each one when it is done", stack(spacing: 2.3mm, ..kept-list.zip(where).map(((words, key)) => grid(columns: (auto, 1fr, auto), column-gutter: 0.6em, align: (left + horizon, left + horizon, right + horizon),
-      box(width: 1.3em, height: 1.3em, radius: 0.22em, stroke: 1.1pt + edge, fill: white), words, text(size: 0.8em, fill: muted, page-of("activities", key)))))),
+      box(width: 1.3em, height: 1.3em, radius: 0.22em, stroke: 1.1pt + edge, fill: white), words, text(size: 0.8em, weight: 600, fill: quiet, page-of("activities", key)))))),
     trusted[#reword(level, "This mission gives evidence for one thing a learner can be trusted to do by the end of Stage 12: r", "R")],
     { ask[My mentor’s sentence about what they saw:]; lines(2) },
     { ask(lab("evidence", "My sentence back to my mentor")); lines(2) })
@@ -1702,7 +1702,7 @@
   par[The story carries three things for the mission. A cipher can hold for centuries and still be read in the end. A copy can leak with no codebreaking at all. And whoever can read a cipher gains by saying nothing, which the Cybersecurity textbook takes up on #area-pages("Cybersecurity", "h11-quiet").]
   par[The second page turns to the present. Scotland keeps what a household writes on its census form closed for #CS.years years, and the forms of #CS.taken were opened in #CS.opened. Wen adds what her grandmother keeps closed: one step of a recipe that is never written down. The last question asks what the learner's own family or community keeps closed. A learner may keep that answer to themselves.]
   par[One classmate's view is not a whole country's, and Isla says so herself. If a learner in your group knows Scotland, or knows another story of letters that were read long afterwards, let them tell it. You need no visitor: the two pages can be read aloud.]
-  par(text(size: 0.92em, fill: muted)[The letters were read by George Lasry, Norbert Biermann and Satoshi Tomokiyo, who published their work in February 2023. The facts here are from the reports of NPR and Smithsonian Magazine of 10 February 2023, from the British Library's account of the letter of #MY.replyYear, and from Wikipedia's article “Babington Plot”. Those about the census are from National Records of Scotland. They were checked on #CHECKED. The two proposals for Bitcoin in the Web3 textbook were read on #CHECKED-CHAIN, and both were drafts then.])
+  par(text(size: 0.92em, fill: quiet)[The letters were read by George Lasry, Norbert Biermann and Satoshi Tomokiyo, who published their work in February 2023. The facts here are from the reports of NPR and Smithsonian Magazine of 10 February 2023, from the British Library's account of the letter of #MY.replyYear, and from Wikipedia's article “Babington Plot”. Those about the census are from National Records of Scotland. They were checked on #CHECKED. The two proposals for Bitcoin in the Web3 textbook were read on #CHECKED-CHAIN, and both were drafts then.])
 
   // ---- the rest of the site's mentor notes ----
   g-head[The site's other notes for mentors]

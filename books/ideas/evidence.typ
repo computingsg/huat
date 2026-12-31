@@ -13,7 +13,7 @@
   context align(center, stack(dir: ltr, spacing: 4mm, ..luck.five.enumerate().map(((i, n)) => {
     let good = n >= 5
     box(width: 27mm, inset: (y: 4mm), radius: R, fill: if good { cc() } else { white }, stroke: (if good { 2.2pt } else { 1.1pt }) + edge,
-      align(center, stack(spacing: 2.2mm, text(size: 0.62em, weight: 700, fill: if good { edge } else { muted })[Game #(i + 1)], h-display(1.9em, str(n)), text(size: 0.66em, weight: 600)[right])))
+      align(center, stack(spacing: 2.2mm, text(size: 0.62em, weight: 700, fill: if good { edge } else { quiet })[Game #(i + 1)], h-display(1.9em, str(n)), text(size: 0.66em, weight: 600)[right])))
   })))
   v(1fr)
   par[By luck alone, about one game in #luck.fiveOrMore gets 5 or more right.]
@@ -59,10 +59,10 @@
   context {
     let colour = cc()
     let who(bought) = box(width: 15mm, height: 15mm, radius: 50%, fill: if bought { colour } else { white }, stroke: (if bought { 2pt } else { 1.1pt }) + edge,
-      align(center + horizon, if bought { icon(LOOK.icons.tick, size: 8mm, colour: edge, weight: 3) } else { text(size: 1.1em, weight: 700, fill: muted, features: (), sym.times) }))
+      align(center + horizon, if bought { icon(LOOK.icons.tick, size: 8mm, colour: edge, weight: 3) } else { text(size: 1.1em, weight: 700, fill: quiet, features: (), sym.times) }))
     align(center, stack(spacing: 2.6mm,
       stack(dir: ltr, spacing: 3mm, ..range(said).map(i => who(i < did))),
-      text(size: 0.72em, weight: 600, fill: muted)[A tick is a buyer who said yes and bought. A cross is one who said yes, and was not seen to buy.]))
+      text(size: 0.72em, weight: 600, fill: quiet)[A tick is a buyer who said yes and bought. A cross is one who said yes, and was not seen to buy.]))
   }
   v(1fr)
   grid(columns: (1fr, 1fr), column-gutter: 4mm,

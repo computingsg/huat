@@ -89,7 +89,9 @@
   set list(marker: text(fill: edge, sym.bullet), indent: 0.2em, body-indent: 0.55em)
   set enum(indent: 0.2em, body-indent: 0.55em)
   show link: it => it
-  show raw: set text(font: code-font, size: CODE-SIZE, features: ())
+  // Program text is semibold: in the regular weight, a copy of a copy loses = and the hyphen from a listing.
+  show raw: set text(font: code-font, size: CODE-SIZE, weight: 600, features: ())
+  show: firm-marks
   circle-no.update(circle)
   book-kind.update(kind)
   body
@@ -149,7 +151,9 @@
   set list(marker: text(fill: edge, sym.bullet), indent: 0.2em, body-indent: 0.55em)
   set enum(indent: 0.2em, body-indent: 0.55em)
   show link: it => it
-  show raw: set text(font: code-font, size: CODE-SIZE, features: ())
+  // Program text is semibold: in the regular weight, a copy of a copy loses = and the hyphen from a listing.
+  show raw: set text(font: code-font, size: CODE-SIZE, weight: 600, features: ())
+  show: firm-marks
   circle-no.update(4)
   book-kind.update("textbook")
   body
@@ -168,7 +172,7 @@
 #let h-display(size, body, fill: edge, weight: 700) = text(font: display, size: size, weight: weight, fill: fill, body)
 // The title of a page, with an optional line above it.
 #let page-title(body, above: none) = block(below: 0.9em, {
-  if above != none { block(below: 0.45em, text(size: 0.62em, weight: 700, fill: muted, tracking: 0.06em, upper(above))) }
+  if above != none { block(below: 0.45em, text(size: 0.62em, weight: 700, fill: quiet, tracking: 0.06em, upper(above))) }
   par(leading: 0.5em, h-display(1.75em, body))
 })
 #let sub-title(body) = block(above: 1.2em, below: 0.6em, h-display(1.18em, body))

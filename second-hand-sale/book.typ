@@ -61,7 +61,7 @@
 }
 // Words in a tinted box: a question to ask, or a rule to keep.
 #let boxed(body) = context block(width: 100%, radius: R, fill: tint(cc(), 30), stroke: 1.6pt + edge, inset: (x: 5mm, y: 4mm), { set par(leading: 0.6em); text(weight: 600, body) })
-#let small-label(b) = text(size: 0.62em, weight: 600, fill: muted, b)
+#let small-label(b) = text(size: 0.62em, weight: 600, fill: quiet, b)
 #let row-label(b, width: 27mm) = box(width: width, align(right, par(leading: 0.4em, small-label(b))))
 
 // ---------- buyers and prices ----------
@@ -93,8 +93,8 @@
   (auto, 1.5fr, 1.35fr, auto, auto, auto), size: size, pad: pad)
 // The record: one line for each sale. A line that was written late says so. back is a thing that came back, as its own line.
 #let rec-table(lines, back: none, size: 0.86em, pad: 1.9mm) = l-table(([Receipt], [Thing], [Seller], [Price], [Paid by], [Code]),
-  lines.map(l => (num(l.n), [#l.item#if l.at("late", default: 0) == 1 [ #text(size: 0.86em, fill: muted)[(written late)]]], l.seller, num(l.price), pay-name(l), num(l.code)))
-    + if back == none { () } else { ((num(back.n), [#back.item #text(size: 0.86em, fill: muted)[(came back, line #back.of)]], back.seller, text(weight: 700, features: ())[#sym.minus #back.price], [Cash], num(back.code)),) },
+  lines.map(l => (num(l.n), [#l.item#if l.at("late", default: 0) == 1 [ #text(size: 0.86em, fill: quiet)[(written late)]]], l.seller, num(l.price), pay-name(l), num(l.code)))
+    + if back == none { () } else { ((num(back.n), [#back.item #text(size: 0.86em, fill: quiet)[(came back, line #back.of)]], back.seller, text(weight: 700, features: ())[#sym.minus #back.price], [Cash], num(back.code)),) },
   (auto, 1fr, auto, auto, auto, auto), size: size, pad: pad)
 // The codes on the sellers' paper above the codes of the record as it is now. differ lists the lines that do not agree.
 #let compare(paper, now, differ, names: ([The sellers' paper], [The record now])) = context grid(columns: (auto,) + (auto,) * paper.len(), column-gutter: 2mm, row-gutter: 2mm, align: (right + horizon,) + (center + horizon,) * paper.len(),
@@ -117,7 +117,7 @@
   grid(columns: (1fr, auto), row-gutter: 2.2mm, text(weight: 700)[Receipt #l.n], small-label[Seller #l.seller], l.item, num(l.price), [Paid by], pay-name(l), text(weight: 700)[Code], num(l.code))
 })
 // A question mark of the size of the tick and the cross: the team does not know.
-#let unknown = box(width: 6.6mm, height: 6.6mm, align(center + horizon, text(size: 13pt, weight: 700, fill: muted, features: ())[?]))
+#let unknown = box(width: 6.6mm, height: 6.6mm, align(center + horizon, text(size: 13pt, weight: 700, fill: quiet, features: ())[?]))
 // A take-away sum in three boxes: what is there, what is taken away, and what is left. Each box has an amount and a few words.
 #let take-away(parts) = context grid(columns: (1fr, auto, 1fr, auto, 1fr), column-gutter: 2.4mm, align: center + horizon,
   ..parts.enumerate().map(((i, (amount, what))) => (block(width: 100%, inset: (x: 2.4mm, y: 3mm), radius: R, fill: if i == 2 { tint(cc(), 30) } else { white }, stroke: 1.1pt + edge,
@@ -126,7 +126,7 @@
 // Who keeps a record, and what changed in it. For a diagram of one payment.
 #let records(rows) = grid(columns: (1fr, 1fr), column-gutter: 3.4mm, row-gutter: 3.4mm, ..rows.map(((who, what)) => block(width: 100%, height: 25mm, inset: (x: 3.6mm, y: 3mm), radius: R, fill: white, stroke: 1.1pt + edge, {
   set par(leading: 0.5em)
-  block(below: 0.55em, text(size: 0.64em, weight: 700, tracking: 0.04em, fill: muted, upper[Kept by #who]))
+  block(below: 0.55em, text(size: 0.64em, weight: 700, tracking: 0.04em, fill: quiet, upper[Kept by #who]))
   text(size: 0.86em, what)
 })))
 
@@ -440,7 +440,7 @@
   page-title[Two changes that cancel]
   spread(
     par[Adi tries to be clever. He takes #down.by off line #down.n, which is a sale of seller #down.seller. He adds #up.by to line #up.n, which is a sale of seller #up.seller.],
-    l-table(([Seller], [Before], [After Adi's changes]), two.sellers.map(s => (text(weight: 700, s.seller), num(s.before), if s.change == 0 { num(s.now) } else { [#num(s.now) #h(0.4em) #text(size: 0.9em, fill: muted)[#if s.change > 0 [more] else [less]]] }))
+    l-table(([Seller], [Before], [After Adi's changes]), two.sellers.map(s => (text(weight: 700, s.seller), num(s.before), if s.change == 0 { num(s.now) } else { [#num(s.now) #h(0.4em) #text(size: 0.9em, fill: quiet)[#if s.change > 0 [more] else [less]]] }))
       + ((text(weight: 700)[Total], num(P.total), num(two.total)),), (auto, 1fr, 1fr), size: 0.9em),
     par[The total is still #two.total. So a check of the total finds nothing wrong.],
     centre(compare(P.codes, two.lines.map(l => l.code), two.differ)),
@@ -738,10 +738,10 @@
 #let LH = 10mm
 #let lines(n) = wlines(n, height: LH)
 #let wl(label) = wline(label: label, height: LH)
-#let hint(body) = text(size: 0.86em, fill: muted, body)
+#let hint(body) = text(size: 0.86em, fill: quiet, body)
 // A box to write one number in, in a line of words. money prints a dollar sign in it.
 #let nbox(w: 16mm, money: false) = box(width: w, height: 9.6mm, radius: 1.5mm, stroke: 1.1pt + edge, fill: white, baseline: 32%,
-  if money { align(left + horizon, pad(left: 1.6mm, text(size: 0.84em, fill: muted, "$"))) })
+  if money { align(left + horizon, pad(left: 1.6mm, text(size: 0.84em, fill: quiet, "$"))) })
 // A short line to write a word on, in a line of words.
 #let gap(w) = box(width: w, height: 0.9em, stroke: (bottom: 0.9pt + edge))
 // A table to write in: a head row, then rows of empty cells. cell says what is already printed in a cell, if anything.
@@ -750,7 +750,7 @@
   table(columns: widths, rows: (auto,) + (h,) * n, stroke: 0.8pt + edge, inset: (x: 2mm, y: 1.7mm), align: left + horizon,
     fill: (x, y) => if y == 0 { tint(colour, 55) } else { white },
     ..head.map(c => text(size: size, weight: 700, c)),
-    ..range(n).map(r => range(head.len()).map(c => { let v = cell(r, c); if v == none { [] } else { text(size: size, v) } })).flatten())
+    ..range(n).map(r => range(head.len()).map(c => { let v = cell(r, c); if v == none { [] } else { text(size: size, weight: 600, v) } })).flatten())
 }
 // A row of empty boxes, for prices in order.
 #let row-of(n) = layout(size => {
@@ -1219,7 +1219,7 @@
   spread(
     kept-keys(),
     keep(title: "Our evidence", stack(spacing: 2.7mm, ..read-on.zip(where).map(((words, key)) => grid(columns: (auto, 1fr, auto), column-gutter: 0.6em, align: (left + horizon, left + horizon, right + horizon),
-      box(width: 1.3em, height: 1.3em, radius: 0.22em, stroke: 1.1pt + edge, fill: white), words, text(size: 0.8em, fill: muted, page-of("activities", key)))))),
+      box(width: 1.3em, height: 1.3em, radius: 0.22em, stroke: 1.1pt + edge, fill: white), words, text(size: 0.8em, weight: 600, fill: quiet, page-of("activities", key)))))),
     { ask[Our mentor's sentence about what they saw:]; lines(2) },
     { ask(lab("evidence", "Our sentence back to our mentor")); lines(2) })
 }
@@ -1362,13 +1362,13 @@
       mentor(title: "Keep the twist a secret")[The learner's books name no twist before Step 5. The Textbook stops on #page-of("textbook", "shs-twist"), and tells the twist that its team was given on #page-of("textbook", "shs-team-twist"). The Activities book names none at all. So give the twist yourself, and open #page-of("textbook", "shs-team-twist") together afterwards.]
       show-blocks(m, inside(mc("The twist")), key: "mentor")
       par[The first twist can be given after the sale, as in the Textbook. The second can only be given while the sale is running. The third is a rehearsal, so give it before the day.]
-      block(above: 1.2em, below: 0.5em, sticky: true, text(size: 0.86em, weight: 700, tracking: 0.05em, fill: muted, upper[What the learner sees]))
+      block(above: 1.2em, below: 0.5em, sticky: true, text(size: 0.86em, weight: 700, tracking: 0.05em, fill: quiet, upper[What the learner sees]))
     }
     for b in view(m, key).filter(b => b.t != "stephead") {
       if b.t == "parts" {
         for part in b.parts {
           let w = parts.at(part.name)
-          block(above: 1.2em, below: 0.5em, sticky: true, text(size: 0.86em, weight: 700, tracking: 0.05em, fill: muted, upper[Part: #part.name]))
+          block(above: 1.2em, below: 0.5em, sticky: true, text(size: 0.86em, weight: 700, tracking: 0.05em, fill: quiet, upper[Part: #part.name]))
           pages-line(pages-of("textbook", w.at(0), last: w.at(1)), pages-of("activities", w.at(2), last: w.at(3)))
           shown(part.b, key)
         }
@@ -1430,7 +1430,7 @@
   par[The class holds the two markets side by side. On Fenna's blanket a buyer may bargain, no record is kept, and she keeps what she sells. At the class sale there is one marked price for everyone, a record with codes, and money that is shared as agreed. Wen and Adi then show Fenna Share-A-Textbook, a project in Singapore that has passed used textbooks on, free, since 1983.]
   par[Neither market is the fairer one. Each is fair because the people who take part know its rules before they start. Fenna speaks for herself and her town, and says that her cousin never bargains. Keep to that when you teach it: one family's custom is not a whole country's.]
   par[In the Activities book, each learner then asks someone older, at home or in their block, about a market that they knew. A market from a learner's own family is the better choice for your group. Ask the same four things of each one: how prices are set, what record is kept, where the money goes, and who knows the rules.]
-  par(text(size: 0.92em, fill: muted)[The facts about King's Day are from the Dutch government's page on the holiday, from the pages of I amsterdam and of the city of Utrecht, from a press release of the Dutch Chamber of Commerce (14 April 2026) and from Rabobank's page for parents. Those about Share-A-Textbook are from FairPrice Group's page and from an article by the union HSEU (28 November 2025). They were checked on 30 December 2026.])
+  par(text(size: 0.92em, fill: quiet)[The facts about King's Day are from the Dutch government's page on the holiday, from the pages of I amsterdam and of the city of Utrecht, from a press release of the Dutch Chamber of Commerce (14 April 2026) and from Rabobank's page for parents. Those about Share-A-Textbook are from FairPrice Group's page and from an article by the union HSEU (28 November 2025). They were checked on 30 December 2026.])
 
   // ---- the rest of the site's mentor notes ----
   for title in ("With no devices", "Safety and permission", "Lessons to draw on", "Why it is built this way") {

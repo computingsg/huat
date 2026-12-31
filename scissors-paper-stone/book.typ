@@ -22,14 +22,14 @@
   let part = codes.slice(r * per, calc.min(codes.len(), (r + 1) * per))
   let last = ask and (r + 1) * per >= codes.len()
   let cells = part.enumerate().map(((i, c)) => cellbox(if c == none { none } else { mv(c, size: size * 0.5) }, size, n: if numbers { r * per + i + 1 }, fill: fill(r * per + i), strong: strong(r * per + i)))
-  if last { cells.push(cellbox(text(size: size * 0.62, weight: 700, fill: muted, features: (), "?"), size, dashed: true)) }
+  if last { cells.push(cellbox(text(size: size * 0.62, weight: 700, fill: quiet, features: (), "?"), size, dashed: true)) }
   grid(columns: (size,) * cells.len(), column-gutter: gutters(cells.len()), ..cells)
 }))
 // Rounds of a game in rows that line up: what was thrown, what was guessed, and whether the guess was right.
 #let rounds(rows, size: 12mm) = {
   let n = rows.first().at(1).len()
   grid(columns: (auto,) + (size,) * n, column-gutter: (3mm,) + gutters(n), row-gutter: 2mm, align: (right + horizon,) + (center + horizon,) * n,
-    ..rows.enumerate().map(((r, row)) => (box(width: 23mm, align(right, par(leading: 0.4em, text(size: 0.6em, weight: 600, fill: muted, row.at(0))))),)
+    ..rows.enumerate().map(((r, row)) => (box(width: 23mm, align(right, par(leading: 0.4em, text(size: 0.6em, weight: 600, fill: quiet, row.at(0))))),)
       + row.at(1).enumerate().map(((i, it)) => if type(it) == str { cellbox(mv(it, size: size * 0.5), size, n: if r == 0 { i + 1 }) } else { it })).flatten())
 }
 #let right-row(guesses, throws) = guesses.zip(throws).map(((g, t)) => if g == t { yes } else { no })
@@ -78,7 +78,7 @@
   context grid(columns: (auto, width, auto), column-gutter: 2.4mm, row-gutter: 2.2mm, align: (center + horizon, left + horizon, left + horizon),
     ..CODES.map(c => (mv(c, size: 6mm),
       box(width: width, height: 7mm, radius: 1.2mm, stroke: 0.8pt + hair, align(left, rect(width: counts.at(c) / most * 100%, height: 100%, radius: 1.2mm, fill: cc(), stroke: 1pt + edge))),
-      [#text(weight: 700, features: (), group(counts.at(c)))#if word and single and counts.at(c) == most [ #text(size: 0.68em, weight: 600, fill: muted)[most]]])).flatten())
+      [#text(weight: 700, features: (), group(counts.at(c)))#if word and single and counts.at(c) == most [ #text(size: 0.68em, weight: 600, fill: quiet)[most]]])).flatten())
 }
 // A guess card: one move, drawn large, with its name.
 #let guess-card(code, w: 30mm, name: true) = box(width: w, height: w * 1.3, radius: 3mm, stroke: 1.3pt + edge, fill: white,
@@ -217,7 +217,7 @@
     context card(inset: 5mm, {
       centre(strip(ex, size: 11.4mm, per: 11, numbers: false, ask: true, strong: i => ex.at(i) == F.example.last, fill: i => if i > 0 and ex.at(i - 1) == F.example.last { cc() } else { white }))
       v(1mm)
-      centre(text(size: 0.62em, fill: muted, weight: 600)[A thick edge: #NAME.at(F.example.last). A filled box: what came after it.])
+      centre(text(size: 0.62em, fill: quiet, weight: 600)[A thick edge: #NAME.at(F.example.last). A filled box: what came after it.])
       v(1.5mm)
       lines-of(ways.at(2))
     }),
@@ -281,10 +281,10 @@
     { par[On another day, Adi tests his chart on ten new rounds.]; par(say(m, site-line(m, "build-and-break", "Use new rounds", part: "Test").x)) },
     { centre(rounds((([Wen threw], W.test.throws), ([The chart guessed], W.test.guesses), ([Right?], right-row(W.test.guesses, W.test.throws))), size: ROUND))
       v(1mm)
-      centre(text(size: 0.62em, fill: muted, weight: 600)[Round 1 has no throw before it, so Adi uses his starting guess.]) },
+      centre(text(size: 0.62em, fill: quiet, weight: 600)[Round 1 has no throw before it, so Adi uses his starting guess.]) },
     { centre(stack(dir: ltr, spacing: 8mm, score([The chart], W.test.chart), score([The favourite: always #NAME.at(W.favourite)], W.test.favourite)))
       v(1mm)
-      centre(text(size: 0.62em, fill: muted, weight: 600)[Both scores are for the same ten throws. #cap(NAME.at(W.favourite)) is in #W.test.favourite of the ten boxes.]) },
+      centre(text(size: 0.62em, fill: quiet, weight: 600)[Both scores are for the same ten throws. #cap(NAME.at(W.favourite)) is in #W.test.favourite of the ten boxes.]) },
     { says("adi", face: "happy", size: FACE)[#W.test.chart right! My chart works.]; says("wen", face: "doubtful", side: "right", size: FACE)[Or were you lucky?] },
     foot: your-turn("sps-test"))
   pagebreak()
@@ -376,7 +376,7 @@
     { par[The cousins play a game called suit. It has three moves too.]
       v(1mm)
       grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm, ..(([Thumb], [the elephant]), ([First finger], [the person]), ([Little finger], [the ant])).map(((f, w)) =>
-        box(width: 100%, inset: 3.6mm, radius: R, stroke: 1.1pt + edge, fill: white, align(center, stack(spacing: 2.6mm, text(size: 0.68em, weight: 600, fill: muted, f), text(weight: 700, w)))))) },
+        box(width: 100%, inset: 3.6mm, radius: R, stroke: 1.1pt + edge, fill: white, align(center, stack(spacing: 2.6mm, text(size: 0.68em, weight: 600, fill: quiet, f), text(weight: 700, w)))))) },
     par[The elephant beats the person. The person beats the ant. The ant beats the elephant: it runs up the trunk and tickles.])
   pagebreak()
 
@@ -415,7 +415,7 @@
 // =====================================================================================================================
 // Ten or twenty empty boxes in rows that line up, each row with its label.
 #let blank-rounds(labels, n: 10, size: 11.4mm, small: ()) = grid(columns: (auto,) + (size,) * n, column-gutter: (3mm,) + gutters(n), row-gutter: 2.2mm, align: (right + horizon,) + (center + horizon,) * n,
-  ..labels.enumerate().map(((r, l)) => (box(width: 22mm, align(right, par(leading: 0.4em, text(size: 0.7em, weight: 600, fill: muted, l)))),)
+  ..labels.enumerate().map(((r, l)) => (box(width: 22mm, align(right, par(leading: 0.4em, text(size: 0.7em, weight: 600, fill: quiet, l)))),)
     + range(n).map(i => if small.contains(r) { box(width: size * 0.7, height: size * 0.7, radius: 50%, stroke: 1.1pt + rule-colour, fill: white) } else { cellbox(none, size, n: if r == 0 { i + 1 }) })).flatten())
 #let mark-choices = choices(CODES.map(c => [#mv(c, size: 0.9em) #h(0.25em) #cap(NAME.at(c))]))
 #let radio-options(key, starts, part: none) = radio-options-of(m, key, starts, part: part)
@@ -437,7 +437,7 @@
       tick-line[I asked. My partner said yes.]
     }),
     card(title: [My partner is], {
-      par(text(fill: muted)[Ring one. You do not need to write a name.])
+      par(text(fill: quiet)[Ring one. You do not need to write a name.])
       choices(all-blocks(asking.b).find(b => b.t == "pick").options.map(o => o.replace("A ", "a ").replace("An ", "an ")))
     }),
     mebi-asks(size: 26mm, ASK.refuse))
@@ -538,7 +538,7 @@
       v(1mm)
       centre(blank-rounds(([My partner threw], [My chart], [My other way]), small: (1, 2)))
       v(0.6mm)
-      centre(text(size: 0.7em, weight: 600, fill: muted)[Tick each right guess.])
+      centre(text(size: 0.7em, weight: 600, fill: quiet)[Tick each right guess.])
     }),
     // The first score, on page 4, came from other throws. Two ways are compared fairly on the same ten, so the child scores a
     // second way here. A card that slides along the row keeps the next throw out of sight, as it was in the real rounds.
@@ -667,7 +667,7 @@
   spread(
     kept-keys(),
     keep(title: "My evidence", stack(spacing: 3.2mm, ..kept.map(((words, key, last)) => grid(columns: (auto, 1fr, auto), column-gutter: 0.6em, align: (left + horizon, left + horizon, right + horizon),
-      box(width: 1.3em, height: 1.3em, radius: 0.22em, stroke: 1.1pt + edge, fill: white), words, text(size: 0.8em, fill: muted, pages-of("activities", key, last: last)))))),
+      box(width: 1.3em, height: 1.3em, radius: 0.22em, stroke: 1.1pt + edge, fill: white), words, text(size: 0.8em, weight: 600, fill: quiet, pages-of("activities", key, last: last)))))),
     { ask[My mentor's sentence about what they saw:]; wlines(2) },
     { ask[My sentence back:]; wlines(2) })
 }
@@ -758,7 +758,7 @@
     for b in blocks {
       if b.t == "parts" {
         for part in b.parts {
-          block(above: 1.2em, below: 0.5em, sticky: true, text(size: 0.86em, weight: 700, tracking: 0.05em, fill: muted, upper[Part: #part.name]))
+          block(above: 1.2em, below: 0.5em, sticky: true, text(size: 0.86em, weight: 700, tracking: 0.05em, fill: quiet, upper[Part: #part.name]))
           show-blocks(m, part.b, key: key, skip: SKIP)
         }
       } else { show-blocks(m, (b,), key: key, skip: SKIP) }

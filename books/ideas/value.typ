@@ -30,8 +30,8 @@
       place(dx: b * w, dy: 19.4mm, line(angle: 90deg, length: 2.4mm, stroke: 1.2pt + edge))
       place(dx: a * w - 26mm, dy: 0mm, box(width: 52mm, align(center, lab[The least that the seller will take])))
       place(dx: b * w - 26mm, dy: 22.4mm, box(width: 52mm, align(center, lab[The most that the buyer will pay])))
-      place(dx: 0mm, dy: 18.4mm, text(size: 0.66em, fill: muted)[less money])
-      place(dx: w - 21mm, dy: 7.6mm, box(width: 21mm, align(right, text(size: 0.66em, fill: muted)[more money])))
+      place(dx: 0mm, dy: 18.4mm, text(size: 0.66em, weight: 600, fill: quiet)[less money])
+      place(dx: w - 21mm, dy: 7.6mm, box(width: 21mm, align(right, text(size: 0.66em, weight: 600, fill: quiet)[more money])))
     }))
   }
   v(1fr)

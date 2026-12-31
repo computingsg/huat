@@ -114,7 +114,7 @@
     if skip.contains(w) { continue }
     if b.t == "p" {
       let k = b.at("k", default: "")
-      if k == "hint" { block(text(fill: muted, size: 0.95em, say(m, b.x))) }
+      if k == "hint" { block(text(fill: quiet, size: 0.95em, say(m, b.x))) }
       else if k == "out" { block(inset: (left: 3mm, y: 1.6mm, right: 3mm), stroke: (left: 2.4pt + edge), fill: soft, radius: (right: 2mm), say(m, b.x)) }
       // a book may mark a line that must stay on the page of the block after it, such as a question above its answers
       else if k == "with-next" { context block(sticky: true, above: par.spacing, below: par.spacing, say(m, b.x)) }
@@ -126,10 +126,10 @@
       if whole > 0 and items.len() <= whole and b.i.all(i => "x" in i) { block(breakable: false, width: 100%, it) } else { it }
     }
     else if b.t == "table" { site-table(m, b) }
-    else if b.t == "field" { block(grid(columns: (auto, 1fr), column-gutter: 0.5em, icon(LOOK.steps.at("think-first"), size: 0.95em, colour: muted), [#say(m, b.label)#if "hint" in b [ #text(fill: muted, b.hint)]])) }
+    else if b.t == "field" { block(grid(columns: (auto, 1fr), column-gutter: 0.5em, icon(LOOK.steps.at("think-first"), size: 0.95em, colour: muted), [#say(m, b.label)#if "hint" in b [ #text(fill: quiet, b.hint)]])) }
     else if b.t == "tick" { tick-line(say(m, b.x)) }
-    else if b.t == "pick" { block[#say(m, b.label): #text(fill: muted, b.options.join(" / "))] }
-    else if b.t == "radios" { block[#say(m, b.legend) #linebreak() #text(fill: muted, b.options.map(o => plain(o)).join(" / "))] }
+    else if b.t == "pick" { block[#say(m, b.label): #text(fill: quiet, b.options.join(" / "))] }
+    else if b.t == "radios" { block[#say(m, b.legend) #linebreak() #text(fill: quiet, b.options.map(o => plain(o)).join(" / "))] }
     else if b.t == "throws" { if m.throws != none { block((m.throws)(b.m)) } else { block(b.m.join(", ")) } }
     else if b.t == "card" {
       let rest = inside(b)

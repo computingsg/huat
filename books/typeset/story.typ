@@ -80,4 +80,4 @@
 }
 // A white card with a small label above what it holds, for a diagram.
 #let labelled(label, body, width: auto) = box(width: width, inset: 3.2mm, radius: R, fill: white, stroke: 1.1pt + edge,
-  align(center, stack(spacing: 2.6mm, text(size: 0.66em, weight: 700, fill: muted, label), body)))
+  align(center, stack(spacing: 2.6mm, text(size: 0.66em, weight: 700, fill: quiet, label), body)))

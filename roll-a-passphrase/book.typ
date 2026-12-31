@@ -169,7 +169,7 @@
     set text(size: 0.92em)
     grid(columns: (auto, 1fr, auto), column-gutter: 4mm, row-gutter: 2.6mm, align: (right + horizon, left + horizon, left + horizon),
       ..items.map(((n, word, found)) => if n == none { ([], stack(spacing: 1mm, ..range(3).map(_ => circle(radius: 0.5mm, fill: muted))), []) }
-        else { (text(fill: muted, features: (), [Try #n]), if found { box(inset: (x: 2.4mm, y: 1.2mm), radius: 1.2mm, fill: colour, stroke: 1pt + edge, text(weight: 700, word)) } else { word }, if found { text(size: 0.9em, weight: 600)[Found.] } else { [] }) }).flatten())
+        else { (text(fill: quiet, features: (), [Try #n]), if found { box(inset: (x: 2.4mm, y: 1.2mm), radius: 1.2mm, fill: colour, stroke: 1pt + edge, text(weight: 700, word)) } else { word }, if found { text(size: 0.9em, weight: 600)[Found.] } else { [] }) }).flatten())
   })
 }
 
@@ -376,7 +376,7 @@
     checks-table((([Wen's numbers], one), ([The real die], die)), size: 1.18em, bars: 17mm, barw: 5.6mm),
     from-stage-1(),
     par(told("build-and-break", "A fair die gives the same number twice", part: "Spot")),
-    par(text(size: 0.86em, fill: muted, told("build-and-break", "Twenty numbers make a small test", part: "Spot"))),
+    par(text(size: 0.86em, fill: quiet, told("build-and-break", "Twenty numbers make a small test", part: "Spot"))),
     mebi-asks(ASK.even),
     foot: your-turn("rap-checks"))
   pagebreak()
@@ -570,7 +570,7 @@
   spread(
     par[#F.chart.size × #F.chart.size = #S.at(1).count. Each extra word multiplies the count by #F.chart.size.],
     l-table(([Words], [Different passphrases], [Time for a person to try them all, at 1 try a second]),
-      S.map(r => (num(r.words), [#r.say#if r.say != r.count [ #linebreak() #text(size: 0.8em, fill: muted, features: (), r.count)]], r.person)), (auto, 1fr, 1fr)),
+      S.map(r => (num(r.words), [#r.say#if r.say != r.count [ #linebreak() #text(size: 0.8em, fill: quiet, features: (), r.count)]], r.person)), (auto, 1fr, 1fr)),
     par(told("build-and-break", "On average, the attacker finds", part: "Count")),
     card(title: [Look closer], par[#F.chart.size = 6 × 6 × 6. A word from this chart takes three rolls, and every roll multiplies the count by 6.]))
   pagebreak()
@@ -779,11 +779,11 @@
 #let LH = 10.5mm
 #let lines(n) = wlines(n, height: LH)
 #let wl(label) = wline(label: label, height: LH)
-#let hint(body) = text(size: 0.86em, fill: muted, body)
+#let hint(body) = text(size: 0.86em, fill: quiet, body)
 // Twenty numbered boxes in two rows of ten, to write rolls in.
 #let twenty() = centre(box(width: 150mm, slots(20, size: 13.4mm)))
 // The six numbers of a die above six boxes to write in.
-#let six-heads(size: 12mm) = grid(columns: (size,) * 6, column-gutter: 1.6mm, align: center, ..range(1, 7).map(v => text(size: 0.74em, weight: 700, fill: muted, features: (), str(v))))
+#let six-heads(size: 12mm) = grid(columns: (size,) * 6, column-gutter: 1.6mm, align: center, ..range(1, 7).map(v => text(size: 0.74em, weight: 700, fill: quiet, features: (), str(v))))
 #let six-boxes(size: 12mm) = grid(columns: (size,) * 6, column-gutter: 1.6mm, ..range(6).map(_ => wbox(size: size)))
 // Six wide boxes for tally marks, one for each number of a die.
 #let tally-boxes(h: 14mm) = grid(columns: (1fr,) * 6, column-gutter: 1.8mm,
@@ -1239,7 +1239,7 @@
   spread(
     kept-keys(),
     keep(title: "My evidence", stack(spacing: 3mm, ..kept.map(((words, key)) => grid(columns: (auto, 1fr, auto), column-gutter: 0.6em, align: (left + horizon, left + horizon, right + horizon),
-      box(width: 1.3em, height: 1.3em, radius: 0.22em, stroke: 1.1pt + edge, fill: white), words, text(size: 0.8em, fill: muted, page-of("activities", key)))))),
+      box(width: 1.3em, height: 1.3em, radius: 0.22em, stroke: 1.1pt + edge, fill: white), words, text(size: 0.8em, weight: 600, fill: quiet, page-of("activities", key)))))),
     { ask[My mentor's sentence about what they saw:]; lines(2) },
     { ask(label("evidence", "My sentence back")); lines(2) })
 }
@@ -1362,14 +1362,14 @@
     if key == "twist" {
       mentor(title: "Keep the twist a secret")[The learner's books name no twist before Step 5. The Textbook stops on #page-of("textbook", "rap-twist"), and tells the twist that Wen was given on #page-of("textbook", "rap-wen-twist"). The Activities book names none at all. So give the twist yourself, and open #page-of("textbook", "rap-wen-twist") together afterwards.]
       show-blocks(m, inside(mc("The twist")), key: "mentor")
-      block(above: 1.2em, below: 0.5em, sticky: true, text(size: 0.86em, weight: 700, tracking: 0.05em, fill: muted, upper[What the learner sees]))
+      block(above: 1.2em, below: 0.5em, sticky: true, text(size: 0.86em, weight: 700, tracking: 0.05em, fill: quiet, upper[What the learner sees]))
     }
     let blocks = view(m, key).filter(b => b.t != "stephead")
     for b in blocks {
       if b.t == "parts" {
         for part in b.parts {
           let w = parts.at(part.name)
-          block(above: 1.2em, below: 0.5em, sticky: true, text(size: 0.86em, weight: 700, tracking: 0.05em, fill: muted, upper[Part: #part.name]))
+          block(above: 1.2em, below: 0.5em, sticky: true, text(size: 0.86em, weight: 700, tracking: 0.05em, fill: quiet, upper[Part: #part.name]))
           pages-line(pages-of("textbook", w.at(0), last: w.at(1)), pages-of("activities", w.at(2), last: w.at(3)))
           for x in unpack(prune(part.b, drop)) {
             show-blocks(m, (x,), key: key, skip: SKIP)
@@ -1438,7 +1438,7 @@
     Y.results.enumerate().map(((i, r)) => (text(weight: 600, r.name), [#if r.flat == 0 [none] else [#r.flat]], [#r.ways], [about #Y.coin.at(i)])), (auto, auto, auto, 1fr)))
   par[Real yut sticks are not coins. One side is flat and the other is round, so the two sides need not be equally likely. A paper on the game takes the chance of a flat side to be about 6 in 10, and does not measure it (Park, Sim, Jo and Kim, 2013, arXiv:1305.2833). The learner's books give no figure. The learner counts.]
   par[Ask your learners which games of chance their own families play at festivals, and who taught them. A game from a learner's own family is the better choice. The point is the same with any of them: before a thing chooses a secret, test whether it chooses fairly.]
-  par(text(size: 0.92em, fill: muted)[The facts about yut and Seollal on these pages are from Wikipedia's articles Yunnori and Korean New Year, and from the paper above. They were checked on 30 December 2026.])
+  par(text(size: 0.92em, fill: quiet)[The facts about yut and Seollal on these pages are from Wikipedia's articles Yunnori and Korean New Year, and from the paper above. They were checked on 30 December 2026.])
 
   // ---- the rest of the site's mentor notes ----
   for title in ("Answers", "With no devices", "Safety and permission", "Lessons to draw on", "Why it is built this way") {

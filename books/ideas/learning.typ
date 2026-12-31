@@ -15,7 +15,7 @@
   align(center, grid(columns: 5, column-gutter: 2.4mm, row-gutter: 1.4mm, align: center + horizon,
     [], [], if last != none { stack(spacing: 1.4mm, labelled([Wen just threw], last), arrow(length: 7mm, down: true)) }, [], [],
     labelled([20 examples], examples), arrow(length: 8mm), labelled([What the chart learned], learned), arrow(length: 8mm), labelled([Next guess], guess)))
-  if note != none { v(2mm); align(center, text(size: 0.62em, fill: muted, weight: 600, note)) }
+  if note != none { v(2mm); align(center, text(size: 0.62em, fill: quiet, weight: 600, note)) }
   v(1fr)
   par[A machine can learn this way too. What it learns can be wrong, so we test it.]
   v(1fr)
