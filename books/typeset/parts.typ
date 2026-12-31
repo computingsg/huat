@@ -20,9 +20,11 @@
 // ---------- small drawings ----------
 // A box for one thing in a row: a throw, a roll, a guess. n is its small number, in the corner.
 // The number is dark, because a pale number of this size is lost in a photocopy.
-#let cellbox(body, size, fill: white, n: none, strong: false, dashed: false) = box(width: size, height: size, radius: 1.5mm, fill: fill,
+#let cellbox(body, size, fill: white, n: none, strong: false, dashed: false, dot: false) = box(width: size, height: size, radius: 1.5mm, fill: fill,
   stroke: if dashed { (paint: edge, thickness: 1.1pt, dash: (3pt, 2.4pt)) } else { (if strong { 2.2pt } else { 1.1pt }) + edge }, {
   if n != none { place(top + left, dx: 0.8mm, dy: 0.6mm, text(size: 7pt, weight: 600, fill: ink, features: (), str(n))) }
+  // a dot in the corner marks a box that is also filled: a black and white copy turns the fill white and keeps the dot
+  if dot { place(top + right, dx: -1.1mm, dy: 1.1mm, circle(radius: 0.8mm, fill: edge)) }
   if body != none { align(center + horizon, body) }
 })
 // The gaps in a row of boxes: a wider one after every fifth box.

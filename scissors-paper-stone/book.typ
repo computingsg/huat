@@ -18,10 +18,11 @@
   else { box(inset: (x: size * 0.09), baseline: 16%, box(width: size, height: size, radius: 50%, stroke: size * 0.15 + colour)) }
 }
 // A row of throws in boxes, in fives. fill and strong pick out some boxes; ask adds an empty box at the end.
-#let strip(codes, size: 12mm, per: 10, numbers: true, fill: i => white, strong: i => false, ask: false) = stack(spacing: 2.2mm, ..range(calc.ceil(codes.len() / per)).map(r => {
+// dot puts a dot in a box's corner. A box that the words point at by its fill needs one, because a copy turns the fill white.
+#let strip(codes, size: 12mm, per: 10, numbers: true, fill: i => white, strong: i => false, dot: i => false, ask: false) = stack(spacing: 2.2mm, ..range(calc.ceil(codes.len() / per)).map(r => {
   let part = codes.slice(r * per, calc.min(codes.len(), (r + 1) * per))
   let last = ask and (r + 1) * per >= codes.len()
-  let cells = part.enumerate().map(((i, c)) => cellbox(if c == none { none } else { mv(c, size: size * 0.5) }, size, n: if numbers { r * per + i + 1 }, fill: fill(r * per + i), strong: strong(r * per + i)))
+  let cells = part.enumerate().map(((i, c)) => cellbox(if c == none { none } else { mv(c, size: size * 0.5) }, size, n: if numbers { r * per + i + 1 }, fill: fill(r * per + i), strong: strong(r * per + i), dot: dot(r * per + i)))
   if last { cells.push(cellbox(text(size: size * 0.62, weight: 700, fill: quiet, features: (), "?"), size, dashed: true)) }
   grid(columns: (size,) * cells.len(), column-gutter: gutters(cells.len()), ..cells)
 }))
@@ -215,9 +216,9 @@
   page-title(above: [Way 3])[#ways.at(2).title]
   spread(
     context card(inset: 5mm, {
-      centre(strip(ex, size: 11.4mm, per: 11, numbers: false, ask: true, strong: i => ex.at(i) == F.example.last, fill: i => if i > 0 and ex.at(i - 1) == F.example.last { cc() } else { white }))
+      centre(strip(ex, size: 11.4mm, per: 11, numbers: false, ask: true, strong: i => ex.at(i) == F.example.last, fill: i => if i > 0 and ex.at(i - 1) == F.example.last { cc() } else { white }, dot: i => i > 0 and ex.at(i - 1) == F.example.last))
       v(1mm)
-      centre(text(size: 0.62em, fill: quiet, weight: 600)[A thick edge: #NAME.at(F.example.last). A filled box: what came after it.])
+      centre(text(size: 0.62em, fill: quiet, weight: 600)[A thick edge: #NAME.at(F.example.last). A dot: what came after it.])
       v(1.5mm)
       lines-of(ways.at(2))
     }),
@@ -246,7 +247,7 @@
     // the first pair of boxes, and where its mark goes in an empty chart
     { context centre(grid(columns: 3, column-gutter: 4mm, align: horizon,
         stack(spacing: 3.4mm,
-          strip(W.throws.slice(0, 5), size: CELL, per: 5, strong: i => i == 0, fill: i => if i == 1 { cc() } else { white }),
+          strip(W.throws.slice(0, 5), size: CELL, per: 5, strong: i => i == 0, fill: i => if i == 1 { cc() } else { white }, dot: i => i == 1),
           text(size: 0.8em, weight: 600)[After #mv(W.throws.at(0), size: 0.9em) came #mv(W.throws.at(1), size: 0.9em).]),
         arrow(length: 9mm),
         labelled([The first mark], chart-grid(W.chart, size: 11.4mm, lit: (W.throws.at(0), W.throws.at(1)), cell: (r, c) => if (r, c) == (W.throws.at(0), W.throws.at(1)) { tally(1, h: 6mm) }))))

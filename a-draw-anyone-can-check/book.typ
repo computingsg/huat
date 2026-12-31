@@ -98,12 +98,16 @@
 #let made-up(body) = text(size: 0.86em, fill: quiet, body)
 
 // ---------- drawings ----------
-// A numbered list of entries in a row. The entry where a count stopped has a thick edge, and the entries with a place are tinted.
+// A numbered list of entries in a row. The entry where a count stopped has a thick edge. The entries with a place are tinted
+// and have a tick in the corner, and the tick is what a black and white copy keeps.
 #let entry-row(n, places: (), stop: none, size: 9.4mm) = context {
   let colour = cc()
   stack(dir: ltr, spacing: 1.3mm, ..range(1, n + 1).map(i => box(width: size, height: size, radius: 1.5mm,
     fill: if places.contains(i) { tint(colour, 70) } else { white }, stroke: if i == stop { 2pt + edge } else { 0.9pt + edge },
-    align(center + horizon, text(size: 0.86em, weight: if places.contains(i) { 700 } else { 400 }, features: (), str(i))))))
+    {
+      if places.contains(i) { place(top + right, dx: -0.5mm, dy: 0.5mm, icon(LOOK.icons.tick, size: 2.5mm, colour: edge, weight: 3.6)) }
+      align(center + horizon, text(size: 0.86em, weight: if places.contains(i) { 700 } else { 400 }, features: (), str(i)))
+    })))
 }
 // A ladder. Lines are numbered from the left, and a leg joins a line to the next one on its right. legs lists the legs from
 // the top down. dashed is how many of the last legs were added by the players. trace is the path of one walker, as the
@@ -870,9 +874,9 @@
 // A fraction worked out from two fractions: (a, b) and (c, d) give a × c over b × d.
 #let times(p, q) = (p.at(0) * q.at(0), p.at(1) * q.at(1))
 #let pct-of(pair) = calc.round(pair.at(0) * 100 / pair.at(1))
-// The ways a small draw can end, as boxes of letters.
+// The ways a small draw can end, as boxes of letters. A marked way is tinted and has a thick edge, which a copy keeps.
 #let ends-row(sets, mark: none) = context stack(dir: ltr, spacing: 4mm, ..sets.map(s => box(inset: (x: 3.4mm, y: 2.2mm), radius: 1.5mm,
-  fill: if mark != none and mark.contains(s) { tint(cc(), 70) } else { white }, stroke: 1pt + edge, text(weight: 700, features: (), s.clusters().join(h(0.5em))))))
+  fill: if mark != none and mark.contains(s) { tint(cc(), 70) } else { white }, stroke: (if mark != none and mark.contains(s) { 2.2pt } else { 1pt }) + edge, text(weight: 700, features: (), s.clusters().join(h(0.5em))))))
 // A row of digits as text, in lines of twenty.
 #let digit-lines(digits, per: 20) = printed(..range(calc.ceil(digits.len() / per)).map(r => digits.slice(r * per, calc.min(digits.len(), (r + 1) * per)).clusters().join(" ")), size: 0.92em)
 
@@ -907,7 +911,7 @@
     wen(face: "doubtful")[If your family has a place, are there still #num-word(EN.places) places left for mine?],
     [There are not. To see what that does, take the smallest draw with the same catch: #num-word(T.entries) entries, A, B and C, and #num-word(T.places) places. It can end in #num-word(T.count) ways.],
     align(center, ends-row(T.sets, mark: (T.sets.at(0),))),
-    [A has a place in #T.withA of the #T.count ways, so its chance is #frac(T.one). So is B’s. Adi’s way gives #frac(T.one) × #frac(T.one) = #frac(T.sameTwice) for both. But A and B both have a place in only #T.withBoth of the #T.count ways, the tinted one. The chance is #frac(T.both).],
+    [A has a place in #T.withA of the #T.count ways, so its chance is #frac(T.one). So is B’s. Adi’s way gives #frac(T.one) × #frac(T.one) = #frac(T.sameTwice) for both. But A and B both have a place in only #T.withBoth of the #T.count ways, the marked one. The chance is #frac(T.both).],
     idea-of("chance/both-of-two", "Quantum")[For A and B that is #frac(T.one) × #frac(T.second) = #frac(T.both). For the two families it is #frac(EN.each) × #frac(second) = #frac(times(EN.each, second)), which is #frac(EN.pairScore.lowest), about #pc(EN.pairScore.pct).],
     mebi-asks(ASK.chance),
     foot: now-try([Now look again at your own three sums], "d9-sums"))
@@ -919,7 +923,7 @@
   let rate(t) = [#dec1(t.pct1)%]
   let between(t) = [#pc(calc.round(t.range.at(0))) and #pc(calc.round(t.range.at(1)))]
   spread(
-    [The school in your Activities book has a ballot of #BAL.entries entries for #BAL.places places. Wen’s sum gave one family #BAL.places chances in #BAL.entries, about #pc(SCH.one.pct). Then she checked it the slow way. She took #C.pack cards, marked one as her family’s, shuffled, and dealt #C.dealt. She did it #num-word(C.deals) times. The tinted boxes are the deals in which her card got a place.],
+    [The school in your Activities book has a ballot of #BAL.entries entries for #BAL.places places. Wen’s sum gave one family #BAL.places chances in #BAL.entries, about #pc(SCH.one.pct). Then she checked it the slow way. She took #C.pack cards, marked one as her family’s, shuffled, and dealt #C.dealt. She did it #num-word(C.deals) times. The ticked boxes are the deals in which her card got a place.],
     align(center, entry-row(C.deals, places: range(1, C.deals + 1).filter(i => C.wen.got.at(i - 1)), size: 8.6mm)),
     adi(face: "surprised")[#cap(num-word(C.wen.one)) in ten is #pc(calc.round(C.wen.pct1)). Your sum says #pc(SCH.one.pct). One of the two is wrong.],
     recall("chance/rough-range", STAGE, [Ten deals are a small test. What range goes with #C.wen.one in #C.deals?]),
@@ -1001,9 +1005,9 @@
 // of the trusted person. The last two pages tell the twist of the story, so the learner reads them after their own.
 // =====================================================================================================================
 #let WEB-CHAPTER = "Publish first, reveal after"
-// Steps in a row, numbered. A step in strong is tinted.
+// Steps in a row, numbered. A step in strong is tinted and has a thick edge, which a copy keeps.
 #let steps-row(steps, strong: ()) = context grid(columns: (1fr,) * steps.len(), column-gutter: 2mm,
-  ..steps.enumerate().map(((i, s)) => block(width: 100%, height: 17mm, radius: R, fill: if strong.contains(i + 1) { tint(cc(), 70) } else { white }, stroke: 1pt + edge, inset: (x: 2mm, y: 1.6mm), {
+  ..steps.enumerate().map(((i, s)) => block(width: 100%, height: 17mm, radius: R, fill: if strong.contains(i + 1) { tint(cc(), 70) } else { white }, stroke: (if strong.contains(i + 1) { 2.2pt } else { 1pt }) + edge, inset: (x: 2mm, y: 1.6mm), {
     set par(leading: 0.42em)
     text(size: 0.74em, weight: 800, fill: edge, features: (), str(i + 1))
     linebreak()

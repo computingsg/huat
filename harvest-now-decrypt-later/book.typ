@@ -98,13 +98,17 @@
 
 // ---------- drawings ----------
 // The powers of a number: the count of each power above, and its remainder below. filled gives the remainders that are
-// printed, and the other boxes are for a pencil. mark is the count of a power to mark, such as the one half way along.
+// printed, and the other boxes are for a pencil. mark is the count of a power to mark, such as the one half way along:
+// its box is tinted and has a thick edge, and the edge is what a black and white copy keeps.
 #let powers-row(n, filled: (), mark: none, h: 8.6mm, first: [Power], second: [Remainder]) = context {
   let colour = cc()
   table(columns: (auto,) + (1fr,) * n, rows: (auto, h), stroke: 0.8pt + edge, inset: (x: 1mm, y: 1.5mm), align: center + horizon,
     fill: (x, y) => if y == 0 { tint(colour, 55) } else if x == mark { tint(colour, 30) } else { white },
     text(size: 0.8em, weight: 700, first), ..range(1, n + 1).map(i => text(size: 0.8em, weight: 700, features: (), str(i))),
-    text(size: 0.8em, weight: 700, second), ..range(n).map(i => if i < filled.len() { text(weight: if i + 1 == mark { 800 } else { 500 }, features: (), str(filled.at(i))) } else { [] }))
+    text(size: 0.8em, weight: 700, second), ..range(n).map(i => if i < filled.len() {
+      let v = text(weight: if i + 1 == mark { 800 } else { 500 }, features: (), str(filled.at(i)))
+      if i + 1 == mark { table.cell(stroke: 2.2pt + edge, v) } else { v }
+    } else { [] }))
 }
 // An arrow on a dial. q counts quarter turns from the right, turning to the left. none leaves the dial empty for a pencil.
 #let dial(q, size: 9mm) = box(width: size, height: size, baseline: 32%, {
@@ -322,7 +326,7 @@
       par[#reword(worked, "Worked example: ", "")]
       v(1mm)
       powers-row(E.r, filled: E.powers, mark: calc.quo(E.r, 2), first: [Power of #E.a], second: [Remainder])
-      block(above: 2mm, hint[The tinted box is the power half way along. Its remainder is h.])
+      block(above: 2mm, hint[The box with the thick edge is the power half way along. Its remainder is h.])
     }),
     boxed[#plain(kind-of(how, "hint").x)])
   pagebreak()

@@ -121,14 +121,21 @@
 }
 // What the helper found for one question: each line that shares a word with it, and the words they share.
 #let shares(q, only: none) = q.working.lines.filter(l => only == none or only.contains(l.n)).map(l => "line " + str(l.n) + " (" + l.shared.join(", ") + ")").join("; ")
-// A bar of 30 answers in four parts, with the count under each part.
+// A bar of 30 answers in four parts, with the count under each part. A black and white copy turns the tint of the answers
+// that are right white, so the part for "could not find it" has a dashed frame inside, as its sign has, and the lines
+// between the parts are drawn last, at their full width.
 #let tally-bar(t, width: 100%, height: 9mm, label: none) = context layout(size => {
   let colour = cc()
   let w = if type(width) == ratio { size.width * width } else { width }
   let parts = F.marks.map(k => (k, t.at(k))).filter(((k, n)) => n > 0)
   let unit = w / t.n
   stack(spacing: 1.2mm,
-    box(width: w, height: height, stroke: 1.1pt + edge, radius: 1mm, clip: true, stack(dir: ltr, ..parts.map(((k, n)) => box(width: unit * n, height: height, fill: mark-fill(k, colour), stroke: (right: 0.9pt + edge))))),
+    box(width: w, height: height, stroke: 1.1pt + edge, radius: 1mm, clip: true, {
+      stack(dir: ltr, ..parts.map(((k, n)) => box(width: unit * n, height: height, fill: mark-fill(k, colour),
+        if k == "miss" and unit * n > 4mm { place(top + left, dx: 1.1mm, dy: 1.1mm, rect(width: unit * n - 2.2mm, height: height - 2.2mm, radius: 0.6mm, stroke: (paint: edge, thickness: 0.9pt, dash: (1.6pt, 1.4pt)))) })))
+      let at = 0
+      for (k, n) in parts.slice(0, -1) { at += n; place(top + left, dx: unit * at - 0.5pt, rect(width: 1pt, height: height, fill: edge)) }
+    }),
     stack(dir: ltr, ..parts.map(((k, n)) => box(width: unit * n, align(center, text(size: 0.74em, weight: 700, features: (), str(n)))))))
 })
 #let mark-key(short: true) = stack(dir: ltr, spacing: 4mm, ..F.marks.map(k => text(size: 0.74em, weight: 600, mark(k, short: short))))
