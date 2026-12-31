@@ -117,6 +117,8 @@
   From Stage 7 a textbook follows one area, and the learner reads its pages after trying.
   The #text(weight: 700)[Teaching guide] and the #text(weight: 700)[Solutions book] are for the mentor: a teacher, a parent or a volunteer in a community group.
   A #text(weight: 700)[trial pack] holds the sheets that a mentor fills in while trying a mission.
+  // Chromium's own viewer shows the number of the sheet and not the page label (seen on 31 December 2026).
+  #text(weight: 700)[Page numbers] are the ones printed on the pages. Some viewers also count a book’s cover and the page inside it, and show a number that is 2 higher.
 ]
 #v(1.2mm)
 
