@@ -55,18 +55,20 @@
 // The chart of what came next. A row is the throw before, a column is the throw after. The biggest number of a row is ringed.
 // mark-row gives one row a thick edge. cell, when given, draws each box from its row and column, in place of its number.
 // lit is one box, as (row, column), to fill with the circle's colour.
-#let chart-grid(ch, size: 15mm, ring: true, blank: false, mark-row: none, cell: none, lit: none) = context {
+// same gives a thick edge and the colour to the three boxes where the throw after is the same as the throw before.
+// The words After and then are dark. In a small chart they are under 8 pt, and a pale word of that size is lost in a photocopy.
+#let chart-grid(ch, size: 15mm, ring: true, blank: false, mark-row: none, cell: none, lit: none, same: false) = context {
   let colour = cc()
   grid(columns: (auto,) + (size,) * 3, column-gutter: 2mm, row-gutter: 2mm, align: center + horizon,
-    [], ..CODES.map(c => box(text(size: size * 0.22, weight: 600, fill: muted)[then #h(0.1em) #mv(c, size: size * 0.3)])),
+    [], ..CODES.map(c => box(text(size: size * 0.22, weight: 600, fill: ink)[then #h(0.1em) #mv(c, size: size * 0.3)])),
     ..CODES.map(r => {
       let row = ch.at(r)
       let most = calc.max(row.s, row.p, row.t)
       let single = CODES.filter(c => row.at(c) == most).len() == 1
-      (align(right, box(text(size: size * 0.24, weight: 600, fill: muted)[After #h(0.1em) #mv(r, size: size * 0.34)])),) + CODES.map(c => cellbox(if blank { none } else if cell != none { cell(r, c) } else {
+      (align(right, box(text(size: size * 0.24, weight: 600, fill: ink)[After #h(0.1em) #mv(r, size: size * 0.34)])),) + CODES.map(c => cellbox(if blank { none } else if cell != none { cell(r, c) } else {
         let num = text(size: size * 0.42, weight: 700, features: (), str(row.at(c)))
         if ring and single and most > 0 and row.at(c) == most { box(width: size * 0.74, height: size * 0.74, radius: 50%, stroke: 1.8pt + edge, fill: colour, align(center + horizon, num)) } else { num }
-      }, size, strong: r == mark-row, fill: if lit == (r, c) { colour } else { white }))
+      }, size, strong: r == mark-row or (same and r == c), fill: if lit == (r, c) or (same and r == c) { colour } else { white }))
     }).flatten())
 }
 // Three bars, one for each move.

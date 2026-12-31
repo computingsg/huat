@@ -24,6 +24,23 @@ for (const c of [F.lists.first, F.lists.die, F.lists.second, F.program.checks]) 
 assert.ok(F.lists.die.numbers.join('').includes('222'));
 assert.equal(F.lists.die.longest, 3);
 
+// ---- the first question of check 1: pairs of neighbours, on four numbers and on twenty ----
+assert.deepEqual(F.small.numbers, [2, 2, 5, 2]);
+assert.equal(F.small.pairs, F.small.numbers.length - 1);              // each number after the first has one neighbour before it
+assert.equal(F.small.doubles, F.small.numbers.filter((x, i) => i > 0 && F.small.numbers[i - 1] === x).length);
+assert.equal(sum(F.small.same), F.small.doubles);
+assert.equal(F.lists.first.pairs, F.lists.first.numbers.length - 1);
+
+// ---- the link to Stage 1: three boxes of its chart count the same move twice in a row ----
+{
+  const S1 = require('../scissors-paper-stone/book.facts.js').wen;
+  const repeats = S1.throws.filter((x, i) => i > 0 && S1.throws[i - 1] === x).length;
+  assert.equal(S1.chart.s.s + S1.chart.p.p + S1.chart.t.t, repeats);
+  assert.equal(S1.marks, S1.throws.length - 1);
+  assert.equal(S1.throws.length, F.lists.first.numbers.length);       // twenty throws there, twenty numbers here
+  assert.equal(S1.marks, F.lists.first.pairs);                        // so the chart's marks and check 1's pairs are as many
+}
+
 // ---- rule 1, one number at a time: the fewest marks, and the smaller number on a tie ----
 for (const w of F.walk) {
   assert.deepEqual(w.tally, D6.map((v) => w.seen.filter((x) => x === v).length));

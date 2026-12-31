@@ -500,7 +500,7 @@
         ['Learners', 'Stage 4, usually at about age 10. Age is a guide: a learner starts at the stage that fits what they can already do. The circle is family and friends, and its questions are: is it fair, and is it true?'],
         ['Time', 'About 10 hours: 8 planned, and 2 left open for something that happened this term. The hours are a guide. Fit them to your learners and your timetable.'],
         ['Cybersecurity', 'Can I trust it when someone attacks it? The learner plays the attacker and counts the tries.'],
-        ['Quantum', 'Can I trust secrets and chance? The learner compares a person, a program and nature as sources of a number that nobody can guess.'],
+        ['Quantum', 'Can I trust secrets and chance? The learner compares a person, a program and nature as sources of a number that nobody can guess. Nothing here is quantum yet. Chance and evidence come first, and the quantum work of later stages builds on them.'],
         ['Informatics', 'Can I trust my own reasoning, written as steps? The learner follows a lookup rule exactly, and counts by multiplying.'],
         ['AI', 'Can I trust what a machine tells me? One short, planned test with the mentor beside the learner: is a chatbot a good die?'],
         ['Ideas', 'Chance, adversaries and evidence.'],

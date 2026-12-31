@@ -22,7 +22,8 @@
 // ---------- the pack as a document ----------
 // The edition is in the foot of every page, because the sheets of a pack are separated. Change it whenever a page of the
 // pack changes. The first packs, of 30 December 2026, carry no edition: a sheet without one is from edition 1.
-#let EDITION = [Edition 5, 31 December 2026]
+// The foot is dark, so that a photocopy of a sheet still says which edition and which page it is.
+#let EDITION = [Edition 6, 31 December 2026]
 #let sheet-name = state("huat-trial-sheet", none)
 #let trial-book(m, body) = {
   set document(title: "HUAT, trial pack, " + m.title, author: "computing.sg")
@@ -30,8 +31,8 @@
     footer: context {
       let s = sheet-name.get()
       grid(columns: (1fr, auto), align: (left + horizon, right + horizon),
-        text(size: 8pt, fill: muted)[HUAT #sym.dot.c Trial pack #sym.dot.c #m.title#if s != none [ #sym.dot.c #s] #sym.dot.c #EDITION],
-        text(size: 8pt, fill: muted, weight: 600)[Page #counter(page).get().first() of #counter(page).final().first()])
+        text(size: 8pt, fill: ink)[HUAT #sym.dot.c Trial pack #sym.dot.c #m.title#if s != none [ #sym.dot.c #s] #sym.dot.c #EDITION],
+        text(size: 8pt, fill: ink, weight: 600)[Page #counter(page).get().first() of #counter(page).final().first()])
     })
   set text(font: body-font, size: 10.5pt, fill: ink, lang: "en", region: "gb", hyphenate: false, number-type: "lining")
   set par(leading: 0.62em, spacing: 0.95em, justify: false)

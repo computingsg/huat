@@ -12,6 +12,9 @@
 #let m = mission("roll-a-passphrase")
 #let F = m.facts
 #let L = F.lists
+// Stage 1's chart of what came next, with Stage 1's own numbers, for the page that joins check 1 to it.
+#import "/scissors-paper-stone/book.typ": chart-grid as stage-1-chart
+#let S1 = json("/books/gen/scissors-paper-stone.json").facts.wen
 #let step(key) = { let s = step-of(m, key); step-mark(key, s.n, s.name) }
 #let radio-options(key, starts, part: none) = radio-options-of(m, key, starts, part: part)
 #let g-step(key) = g-step-of(m, key)
@@ -23,6 +26,7 @@
 #let num(v, size: 1em) = text(size: size, weight: 700, features: (), str(v))
 #let num-word(n) = ("no", "one", "two", "three", "four", "five", "six").at(n)
 
+// A label inside a drawing is dark when it is under 10 pt. A pale label of that size is lost in a photocopy.
 // ---------- twenty numbers in a row ----------
 // link is the list that says, for each number, whether it is the same as the one before it. A bar joins each such pair.
 #let num-strip(a, size: 7.5mm, link: none, fill: i => white, strong: i => false, small: 0.5mm, big: 1.6mm, numbers: false) = {
@@ -34,12 +38,44 @@
     if link != none { for (i, same) in link.enumerate() { if same == 1 { place(dx: xs.at(i - 1) + size * 0.22, dy: size + 1.1mm, rect(width: xs.at(i) - xs.at(i - 1) + size * 0.56, height: 1.7mm, radius: 0.85mm, fill: edge)) } } }
   })
 }
+// A few numbers in a row, with a bar under each pair of neighbours. The bar is filled where the two numbers are the same,
+// as in the strips above, and open where they differ. Two pairs that share a box have their bars at two heights.
+#let pairs-strip(a, same, size: 9.5mm, gap: 1.6mm) = {
+  let step = size + gap
+  box(width: a.len() * size + (a.len() - 1) * gap, height: size + 6.4mm, {
+    for (i, v) in a.enumerate() { place(dx: i * step, cellbox(num(v, size: size * 0.56), size)) }
+    for i in range(1, a.len()) {
+      place(dx: (i - 1) * step + size * 0.24, dy: size + 1.2mm + calc.rem(i - 1, 2) * 2.7mm,
+        rect(width: step + size * 0.52, height: 1.9mm, radius: 0.95mm, fill: if same.at(i) == 1 { edge } else { white }, stroke: 0.9pt + edge))
+    }
+  })
+}
+// A link back to Stage 1. Its chart counted pairs too: a throw and the throw after it. Three of its boxes hold the pairs
+// where the move is the same twice, which is what check 1 counts in a list of numbers. The page states this and asks nothing,
+// because it already has one open question. A learner who starts at Stage 4 can read it as a part of the story.
+#let from-stage-1() = {
+  let home = home-of("learning/from-examples")
+  let same = ("s", "p", "t").map(c => S1.chart.at(c).at(c))
+  // The page says twenty in words, as the rest of this book does. So the build stops if Stage 1 no longer has twenty throws.
+  if S1.throws.len() != 20 or S1.marks != L.first.pairs { panic(m.name + ": Stage 1 no longer has twenty throws and as many pairs as a list of twenty numbers") }
+  lean("learning/from-examples", m.stage)
+  context block(width: 100%, breakable: false, radius: R, fill: tint(cc(), 14), stroke: 0.9pt + edge, inset: (x: 4mm, y: 3.2mm),
+    grid(columns: (auto, 1fr), column-gutter: 5mm, align: (center + horizon, left + horizon),
+      stage-1-chart(S1.chart, size: 11mm, ring: false, same: true),
+      { set par(leading: 0.55em, spacing: 0.7em)
+        block(below: 0.7em, box(inset: (x: 0.7em, y: 0.28em), radius: 1em, fill: white, stroke: 0.9pt + edge,
+          text(font: display, weight: 700, size: 0.76em, fill: edge)[#icon(LOOK.icons.keep, size: 1em, colour: edge) #h(0.15em) #home-words(home)]))
+        par[Adi's chart counted what Wen threw after each move. Her twenty throws made #S1.marks pairs.]
+        par[The three boxes with a thick edge count the same move twice in a row: #same.map(str).join(" + ") = #same.sum().]
+        par(text(weight: 600)[Check 1 counts the same thing in a list of numbers.])
+      }))
+}
 // A strip with its name in front of it.
 #let named-strip(name, a, ..args) = box(stack(spacing: 1.8mm, align(left, text(size: 0.66em, weight: 700, name)), num-strip(a, ..args)))
 // How often each of the six numbers came, as six bars.
 #let count-bars(counts, w: 5mm, h: 13mm, top: 7) = context grid(columns: (w,) * 6, column-gutter: 1.3mm, row-gutter: 0.9mm, align: center + bottom,
   ..counts.map(c => stack(spacing: 0.7mm, text(size: 8pt, weight: 700, features: (), str(c)), rect(width: w, height: calc.max(c / top * h, 0.5mm), radius: (top: 0.9mm), fill: cc(), stroke: 0.9pt + edge))),
-  ..range(1, 7).map(v => text(size: 8pt, weight: 600, fill: muted, features: (), str(v))))
+  ..range(1, 7).map(v => text(size: 8pt, weight: 600, fill: ink, features: (), str(v))))
 // The three checks on two or three lists, side by side. cols is a list of (name, the checked list).
 #let checks-table(cols, first: 1.2fr, bars: 13mm, barw: 5mm, size: 1em) = context {
   let colour = cc()
@@ -56,7 +92,7 @@
     label(3, [The guesser's score]), ..cols.map(c => big(c.at(1).best.right, [out of #c.at(1).best.of])))
 }
 // The first numbers of a list, what the guesser said before each one, and whether it was right.
-#let row-label(b, width: 25mm) = box(width: width, align(right, par(leading: 0.4em, text(size: 0.62em, weight: 600, fill: muted, b))))
+#let row-label(b, width: 25mm) = box(width: width, align(right, par(leading: 0.4em, text(size: 0.62em, weight: 600, fill: ink, b))))
 #let guess-run(a, run, n: 8, size: 11.6mm, who: [Wen's numbers]) = grid(columns: (auto,) + (size,) * n, column-gutter: (3mm,) + (1.8mm,) * (n - 1), row-gutter: 2.2mm, align: (right + horizon,) + (center + horizon,) * n,
   row-label(who), ..range(n).map(i => cellbox(num(a.at(i), size: size * 0.5), size, n: i + 1)),
   row-label[The guess before it], [], ..range(n - 1).map(i => cellbox(num(run.at(i).guess, size: size * 0.5), size, dashed: true)),
@@ -82,7 +118,7 @@
 // Three rolls and the word that they choose.
 #let roll-word(rolls, word, size: 10mm, labels: false) = box(grid(columns: 5, column-gutter: 1.8mm, row-gutter: 1.4mm, align: center + horizon,
   ..rolls.map(r => die-face(r, size: size)), arrow(length: 9mm), box(inset: (x: 3.4mm, y: 2.4mm), radius: 1.6mm, fill: white, stroke: 1.3pt + edge, text(weight: 700, word)),
-  ..if labels { (..([block], [row], [column]).map(t => text(size: 0.6em, weight: 600, fill: muted, t)), [], []) } else { () }))
+  ..if labels { (..([block], [row], [column]).map(t => text(size: 0.6em, weight: 600, fill: ink, t)), [], []) } else { () }))
 // A passphrase, set apart.
 #let phrase(words, size: 1.25em) = context box(inset: (x: 5mm, y: 3.4mm), radius: R, fill: tint(cc(), 30), stroke: 1.3pt + edge, text(size: size, weight: 700, font: display, words.join("  ")))
 
@@ -100,7 +136,7 @@
 // Two words: every first word with every second word. A square that stands for 216 rows of 216.
 #let square-216(size: 64mm) = context {
   let colour = cc()
-  let lab(b) = text(size: 0.66em, weight: 600, fill: muted, b)
+  let lab(b) = text(size: 0.66em, weight: 600, fill: ink, b)
   let side = F.chart.size
   box(width: size + 31mm, height: size + 12mm, {
     place(dx: 31mm, dy: 0mm, box(width: size, align(center, lab[#side second words])))
@@ -117,7 +153,7 @@
 // One word: the chart's words in a row, from the first to the last. The square above grows out of this row.
 #let row-216(size: 110mm, height: 11mm) = context {
   let colour = cc()
-  let lab(b) = text(size: 0.66em, weight: 600, fill: muted, b)
+  let lab(b) = text(size: 0.66em, weight: 600, fill: ink, b)
   let side = F.chart.size
   box(width: size, height: height + 7mm, {
     place(dx: 0mm, dy: 0mm, box(width: size, { place(left, lab(F.attack.first)); place(right, lab(F.attack.last)) }))
@@ -138,9 +174,10 @@
 }
 
 // ---------- yut ----------
-// One stick, seen from above: its flat side is plain, and its round side is filled and has a line of light on it.
+// One stick, seen from above: its flat side is plain, and its round side is filled and has a dark line along it.
+// The line tells the two sides apart where the colour is lost, as in a photocopy. It is also what the learner draws on a stick.
 #let stick(flat, w: 5.4mm, h: 25mm) = context box(width: w, height: h, radius: w * 0.42, stroke: 1.2pt + edge, fill: if flat { white } else { cc() },
-  if not flat { place(dx: w * 0.26, dy: h * 0.1, line(angle: 90deg, length: h * 0.8, stroke: (paint: white, thickness: 1.2pt, cap: "round"))) })
+  if not flat { place(dx: w * 0.5, dy: h * 0.14, line(angle: 90deg, length: h * 0.72, stroke: (paint: edge, thickness: calc.max(1.3pt, w * 0.11), cap: "round"))) })
 #let sticks(flat, w: 5.4mm, h: 25mm) = box(stack(dir: ltr, spacing: w * 0.5, ..range(4).map(i => stick(i < flat, w: w, h: h))))
 // Bars for a tally of throws, one for each of the five results.
 #let h-bars(rows, width: 60mm, top: none) = context {
@@ -263,7 +300,7 @@
     // The numbers are not printed here. A reader who had seen them could pick Wen's list in Step 4 from memory.
     centre(context block(inset: (x: 5mm, y: 4mm), radius: R, fill: white, stroke: 1.3pt + edge, stack(spacing: 2.6mm,
       num-strip((none,) * one.n, fill: i => tint(cc(), 30)),
-      text(size: 0.62em, weight: 600, fill: muted)[Wen's card, face down. You will see her numbers in Step 4.]))),
+      text(size: 0.62em, weight: 600, fill: ink)[Wen's card, face down. You will see her numbers in Step 4.]))),
     par[Then she makes one guess. Later, Adi will see her twenty numbers beside twenty rolls of a real die. Will he be able to tell which is which?],
     says("wen", size: FACE)[#plain(later.options.at(1)). My numbers look random to me.],
     mebi-asks(ASK.random),
@@ -324,7 +361,7 @@
     says("adi", size: FACE)[List B is the die. Look: 1 and 1. Then 2, 2 and 2. Then 6 and 6. List A never has the same number twice in a row.],
     context block(width: 100%, inset: (x: 3mm, y: 4mm), radius: R, fill: white, stroke: 1.3pt + edge, align(center, stack(spacing: 3mm,
       named-strip([List A], one.numbers, link: one.same), named-strip([List B], die.numbers, link: die.same),
-      text(size: 0.62em, weight: 600, fill: muted)[A bar joins two numbers that are the same.]))),
+      text(size: 0.62em, weight: 600, fill: ink)[A bar joins two numbers that are the same.]))),
     says("wen", face: "surprised", side: "right", size: FACE)[I never wrote a number twice in a row. It did not feel random!],
     par[Adi gave his reason before Wen told him the answer. A right pick alone could be luck, because a coin picks the right list half the time. A reason can be checked.],
     par[Wen guessed that nobody could tell. Her guess was wrong. Now she knows something that she did not know before.],
@@ -337,6 +374,7 @@
   spread(
     par[Three checks look for what gave Wen's list away. Two of them count. The third is a guesser, and the next page shows how it works.],
     checks-table((([Wen's numbers], one), ([The real die], die)), size: 1.18em, bars: 17mm, barw: 5.6mm),
+    from-stage-1(),
     par(told("build-and-break", "A fair die gives the same number twice", part: "Spot")),
     par(text(size: 0.86em, fill: muted, told("build-and-break", "Twenty numbers make a small test", part: "Spot"))),
     mebi-asks(ASK.even),
@@ -382,7 +420,7 @@
               ..range(calc.rem(d.lists, 2)).map(_ => grid.cell(colspan: 2, align(center, dot(colour)))), ..range(d.lists - calc.rem(d.lists, 2)).map(_ => dot(colour)))))),
           ..F.luck.doubles.map(d => text(size: 0.6em, weight: 700, features: (), if d.k < 8 { d.label } else { [8+] })))
         v(1mm)
-        align(center, text(size: 0.62em, weight: 600, fill: muted)[How many times a number came twice in a row])
+        align(center, text(size: 0.62em, weight: 600, fill: ink)[How many times a number came twice in a row])
       })
     })
   pagebreak()
@@ -685,7 +723,7 @@
     par[Jiwoo Kim shows them yut. You throw four sticks. Each stick lands with its flat side up or its round side up.],
     l-table(([Flat sides up], [The throw is called], [Move]),
       Y.results.map(r => (grid(columns: (auto, auto), column-gutter: 3mm, align: horizon, sticks(r.flat, w: 3mm, h: 11mm), if r.flat == 0 [none] else { num(r.flat) }), text(weight: 700, r.name), [#r.move #if r.move == 1 [space] else [spaces]])), (1fr, 1fr, auto), size: 0.86em),
-    par(text(size: 0.8em, fill: muted)[In the drawing, a white stick shows its flat side, and a coloured stick shows its round side.]))
+    par(text(size: 0.8em, fill: ink)[In the drawing, a plain stick shows its flat side, and a line marks the round side.]))
   pagebreak()
 
   // ---- 31: could the sticks choose the words? ----
@@ -864,6 +902,14 @@
   spread(
     read-first("rap-checks"),
     build(title: "Check 1: the same number twice in a row", {
+      // The first question. It is asked here and not at the start of the mission: there it would point at neighbours
+      // before the learner writes twenty numbers from their head, and those numbers must be made without that hint.
+      grid(columns: (auto, 1fr), column-gutter: 5mm, align: (left + horizon, left + horizon),
+        pairs-strip(F.small.numbers, F.small.same),
+        par[Two numbers side by side are neighbours. These #num-word(F.small.n) have #F.small.pairs pairs of neighbours, and a bar marks each pair. The dark bar marks the pair that is the same.])
+      v(1mm)
+      [Twenty numbers have #h(0.3em) #wbox(size: 13mm) #h(0.3em) pairs of neighbours.]
+      v(1.5mm)
       par[Go along each list. Each time a number is the same as the one before it, make a mark. Then write how many marks.]
       v(1mm)
       grid(columns: (1fr, 1fr), column-gutter: 6mm, [My numbers: #h(0.3em) #wbox(size: 13mm) #h(0.3em) times], [The real die: #h(0.3em) #wbox(size: 13mm) #h(0.3em) times])
@@ -1166,7 +1212,7 @@
   page-title(above: [Another way to roll])[The #Y.ways ways that four sticks can land]
   let ways16 = range(Y.ways).map(i => range(4).map(b => calc.rem(calc.quo(i, calc.pow(2, 3 - b)), 2)))
   spread(
-    par[Suppose that each stick is as likely to land on one side as on the other. Each stick can land in 2 ways, so four sticks can land in 2 × 2 × 2 × 2 = #Y.ways ways. Here they all are. A white stick shows its flat side.],
+    par[Suppose that each stick is as likely to land on one side as on the other. Each stick can land in 2 ways, so four sticks can land in 2 × 2 × 2 × 2 = #Y.ways ways. Here they all are. A plain stick shows its flat side.],
     { ask[Under each one, write how many flat sides are up.]
       v(1mm)
       grid(columns: (1fr,) * 8, row-gutter: 5mm, ..ways16.map(w => align(center, stack(spacing: 2mm, box(stack(dir: ltr, spacing: 1.2mm, ..w.map(f => stick(f == 1, w: 2.7mm, h: 15mm)))), wbox(size: 10.5mm))))) },

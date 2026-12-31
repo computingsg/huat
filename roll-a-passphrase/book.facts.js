@@ -47,6 +47,12 @@ if (lists.die.numbers.join(' ') !== '1 1 4 2 2 2 4 6 5 1 5 2 1 6 6 3 5 1 3 4') f
 if (!(lists.first.doubles === 0 && lists.first.counts.every((c) => c === 3 || c === 4) && lists.first.best.right >= 7 && lists.first.best.id === 'least')) fail('Wen’s first list no longer gives itself away');
 if (!(lists.die.doubles >= 3 && lists.die.doubles <= 5 && lists.die.longest === 3 && [4, 5].includes(lists.die.best.right))) fail('the die’s list no longer looks like a die’s');
 if (!(lists.second.doubles >= 3 && lists.second.doubles <= 5 && [4, 5].includes(lists.second.best.right) && !lists.second.counts.every((c) => c === 3 || c === 4))) fail('Wen’s second list no longer passes the checks');
+// The first question of check 1 counts pairs of neighbours. Four numbers are few enough to count by eye: they have three
+// pairs, and in one pair the two numbers are the same. The 2 at the end is not a neighbour of the first two.
+const SMALL = nums('2 2 5 2');
+const smallStats = Lib.seqStats(SMALL, D6);
+const small = { numbers: SMALL, n: smallStats.n, pairs: smallStats.pairs, doubles: smallStats.doubles, same: SMALL.map((x, i) => (i > 0 && SMALL[i - 1] === x ? 1 : 0)) };
+if (!(small.n === 4 && small.pairs === 3 && small.doubles === 1)) fail('the four numbers of the first question should have three pairs of neighbours, and one pair that is the same');
 // The first steps of the rule "least used so far" on Wen's first list, as the Textbook walks through them.
 const walk = FIRST.slice(1, 8).map((x, i) => {
   const seen = FIRST.slice(0, i + 1);
@@ -207,4 +213,4 @@ if (yut.results.map((r) => r.ways).join(' ') !== '4 6 4 1 1') fail('four sticks 
 if (yut.six.join(' ') !== '15 35 35 13 3') fail('with a flat side 6 times in 10, the five results should come about 15, 35, 35, 13 and 3 times in 100');
 if (Object.values(yut.story.tally).reduce((a, b) => a + b, 0) !== yut.story.throws) fail('the story’s tally of yut throws does not add up');
 
-module.exports = { lists, walk, luck, chart, program, counts, byRolls, attack, game, weak, twist, yut };
+module.exports = { lists, small, walk, luck, chart, program, counts, byRolls, attack, game, weak, twist, yut };

@@ -463,7 +463,7 @@
         ['Learners', 'Stage 1, usually at about age 7. Age is a guide: a learner starts at the stage that fits what they can already do. The circle is me, and its question is: how do I know?'],
         ['Time', 'About 8 hours: 12 planned sessions of half an hour, and 3 left open for something that happened this term. The hours are a guide. Fit them to your learners and your timetable.'],
         ['Where', 'At home with one child, in a class in pairs, or in a community group. No screen is needed.'],
-        ['Quantum', 'Can I trust secrets and chance? This is the first meeting with chance: a die has no pattern to find.'],
+        ['Quantum', 'Can I trust secrets and chance? This is the first meeting with chance: a die has no pattern to find. Nothing here is quantum yet. Chance and evidence come first, and the quantum work of later stages builds on them.'],
         ['AI', 'Can I trust what a machine tells me? The chart learns from examples, as a machine does, and it can be wrong.'],
         ['Ideas', 'Chance, learning and evidence.'],
         ['Habit', 'Ask first, which is respect in practice.'],

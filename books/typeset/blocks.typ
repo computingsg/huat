@@ -135,7 +135,9 @@
 
 // ---------- places to write ----------
 #let LINE = 12mm                                  // the height of one line of a young learner's writing
-#let rule-colour = rgb("#8a93ad")
+// The lines, circles and outlines that a person writes on, ticks or rings are dark. A pale line is lost in a photocopy
+// set to black and white, and these pages are made to be copied.
+#let rule-colour = edge
 // One line to write on. With a label, the label sits before the line.
 #let wline(label: none, width: 1fr, height: LINE) = box(width: 100%, grid(columns: if label == none { (width,) } else { (auto, width) }, column-gutter: 0.6em, align: bottom,
   ..(if label == none { () } else { (box(inset: (bottom: 1.6mm), label),) }),
@@ -147,6 +149,7 @@
 // A space to draw in.
 #let wspace(height, label: none) = block(width: 100%, height: height, radius: R, stroke: (paint: rule-colour, thickness: 1pt, dash: (2pt, 3pt)), inset: 3mm, if label != none { text(size: 0.74em, fill: muted, label) })
 // A row of numbered boxes, in fives, for a tally of throws or rolls.
+// The numbers are small and dark. A pale number of this size is lost in a photocopy.
 // join draws an arrow from the last box of a row to the first box of the next row, so that the two are read as neighbours.
 #let slots(n, per: 10, size: 13.5mm, filled: (), numbers: true, join: false) = {
   let rows = calc.ceil(n / per)
@@ -154,7 +157,7 @@
   let row(r) = stack(dir: ltr, spacing: 0mm, ..range(per).filter(i => r * per + i < n).map(i => {
     let k = r * per + i
     box(width: size + gap-after(i), align(left, box(width: size, height: size, radius: 1.5mm, stroke: 1.1pt + edge, fill: white, {
-      if numbers { place(top + left, dx: 0.9mm, dy: 0.7mm, text(size: 6.5pt, fill: muted, features: (), str(k + 1))) }
+      if numbers { place(top + left, dx: 0.9mm, dy: 0.7mm, text(size: 7.5pt, weight: 600, fill: ink, features: (), str(k + 1))) }
       if k < filled.len() { align(center + horizon, filled.at(k)) }
     })))
   }))

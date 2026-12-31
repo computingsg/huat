@@ -923,6 +923,23 @@
     }
    }
   },
+  "small": {
+   "numbers": [
+    2,
+    2,
+    5,
+    2
+   ],
+   "n": 4,
+   "pairs": 3,
+   "doubles": 1,
+   "same": [
+    0,
+    1,
+    0,
+    0
+   ]
+  },
   "walk": [
    {
     "seen": [
@@ -7325,7 +7342,7 @@
         {
          "x": [
           {
-           "s": "Can I trust secrets and chance? The learner compares a person, a program and nature as sources of a number that nobody can guess."
+           "s": "Can I trust secrets and chance? The learner compares a person, a program and nature as sources of a number that nobody can guess. Nothing here is quantum yet. Chance and evidence come first, and the quantum work of later stages builds on them."
           }
          ]
         }
