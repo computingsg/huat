@@ -80,6 +80,11 @@
   if top and before.len() > 0 { before.last().value } else if on.len() > 0 { on.first().value } else if before.len() > 0 { before.last().value } else { none }
 }
 #let book-line(kind, c) = [HUAT #sym.dot.c #c.stages #sym.dot.c #c.name #sym.dot.c #KINDS.at(kind).name]
+// The line at the foot of a page: the book, then the edition. It is dark and semibold, as on a sheet of a trial pack,
+// so that a photocopy of one page still says which book and which edition it came from.
+#let foot-line(name) = text(size: 8pt, fill: ink, weight: 600, [#name #sym.dot.c #EDITION])
+// The edition on the page behind the cover: which one this is, where a page says it, and why the books must match.
+#let edition-note = [#EDITION. The foot of every page names the edition. Use books of the same edition together, because a book gives page numbers of the others.]
 
 #let running-head(kind, c) = context {
   let chapter = latest(<chapter>)
@@ -106,7 +111,7 @@
     box(inset: (x: 2.4mm, y: 1.4mm), fill: mentor-grey, stroke: (paint: muted, thickness: 2.2pt), radius: 1mm,
       box(inset: 0pt, text(size: 10pt, weight: 700, font: display, fill: edge, str(p))))
   }
-  let line = text(size: 8pt, fill: muted, book-line(kind, c))
+  let line = foot-line(book-line(kind, c))
   grid(columns: (1fr, auto), align: (left + horizon, right + horizon),
     ..if odd { (line, no) } else { (no, align(right, line)) })
 }
@@ -168,7 +173,7 @@
   let odd = calc.odd(here().page())
   let no = box(width: 9.5mm, height: 9.5mm, radius: 50%, fill: if part == none { white } else { part-circle(part.n).colour }, stroke: 0.9pt + edge,
     align(center + horizon, text(size: 10.5pt, weight: 700, font: display, fill: edge, str(p))))
-  let line = text(size: 8pt, fill: muted, area-line(a))
+  let line = foot-line(area-line(a))
   grid(columns: (1fr, auto), align: (left + horizon, right + horizon),
     ..if odd { (line, no) } else { (no, align(right, line)) })
 }
@@ -274,6 +279,7 @@
     v(4mm)
     for l in lines { par(l) }
     v(1fr)
+    par(edition-note)
     par[HUAT is the working title of this series. It takes its name from the missions site, #link("https://computing.sg/huat/")[computing.sg/huat].]
     par[© 2026 ComputingSG. Free to share and adapt for non-commercial use, with credit, under #link("https://creativecommons.org/licenses/by-nc-sa/4.0/")[CC BY-NC-SA 4.0]. Suggested credit: “HUAT by ComputingSG, https://computing.sg/huat/, CC BY-NC-SA 4.0”. For commercial use, ask first: hello\@computing.sg. The code that builds the books is under the MIT licence.]
     par(SET-IN(code))
@@ -325,6 +331,7 @@
     v(4mm)
     for l in lines { par(l) }
     v(1fr)
+    par(edition-note)
     par[HUAT is the working title of this series. It takes its name from the missions site, #link("https://computing.sg/huat/")[computing.sg/huat].]
     par[© 2026 ComputingSG. Free to share and adapt for non-commercial use, with credit, under #link("https://creativecommons.org/licenses/by-nc-sa/4.0/")[CC BY-NC-SA 4.0]. Suggested credit: “HUAT by ComputingSG, https://computing.sg/huat/, CC BY-NC-SA 4.0”. For commercial use, ask first: hello\@computing.sg. The code that builds the books is under the MIT licence.]
     par(SET-IN(code))

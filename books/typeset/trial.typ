@@ -20,10 +20,9 @@
 #import "parts.typ": *
 
 // ---------- the pack as a document ----------
-// The edition is in the foot of every page, because the sheets of a pack are separated. Change it whenever a page of the
-// pack changes. The first packs, of 30 December 2026, carry no edition: a sheet without one is from edition 1.
-// The foot is dark, so that a photocopy of a sheet still says which edition and which page it is.
-#let EDITION = [Edition 7, 31 December 2026]
+// The edition is in the foot of every page, because the sheets of a pack are separated. It is EDITION in look.typ, the
+// same code as at the foot of every book page. The first packs, of 30 December 2026, carry no edition: a sheet without
+// one is from edition 1. The foot is dark, so that a photocopy of a sheet still says which edition and which page it is.
 #let sheet-name = state("huat-trial-sheet", none)
 #let trial-book(m, body) = {
   set document(title: "HUAT, trial pack, " + m.title, author: "computing.sg")
@@ -163,7 +162,7 @@
   block(width: 100%, breakable: false, radius: R, stroke: 0.9pt + hair, inset: 3.4mm,
     grid(columns: (auto, 1fr), column-gutter: 3.4mm, align: horizon,
       box(fill: white, site-code(m.name, "start", 20mm)),
-      [#block(below: 0.5em, h-display(1.05em)[What you need]) The books for this mission, or its page on the site: #link(m.address)[#m.address.replace("https://", "")]. The Teaching guide lists the rest on #page-of("guide", T.key).]))
+      [#block(below: 0.5em, h-display(1.05em)[What you need]) The books for this mission, or its page on the site: #link(m.address)[#m.address.replace("https://", "")]. The Teaching guide lists the rest on #page-of("guide", T.key). Use the books of the same edition as this pack. The foot of every page names the edition.]))
 }
 
 // What a mentor tells a learner first, what never goes on a sheet, and who reads the sheets. The person who gives the pack

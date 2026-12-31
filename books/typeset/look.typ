@@ -10,8 +10,15 @@
 #let muted = rgb(LOOK.css.muted)
 // A hint, a label and the small words above a title are as dark as the rest of the page. A pale word is lost when
 // a page is photocopied in black and white, and a small one is lost sooner. `muted` is left for what a page can
-// lose: the running head, the foot line, a frame, an icon.
+// lose: the running head, a frame, an icon.
 #let quiet = ink
+
+// The edition. It is at the foot of every page of every book and trial pack, on the page behind a book's cover and on
+// the entry page. One code covers every file, because the files are used together: a book gives page numbers of the
+// others, and a pack gives page numbers of its books. Change the number and the date whenever a page of any book or
+// pack comes out different, and build every file again. A note about a page can then be matched to the copy that was
+// used. Editions 1 to 7 were editions of the trial packs alone: until 31 December 2026 a book page named no edition.
+#let EDITION = [Edition 8, 31 December 2026]
 
 // A thin mark in small type is the first thing that a copy of a copy loses, and what is left reads as something else:
 // 35 = 5 × 7 came out as 35 - 5 × 7, and computing.sg/huat/study-helper/ as computing.sg huat study helper. So the

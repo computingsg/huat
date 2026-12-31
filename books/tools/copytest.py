@@ -13,7 +13,8 @@ number of such runs on the page in brackets.
 
 The settings are guesses, and they lean towards a pale copy: every stroke gets a little thinner at each copy, and a
 real machine may thicken strokes. So this finds what is at risk. It does not say what a real machine will do.
-The running head and the foot line of a page are left out: on a book page they are pale on purpose.
+The running head of a page is left out: on a book page it is pale on purpose. The foot is measured, because it
+names the book, the edition and the page.
 Pictures, lines and tints are not measured. Look at those in a copy yourself.
 
 It needs PyMuPDF, numpy and Pillow, which the build does not need: pip install pymupdf numpy pillow
@@ -30,7 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'out')
 DOTS = 300
 SCALE = DOTS / 72
-HEAD, FOOT = 50, 795          # points from the top of an A4 page: above and below these is the head and the foot
+HEAD = 50                     # points from the top of a page: above this is the running head
 FAULT, THIN = 0.5, 0.45
 
 
@@ -52,7 +53,7 @@ def runs(page):
             for span in line['spans']:
                 words = span['text'].strip()
                 x0, y0, x1, y1 = span['bbox']
-                if not words or y0 < HEAD or y0 > FOOT:
+                if not words or y0 < HEAD:
                     continue
                 if len(words) == 1 and not words.isdigit():      # a lone full stop or comma
                     continue

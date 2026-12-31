@@ -8,7 +8,8 @@ A fault ends with 1:
   a word of a mission's twist on a learner's page that comes before the twist is told, or on the book's first pages;
   a file with no bookmarks, a page whose label in a PDF viewer is not its printed number, a picture with no words that
   stand in for it, or a heading that skips a level, such as a heading of level 3 straight after one of level 1;
-  an entry page that runs over one page, that leaves out a file of the folder it is in, or that names one that is not there.
+  an entry page that runs over one page, that leaves out a file of the folder it is in, or that names one that is not there;
+  a page that does not say the edition, or that says another one than books/typeset/look.typ holds. A cover says none.
 A note does not: a picture that is still to be drawn, and a textbook page with more words than its stage allows.
 The words that count are the main text and its headings: text at the book's main size or larger. Labels inside a
 drawing, the running head and foot, and the words that stand in for a missing picture are smaller, and are left out.
@@ -39,6 +40,8 @@ APOSTROPHE = (re.compile(r"[A-Za-z]'[A-Za-z]"), 'a straight apostrophe: write �
 PICTURE = re.compile(r'\bPicture: ')
 ENTRY = 'huat-0-start-here.pdf'            # the entry page: one page that says which file is which
 FILE_NAME = re.compile(r'huat-[a-z0-9-]+\.pdf')
+EDITION = re.compile(r'Edition \d+, \d{1,2} [A-Z][a-z]+ \d{4}')
+LOOK = Path(__file__).resolve().parent.parent / 'typeset' / 'look.typ'   # it holds the one edition of every file
 
 
 def page_text(page):
@@ -151,6 +154,30 @@ def check_screen(reader, pack):
     return faults
 
 
+def edition_now():
+    """The edition that every page must say: EDITION in books/typeset/look.typ."""
+    found = re.search(r'^#let EDITION = \[(' + EDITION.pattern + r')\]$', LOOK.read_text(encoding='utf-8'), re.M)
+    return found.group(1) if found else None
+
+
+def check_edition(texts, first, edition):
+    """Every page from `first` on says the edition, and no page says another one. A note about a page can then be
+    matched to the copy that was used. The cover of a book is page 1 and says none, so its `first` is 2."""
+    if edition is None:
+        return ['books/typeset/look.typ holds no line such as  #let EDITION = [Edition 8, 31 December 2026]']
+    faults = []
+    said = [(n, set(EDITION.findall(' '.join(whole.split())))) for n, (whole, _) in enumerate(texts, 1)]
+    without = [n for n, found in said if n >= first and edition not in found]
+    if without:
+        faults.append(f'{len(without)} page(s) do not say “{edition}”, from page {without[0]}')
+    for n, found in said:
+        other = sorted(found - {edition})
+        if other:
+            faults.append(f'page {n} says “{other[0]}”, and the edition is “{edition}”')
+            break
+    return faults
+
+
 def check_entry(path, texts):
     """The entry page is one page, and it names every other HUAT file of its folder and no file that is not there.
     In a folder with no Solutions books it prints “on request” where their names would be, so it still agrees."""
@@ -204,6 +231,7 @@ def check_book(path, secrets):
             found = words.search(texts[n - 1][0])
             if found:
                 faults.append(f'page {n} says “{found.group(0)}”, which gives away the twist of {s["mission"]} before it is told')
+    faults += check_edition(texts, 1 if pack or entry else 2, edition_now())
     if entry:
         faults += check_entry(path, texts)
     pictures = [n for n, (whole, _) in enumerate(texts, 1) if PICTURE.search(whole)]

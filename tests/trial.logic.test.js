@@ -70,8 +70,19 @@ assert.ok(layout.includes('If you did not set it, write a dash under Set.'));   
 assert.ok(layout.includes('ring(..twists, [None])') && layout.includes('[I gave none]'));   // no twist was given
 assert.ok(layout.includes('[We left this step out]'));
 assert.ok(layout.includes('If you saw too little to decide, write a question mark.'));
-// the sheets of a pack are separated, so every page carries the edition, and every page that comes back has a run code
-assert.ok(/#let EDITION = \[Edition \d+, \d+ [A-Z][a-z]+ \d{4}\]/.test(layout) && layout.includes('#sym.dot.c #EDITION]'));
+// the sheets of a pack are separated, so every page carries the edition, and every page that comes back has a run code.
+// One edition covers the packs and the books, because a pack gives page numbers of its books. So it is written once, in
+// the look, and the foot of a book page, the page behind a book's cover and the entry page print the same code.
+const look = read('books', 'typeset', 'look.typ');
+const bookPage = read('books', 'typeset', 'page.typ');
+assert.equal((look.match(/^#let EDITION = \[Edition \d+, \d{1,2} [A-Z][a-z]+ \d{4}\]$/gm) || []).length, 1);
+assert.ok(!/#let EDITION/.test(layout) && !/#let EDITION/.test(bookPage));
+assert.ok(layout.includes('#sym.dot.c #EDITION]'));
+assert.ok(layout.includes('Use the books of the same edition as this pack. The foot of every page names the edition.'));
+assert.ok(bookPage.includes('#let foot-line(name) = text(size: 8pt, fill: ink, weight: 600, [#name #sym.dot.c #EDITION])'));
+assert.ok(bookPage.includes('let line = foot-line(book-line(kind, c))') && bookPage.includes('let line = foot-line(area-line(a))'));
+assert.equal(bookPage.split('par(edition-note)').length - 1, 2);                       // a book's inside page, and an area textbook's
+assert.ok(read('books', 'start-here.typ').includes('#sym.dot.c #EDITION #h(1fr)'));
 assert.ok(layout.includes('[Run code]'));
 // printed on both sides, each sheet comes out whole: two kept pages, the run sheet, four pages of report, and the
 // learner's sheet last, with no back

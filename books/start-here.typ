@@ -95,7 +95,7 @@
 #set document(title: "HUAT, start here: " + lower(COUNT.at(N)) + " missions and their files", author: "computing.sg")
 // numbering writes the page label that a PDF viewer shows. The page is alone, so it prints no number.
 #set page(paper: "a4", flipped: true, margin: (x: 11mm, top: 10mm, bottom: 14mm), numbering: "1", header: none, footer-descent: 5mm,
-  footer: text(size: 7.4pt, fill: ink, weight: 600)[HUAT #sym.dot.c Start here #sym.dot.c #link(LOOK.site)[#LOOK.site.replace("https://", "")] #sym.dot.c Trial packs: #EDITION #h(1fr) © 2026 ComputingSG #sym.dot.c #link("https://creativecommons.org/licenses/by-nc-sa/4.0/")[CC BY-NC-SA 4.0]])
+  footer: text(size: 7.4pt, fill: ink, weight: 600)[HUAT #sym.dot.c Start here #sym.dot.c #link(LOOK.site)[#LOOK.site.replace("https://", "")] #sym.dot.c #EDITION #h(1fr) © 2026 ComputingSG #sym.dot.c #link("https://creativecommons.org/licenses/by-nc-sa/4.0/")[CC BY-NC-SA 4.0]])
 // The words are small, so each letter gets a hair of weight, and the names of the books are semibold. Without them a
 // copy of a copy thins the words (books/tools/copytest.py, which imitates a copier).
 #set text(font: body-font, size: 8.5pt, fill: ink, lang: "en", region: "gb", hyphenate: false, number-type: "lining", stroke: 0.2pt + ink)
@@ -119,6 +119,7 @@
   A #text(weight: 700)[trial pack] holds the sheets that a mentor fills in while trying a mission.
   // Chromium's own viewer shows the number of the sheet and not the page label (seen on 31 December 2026).
   #text(weight: 700)[Page numbers] are the ones printed on the pages. Some viewers also count a book’s cover and the page inside it, and show a number that is 2 higher.
+  Use files of the same #text(weight: 700)[edition] together: the foot of every page names it.
 ]
 #v(1.2mm)
 
