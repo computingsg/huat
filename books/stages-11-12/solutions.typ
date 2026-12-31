@@ -18,7 +18,7 @@
 #counter(page).update(1)
 
 // ---------- How to use this book ----------
-#page-title(above: [Start here])[How to use this book]
+#page-title(above: [Start here], level: 1)[How to use this book]
 The Teaching guide tells you how to run a mission. This book gives the answers, and says what to listen for where a question has no single answer.
 
 #sub-title[Three kinds of answer]

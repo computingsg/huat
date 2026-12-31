@@ -12,10 +12,11 @@
 #let CODES = ("s", "p", "t")
 
 // ---------- the three marks, as the site draws them: a V, a square and a ring ----------
+// A screen reader cannot see a shape, and would read the V as a letter. So each mark says its move in words.
 #let mv(code, size: 1em, colour: ink) = {
-  if code == "s" { box(width: size * 0.84, height: size, baseline: 16%, align(center + horizon, text(size: size * 1.22, weight: 800, fill: colour, features: (), top-edge: "cap-height", bottom-edge: "baseline", "V"))) }
-  else if code == "p" { box(inset: (x: size * 0.09), baseline: 16%, box(width: size, height: size, radius: size * 0.12, stroke: size * 0.15 + colour)) }
-  else { box(inset: (x: size * 0.09), baseline: 16%, box(width: size, height: size, radius: 50%, stroke: size * 0.15 + colour)) }
+  if code == "s" { box(width: size * 0.84, height: size, baseline: 16%, described(NAME.s, align(center + horizon, text(size: size * 1.22, weight: 800, fill: colour, features: (), top-edge: "cap-height", bottom-edge: "baseline", "V")))) }
+  else if code == "p" { box(inset: (x: size * 0.09), baseline: 16%, described(NAME.p, block(width: size, height: size, radius: size * 0.12, stroke: size * 0.15 + colour))) }
+  else { box(inset: (x: size * 0.09), baseline: 16%, described(NAME.t, block(width: size, height: size, radius: 50%, stroke: size * 0.15 + colour))) }
 }
 // A row of throws in boxes, in fives. fill and strong pick out some boxes; ask adds an empty box at the end.
 // dot puts a dot in a box's corner. A box that the words point at by its fill needs one, because a copy turns the fill white.
@@ -95,12 +96,13 @@
 #let step(key) = { let s = step-of(m, key); step-mark(key, s.n, s.name) }
 #let ways = ("The favourite", "Same again", "What comes next").map(t => site-card(m, "three-ways", t))
 #let lines-of(c) = inside(c).filter(b => b.t == "p").map(b => par(say(m, b.x))).join()
-// Pictures of the story. Each says what it shows, and a frame with these words stands in where a picture file is missing.
+// Pictures of the story. Each says what it shows, in a string written from the picture as drawn. A screen reader reads
+// these words in place of the picture, and a frame with them stands in where a picture file is missing.
 #let SCENES = (
-  opening: ("stage-1/sps-opening.png", [Adi and Wen play scissors paper stone at the foot of their block of flats. Mebi sits beside them.]),
-  hands: ("stage-1/sps-hands.png", [three hands, showing scissors, paper and stone]),
-  batam: ("stage-1/sps-batam.png", [The two families step off a ferry in Batam. Adi's cousins wave.]),
-  suit: ("stage-1/sps-suit.png", [three hands of suit: a thumb for the elephant, a first finger for the person, and a little finger for the ant]),
+  opening: ("stage-1/sps-opening.png", "Wen and Adi sit at a stone table at the foot of their block of flats and play scissors paper stone. Wen shows scissors and frowns. Adi shows stone and laughs. Mebi stands by the table."),
+  hands: ("stage-1/sps-hands.png", "Three hands. The first shows scissors, with two fingers apart. The second shows paper, with the hand open. The third shows stone, with the hand in a fist."),
+  batam: ("stage-1/sps-batam.png", "The two families walk from a ferry along a quay by the sea, under palm trees. Wen and Adi wave. Two children, Adi’s cousins, wave back. Mebi rides in Adi’s bag."),
+  suit: ("stage-1/sps-suit.png", "Three hands of the game suit. The first holds up a thumb, the second a first finger, and the third a little finger."),
 )
 #let scene(key, height: 70mm) = picture(SCENES.at(key).at(0), height: height, shows: SCENES.at(key).at(1))
 // Mebi's questions, written once. The textbook asks them, and the solutions book says what to listen for.
@@ -685,6 +687,13 @@
   test: ("Fill in both scores to compare them.",),
   safety: ("This page keeps no names.",),
 )
+// ---------- for the entry page (books/start-here.typ) ----------
+// What a mentor gathers, as the guide lists it. A line marked book names a book. The entry page leaves those lines out,
+// because it lists the books by their files.
+#let NEEDS = nth(inside(site-card(m, "start", "You need")), "ul", 1).i.map(i => (x: say(m, i.x), book: false))
+// Where this mission is in each book that a learner holds (see span-of in books/typeset/parts.typ).
+#let SPANS = ((book: "textbook", first: "sps", last: "sps-keep"), (book: "activities", first: "sps-meet", last: "sps-kept"))
+
 #let guide() = {
   need(m, "start", ON-SCREEN.start)
   need(m, "build-and-break", ON-SCREEN.test, part: "Test")
@@ -698,16 +707,16 @@
   // ---- the mission at a glance ----
   mentor-band(m.lede)
   grid(columns: (1fr, 1fr), column-gutter: 6mm,
-    { let c = site-card(m, "start", "What the child will have at the end"); block(above: 1.2em, below: 0.5em, h-display(1.1em, c.title)); show-blocks(m, inside(c), key: "start", skip: SKIP)
+    { let c = site-card(m, "start", "What the child will have at the end"); block(above: 1.2em, below: 0.5em, titled(2, c.title, h-display(1.1em, c.title))); show-blocks(m, inside(c), key: "start", skip: SKIP)
       par[All of it is in the child's Activities book.] },
-    { let c = site-card(m, "start", "You need"); block(above: 1.2em, below: 0.5em, h-display(1.1em, c.title)); show-blocks(m, inside(c), key: "start", skip: SKIP)
+    { let c = site-card(m, "start", "You need"); block(above: 1.2em, below: 0.5em, titled(2, c.title, h-display(1.1em, c.title))); show-blocks(m, inside(c), key: "start", skip: SKIP)
       par[The learner's two books: the Textbook to read together, and the Activities book to write in.] })
   g-head(mc("What this mission is for").title)
   site-table(m, nth(inside(mc("What this mission is for")), "table", 1), widths: (auto, 1fr))
 
   // ---- what the child makes, as it looks when it is done. Only in the guide. ----
   block(above: 1.6em, breakable: false, {
-    block(below: 0.5em, h-display(1.1em)[What a finished tally and chart look like])
+    block(below: 0.5em, titled(3, [What a finished tally and chart look like], h-display(1.1em)[What a finished tally and chart look like]))
     par[These are the ones that Adi makes from Wen's throws in the Textbook, on #page-of("textbook", "sps-tally") and #page-of("textbook", "sps-chart"). A child's own will have other numbers.]
     v(1mm)
     grid(columns: (1.25fr, auto, auto), column-gutter: 4mm, align: left + top,
@@ -737,7 +746,7 @@
   par[Each page number is where that session starts. After session 12, the child reads What I keep on #page-of("textbook", "sps-keep") of the Textbook, and fills in What we kept on #page-of("activities", "sps-kept") of the Activities book.]
   show-blocks(m, inside(mc("A plan for the sessions")).filter(b => b.t == "p"), key: "mentor")
   par[Sessions 5 and 6 each end with a page of the Textbook about an idea: learning on #page-of("textbook", "sps-learning"), and evidence on #page-of("textbook", "sps-evidence"). Session 10 ends with chance, on #page-of("textbook", "sps-chance").]
-  block(above: 1.2em, below: 0.5em, h-display(1.1em, mc("In a class").title))
+  block(above: 1.2em, below: 0.5em, titled(3, mc("In a class").title, h-display(1.1em, mc("In a class").title)))
   // The site's last sentence here is about its own page, so the guide says what holds for the books.
   par[#but-last-sentence(plain(nth(inside(mc("In a class")), "p", 1).x)) Each child writes in their own Activities book.]
 
@@ -775,7 +784,7 @@
   par[If you left the work of a line out of your plan, the child draws a line in its box. With the shorter plan, every line can still be ticked: the chart shown to the partner is enough for the sixth line, and one tally of the die is enough for the seventh.]
   for title in ("The moment that tests the habit", "What to look for") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title]))
+    block(above: 1.3em, below: 0.5em, sticky: true, titled(3, c.title, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title])))
     show-blocks(m, inside(c).filter(b => b.t != "pick"), key: "mentor")
     let pick = inside(c).find(b => b.t == "pick")
     if pick != none {
@@ -814,7 +823,8 @@
   // ---- the rest of the site's mentor notes ----
   for title in ("What the chart is", "With no devices", "Safety and permission", "Lessons to draw on", "Why it is built this way") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#if title == "Safety and permission" { g-mark(m, "safety") }#c.title]))
+    // These notes follow the six steps and belong to no section before them, so each is a section of its own in the bookmarks.
+    block(above: 1.3em, below: 0.5em, sticky: true, titled(2, c.title, h-display(1.2em, [#if title == "Safety and permission" { g-mark(m, "safety") }#c.title])))
     show-blocks(m, inside(c), key: "mentor", skip: SKIP)
     if title == "Safety and permission" { list[The Activities book asks for the kind of partner, and never for a name.] }
   }

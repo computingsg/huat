@@ -105,7 +105,7 @@
   stack(dir: ltr, spacing: 1.3mm, ..range(1, n + 1).map(i => box(width: size, height: size, radius: 1.5mm,
     fill: if places.contains(i) { tint(colour, 70) } else { white }, stroke: if i == stop { 2pt + edge } else { 0.9pt + edge },
     {
-      if places.contains(i) { place(top + right, dx: -0.5mm, dy: 0.5mm, icon(LOOK.icons.tick, size: 2.5mm, colour: edge, weight: 3.6)) }
+      if places.contains(i) { place(top + right, dx: -0.5mm, dy: 0.5mm, icon(LOOK.icons.tick, size: 2.5mm, colour: edge, weight: 3.6, alt: "tick")) }
       align(center + horizon, text(size: 0.86em, weight: if places.contains(i) { 700 } else { 400 }, features: (), str(i)))
     })))
 }
@@ -148,11 +148,12 @@
 }
 
 // ---------- the story ----------
-// Pictures of the story. Each says what it shows, and a frame with these words stands in where a picture file is missing.
+// Pictures of the story. Each says what it shows, in a string written from the picture as drawn. A screen reader reads
+// these words in place of the picture, and a frame with them stands in where a picture file is missing.
 #let SCENES = (
-  board: ("stage-9/dc-board.png", [A corridor of a secondary school in Singapore. Wen, 15, pins a printed sheet to a notice board. Adi, 15, in long trousers, holds a sealed envelope in one hand and two dice in the other. Mebi sits on top of the board.]),
-  ladder: ("stage-9/dc-ladder.png", [A classroom in Korea in June. Seoyeon, 15, draws a ladder of five lines on a whiteboard, and a sheet of paper covers the foot of it. Dohyun, 15, holds up a phone. Wen and Adi watch from the front desks. Mebi sits on the ledge of the board.]),
-  dice: ("stage-9/dc-dice.png", [A classroom in Singapore after school. Six dice lie in a row on a desk. A few parents and students stand round it and watch. One parent has his hand by the last die, and another rests her hands on the desk. Mdm Faridah holds a clipboard. Wen stands back with her hands behind her.]),
+  board: ("stage-9/dc-board.png", "A corridor of a school. Wen pins a printed sheet to a notice board. Adi holds a sealed envelope in one hand and two dice in the other. Mebi sits on top of the board."),
+  ladder: ("stage-9/dc-ladder.png", "A classroom. Seoyeon draws a ladder of five lines on a whiteboard, and a sheet of paper covers the foot of it. Dohyun holds a phone. Wen and Adi watch from the front desks. Mebi stands at the board."),
+  dice: ("stage-9/dc-dice.png", "A classroom after school. Six dice lie in a row on a desk. Three parents are at the desk and watch, and one of them has his hand by the last die. Mdm Faridah holds a clipboard. Wen and Adi stand behind the desk, and Mebi watches from one end."),
 )
 #let scene(key, height: 60mm) = picture(SCENES.at(key).at(0), height: height, shows: SCENES.at(key).at(1))
 // The people of the story who are not the two leads.
@@ -831,7 +832,7 @@
     { ask(lab("explain", "The cheat I will show")); lines(2) },
     { ask(lab("explain", "What I am still unsure of")); lines(2) },
     wl(lab("explain", "I explained it to")),
-    { sub-title(hs.at(3)); ask(plain(note-next.label)); block(below: 1mm, hint[#note-next.hint]); lines(3) },
+    { sub-title(hs.at(3), level: 3, bookmarked: false); ask(plain(note-next.label)); block(below: 1mm, hint[#note-next.hint]); lines(3) },
     keep(title: next.title, { ask(plain(inside(next).find(b => b.t == "field").label)); lines(2) }))
   pagebreak()
 
@@ -859,7 +860,8 @@
 #let chapter-title(title) = context block(width: 100%, radius: R + 1.4mm, fill: cc(), stroke: 1.3pt + edge, inset: (x: 7mm, y: 6mm), {
   text(size: 0.6em, weight: 700, tracking: 0.06em, fill: edge, upper[Stage #m.stage #sym.dot.c goes with the mission #m.title])
   v(1.5mm)
-  par(leading: 0.4em, h-display(1.9em, title, weight: 800))
+  // a chapter is a heading of level 2, under its part
+  titled(2, title, par(leading: 0.4em, h-display(1.9em, title, weight: 800)))
 })
 // One thing that a page teaches, in the sentence that the registry holds for it, and what follows from it.
 #let idea-of(key, area, body) = { teach(key, STAGE); idea(idea-name(key), areas: (area,), { par(text(weight: 600, home-of(key).says)); body }) }
@@ -1320,6 +1322,24 @@
 // =====================================================================================================================
 // The ladder, the beacon and the rule for fingerprints are in the books alone. Their facts were read at their sources on this day.
 #let CHECKED = "30 December 2026"
+// ---------- for the entry page (books/start-here.typ) ----------
+// What a mentor gathers, as the guide lists it. A line marked book names a book. The entry page leaves those lines out,
+// because it lists the books by their files.
+#let NEEDS = (
+  (x: [For each learner, the Activities book for Stages 9 and 10.], book: true),
+  (x: [The Quantum, Web3 and Cybersecurity textbooks. A few copies can be shared, because a learner reads one to three pages at a time.], book: true),
+  (x: [For each pair: a pack of cards, a die, an envelope and a sheet of paper for the wall.], book: false),
+  (x: [For each learner: a parent, guardian or neighbour to ask, and one small draw whose person in charge says yes.], book: false),
+  (x: [Python on a computer, for the learner's own program, and a screen for the mission's page, if you have them. Every step also runs on paper.], book: false),
+)
+// Where this mission is in each book that a learner holds (see span-of in books/typeset/parts.typ).
+#let SPANS = (
+  (book: "activities", first: "d9-meet", last: "d9-kept"),
+  (book: "quantum", area: "Quantum", part: 2, chapter: QUA-CHAPTER, first: "d9-qua", last: "d9-light"),
+  (book: "web3", area: "Web3", part: 2, chapter: WEB-CHAPTER, first: "d9-web", last: "d9-drawn"),
+  (book: "cybersecurity", area: "Cybersecurity", part: 2, chapter: CYB-CHAPTER, first: "d9-cyb", last: "d9-review"),
+)
+
 #let guide() = {
   let mc(title) = site-card(m, "mentor", title)
   // The cyber news pathway numbers its outcomes by grade. These books say Stage, so the guide names the outcome without its number.
@@ -1349,16 +1369,11 @@
   // ---- the mission at a glance ----
   mentor-band(m.lede)
   grid(columns: (1fr, 1fr), column-gutter: 6mm,
-    { block(above: 1.2em, below: 0.5em, h-display(1.1em)[What the learner will have at the end])
+    { block(above: 1.2em, below: 0.5em, titled(2, [What the learner will have at the end], h-display(1.1em)[What the learner will have at the end]))
       list(..at-end)
       par[#reword(reword(for-whom, "You build it for", "The learner builds it for"), "that you will run", "that the learner will run") All of it goes into the learner's Activities book.] },
-    { block(above: 1.2em, below: 0.5em, h-display(1.1em)[You need])
-      list(
-        [For each learner, the Activities book for Stages 9 and 10.],
-        [The Quantum, Web3 and Cybersecurity textbooks. A few copies can be shared, because a learner reads one to three pages at a time.],
-        [For each pair: a pack of cards, a die, an envelope and a sheet of paper for the wall.],
-        [For each learner: a parent, guardian or neighbour to ask, and one small draw whose person in charge says yes.],
-        [Python on a computer, for the learner's own program, and a screen for the mission's page, if you have them. Every step also runs on paper.]) })
+    { block(above: 1.2em, below: 0.5em, titled(2, [You need], h-display(1.1em)[You need]))
+      list(..NEEDS.map(n => n.x)) })
   g-head(mc("What this mission is for").title)
   site-table(m, nth(inside(mc("What this mission is for")), "table", 1), widths: (auto, 1fr))
 
@@ -1367,10 +1382,10 @@
     g-head[Four books for one mission]
     par[From Stage 7 the learner's textbooks go by area, and one Activities book serves each circle of two stages. This mission uses four of the learner's books.]
     g-table(([Book], [What it holds for this mission], [When the learner opens it]), (
-      ([Activities book for Stages 9 and 10], [The six steps, on #pages-of("activities", "d9-meet", last: "d9-kept"). It also carries the story of Wen and Adi.], [First, at every step. The learner writes in it.]),
-      ([Quantum textbook, Part 2], [The chapter “#QUA-CHAPTER”, on #area-pages("Quantum", "d9-qua", last: "d9-light").], [After the sums are checked, and after the three places for a number.]),
-      ([Web3 textbook, Part 2], [The chapter “#WEB-CHAPTER”, on #area-pages("Web3", "d9-web", last: "d9-drawn").], [After each part of the draw. Its last two pages come after the twist.]),
-      ([Cybersecurity textbook, Part 2], [The chapter “#CYB-CHAPTER”, on #area-pages("Cybersecurity", "d9-cyb", last: "d9-review").], [After the learner has cheated, counted the shuffles and swapped.]),
+      ([Activities book for Stages 9 and 10], [The six steps, on #span-pages(SPANS, "activities"). It also carries the story of Wen and Adi.], [First, at every step. The learner writes in it.]),
+      ([Quantum textbook, Part 2], [The chapter “#QUA-CHAPTER”, on #span-pages(SPANS, "quantum").], [After the sums are checked, and after the three places for a number.]),
+      ([Web3 textbook, Part 2], [The chapter “#WEB-CHAPTER”, on #span-pages(SPANS, "web3").], [After each part of the draw. Its last two pages come after the twist.]),
+      ([Cybersecurity textbook, Part 2], [The chapter “#CYB-CHAPTER”, on #span-pages(SPANS, "cybersecurity").], [After the learner has cheated, counted the shuffles and swapped.]),
     ), (auto, 1fr, 0.8fr))
     par[The order is: try first, read after. The learner does a thing in the Activities book. A dashed box at the foot of that page then names the pages to read. Each of those pages starts from a result that the learner already has, shows what Wen and Adi found, and gives the idea a name.]
     par[Keep to that order. The textbooks print the answers to several pages of the Activities book, because they are read afterwards.]
@@ -1532,7 +1547,7 @@
   list(..kept-list)
   for title in ("The moment that tests the habit", "What to look for") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title]))
+    block(above: 1.3em, below: 0.5em, sticky: true, titled(3, c.title, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title])))
     show-blocks(m, inside(c).filter(b => b.t != "pick"), key: "mentor")
     let pick = inside(c).find(b => b.t == "pick")
     if pick != none {
@@ -1590,7 +1605,8 @@
   // ---- the rest of the site's mentor notes ----
   for title in ("Answers for Step 2", "With no devices", "Safety and permission", "Lessons to draw on", "Why it is built this way") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#if title == "Safety and permission" { g-mark(m, "safety") }#c.title]))
+    // These notes follow the six steps and belong to no section before them, so each is a section of its own in the bookmarks.
+    block(above: 1.3em, below: 0.5em, sticky: true, titled(2, c.title, h-display(1.2em, [#if title == "Safety and permission" { g-mark(m, "safety") }#c.title])))
     show-blocks(m, inside(c), key: "mentor", skip: SKIP)
     if title == "With no devices" { par[The Activities book already works this way, on #page-of("activities", "d9-envelope"). There the die is rolled twice, for the tens and the ones.] }
     if title == "Safety and permission" { list[The Activities book asks for roles and initials only, and for entry numbers on anything that is pinned up.] }

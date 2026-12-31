@@ -14,7 +14,7 @@
 #counter(page).update(1)
 
 // ---------- Start here ----------
-#page-title(above: [Start here])[Who is in this book]
+#page-title(above: [Start here], level: 1)[Who is in this book]
 // The leads are drawn large where their pictures for this circle are here, and as small discs with a letter where they are not.
 #let drawn = have(leads-dir(2) + "wen-standing.png") and have(leads-dir(2) + "adi-standing.png")
 #v(2mm)
@@ -31,7 +31,7 @@ Mebi goes where they go. Mebi asks questions, and never tells the answer.
 In this book, you work beside them.
 #pagebreak()
 
-#page-title(above: [Start here])[How a mission goes]
+#page-title(above: [Start here], level: 1)[How a mission goes]
 A mission is a project for a real person. It takes a few weeks, and it has six steps.
 #v(2mm)
 #let lines = ([Find the person the work is for. Ask what they need.], [Try by yourself first, before any help or any tool.], [Look at three ways to do it. Choose one, and say why.], [Make it. Test it. Then try to break it.], [Something changes, and your plan has to change too.], [Say what you found. Hand it on to the next person.])

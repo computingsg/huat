@@ -59,7 +59,7 @@
   context {
     let colour = cc()
     let who(bought) = box(width: 15mm, height: 15mm, radius: 50%, fill: if bought { colour } else { white }, stroke: (if bought { 2pt } else { 1.1pt }) + edge,
-      align(center + horizon, if bought { icon(LOOK.icons.tick, size: 8mm, colour: edge, weight: 3) } else { text(size: 1.1em, weight: 700, fill: quiet, features: (), sym.times) }))
+      align(center + horizon, if bought { icon(LOOK.icons.tick, size: 8mm, colour: edge, weight: 3, alt: "tick") } else { text(size: 1.1em, weight: 700, fill: quiet, features: (), sym.times) }))
     align(center, stack(spacing: 2.6mm,
       stack(dir: ltr, spacing: 3mm, ..range(said).map(i => who(i < did))),
       text(size: 0.72em, weight: 600, fill: quiet)[A tick is a buyer who said yes and bought. A cross is one who said yes, and was not seen to buy.]))

@@ -16,7 +16,7 @@
 #counter(page).update(1)
 
 // ---------- Start here ----------
-#page-title(above: [Start here])[This book is yours]
+#page-title(above: [Start here], level: 1)[This book is yours]
 #spread(
   [Write in it. Work things out in it. Use a pencil, so that you can change your mind.],
   [Mebi's tail shows where you are.],
@@ -30,7 +30,7 @@
   [This mission is for you and one classmate, who will use what you build. Each of you writes in your own book.])
 #pagebreak()
 
-#page-title(above: [Start here])[Two kinds of book]
+#page-title(above: [Start here], level: 1)[Two kinds of book]
 #spread(
   [From Stage 7, you work with two kinds of book.],
   grid(columns: (1fr, 1fr), column-gutter: 5mm,

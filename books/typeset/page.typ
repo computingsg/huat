@@ -28,9 +28,46 @@
   guide: (10.5pt,) * 6,
   solutions: (10.5pt,) * 6,
 )
+// ---------- titles for the screen ----------
+// A title that a PDF viewer lists as a bookmark, and that a screen reader announces as a heading of this level.
+// It draws `body` and nothing else: the five styles that Typst gives a heading are set back to those of the words around it.
+// `name` is the bookmark's words, with no mark inside them.
+#let titled(level, name, body, bookmarked: true) = context {
+  let (size, weight) = (text.size, text.weight)
+  let (above, below, sticky) = (block.above, block.below, block.sticky)
+  show heading: it => { set text(size: size, weight: weight); set block(above: above, below: below, sticky: sticky); body }
+  heading(level: level, bookmarked: bookmarked, name)
+}
+// A bookmark alone, for a step whose name stands only in the running head. It draws nothing, and it is marked as
+// decoration, so a screen reader meets no empty heading.
+// Typst nests bookmarks by the level of a heading, and a heading without a bookmark holds the next bookmark at its own
+// depth. So every title that is drawn has its own bookmark, and only a title with no words on the page uses this.
+#let bookmark(level, name) = pdf.artifact({ show heading: none; heading(level: level, name) })
+
 // A mission starts with chapter-mark, and each of its six steps with step-mark. The running head reads them.
 #let chapter-mark(title) = [#metadata((title: title)) <chapter>]
-#let step-mark(key, n, name) = [#metadata((key: key, n: n, name: name)) <step>]
+// In a learner's book every page of a step carries the step's mark, and the first of them gets the step's bookmark.
+// The bookmark is at level 1, beside the mission's, and the titles of the step's pages sit under it at level 2. A step
+// has no heading on a learner's page, so the headings that a screen reader hears go from 1 to 2 and skip none.
+// A mentor's book prints a heading for each step, and that heading is the bookmark.
+// Where a mission opens on the first page of its first step, the step's mark comes before the mission's title. The
+// title carries title-mark, and gives the step's bookmark after its own, so that the list reads in the order of the book.
+#let step-bookmark(v) = bookmark(1, if v.n == none { v.name } else { "Step " + str(v.n) + ": " + v.name })
+#let title-mark = [#metadata(none) <mission-title>]
+#let step-after-title = context {
+  let marks = query(selector(<step>).before(here())).filter(s => s.location().page() == here().page())
+  if learner-kind(book-kind.get()) and marks.len() > 0 { step-bookmark(marks.last().value) }
+}
+#let step-mark(key, n, name) = {
+  context {
+    let v = (key: key, n: n, name: name)
+    let before = query(selector(<step>).before(here()))
+    let same = before.len() > 0 and before.last().value == v
+    let title-below = query(selector(<mission-title>).after(here())).any(t => t.location().page() == here().page())
+    if learner-kind(book-kind.get()) and not same and not title-below { step-bookmark(v) }
+  }
+  [#metadata((key: key, n: n, name: name)) <step>]
+}
 // A learner's page begins with its own mark, so its head shows the first mark on the page. A mentor's pages run on,
 // so their head shows the mark in force at the top of the page.
 #let latest(label, top: false) = {
@@ -80,7 +117,8 @@
   let learner = learner-kind(kind)
   let size = SIZES.at(kind).at(circle - 1)
   set document(title: if title == none { "HUAT, " + c.stages + ", " + c.name + ", " + KINDS.at(kind).name } else { title }, author: "computing.sg")
-  set page(paper: "a4", margin: (inside: 20mm, outside: 18mm, top: 25mm, bottom: 24mm),
+  // numbering writes the page labels that a PDF viewer shows. The foot draws the number itself.
+  set page(paper: "a4", margin: (inside: 20mm, outside: 18mm, top: 25mm, bottom: 24mm), numbering: "1",
     header: running-head(kind, c), header-ascent: 7mm, footer: running-foot(kind, c), footer-descent: 8mm)
   // Stages 1 to 4 read letters shaped as a child writes them: a, g and l in their simple forms.
   set text(font: body-font, size: size, fill: ink, lang: "en", region: "gb", hyphenate: false, number-type: "lining",
@@ -92,13 +130,14 @@
   // Program text is semibold: in the regular weight, a copy of a copy loses = and the hyphen from a listing.
   show raw: set text(font: code-font, size: CODE-SIZE, weight: 600, features: ())
   show: firm-marks
+  show: show-described
   circle-no.update(circle)
   book-kind.update(kind)
   body
 }
 
-// A page with no running head or page number, such as a cover.
-#let bare(fill: none, margin: 0mm, body) = page(header: none, footer: none, margin: margin, fill: fill, body)
+// A page with no running head or page number, such as a cover. A PDF viewer labels the two of them i and ii.
+#let bare(fill: none, margin: 0mm, body) = page(header: none, footer: none, numbering: "i", margin: margin, fill: fill, body)
 
 // ---------- an area textbook, for Stages 7 to 12 ----------
 // From Stage 7 a textbook follows one area through three parts, one for each circle: Part 1 is Stages 7 and 8.
@@ -144,7 +183,7 @@
 #let area-book(area: "AI", body) = {
   let a = area-of(area)
   set document(title: "HUAT, " + a.name + ", Stages 7 to 12, " + KINDS.textbook.name, author: "computing.sg")
-  set page(paper: "a4", margin: (inside: 20mm, outside: 18mm, top: 25mm, bottom: 24mm),
+  set page(paper: "a4", margin: (inside: 20mm, outside: 18mm, top: 25mm, bottom: 24mm), numbering: "1",
     header: area-head(a), header-ascent: 7mm, footer: area-foot(a), footer-descent: 8mm, background: area-tab)
   set text(font: body-font, size: SIZES.textbook.at(3), fill: ink, lang: "en", region: "gb", hyphenate: false, number-type: "lining")
   set par(leading: 0.72em, spacing: 1.05em, justify: false)
@@ -154,6 +193,7 @@
   // Program text is semibold: in the regular weight, a copy of a copy loses = and the hyphen from a listing.
   show raw: set text(font: code-font, size: CODE-SIZE, weight: 600, features: ())
   show: firm-marks
+  show: show-described
   circle-no.update(4)
   book-kind.update("textbook")
   body
@@ -170,12 +210,17 @@
 
 // ---------- headings ----------
 #let h-display(size, body, fill: edge, weight: 700) = text(font: display, size: size, weight: weight, fill: fill, body)
-// The title of a page, with an optional line above it.
-#let page-title(body, above: none) = block(below: 0.9em, {
+// The title of a page, with an optional line above it. It is a heading of level 2 in a book by stages, under its step
+// or its mission, and of level 3 in an area textbook, under its part and its chapter. `level: 1` is for a page before
+// the missions. `name` is the bookmark's words, for a title that holds a mark.
+#let page-title(body, above: none, level: auto, name: auto) = block(below: 0.9em, {
   if above != none { block(below: 0.45em, text(size: 0.62em, weight: 700, fill: quiet, tracking: 0.06em, upper(above))) }
-  par(leading: 0.5em, h-display(1.75em, body))
+  let words = if name == auto { body } else { name }
+  let shown = par(leading: 0.5em, h-display(1.75em, body))
+  if level != auto { titled(level, words, shown) } else { context titled(if query(<part>).len() > 0 { 3 } else { 2 }, words, shown) }
 })
-#let sub-title(body) = block(above: 1.2em, below: 0.6em, h-display(1.18em, body))
+// A smaller title. Under a page title in a learner's book it is a heading of level 3 with no bookmark of its own.
+#let sub-title(body, level: 2, bookmarked: true) = block(above: 1.2em, below: 0.6em, titled(level, body, h-display(1.18em, body), bookmarked: bookmarked))
 
 // ---------- the cover ----------
 // A cover says four things in words, in this order: the series, the stages, the circle and the kind of book.

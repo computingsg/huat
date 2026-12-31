@@ -141,11 +141,12 @@
 #let mark-key(short: true) = stack(dir: ltr, spacing: 4mm, ..F.marks.map(k => text(size: 0.74em, weight: 600, mark(k, short: short))))
 
 // ---------- the story ----------
-// Pictures of the story. Each says what it shows, and a frame with these words stands in where a picture file is missing.
+// Pictures of the story. Each says what it shows, in a string written from the picture as drawn. A screen reader reads
+// these words in place of the picture, and a frame with them stands in where a picture file is missing.
 #let SCENES = (
-  desk: ("stage-8/sh-desk.png", [A study corner in a block of flats in Singapore, in the evening. Wen, 14, sits at a table with a laptop and a stack of handwritten science notes. Adi, 14, leans over with a pencil and a grin. Mebi sits on the stack of notes.]),
-  plant: ("stage-8/sh-plant.png", [A school library table. Adi types one line at the top of a page of notes on Wen's laptop, while Wen watches with her arms folded and a small smile. Mebi peers at the screen from behind the laptop.]),
-  library: ("stage-8/sh-library.png", [A reading room in a library. Ms Nour, a book conservator in a grey work apron, holds open a large old book with clean, bare hands. Wen, Adi and two classmates lean in to look. Mebi sits on the table beside a magnifying glass.]),
+  desk: ("stage-8/sh-desk.png", "A table at home in the evening. Wen types on a laptop. Adi leans over with a pencil and a grin. Mebi stands on a stack of handwritten notes between them."),
+  plant: ("stage-8/sh-plant.png", "A table in a school library. Adi types on a laptop. Wen watches with her arms folded and a small smile. Mebi peers at the screen from beside the laptop."),
+  library: ("stage-8/sh-library.png", "A reading room in a library. Ms Nour, in a grey work apron, holds open a large old book with bare hands. Wen, Adi and two classmates lean in to look. Mebi stands on the table beside a magnifying glass."),
 )
 #let scene(key, height: 60mm) = picture(SCENES.at(key).at(0), height: height, shows: SCENES.at(key).at(1))
 // The people of the story who are not the two leads.
@@ -678,7 +679,8 @@
 #let chapter-title(title) = context block(width: 100%, radius: R + 1.4mm, fill: cc(), stroke: 1.3pt + edge, inset: (x: 7mm, y: 6mm), {
   text(size: 0.6em, weight: 700, tracking: 0.06em, fill: edge, upper[Stage #m.stage #sym.dot.c goes with the mission #m.title])
   v(1.5mm)
-  par(leading: 0.4em, h-display(1.9em, title, weight: 800))
+  // a chapter is a heading of level 2, under its part
+  titled(2, title, par(leading: 0.4em, h-display(1.9em, title, weight: 800)))
 })
 // One thing that a page teaches, in the sentence that the registry holds for it, and what follows from it.
 #let idea-of(key, area, body) = { teach(key, STAGE); idea(idea-name(key), areas: (area,), { par(text(weight: 600, home-of(key).says)); body }) }
@@ -1020,6 +1022,24 @@
 // The visit of the open hours is in the books alone. The facts were read at these sources on this day.
 #let VISIT-CHECKED = "30 December 2026"
 
+// ---------- for the entry page (books/start-here.typ) ----------
+// What a mentor gathers, as the guide lists it. A line marked book names a book. The entry page leaves those lines out,
+// because it lists the books by their files.
+#let NEEDS = (
+  (x: [For each learner, the Activities book for Stages 7 and 8.], book: true),
+  (x: [The AI textbook and the Cybersecurity textbook. A few copies can be shared, because a learner reads one to three pages at a time.], book: true),
+  (x: [From each learner, notes for a test that is coming.], book: false),
+  (x: [A classmate for each learner. The classmate is the second user, and tries to break the helper.], book: false),
+  (x: [A die for each pair, and a coin.], book: false),
+  (x: [A screen for the mission's page, if you have one. Every step also runs on paper.], book: false),
+)
+// Where this mission is in each book that a learner holds (see span-of in books/typeset/parts.typ).
+#let SPANS = (
+  (book: "activities", first: "sh-meet", last: "sh-kept"),
+  (book: "ai", area: "AI", part: 1, chapter: AI-CHAPTER, first: "sh-ai", last: "sh-check"),
+  (book: "cybersecurity", area: "Cybersecurity", part: 1, chapter: CYBER-CHAPTER, first: "sh-cyb", last: "sh-source"),
+)
+
 #let guide() = {
   let mc(title) = site-card(m, "mentor", title)
   // The cyber news pathway numbers its outcomes by grade. These books say Stage, so the guide names the outcome without its number.
@@ -1042,17 +1062,11 @@
   // ---- the mission at a glance ----
   mentor-band(m.lede)
   grid(columns: (1fr, 1fr), column-gutter: 6mm,
-    { block(above: 1.2em, below: 0.5em, h-display(1.1em)[What the learner will have at the end])
+    { block(above: 1.2em, below: 0.5em, titled(2, [What the learner will have at the end], h-display(1.1em)[What the learner will have at the end]))
       list(..at-end)
       par[#reword(two-users, "You build it for two people: yourself, and one classmate who will use it after you.", "Each learner builds a helper for two people: the learner, and one classmate who will use it afterwards.") All of it goes into the learner's Activities book.] },
-    { block(above: 1.2em, below: 0.5em, h-display(1.1em)[You need])
-      list(
-        [For each learner, the Activities book for Stages 7 and 8.],
-        [The AI textbook and the Cybersecurity textbook. A few copies can be shared, because a learner reads one to three pages at a time.],
-        [From each learner, notes for a test that is coming.],
-        [A classmate for each learner. The classmate is the second user, and tries to break the helper.],
-        [A die for each pair, and a coin.],
-        [A screen for the mission's page, if you have one. Every step also runs on paper.]) })
+    { block(above: 1.2em, below: 0.5em, titled(2, [You need], h-display(1.1em)[You need]))
+      list(..NEEDS.map(n => n.x)) })
   g-head(mc("What this mission is for").title)
   site-table(m, nth(inside(mc("What this mission is for")), "table", 1), widths: (auto, 1fr))
 
@@ -1061,9 +1075,9 @@
     g-head[Three books for one mission]
     par[From Stage 7 the learner's textbooks go by area, and one Activities book serves each circle of two stages. This mission uses three of the learner's books.]
     g-table(([Book], [What it holds for this mission], [When the learner opens it]), (
-      ([Activities book for Stages 7 and 8], [The six steps, on #pages-of("activities", "sh-meet", last: "sh-kept"). It also carries the story of Wen and Adi.], [First, at every step. The learner writes in it.]),
-      ([AI textbook, Part 1], [The chapter “#AI-CHAPTER”, on #area-pages("AI", "sh-ai", last: "sh-check").], [After the learner has a count of their own.]),
-      ([Cybersecurity textbook, Part 1], [The chapter “#CYBER-CHAPTER”, on #area-pages("Cybersecurity", "sh-cyb", last: "sh-source").], [After the learner has planted a line.]),
+      ([Activities book for Stages 7 and 8], [The six steps, on #span-pages(SPANS, "activities"). It also carries the story of Wen and Adi.], [First, at every step. The learner writes in it.]),
+      ([AI textbook, Part 1], [The chapter “#AI-CHAPTER”, on #span-pages(SPANS, "ai").], [After the learner has a count of their own.]),
+      ([Cybersecurity textbook, Part 1], [The chapter “#CYBER-CHAPTER”, on #span-pages(SPANS, "cybersecurity").], [After the learner has planted a line.]),
     ), (auto, 1fr, 0.75fr))
     par[The order is: try first, read after. The learner does a thing in the Activities book. A dashed box at the foot of that page then names the pages to read. Each of those pages starts from a result that the learner already has, shows what Wen and Adi found, and gives the idea a name.]
     par[Keep to that order. A learner who reads first has Wen's numbers in mind while marking their own answers.]
@@ -1218,7 +1232,7 @@
   })
   for title in ("The moment that tests the habit", "What to look for") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title]))
+    block(above: 1.3em, below: 0.5em, sticky: true, titled(3, c.title, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title])))
     show-blocks(m, inside(c).filter(b => b.t != "pick"), key: "mentor")
     let pick = inside(c).find(b => b.t == "pick")
     if pick != none {
@@ -1269,7 +1283,8 @@
   // ---- the rest of the site's mentor notes ----
   for title in ("With no devices", "Safety and permission", "Lessons to draw on", "Why it is built this way") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#if title == "Safety and permission" { g-mark(m, "safety") }#c.title]))
+    // These notes follow the six steps and belong to no section before them, so each is a section of its own in the bookmarks.
+    block(above: 1.3em, below: 0.5em, sticky: true, titled(2, c.title, h-display(1.2em, [#if title == "Safety and permission" { g-mark(m, "safety") }#c.title])))
     show-blocks(m, inside(c), key: "mentor", skip: SKIP)
     if title == "With no devices" { par[The Activities book already works this way. The helper's five lines and the words that it drops are on #page-of("activities", "sh-be").] }
     if title == "Safety and permission" { list[The Activities book asks for initials only. On #page-of("activities", "sh-who"), where the learner writes who wrote each line of their notes, “my teacher” or “a friend” is enough.] }

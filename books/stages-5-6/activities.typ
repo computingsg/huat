@@ -14,7 +14,7 @@
 #counter(page).update(1)
 
 // ---------- Start here ----------
-#page-title(above: [Start here])[This book is yours]
+#page-title(above: [Start here], level: 1)[This book is yours]
 #spread(
   [Write in it. Work things out in it. Use a pencil, so that you can change your mind.],
   [Mebi's tail shows where you are.],

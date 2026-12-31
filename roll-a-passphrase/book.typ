@@ -99,12 +99,12 @@
   row-label[Right?], [], ..range(n - 1).map(i => if run.at(i).right == 1 { yes } else { no }))
 
 // ---------- the chart ----------
-// One face of a die, with its spots.
-#let die-face(n, size: 11mm, fill: white) = box(width: size, height: size, radius: size * 0.18, fill: fill, stroke: 1.2pt + edge, baseline: 22%, {
+// One face of a die, with its spots. A screen reader hears the number that the face shows.
+#let die-face(n, size: 11mm, fill: white) = box(width: size, height: size, radius: size * 0.18, fill: fill, stroke: 1.2pt + edge, baseline: 22%, described("a die that shows " + str(n), block(width: 100%, height: 100%, {
   let spots = ((), ((1, 1),), ((0, 0), (2, 2)), ((0, 0), (1, 1), (2, 2)), ((0, 0), (0, 2), (2, 0), (2, 2)), ((0, 0), (0, 2), (1, 1), (2, 0), (2, 2)), ((0, 0), (0, 2), (1, 0), (1, 2), (2, 0), (2, 2))).at(n)
   let d = size * 0.17
   for (r, c) in spots { place(dx: size * (0.22 + 0.28 * c) - d / 2, dy: size * (0.22 + 0.28 * r) - d / 2, circle(radius: d / 2, fill: edge)) }
-})
+})))
 // One block of the chart: six rows of six words. row and col pick out one word, as the second and third rolls do.
 #let block-table(n, row: none, col: none, size: 0.74em, blocks: F.chart.blocks) = context {
   let colour = cc()
@@ -189,15 +189,16 @@
 }
 
 // ---------- the story ----------
-// Pictures of the story. Each says what it shows, and a frame with these words stands in where a picture file is missing.
+// Pictures of the story. Each says what it shows, in a string written from the picture as drawn. A screen reader reads
+// these words in place of the picture, and a frame with them stands in where a picture file is missing.
 #let SCENES = (
-  stall: ("stage-4/rap-stall.png", [Ah Ma stands at her noodle stall in a hawker centre and frowns at her phone. Wen sits at the table in front of the stall with her school bag. Mebi looks out of the bag.]),
-  help: ("stage-4/rap-help.png", [At home. Ah Ma rolls dice at the table, beside a tablet that shows a list of words. Wen sits with her back to the table and her hands over her eyes. Mebi looks away too.]),
-  yut: ("stage-4/rap-yut.png", [The Kims' living room at the New Year. Jiwoo's grandmother throws four wooden sticks above a mat. Jiwoo, Wen and Adi kneel around the board, and Mebi watches a stick fall.]),
+  stall: ("stage-4/rap-stall.png", "Ah Ma stands in her noodle stall at a hawker centre and frowns at her phone. Wen sits at a table in front of the stall with her chin in her hands. Mebi looks out of her school bag."),
+  help: ("stage-4/rap-help.png", "At home in the evening, Ah Ma rolls a die at the table, beside a tablet that shows a list. Wen sits with her back to the table and her hands over her eyes. Mebi covers its eyes too."),
+  yut: ("stage-4/rap-yut.png", "A living room. Jiwoo’s grandmother, in a hanbok, throws four wooden sticks above a board on a mat. Jiwoo kneels beside her and cheers. Wen, Adi and Mebi watch from the other side of the mat."),
 )
 #let scene(key, height: 70mm) = picture(SCENES.at(key).at(0), height: height, shows: SCENES.at(key).at(1))
 // Ah Ma has two portraits: smiling at home, and puzzled at her stall with her phone.
-#let ah-ma(body, side: "left", size: 21mm, face: none) = other-says([Ah Ma], body, key: if face == none { "ah-ma" } else { "ah-ma-" + face }, side: side, size: size)
+#let ah-ma(body, side: "left", size: 21mm, face: none) = other-says([Ah Ma], body, key: if face == none { "ah-ma" } else { "ah-ma-" + face }, side: side, size: size, alt: if face == none { auto } else { "Ah Ma, " + face })
 // Mebi's questions, written once. The textbook asks them, and the solutions book says what to listen for.
 #let ASK = (
   open: [Can a person pick a password that nobody can guess?],
@@ -1276,6 +1277,21 @@
     table.hline(stroke: 0.9pt + edge))
 }
 
+// ---------- for the entry page (books/start-here.typ) ----------
+// What a mentor gathers, as the guide lists it. A line marked book names a book. The entry page leaves those lines out,
+// because it lists the books by their files.
+#let NEEDS = {
+  let big-list = all-blocks(view(m, "explain")).filter(b => b.t == "p").map(b => b.x).flatten().find(r => "a" in r)
+  if big-list == none { panic(m.name + ": the site no longer links to a big list of words") }
+  ((x: [One die for each pair of learners.], book: false),
+    (x: [The learner's two books: the Textbook to read, and the Activities book to write in.], book: true),
+    (x: [For the chatbot test, one device that you operate.], book: false),
+    (x: [For Step 6, a big list of words for five dice, on paper or on a screen. The Electronic Frontier Foundation publishes one at #link(big-list.a)[#big-list.a.replace("https://www.", "")].], book: false),
+    (x: [For the open hours, four flat sticks or four coins for each pair.], book: false))
+}
+// Where this mission is in each book that a learner holds (see span-of in books/typeset/parts.typ).
+#let SPANS = ((book: "textbook", first: "rap", last: "rap-keep"), (book: "activities", first: "rap-meet", last: "rap-kept"))
+
 #let guide() = {
   need(m, "start", ON-SCREEN.start)
   need(m, "build-and-break", ON-SCREEN.spot, part: "Spot")
@@ -1286,8 +1302,6 @@
   let cyber = nth(inside(mc("Lessons to draw on")), "ul", 1).i.map(i => plain(i.x)).find(x => x.starts-with("Cyber news pathway"))
   if cyber == none { panic(m.name + ": the site no longer names the cyber news pathway under Lessons to draw on") }
   let SKIP = ON-SCREEN.values().flatten() + (cyber,)
-  let big-list = all-blocks(view(m, "explain")).filter(b => b.t == "p").map(b => b.x).flatten().find(r => "a" in r)
-  if big-list == none { panic(m.name + ": the site no longer links to a big list of words") }
   let at-end = nth(inside(site-card(m, "start", "What you will have at the end")), "ul", 1).i.map(i => plain(i.x))
   let S = F.counts.small
   let Y = F.yut
@@ -1296,22 +1310,17 @@
   // ---- the mission at a glance ----
   mentor-band(m.lede)
   grid(columns: (1fr, 1fr), column-gutter: 6mm,
-    { block(above: 1.2em, below: 0.5em, h-display(1.1em)[What the learner will have at the end])
+    { block(above: 1.2em, below: 0.5em, titled(2, [What the learner will have at the end], h-display(1.1em)[What the learner will have at the end]))
       list(..at-end.map(x => x.replace("your own numbers", "their own numbers").replace("in your family", "in their family").replace("You never saw a real one.", "The learner never saw a real one.")))
       par[All of it is in the learner's Activities book.] },
-    { block(above: 1.2em, below: 0.5em, h-display(1.1em)[You need])
-      list(
-        [One die for each pair of learners.],
-        [The learner's two books: the Textbook to read, and the Activities book to write in.],
-        [For the chatbot test, one device that you operate.],
-        [For Step 6, a big list of words for five dice, on paper or on a screen. The Electronic Frontier Foundation publishes one at #link(big-list.a)[#big-list.a.replace("https://www.", "")].],
-        [For the open hours, four flat sticks or four coins for each pair.]) })
+    { block(above: 1.2em, below: 0.5em, titled(2, [You need], h-display(1.1em)[You need]))
+      list(..NEEDS.map(n => n.x)) })
   g-head(mc("What this mission is for").title)
   site-table(m, nth(inside(mc("What this mission is for")), "table", 1), widths: (auto, 1fr))
 
   // ---- what the learner makes, as it looks when it is done. Only in the guide. ----
   block(above: 1.6em, breakable: false, {
-    block(below: 0.5em, h-display(1.1em)[What a finished test looks like])
+    block(below: 0.5em, titled(3, [What a finished test looks like], h-display(1.1em)[What a finished test looks like]))
     par[These are Wen's two lists and her real die, from #pages-of("textbook", "rap-checks", last: "rap-again") of the Textbook. A learner's own lists will have other numbers.]
     v(1mm)
     block(width: 100%, inset: (x: 4mm, y: 2mm), radius: R, stroke: 0.9pt + hair, fill: white,
@@ -1392,7 +1401,7 @@
   list(..all-blocks(view(m, "evidence")).find(b => b.t == "marks").items)
   for title in ("The moment that tests the habit", "What to look for") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title]))
+    block(above: 1.3em, below: 0.5em, sticky: true, titled(3, c.title, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title])))
     show-blocks(m, inside(c).filter(b => b.t != "pick"), key: "mentor")
     let pick = inside(c).find(b => b.t == "pick")
     if pick != none {
@@ -1443,7 +1452,8 @@
   // ---- the rest of the site's mentor notes ----
   for title in ("Answers", "With no devices", "Safety and permission", "Lessons to draw on", "Why it is built this way") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#if title == "Safety and permission" { g-mark(m, "safety") }#c.title]))
+    // These notes follow the six steps and belong to no section before them, so each is a section of its own in the bookmarks.
+    block(above: 1.3em, below: 0.5em, sticky: true, titled(2, c.title, h-display(1.2em, [#if title == "Safety and permission" { g-mark(m, "safety") }#c.title])))
     show-blocks(m, inside(c), key: "mentor", skip: SKIP)
     if title == "Answers" { par[The Solutions book has the rest, and says what to listen for in each open question.] }
     if title == "With no devices" { par[The books already do this. The whole chart is on #pages-of("activities", "rap-chart", last: "rap-chart-2") of the Activities book, and each count has its own page there.] }

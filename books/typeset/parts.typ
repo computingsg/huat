@@ -30,7 +30,7 @@
 // The gaps in a row of boxes: a wider one after every fifth box.
 #let gutters(n, small: 1.4mm, big: 3.4mm) = range(calc.max(n - 1, 0)).map(i => if calc.rem(i, 5) == 4 { big } else { small })
 // Right, and not right. The two differ in shape as well as in colour.
-#let yes = box(width: 6.6mm, height: 6.6mm, radius: 50%, fill: ok-ink, align(center + horizon, icon(LOOK.icons.tick, size: 4.4mm, colour: white, weight: 3)))
+#let yes = box(width: 6.6mm, height: 6.6mm, radius: 50%, fill: ok-ink, align(center + horizon, icon(LOOK.icons.tick, size: 4.4mm, colour: white, weight: 3, alt: "tick")))
 #let no = box(width: 6.6mm, height: 6.6mm, align(center + horizon, text(size: 13pt, weight: 700, fill: muted, features: (), sym.times)))
 // A score, as a number with its words.
 #let score(label, n, of: 10, words: none) = box(inset: (x: 4mm, y: 3mm), radius: R, stroke: 1.1pt + edge, fill: white,
@@ -43,13 +43,17 @@
     text(size: 0.56em, weight: 700, tracking: 0.06em, fill: edge, upper[Stage #m.stage mission]),
     m.meta.filter(x => x.at("area", default: 0) == 1).map(x => chip(x.s, size: 0.56em)).join(h(0.4em)))
   v(1.5mm)
-  par(leading: 0.4em, h-display(2em, m.title, weight: 800))
+  title-mark
+  titled(1, m.title, par(leading: 0.4em, h-display(2em, m.title, weight: 800)))
+  step-after-title
 })
 // The same in the Activities book, with the dashed edge of a book to write in.
 #let mission-title-write(m) = context block(width: 100%, radius: R + 1.4mm, fill: cc(), stroke: (paint: edge, thickness: 1.5pt, dash: (5pt, 3.5pt)), inset: (x: 6mm, y: 5mm), {
   text(size: 0.66em, weight: 700, tracking: 0.06em, fill: edge, upper[Stage #m.stage mission])
   v(1mm)
-  par(leading: 0.4em, h-display(1.9em, m.title, weight: 800))
+  title-mark
+  titled(1, m.title, par(leading: 0.4em, h-display(1.9em, m.title, weight: 800)))
+  step-after-title
 })
 #let page-no(kind, key) = { let p = REFS.at(kind, default: (:)).at(key, default: none); if p == none { "?" } else { str(p) } }
 // "page 5", "pages 5 and 6" or "pages 5 to 7": where a part of the mission is in one of the learner's books.
@@ -93,15 +97,17 @@
 // in the Teaching guide, and the levels in the Solutions book. The mark sits inside the heading, so it moves with it.
 #let g-mark(m, what) = ref-mark("g-" + what + "-" + m.name)
 #let s-mark(m, what) = ref-mark("s-" + what + "-" + m.name)
-#let g-head(body) = block(above: 1.5em, below: 0.7em, sticky: true, h-display(1.5em, body))
-#let g-sub(body) = block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, body))
+// In a mentor's book the mission is a heading of level 1, a part of it of level 2, and a step or a smaller part of level 3.
+// `name` is the bookmark's words, for a heading that holds a mark.
+#let g-head(body, name: auto) = block(above: 1.5em, below: 0.7em, sticky: true, titled(2, if name == auto { body } else { name }, h-display(1.5em, body)))
+#let g-sub(body, name: auto) = block(above: 1.3em, below: 0.5em, sticky: true, titled(3, if name == auto { body } else { name }, h-display(1.2em, body)))
 // The heading of one of the six steps, with the title that the step has on the site.
 #let g-step-of(m, key) = context {
   let s = step-of(m, key)
   step-mark(key, s.n, s.name)
   block(above: 1.6em, below: 0.7em, sticky: true, grid(columns: (auto, 1fr), column-gutter: 3mm, align: horizon,
     box(width: 9mm, height: 9mm, radius: 50%, fill: cc(), stroke: 1pt + edge, align(center + horizon, step-icon(key, size: 5.2mm, colour: edge))),
-    h-display(1.4em)[#g-mark(m, "step-" + key)Step #s.n: #all-blocks(view(m, key)).find(b => b.t == "stephead").title]))
+    { let t = all-blocks(view(m, key)).find(b => b.t == "stephead").title; titled(3, [Step #s.n: #t], h-display(1.4em)[#g-mark(m, "step-" + key)Step #s.n: #t]) }))
 }
 // A table of a mentor's book: a head row and plain rows.
 #let g-table(head, rows, widths) = {
@@ -121,7 +127,7 @@
       text(size: 0.8em, weight: 700, tracking: 0.06em, upper[Stage #m.stage mission]),
       m.meta.map(x => if x.at("area", default: 0) == 1 { chip(x.s, size: 0.78em) } else { box(inset: (x: 0.7em, y: 0.34em), radius: 1em, fill: white, stroke: 0.8pt + edge, text(size: 0.78em, weight: 600, x.s)) }).join(h(0.4em)))
     v(1mm)
-    h-display(2.4em, m.title, weight: 800)
+    titled(1, m.title, h-display(2.4em, m.title, weight: 800))
   })
   block(width: 100%, inset: (x: 5mm, y: 3.6mm), text(size: 1.08em, body))
 }))
@@ -139,7 +145,7 @@
   g-head(title)
   pages-line(if t == none { none } else { pages-of("textbook", t.at(0), last: t.at(1)) }, if a == none { none } else { pages-of("activities", a.at(0), last: a.at(1)) })
 }
-#let s-sub(body) = block(above: 1.2em, below: 0.5em, sticky: true, h-display(1.12em, body))
+#let s-sub(body, name: auto) = block(above: 1.2em, below: 0.5em, sticky: true, titled(3, if name == auto { body } else { name }, h-display(1.12em, body)))
 // What the Activities book asks, and the answer or what to listen for.
 #let answers(..rows) = g-table(([In the Activities book], [The answer, or what to listen for]), rows.pos(), (0.72fr, 1.4fr))
 // A worked example from the Textbook, in a frame.
@@ -155,6 +161,11 @@
 // The name of each area textbook's file in books/areas, which is also the name its page numbers are kept under.
 #let AREA-BOOKS = ("Informatics": "informatics", "AI": "ai", "Cybersecurity": "cybersecurity", "Web3": "web3", "Quantum": "quantum", "Financial literacy": "financial-literacy")
 #let area-pages(area, first, last: none) = pages-of(AREA-BOOKS.at(area), first, last: last)
+// Where a mission is in one book that a learner holds. A mission's book.typ lists these as SPANS: the name that the book's
+// page numbers are kept under, the first and last page mark, and for a textbook of an area its name, part and chapter.
+// The guide's table of books and the entry page (books/start-here.typ) both read the list, so they give the same pages.
+#let span-of(spans, book) = { let s = spans.find(s => s.book == book); if s == none { panic("no span for the book " + book) }; s }
+#let span-pages(spans, book) = { let s = span-of(spans, book); pages-of(book, s.first, last: s.last) }
 // In the Activities book, at the foot of a page: where to read about what the learner has just tried.
 #let read-after(area, first, last: none) = block(width: 100%, inset: (x: 3.4mm, y: 2.2mm), radius: R, stroke: (paint: edge, thickness: 0.9pt, dash: (4pt, 3pt)),
   grid(columns: (auto, 1fr), column-gutter: 0.6em, align: (left + horizon, left + horizon),

@@ -14,7 +14,7 @@
 #counter(page).update(1)
 
 // ---------- Start here ----------
-#page-title(above: [Start here])[Who is in this book]
+#page-title(above: [Start here], level: 1)[Who is in this book]
 #v(2mm)
 #align(center, grid(columns: 3, column-gutter: 12mm, align: bottom,
   lead("wen", face: "standing", size: 96mm), lead("adi", face: "standing", size: 96mm),
@@ -27,7 +27,7 @@ Mebi goes where they go. Mebi asks questions, and never tells the answer.
 In this book, you work beside them.
 #pagebreak()
 
-#page-title(above: [Start here])[How a mission goes]
+#page-title(above: [Start here], level: 1)[How a mission goes]
 A mission is a project for a real person. It has six steps.
 #v(3mm)
 #let lines = ([Meet the person. Ask first.], [Try by yourself, before any help.], [Look at three ways. Choose one.], [Make it. Test it. Try to break it.], [Something changes.], [Say what you found. Hand it on.])

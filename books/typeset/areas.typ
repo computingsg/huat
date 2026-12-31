@@ -11,9 +11,14 @@
 // ---------- Start here ----------
 // opens is the first part that the book holds. The two leads are 13 and 14 in Part 1, and two years older in each part after it.
 #let area-start(area, opens: 1) = {
-  page-title(above: [Start here])[How this book works]
+  page-title(above: [Start here], level: 1)[How this book works]
   spread(
-    [This book follows one area, #area, from Stage 7 to Stage 12. It has three parts. Each part is for two stages, and takes the colour of its circle.],
+    // The sentence names the parts that this book holds, read from the parts themselves, so it cannot say more than is there.
+    context {
+      let held = query(<part>).map(p => p.value.n).dedup().sorted()
+      let so-far = if held.len() == 1 [, and Part #held.first() is written so far] else if held.len() == 2 [, and Parts #held.first() and #held.last() are written so far]
+      [This book follows one area, #area, from Stage 7 to Stage 12. It has three parts#so-far. Each part is for two stages, and takes the colour of its circle.]
+    },
     grid(columns: (1fr, 1fr, 1fr), column-gutter: 3mm, ..(1, 2, 3).map(n => {
       let c = part-circle(n)
       block(width: 100%, inset: (x: 4mm, y: 3.4mm), radius: R, fill: c.colour, stroke: 1.3pt + edge, {
@@ -36,7 +41,7 @@
 
 // ---------- What this book leans on ----------
 #let area-leans() = {
-  page-title(above: [Start here])[What this book leans on]
+  page-title(above: [Start here], level: 1)[What this book leans on]
   [Each idea in these books has one home: the page that teaches it. A later page leans on the idea, and does not teach it again. These are the ideas from earlier stages and from other books that this book leans on, with the home of each.]
   v(3mm)
   leans-table()
@@ -53,7 +58,7 @@
     grid(columns: (1fr, auto), align: (left + horizon, right + horizon),
       text(size: 0.66em, weight: 700, tracking: 0.06em, fill: edge, upper[#a.name #sym.dot.c #c.stages #sym.dot.c #c.name]), chip(area, size: 0.62em))
     v(2mm)
-    h-display(3em, [Part #n], weight: 800)
+    titled(1, [Part #n: #c.stages], h-display(3em, [Part #n], weight: 800))
   })
   v(5mm)
   sub-title[Chapters]

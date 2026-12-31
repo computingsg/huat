@@ -14,7 +14,7 @@
 #counter(page).update(1)
 
 // ---------- How the books work ----------
-#page-title(above: [Start here])[How the books work]
+#page-title(above: [Start here], level: 1)[How the books work]
 A mission is a project for real people. It takes a few weeks, and joins two or more of six areas: informatics, AI, cybersecurity, Web3, quantum and financial literacy. Two questions run through every mission. Can I trust it, and can others trust me? What good will I do with it?
 
 #sub-title[From Stage 7: try first, read after]

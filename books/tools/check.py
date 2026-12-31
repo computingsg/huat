@@ -2,10 +2,13 @@
 """Checks every page of the built books. Run it through:  python3 books/tools/build.py --check
 
 A fault ends with 1:
-  a page that is not A4, or that has no words on it;
+  a page that is not A4, or that has no words on it (the entry page is A4 on its side);
   a font that is not embedded, or that is not one of the three families that the books use;
   a long dash, the word Grade before a number, a straight apostrophe outside a program, or a page number that was not filled in;
-  a word of a mission's twist on a learner's page that comes before the twist is told, or on the book's first pages.
+  a word of a mission's twist on a learner's page that comes before the twist is told, or on the book's first pages;
+  a file with no bookmarks, a page whose label in a PDF viewer is not its printed number, a picture with no words that
+  stand in for it, or a heading that skips a level, such as a heading of level 3 straight after one of level 1;
+  an entry page that runs over one page, that leaves out a file of the folder it is in, or that names one that is not there.
 A note does not: a picture that is still to be drawn, and a textbook page with more words than its stage allows.
 The words that count are the main text and its headings: text at the book's main size or larger. Labels inside a
 drawing, the running head and foot, and the words that stand in for a missing picture are smaller, and are left out.
@@ -34,6 +37,8 @@ FAULTS = [
 # A program may have one, so this fault is looked for in the words that are not set in the family for code.
 APOSTROPHE = (re.compile(r"[A-Za-z]'[A-Za-z]"), 'a straight apostrophe: write ’ in the string')
 PICTURE = re.compile(r'\bPicture: ')
+ENTRY = 'huat-0-start-here.pdf'            # the entry page: one page that says which file is which
+FILE_NAME = re.compile(r'huat-[a-z0-9-]+\.pdf')
 
 
 def page_text(page):
@@ -91,18 +96,92 @@ def count_words(runs, least):
     return len([w for w in re.findall(r"[A-Za-z][A-Za-z'’]*", text) if w != 'V'])
 
 
+def tags_of(reader):
+    """The headings and pictures of the file's tags, in reading order: ('H', level) or ('Figure', has words)."""
+    out, seen = [], set()
+
+    def walk(node):
+        node = node.get_object() if hasattr(node, 'get_object') else node
+        if isinstance(node, list):
+            for kid in node:
+                walk(kid)
+            return
+        if not hasattr(node, 'get') or id(node) in seen:
+            return
+        seen.add(id(node))
+        kind = str(node.get('/S', ''))
+        if re.fullmatch(r'/H[1-6]', kind):
+            out.append(('H', int(kind[2])))
+        elif kind == '/Figure':
+            out.append(('Figure', bool(str(node.get('/Alt', '')).strip())))
+        if '/K' in node and (kind or '/Type' in node):
+            walk(node['/K'])
+
+    root = reader.trailer['/Root'].get('/StructTreeRoot')
+    if root is not None:
+        walk(root.get_object().get('/K', []))
+    return out
+
+
+def check_screen(reader, pack):
+    """What a reader on a screen leans on: bookmarks, page labels, words for each picture, and headings in order."""
+    faults = []
+    if not reader.outline:
+        faults.append('the file has no bookmarks')
+    labels = list(reader.page_labels)
+    want = [str(n) for n in range(1, len(labels) + 1)] if pack else ['i', 'ii'] + [str(n) for n in range(1, len(labels) - 1)]
+    wrong = [n for n, (have, should) in enumerate(zip(labels, want), 1) if have != should]
+    if wrong:
+        n = wrong[0]
+        faults.append(f'sheet {n} has the label “{labels[n - 1]}” in a PDF viewer, and its printed number is {want[n - 1]}')
+    tags = tags_of(reader)
+    bare = sum(1 for kind, words in tags if kind == 'Figure' and not words)
+    if bare:
+        faults.append(f'{bare} picture(s) have no words that stand in for them: give each an alt, or mark it as decoration')
+    if not any(kind == 'H' for kind, _ in tags):
+        faults.append('no title is tagged as a heading')
+    last = 0
+    for kind, level in tags:
+        if kind != 'H':
+            continue
+        if level > last + 1:
+            faults.append(f'a heading of level {level} follows one of level {last}: a level is skipped')
+            break
+        last = level
+    return faults
+
+
+def check_entry(path, texts):
+    """The entry page is one page, and it names every other HUAT file of its folder and no file that is not there.
+    In a folder with no Solutions books it prints “on request” where their names would be, so it still agrees."""
+    faults = []
+    if len(texts) != 1:
+        faults.append(f'the entry page runs over {len(texts)} pages, and it must be one')
+    named = set(FILE_NAME.findall(' '.join(whole for whole, _ in texts)))
+    here = {p.name for p in path.parent.glob('huat-*.pdf')} - {path.name}
+    for name in sorted(here - named):
+        faults.append(f'the entry page does not name {name}, which is in its folder')
+    for name in sorted(named - here):
+        faults.append(f'the entry page names {name}, and no such file is in its folder')
+    return faults
+
+
 def check_book(path, secrets):
     from pypdf import PdfReader
     faults, notes = [], []
     reader = PdfReader(str(path))
     pack = re.match(r'huat-trial-(.+)\.pdf$', path.name)   # a trial pack is named after its mission
+    entry = path.name == ENTRY
     m = re.match(r'huat-(.+)-(textbook|activities|guide|solutions)\.pdf$', path.name)
-    vol, kind = (pack.group(1), 'trial') if pack else (m.group(1), m.group(2))
+    vol, kind = (pack.group(1), 'trial') if pack else ('every stage', 'entry') if entry else (m.group(1), m.group(2))
+    # a pack and the entry page have no cover, so their first page has the label 1
+    faults += check_screen(reader, bool(pack) or entry)
+    paper = (A4[1], A4[0]) if entry else A4
     texts = []
     for n, page in enumerate(reader.pages, 1):
         w, h = float(page.mediabox.width), float(page.mediabox.height)
-        if abs(w - A4[0]) > 0.5 or abs(h - A4[1]) > 0.5:
-            faults.append(f'page {n} is {w:.0f} by {h:.0f} points, not A4')
+        if abs(w - paper[0]) > 0.5 or abs(h - paper[1]) > 0.5:
+            faults.append(f'page {n} is {w:.0f} by {h:.0f} points, not A4' + (' on its side' if entry else ''))
         for name, embedded in fonts_of(page).items():
             if not embedded:
                 faults.append(f'page {n}: the font {name} is not embedded')
@@ -125,6 +204,8 @@ def check_book(path, secrets):
             found = words.search(texts[n - 1][0])
             if found:
                 faults.append(f'page {n} says “{found.group(0)}”, which gives away the twist of {s["mission"]} before it is told')
+    if entry:
+        faults += check_entry(path, texts)
     pictures = [n for n, (whole, _) in enumerate(texts, 1) if PICTURE.search(whole)]
     if pictures:
         notes.append(f'{len(pictures)} picture(s) still to draw, on page(s) ' + ', '.join(map(str, pictures)))

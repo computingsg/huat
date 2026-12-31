@@ -27,7 +27,8 @@
 #let sheet-name = state("huat-trial-sheet", none)
 #let trial-book(m, body) = {
   set document(title: "HUAT, trial pack, " + m.title, author: "computing.sg")
-  set page(paper: "a4", margin: (x: 17mm, top: 15mm, bottom: 21mm), header: none, footer-descent: 9mm,
+  // numbering writes the page labels that a PDF viewer shows. The foot draws the number itself.
+  set page(paper: "a4", margin: (x: 17mm, top: 15mm, bottom: 21mm), header: none, footer-descent: 9mm, numbering: "1",
     footer: context {
       let s = sheet-name.get()
       grid(columns: (1fr, auto), align: (left + horizon, right + horizon),
@@ -40,6 +41,7 @@
   set enum(indent: 0.2em, body-indent: 0.55em)
   show link: it => it
   show: firm-marks
+  show: show-described
   circle-no.update(m.circle)
   book-kind.update("guide")
   body
@@ -56,11 +58,11 @@
       box(inset: (x: 2.8mm, y: 1.2mm), radius: 4mm, fill: if back { edge } else { white }, stroke: 0.9pt + edge,
         text(size: 0.8em, weight: 700, fill: if back { white } else { edge }, if back [Send this page back] else [Keep this page]))))
   block(below: if sub == none { 1.3em } else { 1.15em }, grid(columns: (1fr, auto), align: (left + bottom, right + bottom),
-    h-display(1.9em, name),
+    titled(1, name, h-display(1.9em, name)),
     if back { box(baseline: 30%, [#text(size: 0.86em, weight: 600)[Run code]#h(2mm)#box(width: 24mm, height: 8mm, radius: 1.4mm, stroke: 1pt + edge, fill: white, baseline: 30%)]) }))
   if sub != none { block(below: 1.1em, sub) }
 }
-#let t-sub(body) = block(above: 1.25em, below: 0.55em, sticky: true, h-display(1.2em, body))
+#let t-sub(body) = block(above: 1.25em, below: 0.55em, sticky: true, titled(2, body, h-display(1.2em, body)))
 // Choices to ring, each in its own outline.
 #let ring(..options) = {
   set par(leading: 1.15em)
@@ -160,7 +162,7 @@
   v(1fr)
   block(width: 100%, breakable: false, radius: R, stroke: 0.9pt + hair, inset: 3.4mm,
     grid(columns: (auto, 1fr), column-gutter: 3.4mm, align: horizon,
-      box(fill: white, image("/books/gen/codes/" + m.name + "--start.svg", width: 20mm)),
+      box(fill: white, site-code(m.name, "start", 20mm)),
       [#block(below: 0.5em, h-display(1.05em)[What you need]) The books for this mission, or its page on the site: #link(m.address)[#m.address.replace("https://", "")]. The Teaching guide lists the rest on #page-of("guide", T.key).]))
 }
 
@@ -357,7 +359,7 @@
     sub: [Every mentor who tries this mission reads these two records, and gives each a level for the same thing: #level.thing. Both are made up, and no learner wrote them. They check the levels, not you. We want to see whether mentors reach the same level from the same evidence. Decide alone, before you talk to another mentor.])
   for (i, r) in T.records.enumerate() {
     block(width: 100%, breakable: false, above: 1.3em, radius: R, stroke: 1.2pt + edge, fill: white, inset: 4.6mm, {
-      block(below: 0.7em, h-display(1.15em)[Record #(i + 1)])
+      block(below: 0.7em, titled(2, [Record #(i + 1)], h-display(1.15em)[Record #(i + 1)]))
       r
       v(2.5mm)
       grid(columns: (auto, auto), column-gutter: 3mm, align: horizon, text(weight: 600)[The level that I give. Ring one.], ring(..range(1, 6).map(n => text(weight: 700, str(n)))))

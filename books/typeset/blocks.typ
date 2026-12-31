@@ -132,9 +132,12 @@
 #let go-to(body) = context block(width: 100%, inset: (x: 3.6mm, y: 2.4mm), radius: R, fill: tint(cc(), 30), stroke: 0.9pt + edge, text(weight: 600, body))
 
 // A square code that opens the site, with what the site does there. The white edge around the code is part of it.
+// On a screen the code is a link to the same address, and a screen reader reads the address in place of the code.
+#let code-address(mission, view) = LOOK.site + mission + "/" + if view == "start" { "" } else { "#" + view }
+#let site-code(mission, view, width) = { let a = code-address(mission, view); link(a, image("/books/gen/codes/" + mission + "--" + view + ".svg", width: width, alt: "A square code that opens " + a.replace("https://", ""))) }
 #let on-site(mission, view, body, size: 22mm) = block(width: 100%, breakable: false, radius: R, stroke: 0.9pt + hair, inset: 3mm,
   grid(columns: (auto, 1fr), column-gutter: 4mm, align: horizon,
-    box(fill: white, inset: 1.6mm, image("/books/gen/codes/" + mission + "--" + view + ".svg", width: size - 3.2mm)),
+    box(fill: white, inset: 1.6mm, site-code(mission, view, size - 3.2mm)),
     body))
 
 // ---------- places to write ----------

@@ -38,10 +38,22 @@
 #let circle-of(n) = { let c = LOOK.circles.at(n - 1); (n: n, name: c.name, stages: c.stages, ages: c.ages, colour: rgb(c.colour)) }
 #let tint(c, part) = color.mix((c, part), (white, 100 - part))
 
-// A line icon on a grid of 24, drawn as the site draws it. It is for the eye only: the word beside it carries the meaning.
-#let icon(d, size: 1em, colour: ink, weight: 2.2, grid: 24) = box(baseline: 15%, image(
-  bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + str(grid) + " " + str(grid) + "' fill='none' stroke='" + colour.to-hex() + "' stroke-width='" + str(weight) + "' stroke-linecap='round' stroke-linejoin='round'><path d='" + d + "'/></svg>"),
-  format: "svg", width: size, height: size))
+// ---------- words for a screen reader ----------
+// Every picture in a PDF either has words that stand in for it, or is marked as decoration. books/tools/build.py stops
+// at a picture that has neither.
+// described gives words to a small drawing made of shapes, which a screen reader cannot see. A book's page shows only
+// the drawing. Typst sets a figure on a line of its own, so inside a line of words the call stands in a box.
+#let described(alt, body) = figure(alt: alt, kind: "drawing", supplement: none, numbering: none, outlined: false, body)
+#let show-described(body) = { show figure.where(kind: "drawing"): it => it.body; body }
+
+// A line icon on a grid of 24, drawn as the site draws it. It is for the eye only: the word beside it carries the meaning,
+// and a screen reader passes it by. An icon that stands alone, such as a tick in a box, says what it is in `alt`.
+#let icon(d, size: 1em, colour: ink, weight: 2.2, grid: 24, alt: none) = {
+  let pic = image(
+    bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + str(grid) + " " + str(grid) + "' fill='none' stroke='" + colour.to-hex() + "' stroke-width='" + str(weight) + "' stroke-linecap='round' stroke-linejoin='round'><path d='" + d + "'/></svg>"),
+    format: "svg", width: size, height: size, alt: alt)
+  box(baseline: 15%, if alt == none { pdf.artifact(pic) } else { pic })
+}
 #let step-icon(key, ..args) = icon(LOOK.steps.at(key), ..args)
 #let named-icon(key, ..args) = icon(LOOK.icons.at(key), ..args)
 // The four kinds of book: a book to read, a pencil to write with, a tick for the answers and a compass for the mentor.
@@ -54,9 +66,10 @@
 
 // Mebi, the mascot, in a circle's colour. Its tail writes one of four marks: ask (a question mark), found (an exclamation mark),
 // again (a loop with an arrow) and pass (an arrow that ends in a red seed). tools/mascot.py draws the pictures.
-// It is decoration: what it shows is always said in words beside it.
+// What it shows is always said in words beside it. A screen reader hears that it is Mebi, and which mark its tail writes.
+#let MEBI-TAILS = (ask: "a question mark", found: "an exclamation mark", again: "a loop with an arrow", pass: "an arrow that ends in a red seed")
 #let mebi(mark, circle: 1, size: 30mm, disc: true) = {
-  let pic = image("/shared/mascot/" + mark + "-" + str(circle) + ".svg", width: size * 0.86)
+  let pic = image("/shared/mascot/" + mark + "-" + str(circle) + ".svg", width: size * 0.86, alt: "Mebi. Its tail is " + MEBI-TAILS.at(mark) + ".")
   if disc { box(width: size, height: size, radius: 50%, fill: white, stroke: 1.6pt + edge, clip: false, align(center + horizon, move(dy: -0.01 * size, pic))) } else { box(pic) }
 }
 

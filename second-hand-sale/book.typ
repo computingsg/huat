@@ -131,11 +131,12 @@
 })))
 
 // ---------- the story ----------
-// Pictures of the story. Each says what it shows, and a frame with these words stands in where a picture file is missing.
+// Pictures of the story. Each says what it shows, in a string written from the picture as drawn. A screen reader reads
+// these words in place of the picture, and a frame with them stands in where a picture file is missing.
 #let SCENES = (
-  class: ("stage-5/shs-class.png", [A Primary 5 classroom in Singapore. Mrs Nair, the teacher, stands beside a low shelf of worn books. Wen, Adi and Fenna look at the shelf. Mebi sits on top of it.]),
-  table: ("stage-5/shs-table.png", [A school canteen after school. A table holds books, toys, games and a folded uniform, each with a price sticker. Wen writes in a record book, Adi hands a comic to a pupil, and Fenna holds up a soft toy. Adi's mother sits at the end of the table with a cash box and a phone. Mebi looks out of a bag beside Wen.]),
-  kings: ("stage-5/shs-kings.png", [A park in the Netherlands on King's Day. Fenna, in an orange T-shirt, sits on a blanket with her old toys and a box of small things. Other children sit on blankets behind her, and many people wear orange.]),
+  class: ("stage-5/shs-class.png", "A classroom. Mrs Nair, the teacher, stands beside a low shelf of worn books and holds one of them. Wen points at the shelf, Adi thinks with a hand at his chin, and Fenna smiles. Mebi sits on top of the shelf."),
+  table: ("stage-5/shs-table.png", "A school canteen. A long table holds books, a puzzle, a board game, a toy car and a folded uniform, each with a price sticker. Wen writes in a record book, Adi hands a comic to a pupil, and Fenna holds up a soft toy. Adi’s mother sits at the end of the table with a cash box and a phone. Mebi looks out of a bag beside Wen."),
+  kings: ("stage-5/shs-kings.png", "A park on King’s Day. Fenna, in an orange T-shirt, sits on a checked blanket with her old toys, books, roller skates and a box of marbles and toy cars. Other children sit on blankets behind her, and many people wear orange."),
 )
 #let scene(key, height: 66mm) = picture(SCENES.at(key).at(0), height: height, shows: SCENES.at(key).at(1))
 // The people of the story who are not the two leads.
@@ -1244,6 +1245,20 @@
 #let site-code(v) = box(text(weight: 600, tracking: 0.09em, v))
 #let in-books(body) = block(width: 100%, above: 0.8em, below: 0.9em, inset: (x: 3mm, y: 2mm), radius: 1.4mm, fill: mentor-grey, [#text(weight: 700)[In the books.] #body])
 
+// ---------- for the entry page (books/start-here.typ) ----------
+// What a mentor gathers, as the guide lists it. A line marked book names a book. The entry page leaves those lines out,
+// because it lists the books by their files.
+#let NEEDS = (
+  (x: [An adult who holds the money. A buyer who pays by PayNow pays that adult.], book: false),
+  (x: [A place and a time, agreed with the person in charge of the place. In a school, ask the school leaders first.], book: false),
+  (x: [Used things from a few sellers, each with their family's agreement.], book: false),
+  (x: [For each learner, the Textbook to read and the Activities book to write in.], book: true),
+  (x: [Slips of paper for receipts and for the sellers' codes, price stickers, and ten small cards for the buyers who answer.], book: false),
+  (x: [A box with some change. The adult who lends it counts it with two learners before the first sale, and takes it back after the count.], book: false),
+)
+// Where this mission is in each book that a learner holds (see span-of in books/typeset/parts.typ).
+#let SPANS = ((book: "textbook", first: "shs", last: "shs-keep"), (book: "activities", first: "shs-meet", last: "shs-kept"))
+
 #let guide() = {
   need(m, "meet", ON-SCREEN.meet)
   need(m, "build-and-break", ON-SCREEN.prices, part: "Prices")
@@ -1262,23 +1277,17 @@
   // ---- the mission at a glance ----
   mentor-band(m.lede)
   grid(columns: (1fr, 1fr), column-gutter: 6mm,
-    { block(above: 1.2em, below: 0.5em, h-display(1.1em)[What the team will have at the end])
+    { block(above: 1.2em, below: 0.5em, titled(2, [What the team will have at the end], h-display(1.1em)[What the team will have at the end]))
       list(reword(at-end.at(0), "before you collected", "before the team collected"), ..at-end.slice(1))
       par[All of it is in each learner's Activities book.] },
-    { block(above: 1.2em, below: 0.5em, h-display(1.1em)[You need])
-      list(
-        [An adult who holds the money. A buyer who pays by PayNow pays that adult.],
-        [A place and a time, agreed with the person in charge of the place. In a school, ask the school leaders first.],
-        [Used things from a few sellers, each with their family's agreement.],
-        [For each learner, the Textbook to read and the Activities book to write in.],
-        [Slips of paper for receipts and for the sellers' codes, price stickers, and ten small cards for the buyers who answer.],
-        [A box with some change. The adult who lends it counts it with two learners before the first sale, and takes it back after the count.]) })
+    { block(above: 1.2em, below: 0.5em, titled(2, [You need], h-display(1.1em)[You need]))
+      list(..NEEDS.map(n => n.x)) })
   g-head(mc("What this mission is for").title)
   site-table(m, nth(inside(mc("What this mission is for")), "table", 1), widths: (auto, 1fr))
 
   // ---- what the team makes, as it looks when it is done. Only in the guide. ----
   block(above: 1.6em, breakable: false, {
-    block(below: 0.5em, h-display(1.1em)[What a finished record looks like])
+    block(below: 0.5em, titled(3, [What a finished record looks like], h-display(1.1em)[What a finished record looks like]))
     par[This is the record of the team in the Textbook, from #pages-of("textbook", "shs-sales", last: "shs-team-twist"). The sales are made up for the story. A team's own record will have other things and prices.]
     v(1mm)
     block(width: 100%, inset: (x: 4mm, y: 2mm), radius: R, stroke: 0.9pt + hair, fill: white, rec-table(D.lines, back: D.back, size: 0.95em, pad: 1.6mm))
@@ -1384,7 +1393,7 @@
   list(..all-blocks(view(m, "evidence")).find(b => b.t == "marks").items.map(x => x.replace(regex(" \\(\\d+ of \\d+\\)$"), "")))
   for title in ("The moment that tests the habit", "What to look for") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title]))
+    block(above: 1.3em, below: 0.5em, sticky: true, titled(3, c.title, h-display(1.2em, [#g-mark(m, if title == "What to look for" { "look" } else { "habit" })#c.title])))
     show-blocks(m, inside(c).filter(b => b.t != "pick"), key: "mentor")
     let pick = inside(c).find(b => b.t == "pick")
     if pick != none {
@@ -1435,7 +1444,8 @@
   // ---- the rest of the site's mentor notes ----
   for title in ("With no devices", "Safety and permission", "Lessons to draw on", "Why it is built this way") {
     let c = mc(title)
-    block(above: 1.3em, below: 0.5em, sticky: true, h-display(1.2em, [#if title == "Safety and permission" { g-mark(m, "safety") }#c.title]))
+    // These notes follow the six steps and belong to no section before them, so each is a section of its own in the bookmarks.
+    block(above: 1.3em, below: 0.5em, sticky: true, titled(2, c.title, h-display(1.2em, [#if title == "Safety and permission" { g-mark(m, "safety") }#c.title])))
     show-blocks(m, inside(c), key: "mentor", skip: SKIP)
     if title == "With no devices" { par[The books already do this. The rule is on #page-of("textbook", "shs-code") of the Textbook, and the record is on #page-of("activities", "shs-sales") of the Activities book.] }
     if title == "Safety and permission" { list[The Activities book asks for seller numbers. It never asks for the name, the phone number or the bank details of a seller or a buyer. The only names in it are those of the learner's own team. Where a learner asks someone at home about a market, they write who the person is to them, and not a name.] }

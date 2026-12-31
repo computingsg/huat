@@ -10,6 +10,8 @@ The books, and where each comes from:
   books/stages-N-M/<kind>.typ   a volume for one circle of two stages: textbook, activities, guide, solutions
   books/stages-N-M/trial-<mission>.typ   the trial pack for one mission: sheets that a mentor fills in and sends back
   books/areas/<area>.typ        a textbook for one area, for Stages 7 to 12
+  books/start-here.typ          the entry page: one page that says which file is which. It is made last, and only by
+                                a build of everything, because it prints page numbers and page counts of every book
 
 Up to Stage 6 a volume has all four books, and its books point only to each other. From Stage 7 a volume has no
 textbook of its own: its Activities book, Teaching guide and Solutions book point into the area textbooks, and the area
@@ -23,8 +25,8 @@ What it reads:
   books/private/             the solutions, which are not in the repository; a solutions book is skipped without them
   books/pictures/            the pictures; a page draws a labelled frame for one that is not here
 
-It needs Typst 0.15 (the typst command, or the Python package of that name), segno for the square codes, and the fonts
-that books/tools/get-fonts.sh fetches. Page numbers in one book that point into another are filled in by building again
+It needs Typst 0.15 (the typst command, or the Python package of that name), segno for the square codes, pypdf to count
+the pages of each file for the entry page, and the fonts that books/tools/get-fonts.sh fetches. Page numbers in one book that point into another are filled in by building again
 until none of them moves.
 """
 import json
@@ -42,6 +44,8 @@ FONTS = BOOKS / 'typeset' / 'fonts'
 PICTURES = BOOKS / 'pictures'
 SITE = 'https://computing.sg/huat/'
 KINDS = ['textbook', 'activities', 'guide', 'solutions']
+# The entry page. Its name starts with a digit, so that a list of the files by name shows it first.
+ENTRY = {'src': BOOKS / 'start-here.typ', 'out': OUT / 'huat-0-start-here.pdf'}
 VIEWS = ['start', 'meet', 'think-first', 'three-ways', 'build-and-break', 'twist', 'explain', 'evidence', 'mentor']
 
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -65,6 +69,8 @@ def write_look():
         raise SystemExit('shared/style.css: cannot find the colours ' + ', '.join(missing))
     data = dict(look.LOOK)
     data['css'] = {n: m.group(1) for n, m in found.items()}
+    # the address that a square code opens is written in words beside it, for a screen reader
+    data['site'] = SITE
     write_if_changed(GEN / 'look.json', json.dumps(data, indent=1, ensure_ascii=False) + '\n')
 
 
@@ -233,6 +239,31 @@ def settle(name, books):
     raise SystemExit(f'{name}: the page numbers that the books give each other did not settle')
 
 
+def build_entry(refs_by_group, private):
+    """The entry page: one page that says which file is which (books/start-here.typ). It prints page numbers from every
+    group of books, and the number of pages in each file, so it is built after all of them."""
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        raise SystemExit('The entry page needs the Python package pypdf, to count the pages of each file.')
+    # A page mark names one page of one book. Every mark starts with the short name of its mission, so the marks of
+    # all the groups fit in one list. The build stops if two groups use one name.
+    refs, owner = {}, {}
+    for name, group in refs_by_group.items():
+        for space, marks in group.items():
+            for key, page in marks.items():
+                if key in refs.setdefault(space, {}):
+                    raise SystemExit(f'The page mark {key} is in two groups of books, {owner[space, key]} and {name}. Give each mark its own name.')
+                refs[space][key] = page
+                owner[space, key] = name
+    books = [b for v in volumes() for b in books_of(v, private, quiet=True)] + [area_book(a) for a in areas()]
+    files = {b['out'].name: len(PdfReader(str(b['out'])).pages) for b in books if b['out'].exists()}
+    inputs = inputs_for(refs)
+    inputs['files'] = json.dumps(files, sort_keys=True)
+    compile_one(ENTRY['src'], ENTRY['out'], inputs)
+    return ENTRY['out']
+
+
 def check_ideas(found, private):
     """One home for each idea. found is {book id: its idea marks, in page order} for the books built now.
     The marks of the other books are remembered in books/gen/ideas.json, so that one volume can be built alone."""
@@ -299,9 +330,10 @@ def main():
     write_look()
     write_codes()
     private = (BOOKS / 'private').is_dir()
-    made, secrets, found, spreads = [], {}, {}, []
+    made, secrets, found, spreads, refs_by_group = [], {}, {}, [], {}
     for name, books in groups(args, private):
         refs = settle(name, books)
+        refs_by_group[name] = refs
         for b in books:
             inputs = inputs_for(refs)
             compile_one(b['src'], b['out'], inputs)
@@ -316,6 +348,11 @@ def main():
         # every book is built first, so that the pages can be looked at
         raise SystemExit('\n'.join(spreads))
     check_ideas(found, private)
+    if not args:
+        made.append(build_entry(refs_by_group, private))
+        print('Built', made[-1].relative_to(ROOT))
+    elif ENTRY['out'].exists():
+        print(f'  note  {ENTRY["out"].name} was not built again. It prints page numbers of every book, so build everything to bring it up to date.')
     if '--check' in sys.argv:
         import check
         check.run(made, secrets)
